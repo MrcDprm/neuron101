@@ -1,26 +1,37 @@
 import { describe, expect, it } from 'vitest';
 import { alanOf } from '@/components/sahneler/VeriSahnesi.tsx';
-import { EKSEN_KAFE, EKSEN_PARK, KAFE, noktalarOf, PARK, yayilmis } from '@/lib/etiketsiz-veri';
+import { EKSEN_KAFE, EKSEN_KAFE_ON, EKSEN_PARK, KAFE, KAFE_ON, noktalarOf, PARK, yayilmis } from '@/lib/etiketsiz-veri';
 import { YAZILMIS } from '@/lib/katalog';
 import { varsayilanGirdi } from '@/lib/konu';
 import {
   baglantiliGruplar,
   baslangic,
+  belirleyenCift,
+  dallar,
   dbscan,
   dirsek,
   enIyiKmeans,
   enIyiSiluet,
+  enUzunBosluk,
   enYakin,
   enYalniz,
+  hiyerarsik,
   kareler,
+  kes,
   kmeans,
+  kumeUzakligi,
   siluet,
   siluetNoktasi,
   uzaklik,
+  yaprakSirasi,
+  type Baglanti,
+  type Birlesme,
   type Nokta,
 } from '@/lib/kumeleme';
+import { tohumluUretec } from '@/lib/rastgele';
 import { hesapla as dbscanHesapla, uret as dbscanUret, yollarAyrildi, yollarBirlesti } from '../icerik/07-etiketsiz/dbscan/konu';
 import { hesapla as etiketsizHesapla } from '../icerik/07-etiketsiz/etiketsiz-veri/konu';
+import { hesapla as hiyerarsikHesapla, uret as hiyerarsikUret } from '../icerik/07-etiketsiz/hiyerarsik/konu';
 import kmeansKonusu, { hesapla as kmeansHesapla } from '../icerik/07-etiketsiz/k-means/konu';
 import ksecimiKonusu, { hesapla as ksecimiHesapla } from '../icerik/07-etiketsiz/k-secimi/konu';
 
@@ -39,6 +50,7 @@ describe('eşit eksen ölçeği', () => {
   it('noktaların sürüklenebildiği sınırlar eksenlerin içinde', () => {
     for (const [k, e] of [
       [KAFE, EKSEN_KAFE],
+      [KAFE_ON, EKSEN_KAFE_ON],
       [PARK, EKSEN_PARK],
     ] as const) {
       expect(k.sinir.xMin).toBeGreaterThanOrEqual(e.xMin);
@@ -250,5 +262,164 @@ describe('DBSCAN', () => {
       expect(yollarBirlesti(h.d.etiket), JSON.stringify(g)).toBe(false);
       expect(son(g), JSON.stringify(g)).toBe('cok');
     }
+  });
+});
+
+describe('hiyerarşik kümeleme', () => {
+  const BAGLANTILAR: readonly Baglanti[] = ['tek', 'tam', 'ortalama'];
+  // Kafe verisi, konunun on müşterisi ve tamsayı koordinatlı rastgele kümeler. Tamsayı koordinatlarda eşit uzaklıklar
+  // sık çıkar; eşitlik kuralı da böylece denenir.
+  const KUMELER: readonly (readonly Nokta[])[] = [
+    KAFE_N,
+    noktalarOf(KAFE_ON, {}),
+    ...TOHUMLAR.slice(0, 30).map((t) => {
+      const u = tohumluUretec(t);
+      return Array.from({ length: u.tamsayi(1, 12) }, (): Nokta => [u.tamsayi(0, 20), u.tamsayi(0, 10)]);
+    }),
+  ];
+  const durumlar = KUMELER.flatMap((p) => BAGLANTILAR.map((t) => ({ p, t, b: hiyerarsik(p, t) })));
+  // İlk s birleşmeden sonra ayakta kalan kümeler, kimlikleriyle.
+  const ayaktakiler = (n: number, b: readonly Birlesme[], s: number) => {
+    const kumeler = new Map<number, readonly number[]>(Array.from({ length: n }, (_, i) => [i, [i]]));
+    b.slice(0, s).forEach((m, t) => {
+      kumeler.delete(m.a);
+      kumeler.delete(m.b);
+      kumeler.set(n + t, m.uyeler);
+    });
+    return kumeler;
+  };
+
+  it('çözümlü sorudaki örnek: tek bağlantıda dallar 1, 3 ve 5; tam bağlantıda 1, 4 ve 9', () => {
+    const P: Nokta[] = [
+      [1, 0],
+      [2, 0],
+      [5, 0],
+      [10, 0],
+    ];
+    const tek = hiyerarsik(P, 'tek');
+    expect(tek.map((m) => m.h)).toEqual([1, 3, 5]);
+    expect(tek.map((m) => [m.a, m.b])).toEqual([
+      [0, 1],
+      [4, 2],
+      [5, 3],
+    ]);
+    expect(hiyerarsik(P, 'tam').map((m) => m.h)).toEqual([1, 4, 9]);
+    const ortalama = hiyerarsik(P, 'ortalama').map((m) => m.h);
+    expect(ortalama[1]).toBeCloseTo(3.5, 12);
+    expect(ortalama[2]).toBeCloseTo(22 / 3, 12);
+  });
+
+  it('her birleşme o anki en yakın iki küme, eşitlikte listede önce gelen; yükseklikler azalmaz; n − 1 birleşme', () => {
+    const artan = (u: number, v: number) => u - v;
+    for (const { p, t, b } of durumlar) {
+      expect(b).toHaveLength(p.length - 1);
+      b.forEach((m, s) => {
+        const kumeler = ayaktakiler(p.length, b, s);
+        const [A, B] = [kumeler.get(m.a)!, kumeler.get(m.b)!];
+        // Map ekleme sırasını korur: ayaktaki kümeler, hiyerarsik'in listesiyle aynı sırada.
+        const ayakta = [...kumeler.entries()];
+        const ciftler = ayakta.flatMap(([x, X], i) => ayakta.slice(i + 1).map(([y, Y]) => ({ x, y, h: kumeUzakligi(p, X, Y, t) })));
+        const enKucuk = Math.min(...ciftler.map((c) => c.h));
+        const ilk = ciftler.find((c) => c.h <= enKucuk + 1e-9)!;
+        expect([m.a, m.b].sort(artan), t).toEqual([ilk.x, ilk.y].sort(artan));
+        expect(m.h, t).toBeCloseTo(kumeUzakligi(p, A, B, t), 12);
+        expect(m.h, t).toBeCloseTo(enKucuk, 9);
+        expect(m.uyeler).toEqual([...A, ...B]);
+        expect(A[0]).toBeLessThan(B[0]!);
+        if (s > 0) expect(m.h, t).toBeGreaterThanOrEqual(b[s - 1]!.h - 1e-9);
+      });
+    }
+  });
+
+  it('tek bağlantının yükseklikleri en küçük kapsayan ağacın kenarları', () => {
+    for (const { p, t, b } of durumlar) {
+      if (t !== 'tek') continue;
+      // Prim: ağaca her adımda ağaca en yakın nokta eklenir.
+      const agacta = p.map((_, i) => i === 0);
+      const enYakinUzaklik = p.map((q) => uzaklik(p[0]!, q));
+      const kenarlar: number[] = [];
+      for (let s = 1; s < p.length; s++) {
+        let j = -1;
+        for (let i = 0; i < p.length; i++) if (!agacta[i] && (j < 0 || enYakinUzaklik[i]! < enYakinUzaklik[j]!)) j = i;
+        agacta[j] = true;
+        kenarlar.push(enYakinUzaklik[j]!);
+        for (let i = 0; i < p.length; i++) enYakinUzaklik[i] = Math.min(enYakinUzaklik[i]!, uzaklik(p[i]!, p[j]!));
+      }
+      kenarlar.sort((x, y) => x - y);
+      b.forEach((m, s) => expect(m.h).toBeCloseTo(kenarlar[s]!, 12));
+    }
+  });
+
+  it('kesim: k küme ayaktaki kümelerle aynı, yaprak sırasında soldan sağa numaralı; her küme yapraklarda yan yana', () => {
+    for (const { p, b } of durumlar) {
+      const n = p.length;
+      const sira = yaprakSirasi(n, b);
+      expect([...sira].sort((x, y) => x - y)).toEqual(p.map((_, i) => i));
+      for (const m of b) {
+        const yer = m.uyeler.map((i) => sira.indexOf(i));
+        expect(Math.max(...yer) - Math.min(...yer)).toBe(m.uyeler.length - 1);
+      }
+      for (let k = 1; k <= n; k++) {
+        const etiket = kes(n, b, k);
+        const kumeler = [...ayaktakiler(n, b, n - k).values()];
+        expect(kumeler.map((X) => new Set(X.map((i) => etiket[i])).size)).toEqual(kumeler.map(() => 1));
+        expect(new Set(etiket).size).toBe(k);
+        expect([...new Set(sira.map((i) => etiket[i]))]).toEqual(Array.from({ length: k }, (_, c) => c));
+      }
+    }
+  });
+
+  it('en uzun boşluk: art arda iki yükseklik arasındaki en büyük fark; eşitlikte alttaki seçilir', () => {
+    for (const { b } of durumlar) {
+      const { m, alt, ust } = enUzunBosluk(b);
+      if (b.length < 2) {
+        expect(m).toBe(0);
+        continue;
+      }
+      expect([alt, ust]).toEqual([b[m - 1]!.h, b[m]!.h]);
+      for (let s = 0; s + 1 < b.length; s++) {
+        const f = b[s + 1]!.h - b[s]!.h;
+        if (s + 1 < m) expect(f).toBeLessThan(ust - alt);
+        else expect(f).toBeLessThanOrEqual(ust - alt + 1e-9);
+      }
+    }
+    expect(enUzunBosluk(hiyerarsik([[0, 0], [1, 1], [2, 2], [3, 3]], 'tek')).m).toBe(1);
+  });
+
+  it('dallar: çocuklar dalın altında, ilk küme solda; bir kümenin yeri çocuklarının ortası', () => {
+    for (const { p, b } of durumlar) {
+      const n = p.length;
+      const sira = yaprakSirasi(n, b);
+      const d = dallar(n, b);
+      const yer = (id: number): [number, number] => (id < n ? [sira.indexOf(id), 0] : [(d[id - n]!.x0 + d[id - n]!.x1) / 2, b[id - n]!.h]);
+      d.forEach((x, s) => {
+        expect([x.x0, x.y0]).toEqual(yer(b[s]!.a));
+        expect([x.x1, x.y1]).toEqual(yer(b[s]!.b));
+        expect(x.x0).toBeLessThan(x.x1);
+        expect(Math.max(x.y0, x.y1)).toBeLessThanOrEqual(x.h);
+      });
+    }
+  });
+
+  it('belirleyen çift: tek ve tam bağlantıda iki kümenin uzaklığını veren iki üye', () => {
+    for (const { p, t, b } of durumlar) {
+      if (t === 'ortalama' || b.length === 0) continue;
+      const kok = b.at(-1)!;
+      const kumeler = ayaktakiler(p.length, b, b.length - 1);
+      const [A, B] = [kumeler.get(kok.a)!, kumeler.get(kok.b)!];
+      const [i, j] = belirleyenCift(p, A, B, t);
+      expect(A).toContain(i);
+      expect(B).toContain(j);
+      expect(uzaklik(p[i]!, p[j]!)).toBe(kok.h);
+    }
+  });
+
+  it('uyarılar: kesim eşit yüksekliklere düşünce eşitlik, en uzun boşluk dörtten çok küme önerince renk', () => {
+    expect(hiyerarsikUret({}).uyari).toBeUndefined();
+    // Ortalama bağlantıda A müşterisi (0, 6) noktasına sürüklenince en uzun boşluk beş küme öneriyor.
+    expect(hiyerarsikHesapla({ hx0: 0, hy0: 6 }).kd).toBe(5);
+    expect(hiyerarsikUret({ hx0: 0, hy0: 6 }).uyari).toBe('renk');
+    // Tek bağlantıda A (4, 5) noktasındayken üç küme bırakan kesimin iki yanındaki birleşmeler aynı yükseklikte.
+    expect(hiyerarsikUret({ baglanti: 1, hx0: 4, hy0: 5 }).uyari).toBe('esit');
   });
 });

@@ -4,11 +4,13 @@ import type { Nokta } from './kumeleme.ts';
 // 7. ünitenin verileri. Kümeleme uzaklığa dayandığı için bu ünitenin veri tahtalarında iki eksenin bir birimi aynı
 // sayıda piksel tutar: eksen aralıklarının oranı, grafik alanının 476 × 250 piksellik oranına eşittir (karar 003).
 export const ALAN_ORANI = 250 / 476;
-export const esitEksen = (xMin: number, xMax: number, yMin: number, xAdim: number, yAdim: number): VeriTanimi => ({
+// Solda dendrogram ya da tablo paneli olan veri tahtasında grafik alanı 284 × 250 piksel; oran buna göre.
+export const PANEL_ORANI = 250 / 284;
+export const esitEksen = (xMin: number, xMax: number, yMin: number, xAdim: number, yAdim: number, oran = ALAN_ORANI): VeriTanimi => ({
   xMin,
   xMax,
   yMin,
-  yMax: yMin + (xMax - xMin) * ALAN_ORANI,
+  yMax: yMin + (xMax - xMin) * oran,
   xAdim,
   yAdim,
 });
@@ -35,6 +37,27 @@ export const KAFE: NoktaKumesi = {
   sinir: { xMin: 0, xMax: 20, yMin: 0, yMax: 10 },
 };
 export const EKSEN_KAFE = esitEksen(-0.5, 21, -0.5, 2, 2);
+
+// Kafe, 10 müşteri: hiyerarşik kümeleme için kafe verisinden seçilen 10 müşteri, soldan sağa A ile J arası harflenir.
+// Üç gruptan üçer müşteri ve tek başına duran müşteri. Dendrogramın yaprakları okunur kalsın diye 10 müşteri; iki
+// müşteri birbirine 2 ziyaretten yakın değil, harfleri noktaların yanına sığar. Kafe verisi bir ızgaranın üstünde
+// durduğu için bazı uzaklıklar eşittir; ilk birleşme tek, sonrakilerde eşit uzaklıklar var.
+const ON_MUSTERI = [0, 13, 22, 2, 18, 21, 1, 14, 17, 12];
+export const KAFE_ON: NoktaKumesi = {
+  on: 'h',
+  x: ON_MUSTERI.map((i) => KAFE.x[i]!),
+  y: ON_MUSTERI.map((i) => KAFE.y[i]!),
+  grup: ON_MUSTERI.map((i) => KAFE.grup[i]!),
+  sinir: KAFE.sinir,
+};
+export const HARFLER = 'ABCDEFGHIJ';
+// Solda dendrogram paneli olduğu için eksenler panelin oranına göre: dikey eksen verinin üstünde boş kalır.
+export const EKSEN_KAFE_ON: VeriTanimi = { ...esitEksen(-0.5, 20.5, -0.5, 2, 2, PANEL_ORANI), dendrogram: true };
+
+// Dondurma: 3. ünitenin sıcaklık ve satış verisi, PCA için. Solda ham değerlerin tablosu, sağda standart değerler.
+// Sekiz değerin standart değeri en çok √7 ≈ 2,65 olabilir; dikey eksen −2,7 ile 2,7 arası, yatay eksen panelin
+// oranına göre. Merkez, iki özelliğin ortalaması, grafiğin ortasında durur.
+export const EKSEN_DONDURMA: VeriTanimi = { ...esitEksen(-2.7 / PANEL_ORANI, 2.7 / PANEL_ORANI, -2.7, 1, 1, PANEL_ORANI), tablo: true };
 
 // Park: bir parkta kaydedilen konumlar, metre. İlk 15 nokta bir yürüyüş yolunun kıvrımı boyunca, sonraki 15 nokta
 // öteki yolun; iki yol birbirine sokulur. Son üç nokta yolların dışında.

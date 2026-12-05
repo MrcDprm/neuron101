@@ -1,0 +1,115 @@
+---
+baslik: "What is hierarchical clustering and how to read a dendrogram"
+terim: "hierarchical clustering"
+karsilik: "hierarchical clustering"
+tanim: "A method that starts every point as its own cluster and merges the two closest clusters until one cluster is left. The merges are collected in a tree called a dendrogram; cutting the tree at a height gives the clusters."
+zorluk: orta
+sure: 9
+adimlar:
+  veri:
+    baslik: "{n} customers, {n} clusters"
+    kisa: "Data"
+    metin: "We picked {n} of the café's customers and lettered them A to J from left to right. Hierarchical clustering starts every customer as a cluster of its own. On the left is the dendrogram: the leaves are the customers, the vertical axis is distance. Each time two clusters merge, a branch is added to the tree; its height will be the distance between the two clusters."
+  ilk:
+    baslik: "The two closest customers merged"
+    kisa: "First merge"
+    metin: "The distances of all customer pairs were checked. The closest pair is {a} and {b}, {ilk:2} apart. The two formed the first cluster, and in the dendrogram their leaves joined with a branch at height {ilk:2}. There is one cluster fewer."
+  buyume:
+    baslik: "The tree grows"
+    kisa: "Tree grows"
+    metin: "At each step the two closest clusters merged and a branch was added to the dendrogram. After {ara} merges two clusters are left: one has {solN} customers, the other {sagN}. Low branches join customers close to each other, high branches join distant groups. Once a cluster has more than one customer, the linkage type decides the distance between two clusters; let us look at it in the last merge."
+  baglanti-tek:
+    baslik: "Single linkage: the two closest members"
+    kisa: "Single linkage"
+    metin: "In single linkage the distance between two clusters is the distance between their two closest members. The closest members of the last two clusters are {p} and {q}, and the line between them is {kok:2} long. The root of the tree is at this height too. Because both axes use the same unit, the length of the line matches the height of the branch."
+  baglanti-tam:
+    baslik: "Complete linkage: the two farthest members"
+    kisa: "Complete linkage"
+    metin: "In complete linkage the distance between two clusters is the distance between their two farthest members. The farthest members of the last two clusters are {p} and {q}, the line between them is {kok:2} long, and the root is at this height. Complete linkage only adds a cluster that is close to every member, so it builds compact, round clusters."
+  baglanti-ortalama:
+    baslik: "Average linkage: all pairs"
+    kisa: "Average linkage"
+    metin: "In average linkage every pair of members across the two clusters counts. The last two clusters have {solN} and {sagN} customers, so {cift} pairs; the dashed lines are these pairs. The mean of their lengths is {kok:2}, and the root is at this height. Average linkage sits between single linkage, which looks at the closest member, and complete linkage, which looks at the farthest."
+  kesim:
+    baslik: "Cutting the tree: {k} clusters"
+    kisa: "Cut"
+    metin: "The dashed line cuts the tree between the heights {kAlt:2} and {kUst:2} and separates {k} branches. The customers under each branch form a cluster and are painted the same color on the right. Unlike k-means, we did not give the number of clusters in advance: the tree was built once, and a different k only moves the cut."
+  kesim-tek:
+    baslik: "Cutting the tree above the root"
+    kisa: "One cluster"
+    metin: "For k = 1 the dashed line is above the root, separates no branch, and all customers are one cluster. Moving the cut down increases the number of clusters. The tree is built once; each k only moves the cut."
+  bosluk:
+    baslik: "The longest gap suggests {kd} clusters"
+    kisa: "Longest gap"
+    metin: "The longest gap between the heights of two consecutive merges is between {bAlt:2} and {bUst:2}. Moving the cut to the middle of this gap gives {kd} clusters. A long gap shows that the clusters below it have to reach much farther to merge. That makes it a good hint for choosing k, but not a strict rule."
+  bosluk-ayni:
+    baslik: "The cut is in the longest gap"
+    kisa: "Longest gap"
+    metin: "The longest gap between the heights of two consecutive merges is between {bAlt:2} and {bUst:2}, and the cut is there as well: {k} clusters. A long gap shows that the clusters below it have to reach much farther to merge. That makes it a good hint for choosing k."
+  ozet:
+    baslik: "Hierarchical clustering in summary"
+    kisa: "Summary"
+    metin: "Hierarchical clustering uses no randomness: the same data and the same linkage always give the same tree. The number of clusters is not chosen in advance; the tree is cut wherever needed. The cost is computation: every step looks at all pairs of clusters, so it slows down on thousands of points. Change the linkage type and see how the tree changes."
+hesap:
+  - "single: d(A, B) = min d(a, b)"
+  - "complete: d(A, B) = max d(a, b)"
+  - "average: d(A, B) = Σ d(a, b) / (|A| · |B|)"
+  - "first branch {ilk:2}, root {kok:2}"
+girdiler:
+  baglanti:
+    etiket: "Linkage type"
+    ipucu: "1 single, 2 complete, 3 average. The distance between two clusters is measured by the closest members, the farthest members or the mean over all pairs."
+  k:
+    etiket: "Number of clusters k"
+    ipucu: "Between 1 and 4. It sets where the tree is cut; the tree itself does not change."
+uyarilar:
+  esit: "Two merges are at the same height where the tree is cut. Which clusters come out depends on which of the equally distant pairs merges first. Here the pair that comes first in the list merges first; libraries may use another order."
+  renk: "The longest gap suggests more than four clusters. The scene paints the first four clusters; the others are in ink."
+etiketler:
+  x: "weekday visits"
+  y: "weekend visits"
+  dendrogram: "distance"
+dene: "Drag the customers and watch the tree change: move J into a group, or bring two groups closer. Change the linkage type and compare the height of the root."
+cozumluSoru:
+  soru: "There are four points on a number line: 1, 2, 5 and 10. In which order does hierarchical clustering with single linkage merge them, and at which heights are the branches?"
+  adimlar:
+    - "The closest pair is 1 and 2, 1 apart. The first branch is at height 1."
+    - "The clusters left are 1 with 2, 5 and 10. The distance of 5 to that cluster is measured to the closest member, 2, which gives 3. The distance between 5 and 10 is 5. The smallest is 3: 5 joins the cluster with a branch at height 3."
+    - "Finally 10 is 5 away from 5, the closest member of the cluster. The root is at height 5."
+  cevap: "First 1 and 2 merge, then 5, and last 10; the branches are at heights 1, 3 and 5. Complete linkage looks at the farthest members, so its branches would be at 1, 4 and 9."
+sorular:
+  - soru: "How does agglomerative hierarchical clustering start?"
+    secenekler:
+      - "With every point as a separate cluster"
+      - "By choosing k random centers"
+      - "With all points in a single cluster"
+    dogru: 0
+    aciklama: "Every point starts as its own cluster, and the two closest clusters merge until one cluster is left. The method that starts with all points in one cluster and splits it is called divisive hierarchical clustering."
+  - soru: "What does the height of a branch in a dendrogram show?"
+    secenekler:
+      - "The distance between the two merged clusters"
+      - "The number of points in the cluster"
+      - "At which step the merge happened"
+    dogru: 0
+    aciklama: "A branch is drawn at the distance at which the two clusters merged. High branches join groups that are far apart."
+  - soru: "How is the distance between two clusters measured in complete linkage?"
+    secenekler:
+      - "By the distance between the two closest members"
+      - "By the distance between the two farthest members"
+      - "By the distance between the centers of the two clusters"
+    dogru: 1
+    aciklama: "Complete linkage looks at the two farthest members. Single linkage looks at the two closest, average linkage at the mean over all pairs."
+  - soru: "What does it take to change the number of clusters in hierarchical clustering?"
+    secenekler:
+      - "Running the algorithm again from the start"
+      - "Choosing another seed"
+      - "Cutting the tree at another height"
+    dogru: 2
+    aciklama: "The tree is built once and has no randomness. Each k is the same tree cut at another height."
+kaynaklar:
+  - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"
+    bolum: "12.4.2"
+    baslik: "Hierarchical Clustering"
+  - eser: "Müllner, Modern hierarchical, agglomerative clustering algorithms, arXiv:1109.2378, 2011"
+    baslik: "Agglomerative hierarchical clustering algorithms"
+---

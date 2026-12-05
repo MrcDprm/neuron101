@@ -1,0 +1,115 @@
+---
+baslik: "Hiyerarşik kümeleme nedir, dendrogram nasıl okunur"
+terim: "hierarchical clustering"
+karsilik: "hiyerarşik kümeleme"
+tanim: "Her noktayı ayrı bir küme olarak başlatıp birbirine en yakın iki kümeyi tek küme kalana kadar birleştiren yöntem. Birleşmeler dendrogram denen bir ağaçta toplanır; ağacı bir yükseklikten kesmek kümeleri verir."
+zorluk: orta
+sure: 9
+adimlar:
+  veri:
+    baslik: "{n} müşteri, {n} küme"
+    kisa: "Veri"
+    metin: "Kafenin müşterilerinden {n} tanesini seçtik ve soldan sağa A ile J arası harfledik. Hiyerarşik kümeleme her müşteriyi tek başına bir küme olarak başlatır. Solda dendrogram var: yapraklar müşteriler, dikey eksen uzaklık. İki küme birleştikçe ağaca bir dal eklenecek; dalın yüksekliği birleşen iki kümenin uzaklığı olacak."
+  ilk:
+    baslik: "En yakın iki müşteri birleşti"
+    kisa: "İlk birleşme"
+    metin: "Bütün müşteri çiftlerinin uzaklıklarına bakıldı. En yakın çift {a} ile {b}, aralarındaki uzaklık {ilk:2}. İkisi ilk kümeyi kurdu ve dendrogramda iki yaprak {ilk:2} yüksekliğinde bir dalla birleşti. Küme sayısı bir azaldı."
+  buyume:
+    baslik: "Ağaç büyüyor"
+    kisa: "Ağaç büyüyor"
+    metin: "Her adımda birbirine en yakın iki küme birleşti ve dendrograma bir dal eklendi. {ara} birleşmeden sonra iki küme kaldı: birinde {solN}, ötekinde {sagN} müşteri var. Alçak dallar birbirine yakın müşterileri, yüksek dallar uzak grupları birleştiriyor. Bir kümede birden çok müşteri olunca iki kümenin uzaklığını bağlantı türü belirler; son birleşmede buna bakalım."
+  baglanti-tek:
+    baslik: "Tek bağlantı: en yakın iki üye"
+    kisa: "Tek bağlantı"
+    metin: "Tek bağlantıda iki kümenin uzaklığı, en yakın iki üyesinin uzaklığıdır. Son iki kümenin en yakın üyeleri {p} ile {q}, aralarındaki çizgi {kok:2} uzunluğunda. Ağacın kökü de bu yükseklikte. İki eksenin birimi eşit olduğu için çizginin boyu dalın yüksekliğine karşılık gelir."
+  baglanti-tam:
+    baslik: "Tam bağlantı: en uzak iki üye"
+    kisa: "Tam bağlantı"
+    metin: "Tam bağlantıda iki kümenin uzaklığı, en uzak iki üyesinin uzaklığıdır. Son iki kümenin en uzak üyeleri {p} ile {q}, aralarındaki çizgi {kok:2} uzunluğunda ve kök bu yükseklikte. Tam bağlantı bir kümeye ancak bütün üyelerine yakın olan bir kümeyi katar, bu yüzden toplu, yuvarlak kümeler kurar."
+  baglanti-ortalama:
+    baslik: "Ortalama bağlantı: bütün çiftler"
+    kisa: "Ortalama"
+    metin: "Ortalama bağlantıda iki kümenin bütün üye çiftlerine bakılır. Son iki kümede {solN} ve {sagN} müşteri var, yani {cift} çift; kesik çizgiler bu çiftler. Uzunluklarının ortalaması {kok:2} ve kök bu yükseklikte. Ortalama bağlantı, en yakın üyeye bakan tek bağlantıyla en uzak üyeye bakan tam bağlantının arasında bir yol tutar."
+  kesim:
+    baslik: "Ağacı kesmek: {k} küme"
+    kisa: "Kesim"
+    metin: "Kesik çizgi ağacı {kAlt:2} ile {kUst:2} yükseklikleri arasından kesiyor ve {k} dal ayırıyor. Her dalın altındaki müşteriler bir küme; sağda aynı renge boyandılar. k-means'in tersine küme sayısını baştan vermedik: ağaç bir kez kuruldu, başka bir k için yalnızca kesim yeri değişir."
+  kesim-tek:
+    baslik: "Ağacı kökün üstünden kesmek"
+    kisa: "Tek küme"
+    metin: "k = 1 için kesik çizgi kökün üstünde, hiçbir dalı ayırmıyor ve bütün müşteriler tek küme. Kesimi aşağı indirdikçe küme sayısı artar. Ağaç bir kez kurulur, her k için yalnızca kesim yeri değişir."
+  bosluk:
+    baslik: "En uzun boşluk {kd} küme öneriyor"
+    kisa: "En uzun boşluk"
+    metin: "Art arda iki birleşmenin yükseklikleri arasındaki en uzun boşluk {bAlt:2} ile {bUst:2} arasında. Kesimi bu boşluğun ortasına taşıyınca {kd} küme çıkıyor. Uzun bir boşluk, altındaki kümelerin birleşmek için çok daha uzağa gitmesi gerektiğini gösterir. Bu yüzden k'yı seçmek için iyi bir ipucudur, ama kesin bir kural değildir."
+  bosluk-ayni:
+    baslik: "Kesim en uzun boşlukta"
+    kisa: "En uzun boşluk"
+    metin: "Art arda iki birleşmenin yükseklikleri arasındaki en uzun boşluk {bAlt:2} ile {bUst:2} arasında ve kesim de orada: {k} küme. Uzun bir boşluk, altındaki kümelerin birleşmek için çok daha uzağa gitmesi gerektiğini gösterir. Bu yüzden k'yı seçmek için iyi bir ipucudur."
+  ozet:
+    baslik: "Hiyerarşik kümelemenin özeti"
+    kisa: "Özet"
+    metin: "Hiyerarşik kümeleme rastgelelik kullanmaz: aynı veri ve aynı bağlantı türü hep aynı ağacı verir. Küme sayısı baştan seçilmez, ağaç istenen yerden kesilir. Bedeli hesaptır: her adımda bütün küme çiftlerine bakılır, bu yüzden binlerce noktada yavaşlar. Bağlantı türünü değiştirip ağacın nasıl değiştiğine bak."
+hesap:
+  - "tek: d(A, B) = min d(a, b)"
+  - "tam: d(A, B) = max d(a, b)"
+  - "ortalama: d(A, B) = Σ d(a, b) / (|A| · |B|)"
+  - "ilk dal {ilk:2}, kök {kok:2}"
+girdiler:
+  baglanti:
+    etiket: "Bağlantı türü"
+    ipucu: "1 tek, 2 tam, 3 ortalama. İki kümenin uzaklığı en yakın üyelere, en uzak üyelere ya da bütün çiftlerin ortalamasına göre ölçülür."
+  k:
+    etiket: "Küme sayısı k"
+    ipucu: "1 ile 4 arasında. Ağacın kesildiği yeri belirler; ağacın kendisi değişmez."
+uyarilar:
+  esit: "Kesim yerinde iki birleşme aynı yükseklikte. Hangi kümelerin çıkacağı, eşit uzaklıktaki çiftlerden hangisinin önce birleştiğine bağlı. Burada listede önce gelen çift önce birleşiyor; kütüphaneler başka bir sıra izleyebilir."
+  renk: "En uzun boşluk dörtten çok küme öneriyor. Sahne ilk dört kümeyi boyuyor, ötekiler mürekkep renginde."
+etiketler:
+  x: "hafta içi ziyaret"
+  y: "hafta sonu ziyaret"
+  dendrogram: "uzaklık"
+dene: "Müşterileri sürükleyip ağacın nasıl değiştiğine bak: J'yi bir grubun içine taşı ya da iki grubu birbirine yaklaştır. Bağlantı türünü değiştirip kökün yüksekliğini karşılaştır."
+cozumluSoru:
+  soru: "Bir sayı doğrusunda dört nokta var: 1, 2, 5 ve 10. Tek bağlantıyla hiyerarşik kümeleme bunları hangi sırayla birleştirir, dallar hangi yükseklikte olur?"
+  adimlar:
+    - "En yakın çift 1 ile 2, aralarındaki uzaklık 1. İlk dal 1 yüksekliğinde."
+    - "Kalan kümeler 1 ile 2, 5 ve 10. 5'in bu kümeye uzaklığı en yakın üyeye, yani 2'ye göre 3. 5 ile 10 arası 5. En küçüğü 3: 5 kümeye katılır, dal 3 yüksekliğinde."
+    - "Son olarak 10, kümenin en yakın üyesi olan 5'ten 5 uzakta. Kök 5 yüksekliğinde."
+  cevap: "Önce 1 ile 2, sonra 5, en son 10 birleşir; dallar 1, 3 ve 5 yüksekliğinde. Tam bağlantı en uzak üyelere baktığı için dallar 1, 4 ve 9 olurdu."
+sorular:
+  - soru: "Birleştiren hiyerarşik kümeleme nasıl başlar?"
+    secenekler:
+      - "Her nokta ayrı bir küme olarak"
+      - "k merkez rastgele seçilerek"
+      - "Bütün noktalar tek bir kümede"
+    dogru: 0
+    aciklama: "Her nokta kendi kümesiyle başlar ve en yakın iki küme, tek küme kalana kadar birleşir. Bütün noktaları tek kümede başlatıp ikiye bölerek ilerleyen yönteme bölen hiyerarşik kümeleme denir."
+  - soru: "Dendrogramda bir dalın yüksekliği neyi gösterir?"
+    secenekler:
+      - "Birleşen iki kümenin uzaklığını"
+      - "Kümedeki nokta sayısını"
+      - "Birleşmenin kaçıncı adımda olduğunu"
+    dogru: 0
+    aciklama: "Dal, iki küme hangi uzaklıkta birleştiyse o yükseklikte çizilir. Yüksek dallar birbirinden uzak grupları birleştirir."
+  - soru: "Tam bağlantıda iki kümenin uzaklığı nasıl ölçülür?"
+    secenekler:
+      - "En yakın iki üyenin uzaklığıyla"
+      - "En uzak iki üyenin uzaklığıyla"
+      - "İki kümenin merkezleri arasındaki uzaklıkla"
+    dogru: 1
+    aciklama: "Tam bağlantı en uzak iki üyeye bakar. Tek bağlantı en yakın ikiye, ortalama bağlantı bütün çiftlerin ortalamasına bakar."
+  - soru: "Hiyerarşik kümelemede küme sayısını değiştirmek için ne gerekir?"
+    secenekler:
+      - "Algoritmayı baştan çalıştırmak"
+      - "Başka bir tohum seçmek"
+      - "Ağacı başka bir yükseklikten kesmek"
+    dogru: 2
+    aciklama: "Ağaç bir kez kurulur ve rastgelelik içermez. Her k, aynı ağacın başka bir yükseklikten kesilmesidir."
+kaynaklar:
+  - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"
+    bolum: "12.4.2"
+    baslik: "Hierarchical Clustering"
+  - eser: "Müllner, Modern hierarchical, agglomerative clustering algorithms, arXiv:1109.2378, 2011"
+    baslik: "Birleştiren hiyerarşik kümeleme algoritmaları"
+---

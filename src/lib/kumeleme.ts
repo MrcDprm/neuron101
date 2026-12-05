@@ -1,7 +1,7 @@
 import { tohumluUretec } from './rastgele.ts';
 
-// 7. ünitenin kümeleme algoritmaları: k-means ve k-means++ başlangıcı, küme içi kareler toplamı, siluet, DBSCAN.
-// Hepsi iki boyutlu noktalarla çalışır; uzaklık Öklid uzaklığıdır.
+// 7. ünitenin kümeleme algoritmaları: k-means ve k-means++ başlangıcı, küme içi kareler toplamı, siluet, DBSCAN,
+// hiyerarşik kümeleme. Hepsi iki boyutlu noktalarla çalışır; uzaklık Öklid uzaklığıdır.
 export type Nokta = readonly [number, number];
 
 // Küme renkleri: k en fazla 4. Veri tahtası hem noktaları hem zemini bu sırayla boyar; zemin yazısındaki 0, 1, 2, 3
@@ -252,4 +252,116 @@ export function dbscan(noktalar: readonly Nokta[], eps: number, minPts: number):
     c++;
   }
   return { etiket, cekirdek, kumeSayisi: c };
+}
+
+// Hiyerarşik kümelemenin bağlantı türü: iki kümenin uzaklığı nasıl ölçülür. tek: en yakın iki üyenin uzaklığı;
+// tam: en uzak iki üyenin; ortalama: bütün üye çiftlerinin uzaklıklarının ortalaması.
+export type Baglanti = 'tek' | 'tam' | 'ortalama';
+
+// İki kümenin uzaklığı. Çiftler a'nın üyeleri sırasıyla, her birinde b'nin üyeleri sırasıyla gezilir; defter aynı
+// sırayla topladığı için ortalama da aynı sayıyı verir.
+export function kumeUzakligi(noktalar: readonly Nokta[], a: readonly number[], b: readonly number[], baglanti: Baglanti): number {
+  let en = baglanti === 'tam' ? -Infinity : Infinity;
+  let toplam = 0;
+  for (const i of a) {
+    for (const j of b) {
+      const d = uzaklik(noktalar[i]!, noktalar[j]!);
+      if (baglanti === 'tek') en = Math.min(en, d);
+      else if (baglanti === 'tam') en = Math.max(en, d);
+      else toplam += d;
+    }
+  }
+  return baglanti === 'ortalama' ? toplam / (a.length * b.length) : en;
+}
+
+// Tek ve tam bağlantıda uzaklığı belirleyen üye çifti: en yakın ya da en uzak iki üye. Eşitlikte önce gezilen çift.
+export function belirleyenCift(noktalar: readonly Nokta[], a: readonly number[], b: readonly number[], baglanti: 'tek' | 'tam'): [number, number] {
+  let en: [number, number] = [a[0]!, b[0]!];
+  let enD = uzaklik(noktalar[en[0]]!, noktalar[en[1]]!);
+  for (const i of a) {
+    for (const j of b) {
+      const d = uzaklik(noktalar[i]!, noktalar[j]!);
+      if (baglanti === 'tek' ? d < enD : d > enD) [en, enD] = [[i, j], d];
+    }
+  }
+  return en;
+}
+
+// Bir birleşme. a ve b birleşen iki kümenin kimliği: 0 … n − 1 tek noktalar, n + t de t. birleşmenin kurduğu küme,
+// SciPy'deki gibi. h birleşmenin yüksekliği, yani iki kümenin uzaklığı. uyeler yeni kümenin noktaları: önce a'nın,
+// sonra b'nin üyeleri. a, sırası en küçük noktayı içeren kümedir; böylece her kümenin ilk üyesi en küçük sıralı
+// noktasıdır ve dendrogramın yaprakları mümkün olduğunca noktaların sırasıyla dizilir.
+export interface Birlesme {
+  readonly a: number;
+  readonly b: number;
+  readonly h: number;
+  readonly uyeler: readonly number[];
+}
+
+// Birleştiren hiyerarşik kümeleme: her nokta kendi kümesiyle başlar; her adımda birbirine en yakın iki küme
+// birleşir, tek küme kalana kadar. n nokta n − 1 birleşme verir. Kümeler bir listede durur, önce noktalar sırasıyla;
+// birleşen iki küme listeden çıkar, yeni küme listenin sonuna eklenir. Eşit uzaklıkta listede önce gelen çift
+// birleşir. Ortalama bağlantıda aynı uzaklık, toplama sırasına göre son basamakta farklı çıkabilir; bu yüzden 1e-9'dan
+// küçük fark eşitlik sayılır. Kütüphaneler eşitliği başka bir sırayla bozabilir.
+export function hiyerarsik(noktalar: readonly Nokta[], baglanti: Baglanti): Birlesme[] {
+  let kumeler: { id: number; uyeler: readonly number[] }[] = noktalar.map((_, i) => ({ id: i, uyeler: [i] }));
+  const birlesmeler: Birlesme[] = [];
+  while (kumeler.length > 1) {
+    let en = { i: 0, j: 1, h: Infinity };
+    for (let i = 0; i < kumeler.length; i++) {
+      for (let j = i + 1; j < kumeler.length; j++) {
+        const h = kumeUzakligi(noktalar, kumeler[i]!.uyeler, kumeler[j]!.uyeler, baglanti);
+        if (h < en.h - 1e-9) en = { i, j, h };
+      }
+    }
+    const [p, q] = [kumeler[en.i]!, kumeler[en.j]!];
+    const [a, b] = p.uyeler[0]! < q.uyeler[0]! ? [p, q] : [q, p];
+    const uyeler = [...a.uyeler, ...b.uyeler];
+    birlesmeler.push({ a: a.id, b: b.id, h: en.h, uyeler });
+    kumeler = [...kumeler.filter((_, k) => k !== en.i && k !== en.j), { id: noktalar.length + birlesmeler.length - 1, uyeler }];
+  }
+  return birlesmeler;
+}
+
+// Dendrogramın yaprak sırası: kökün üyeleri. Her birleşmede önce a'nın, sonra b'nin üyeleri eklendiği için bu sırayla
+// çizilen dallar birbirini kesmez.
+export const yaprakSirasi = (n: number, birlesmeler: readonly Birlesme[]): number[] =>
+  birlesmeler.length > 0 ? [...birlesmeler[birlesmeler.length - 1]!.uyeler] : Array.from({ length: n }, (_, i) => i);
+
+// Ağacı k küme kalacak yerden kesmek: ilk n − k birleşme yapılır. Sonuç her noktanın küme numarası. Kümeler yaprak
+// sırasında soldan sağa numaralanır; sahnede renkler dendrogramda soldan sağa dizilir.
+export function kes(n: number, birlesmeler: readonly Birlesme[], k: number): number[] {
+  const temsilci = Array.from({ length: n }, (_, i) => i);
+  for (const b of birlesmeler.slice(0, Math.max(0, n - k))) for (const i of b.uyeler) temsilci[i] = b.uyeler[0]!;
+  const numara = new Map<number, number>();
+  for (const i of yaprakSirasi(n, birlesmeler)) if (!numara.has(temsilci[i]!)) numara.set(temsilci[i]!, numara.size);
+  return temsilci.map((t) => numara.get(t)!);
+}
+
+// Dendrogramdaki en uzun boşluk: art arda iki birleşmenin yükseklik farkının en büyük olduğu yer. m boşluğun altında
+// kalan birleşme sayısı; ağacı bu boşluktan kesmek n − m küme bırakır. alt ve ust boşluğun iki ucu. Eşitlikte
+// alttaki boşluk seçilir. İkiden az birleşme varsa boşluk yoktur, m 0 olur.
+export function enUzunBosluk(birlesmeler: readonly Birlesme[]): { m: number; alt: number; ust: number } {
+  let en = { m: 0, alt: 0, ust: 0 };
+  let fark = -Infinity;
+  for (let t = 0; t + 1 < birlesmeler.length; t++) {
+    const f = birlesmeler[t + 1]!.h - birlesmeler[t]!.h;
+    if (f > fark + 1e-9) {
+      fark = f;
+      en = { m: t + 1, alt: birlesmeler[t]!.h, ust: birlesmeler[t + 1]!.h };
+    }
+  }
+  return en;
+}
+
+// Dendrogramın dalları: her birleşme ters bir U. x0 ve x1 iki çocuğun yatay yeri, yaprak sırasındaki konumu cinsinden;
+// bir kümenin yeri iki çocuğunun ortası. y0 ve y1 çocukların yüksekliği, tek nokta için 0; h birleşmenin yüksekliği.
+export function dallar(n: number, birlesmeler: readonly Birlesme[]): { x0: number; y0: number; x1: number; y1: number; h: number }[] {
+  const yer = new Map<number, readonly [number, number]>(yaprakSirasi(n, birlesmeler).map((i, k) => [i, [k, 0]] as const));
+  return birlesmeler.map((b, t) => {
+    const [x0, y0] = yer.get(b.a)!;
+    const [x1, y1] = yer.get(b.b)!;
+    yer.set(n + t, [(x0 + x1) / 2, b.h]);
+    return { x0, y0, x1, y1, h: b.h };
+  });
 }
