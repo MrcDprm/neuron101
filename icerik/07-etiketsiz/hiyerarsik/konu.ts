@@ -25,7 +25,8 @@ export function hesapla(g: Readonly<Record<string, number>>) {
   const uyeler = (id: number) => (id < N ? [id] : b[id - N]!.uyeler);
   const [A, B] = [uyeler(kok.a), uyeler(kok.b)];
   const bosluk = enUzunBosluk(b);
-  const kd = N - bosluk.m;
+  // En uzun boşluğun önerdiği küme sayısı. Bütün birleşmeler aynı yükseklikteyse boşluk yoktur, öneri de yoktur: 0.
+  const kd = bosluk.m > 0 ? N - bosluk.m : 0;
   return {
     p,
     tur,
@@ -39,7 +40,8 @@ export function hesapla(g: Readonly<Record<string, number>>) {
     etiket: kes(N, b, k),
     kd,
     bosluk,
-    etiketD: kes(N, b, kd),
+    // Önerinin kümeleri; öneri yoksa kesim kullanıcının k'sında kalır.
+    etiketD: kes(N, b, kd > 0 ? kd : k),
   };
 }
 
@@ -108,7 +110,11 @@ export function uret(girdi: Readonly<Record<string, number>>): Uretim {
     },
     { id: `baglanti-${h.tur}`, duration: 1000, patch: { [`dal-${N - 1}`]: { ...dal[N - 2]!, renk: 'pirinc' }, ...cizgiler(true) } },
     { id: h.k === 1 ? 'kesim-tek' : 'kesim', duration: 1000, patch: { ...cizgiler(false), ...kesim(h.etiket, h.k) } },
-    { id: h.kd === h.k ? 'bosluk-ayni' : 'bosluk', duration: 1000, patch: kesim(h.etiketD, h.kd) },
+    {
+      id: h.kd === 0 ? 'bosluk-yok' : h.kd === h.k ? 'bosluk-ayni' : 'bosluk',
+      duration: 1000,
+      patch: kesim(h.etiketD, h.kd > 0 ? h.kd : h.k),
+    },
     { id: 'ozet', duration: 700, patch: kesim(h.etiket, h.k) },
   ];
 
@@ -206,6 +212,7 @@ export default konuTanimla({
         'kesim-tek': [27, 29, 33],
         bosluk: [24, 25],
         'bosluk-ayni': [24, 25],
+        'bosluk-yok': [24, 25],
         ozet: [1, 15, 29],
       },
     },
@@ -239,6 +246,7 @@ export default konuTanimla({
         'kesim-tek': [13, 14, 15],
         bosluk: [9, 10, 11],
         'bosluk-ayni': [9, 10, 11],
+        'bosluk-yok': [9, 10, 11],
         ozet: [8, 13, 14],
       },
     },

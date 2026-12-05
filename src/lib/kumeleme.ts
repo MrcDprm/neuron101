@@ -340,10 +340,11 @@ export function kes(n: number, birlesmeler: readonly Birlesme[], k: number): num
 
 // Dendrogramdaki en uzun boşluk: art arda iki birleşmenin yükseklik farkının en büyük olduğu yer. m boşluğun altında
 // kalan birleşme sayısı; ağacı bu boşluktan kesmek n − m küme bırakır. alt ve ust boşluğun iki ucu. Eşitlikte
-// alttaki boşluk seçilir. İkiden az birleşme varsa boşluk yoktur, m 0 olur.
+// alttaki boşluk seçilir. Boşluk sıfırdan uzun olmalı: bütün birleşmeler aynı yükseklikteyse, ya da ikiden az
+// birleşme varsa, boşluk yoktur ve m 0 olur.
 export function enUzunBosluk(birlesmeler: readonly Birlesme[]): { m: number; alt: number; ust: number } {
   let en = { m: 0, alt: 0, ust: 0 };
-  let fark = -Infinity;
+  let fark = 0;
   for (let t = 0; t + 1 < birlesmeler.length; t++) {
     const f = birlesmeler[t + 1]!.h - birlesmeler[t]!.h;
     if (f > fark + 1e-9) {

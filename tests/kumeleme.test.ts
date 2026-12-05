@@ -369,10 +369,10 @@ describe('hiyerarşik kümeleme', () => {
     }
   });
 
-  it('en uzun boşluk: art arda iki yükseklik arasındaki en büyük fark; eşitlikte alttaki seçilir', () => {
+  it('en uzun boşluk: art arda iki yükseklik arasındaki en büyük fark; eşitlikte alttaki seçilir, fark yoksa boşluk yok', () => {
     for (const { b } of durumlar) {
       const { m, alt, ust } = enUzunBosluk(b);
-      if (b.length < 2) {
+      if (b.length < 2 || b.every((x, s) => s === 0 || x.h - b[s - 1]!.h <= 1e-9)) {
         expect(m).toBe(0);
         continue;
       }
@@ -383,7 +383,11 @@ describe('hiyerarşik kümeleme', () => {
         else expect(f).toBeLessThanOrEqual(ust - alt + 1e-9);
       }
     }
-    expect(enUzunBosluk(hiyerarsik([[0, 0], [1, 1], [2, 2], [3, 3]], 'tek')).m).toBe(1);
+    // Yükseklikler 1, 2 ve 3: iki boşluk da 1 uzunluğunda, alttaki seçilir.
+    expect(enUzunBosluk(hiyerarsik([[0, 0], [1, 0], [3, 0], [6, 0]], 'tek'))).toEqual({ m: 1, alt: 1, ust: 2 });
+    // Eşit aralıklı noktalarda tek bağlantının bütün birleşmeleri aynı yükseklikte; üst üste noktalarda hepsi 0.
+    expect(enUzunBosluk(hiyerarsik([[0, 0], [1, 1], [2, 2], [3, 3]], 'tek')).m).toBe(0);
+    expect(enUzunBosluk(hiyerarsik([[5, 5], [5, 5], [5, 5]], 'ortalama')).m).toBe(0);
   });
 
   it('dallar: çocuklar dalın altında, ilk küme solda; bir kümenin yeri çocuklarının ortası', () => {
@@ -421,5 +425,22 @@ describe('hiyerarşik kümeleme', () => {
     expect(hiyerarsikUret({ hx0: 0, hy0: 6 }).uyari).toBe('renk');
     // Tek bağlantıda A (4, 5) noktasındayken üç küme bırakan kesimin iki yanındaki birleşmeler aynı yükseklikte.
     expect(hiyerarsikUret({ baglanti: 1, hx0: 4, hy0: 5 }).uyari).toBe('esit');
+  });
+
+  it('boşluk yoksa öneri yok: bütün birleşmeler aynı yükseklikteyse kesim k kümede kalır, renk uyarısı çıkmaz', () => {
+    // Müşteriler 2 aralıkla tek sırada, tek bağlantı; ya da hepsi aynı noktada.
+    const sira = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [[`hx${i}`, 2 * i], [`hy${i}`, 5]]).flat());
+    const ayniYer = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [[`hx${i}`, 5], [`hy${i}`, 5]]).flat());
+    for (const g of [{ ...sira, baglanti: 1 }, { ...ayniYer, baglanti: 3 }]) {
+      for (const k of [1, 2, 3, 4]) {
+        const h = hiyerarsikHesapla({ ...g, k });
+        expect(h.kd).toBe(0);
+        expect(h.etiketD).toEqual(h.etiket);
+        const u = hiyerarsikUret({ ...g, k });
+        expect(u.timeline.steps.map((s) => s.id)).toContain('bosluk-yok');
+        // k = 1'de kesim kökün üstünde, eşitliğe düşmez; öteki k'larda kesim eşit yüksekliklerin arasında.
+        expect(u.uyari).toBe(k === 1 ? undefined : 'esit');
+      }
+    }
   });
 });
