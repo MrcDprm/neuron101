@@ -9,7 +9,7 @@ adimlar:
   veri:
     baslik: "{n} days of the ice cream seller"
     kisa: "Data"
-    metin: "These are {n} days of the ice cream seller we know from unit 3: the temperature of each day and the number of ice creams sold. Two numbers describe a day. PCA looks for a way to describe the data with fewer numbers: it finds the direction in which the data spreads most and describes each day by its position along that direction. First the two features have to be brought to the same scale, because one is in degrees and the other is a count."
+    metin: "These are {n} days of the ice cream seller from unit 3: the temperature and the number of ice creams sold. PCA finds the direction in which the data spreads most and describes each day by its position along it, that is with fewer numbers. First the two features have to share one scale, because one is in degrees and the other is a count; the axes of the plot use this scale, and the days appear on it in the next step."
   standart:
     baslik: "Both features on the same scale"
     kisa: "Standardizing"
@@ -21,7 +21,19 @@ adimlar:
   kovaryans:
     baslik: "The covariance matrix"
     kisa: "Covariance"
-    metin: "The covariance matrix tells how much spread there is in which direction. Its diagonal holds the variances of the two features: {a:2} and {d:2}. Off the diagonal is the covariance, the mean of the products of the two standardized values: {kov:2}. On {pozitif} days both values have the same sign and their product is positive; these are blue. On {negatif} days the signs differ and the product is negative; these are red. A positive covariance means the two features rise together, a negative one means one falls as the other rises. The covariance of standardized data equals the correlation coefficient of the two features."
+    metin: "The covariance matrix tells how much spread there is in which direction. Its diagonal holds the variances of the two features: {a:2} and {d:2}. Off the diagonal is the covariance, the mean of the products of the two standardized values: {kov:2}. Days with both values of the same sign: {pozitif}; their products are positive and they are blue. Days with values of opposite signs: {negatif}; their products are negative and they are red. A positive covariance means the two features rise together, a negative one means one falls as the other rises. The covariance of standardized data equals the correlation coefficient of the two features."
+  kovaryans-ayni:
+    baslik: "The covariance matrix"
+    kisa: "Covariance"
+    metin: "The covariance matrix tells how much spread there is in which direction. Its diagonal holds the variances of the two features: {a:2} and {d:2}. Off the diagonal is the covariance, the mean of the products of the two standardized values: {kov:2}. Days with both values of the same sign: {pozitif}; their products are positive and they are blue. No day has values of opposite signs, so the covariance is positive: the two features rise together. The covariance of standardized data equals the correlation coefficient of the two features."
+  kovaryans-ters:
+    baslik: "The covariance matrix"
+    kisa: "Covariance"
+    metin: "The covariance matrix tells how much spread there is in which direction. Its diagonal holds the variances of the two features: {a:2} and {d:2}. Off the diagonal is the covariance, the mean of the products of the two standardized values: {kov:2}. Days with values of opposite signs: {negatif}; their products are negative and they are red. No day has values of the same sign, so the covariance is negative: one feature falls as the other rises. The covariance of standardized data equals the correlation coefficient of the two features."
+  kovaryans-sifir:
+    baslik: "The covariance matrix"
+    kisa: "Covariance"
+    metin: "The covariance matrix tells how much spread there is in which direction. Its diagonal holds the variances of the two features: {a:2} and {d:2}. Off the diagonal is the covariance, the mean of the products of the two standardized values. On every day at least one of the two standardized values is zero, so every product is zero and the covariance is zero too."
   pc1:
     baslik: "The first principal component"
     kisa: "PC1"

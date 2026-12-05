@@ -1,6 +1,10 @@
 import { resolveStates, type SceneState } from '@root101/cekirdek';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
+import { doldur } from '@/lib/bicim';
 import { EKSEN_DONDURMA } from '@/lib/etiketsiz-veri';
+import { konuMetniSemasi } from '@/lib/metin-semasi';
 import { aciOf, pca, standartlastir, standarttanDeger, yondekiVaryans, yonOf, type Yon } from '@/lib/pca';
 import { tohumluUretec } from '@/lib/rastgele';
 import { DONDURMA, SINIR } from '@/lib/veri';
@@ -46,6 +50,14 @@ const RASTGELE = Array.from({ length: 60 }, (_, t) => {
   return [gunler(), Array.from({ length: M }, () => u.tamsayi(SINIR.yMin, SINIR.yMax))] as const;
 });
 const VERILER = [...OZEL, ...RASTGELE];
+
+// Konunun metni, konular testindeki gibi mdx dosyasının ön bilgisinden.
+function metinOf(dil: 'tr' | 'en') {
+  const ham = readFileSync(new URL(`../icerik/07-etiketsiz/pca/${dil}.mdx`, import.meta.url), 'utf8');
+  const on = /^---\r?\n([\s\S]*?)\r?\n---/.exec(ham);
+  if (!on?.[1]) throw new Error(`pca/${dil}.mdx: ön bilgi yok`);
+  return konuMetniSemasi.parse(parse(on[1]));
+}
 
 function korelasyon(x: readonly number[], y: readonly number[]) {
   const ox = x.reduce((t, a) => t + a, 0) / M;
@@ -153,6 +165,28 @@ describe('PCA', () => {
       expect(g.e1).toEqual([1, 0]);
       expect(g.v).toBeCloseTo(1, 12);
     }
+  });
+
+  it('kovaryans adımının metni günlerin işaretlerine göre seçilir; sayısı sıfır olan türden söz edilmez', () => {
+    const diller = [['tr', metinOf('tr')], ['en', metinOf('en')]] as const;
+    const gorulen = new Set<string>();
+    for (const [x, y] of VERILER) {
+      const { timeline } = pcaKonusu.uret(girdiOf(x, y));
+      const k = timeline.steps.findIndex((s) => s.id.startsWith('kovaryans'));
+      const d = resolveStates(timeline)[k]!['deger']!;
+      const [p, n] = [d['pozitif'] as number, d['negatif'] as number];
+      const beklenen = p > 0 && n > 0 ? 'kovaryans' : p > 0 ? 'kovaryans-ayni' : n > 0 ? 'kovaryans-ters' : 'kovaryans-sifir';
+      expect(timeline.steps[k]!.id).toBe(beklenen);
+      gorulen.add(beklenen);
+      for (const [dil, metin] of diller) {
+        const ham = metin.adimlar[beklenen]?.metin ?? '';
+        expect(ham, `${dil}: ${beklenen} metni yok`).not.toBe('');
+        if (p === 0) expect(ham).not.toContain('{pozitif}');
+        if (n === 0) expect(ham).not.toContain('{negatif}');
+        expect(doldur(ham, d, dil)).not.toMatch(/\{\w+(:\d)?\}/);
+      }
+    }
+    expect([...gorulen].sort()).toEqual(['kovaryans', 'kovaryans-ayni', 'kovaryans-sifir', 'kovaryans-ters']);
   });
 
   it('noktalar, çizgiler ve açı tutamacı grafiğin içinde; izdüşüm çizgileri yöne dik, kenarda kesilse de', () => {

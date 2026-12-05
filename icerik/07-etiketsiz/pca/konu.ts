@@ -77,6 +77,11 @@ export function uret(girdi: Readonly<Record<string, number>>): Uretim {
   // Kovaryansa katkı: iki standart değer aynı işaretliyse çarpım pozitif, maviler; ters işaretliyse negatif, kırmızılar.
   const carpim = zx.map((a, i) => a * zy[i]!);
   const isaret = (i: number) => (carpim[i]! > 1e-12 ? 'gol' : carpim[i]! < -1e-12 ? 'rota' : 'murekkep');
+  const pozitif = carpim.filter((c) => c > 1e-12).length;
+  const negatif = carpim.filter((c) => c < -1e-12).length;
+  // Kovaryans adımının metni günlerin işaretlerine göre: iki türden de gün var, yalnızca aynı işaretli, yalnızca ters
+  // işaretli günler var, ya da hiçbir çarpım sıfırdan farklı değil. Sayısı sıfır olan türden metinde söz edilmez.
+  const kovaryansAdimi = pozitif > 0 && negatif > 0 ? 'kovaryans' : pozitif > 0 ? 'kovaryans-ayni' : negatif > 0 ? 'kovaryans-ters' : 'kovaryans-sifir';
   const pc1 = dogru(h.e1, 'rota', 'pc1');
   const pc2 = dogru(h.e2, 'gol', 'pc2');
 
@@ -84,7 +89,7 @@ export function uret(girdi: Readonly<Record<string, number>>): Uretim {
     { id: 'veri', duration: 700, patch: { tablo: { sutun: '' }, ...satirlar(-1) } },
     { id: 'standart', duration: 900, patch: { ...satirlar(0), ...merkez, ...noktalar((i) => (i === 0 ? 'pirinc' : 'murekkep')) } },
     { id: 'eksen', duration: 900, patch: { ...satirlar(-1), ...noktalar(() => 'murekkep'), 'cizgi-yon': dogru(h.w, 'murekkep', 'yon'), ...izler(h.w) } },
-    { id: 'kovaryans', duration: 900, patch: { 'cizgi-yon': null, ...izler(null), ...noktalar(isaret) } },
+    { id: kovaryansAdimi, duration: 900, patch: { 'cizgi-yon': null, ...izler(null), ...noktalar(isaret) } },
     { id: 'pc1', duration: 1000, patch: { ...noktalar(() => 'murekkep'), 'cizgi-pc1': pc1, ...izler(h.e1, 'rota') } },
     { id: 'pc2', duration: 1000, patch: { 'cizgi-pc2': pc2, ...izler(h.e2, 'gol') } },
     {
@@ -107,8 +112,8 @@ export function uret(girdi: Readonly<Record<string, number>>): Uretim {
     ilkY: h.y[0]!,
     ilkZx: zx[0]!,
     ilkZy: zy[0]!,
-    pozitif: carpim.filter((c) => c > 1e-12).length,
-    negatif: carpim.filter((c) => c < -1e-12).length,
+    pozitif,
+    negatif,
     a: h.C.a,
     kov: h.C.s,
     d: h.C.d,
@@ -232,6 +237,9 @@ export default konuTanimla({
         standart: [11, 12, 13, 14, 15, 16, 18, 19],
         eksen: [21, 22, 23, 24, 42],
         kovaryans: [26, 27, 28, 29],
+        'kovaryans-ayni': [26, 27, 28, 29],
+        'kovaryans-ters': [26, 27, 28, 29],
+        'kovaryans-sifir': [26, 27, 28, 29],
         pc1: [31, 32, 33, 34, 35, 36, 37],
         pc2: [33, 38],
         indirgeme: [40, 41, 43],
@@ -264,6 +272,9 @@ export default konuTanimla({
         standart: [1, 2, 9],
         eksen: [11],
         kovaryans: [11],
+        'kovaryans-ayni': [11],
+        'kovaryans-ters': [11],
+        'kovaryans-sifir': [11],
         pc1: [11, 13],
         pc2: [12, 13],
         indirgeme: [15, 16, 17],

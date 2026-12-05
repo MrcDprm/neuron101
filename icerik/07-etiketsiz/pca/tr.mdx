@@ -9,7 +9,7 @@ adimlar:
   veri:
     baslik: "Dondurmacının {n} günü"
     kisa: "Veri"
-    metin: "3. üniteden tanıdığımız dondurmacının {n} günü: her günün sıcaklığı ve satılan dondurma sayısı. Bir günü iki sayı anlatıyor. PCA, veriyi daha az sayıyla anlatmanın yolunu arar: verinin en çok yayıldığı yönü bulur ve her günü o yöndeki yeriyle anlatır. Önce iki özelliği aynı ölçeğe getirmek gerekiyor, çünkü biri derece, öteki adet."
+    metin: "3. üniteden tanıdığımız dondurmacının {n} günü: sıcaklık ve satılan dondurma sayısı. PCA verinin en çok yayıldığı yönü bulur ve her günü o yöndeki yeriyle, yani daha az sayıyla anlatır. Önce iki özellik aynı ölçeğe gelmeli, çünkü biri derece, öteki adet; grafiğin eksenleri bu ortak ölçekte ve günler bir sonraki adımda gelecek."
   standart:
     baslik: "İki özellik aynı ölçekte"
     kisa: "Standartlaştırma"
@@ -22,6 +22,18 @@ adimlar:
     baslik: "Kovaryans matrisi"
     kisa: "Kovaryans"
     metin: "Hangi yönde ne kadar yayılım olduğunu kovaryans matrisi söyler. Köşegeninde iki özelliğin varyansları var: {a:2} ve {d:2}. Köşegenin dışında kovaryans, iki standart değerin çarpımlarının ortalaması: {kov:2}. {pozitif} günde iki değer aynı işaretli, çarpımları pozitif; bunlar mavi. {negatif} günde işaretler ters, çarpımları negatif; bunlar kırmızı. Kovaryans pozitifse iki özellik birlikte artar, negatifse biri artarken öteki azalır. Standart verinin kovaryansı, iki özelliğin korelasyon katsayısına eşittir."
+  kovaryans-ayni:
+    baslik: "Kovaryans matrisi"
+    kisa: "Kovaryans"
+    metin: "Hangi yönde ne kadar yayılım olduğunu kovaryans matrisi söyler. Köşegeninde iki özelliğin varyansları var: {a:2} ve {d:2}. Köşegenin dışında kovaryans, iki standart değerin çarpımlarının ortalaması: {kov:2}. {pozitif} günde iki değer aynı işaretli, çarpımları pozitif; bunlar mavi. İşaretleri ters olan gün yok, bu yüzden kovaryans pozitif: iki özellik birlikte artıyor. Standart verinin kovaryansı, iki özelliğin korelasyon katsayısına eşittir."
+  kovaryans-ters:
+    baslik: "Kovaryans matrisi"
+    kisa: "Kovaryans"
+    metin: "Hangi yönde ne kadar yayılım olduğunu kovaryans matrisi söyler. Köşegeninde iki özelliğin varyansları var: {a:2} ve {d:2}. Köşegenin dışında kovaryans, iki standart değerin çarpımlarının ortalaması: {kov:2}. {negatif} günde iki değerin işaretleri ters, çarpımları negatif; bunlar kırmızı. İşaretleri aynı olan gün yok, bu yüzden kovaryans negatif: biri artarken öteki azalıyor. Standart verinin kovaryansı, iki özelliğin korelasyon katsayısına eşittir."
+  kovaryans-sifir:
+    baslik: "Kovaryans matrisi"
+    kisa: "Kovaryans"
+    metin: "Hangi yönde ne kadar yayılım olduğunu kovaryans matrisi söyler. Köşegeninde iki özelliğin varyansları var: {a:2} ve {d:2}. Köşegenin dışında kovaryans, iki standart değerin çarpımlarının ortalaması. Her günde iki standart değerden en az biri sıfır; bu yüzden bütün çarpımlar sıfır, kovaryans da sıfır."
   pc1:
     baslik: "Birinci temel bileşen"
     kisa: "PC1"
