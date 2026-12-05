@@ -1,0 +1,110 @@
+---
+baslik: "PCA nedir, temel bileşenler nasıl bulunur"
+terim: "principal component analysis"
+karsilik: "temel bileşen analizi"
+tanim: "Veriyi, en çok yayıldığı yönlere göre kurulan yeni eksenlerle anlatan yöntem. Birinci temel bileşen verinin en çok yayıldığı yön, ikincisi ona dik olan yön. İlk birkaç bileşeni tutup gerisini atmak, veriyi az bilgi kaybıyla daha az sayıyla anlatır."
+zorluk: orta
+sure: 10
+adimlar:
+  veri:
+    baslik: "Dondurmacının {n} günü"
+    kisa: "Veri"
+    metin: "3. üniteden tanıdığımız dondurmacının {n} günü: her günün sıcaklığı ve satılan dondurma sayısı. Bir günü iki sayı anlatıyor. PCA, veriyi daha az sayıyla anlatmanın yolunu arar: verinin en çok yayıldığı yönü bulur ve her günü o yöndeki yeriyle anlatır. Önce iki özelliği aynı ölçeğe getirmek gerekiyor, çünkü biri derece, öteki adet."
+  standart:
+    baslik: "İki özellik aynı ölçekte"
+    kisa: "Standartlaştırma"
+    metin: "Sıcaklığın ortalaması {xOrt:2}, standart sapması {xS:2}; satışın ortalaması {yOrt:2}, standart sapması {yS:2}. Her değerden kendi ortalamasını çıkarıp standart sapmasına böldük. Örneğin ilk gün {ilkX} derece ve {ilkY} satış; standart değerleri {ilkZx:2} ve {ilkZy:2}. Artık iki özelliğin de ortalaması 0, varyansı 1. Sayıları büyük olan satış, yayılımı tek başına belirlemiyor."
+  eksen:
+    baslik: "Bir yöndeki yayılım"
+    kisa: "Bir yön"
+    metin: "Merkezden geçen bir yön seçtik; yatay eksenle {aci} derece yapıyor. Her noktadan bu yöne dik indik: kesik çizgilerin vardığı yerler noktaların izdüşümleri. İzdüşümlerin varyansı {v:2}; veri bu yönde bu kadar yayılıyor. PCA, varyansın en büyük olduğu yönü arar. Çizginin ucundaki halkayı tutup döndür ve varyansın nasıl değiştiğine bak."
+  kovaryans:
+    baslik: "Kovaryans matrisi"
+    kisa: "Kovaryans"
+    metin: "Hangi yönde ne kadar yayılım olduğunu kovaryans matrisi söyler. Köşegeninde iki özelliğin varyansları var: {a:2} ve {d:2}. Köşegenin dışında kovaryans, iki standart değerin çarpımlarının ortalaması: {kov:2}. {pozitif} günde iki değer aynı işaretli, çarpımları pozitif; bunlar mavi. {negatif} günde işaretler ters, çarpımları negatif; bunlar kırmızı. Kovaryans pozitifse iki özellik birlikte artar, negatifse biri artarken öteki azalır. Standart verinin kovaryansı, iki özelliğin korelasyon katsayısına eşittir."
+  pc1:
+    baslik: "Birinci temel bileşen"
+    kisa: "PC1"
+    metin: "Varyansın en büyük olduğu yön, kovaryans matrisinin büyük özdeğerine ait özvektör. Yatay eksenle {pc1Aci} derece yapıyor; bu yön birinci temel bileşen, kısaca PC1. İzdüşümlerin varyansı özdeğerin kendisi: {l1:2}. Senin seçtiğin {aci} derecelik yönde varyans {v:2} idi; hiçbir yön PC1'i geçemez. İki özellik standartlaştırılınca PC1 köşegenlerden birine düşer: kovaryans pozitifse 45, negatifse 135 derece."
+  pc2:
+    baslik: "İkinci temel bileşen"
+    kisa: "PC2"
+    metin: "İkinci temel bileşen PC1'e dik olan yön: {pc2Aci} derece. Varyansı öteki özdeğer, {l2:2}. İki varyansın toplamı {toplam:2}; bu, iki özelliğin varyanslarının toplamıyla aynı. Eksenleri döndürmek toplam yayılımı değiştirmez, yalnızca yeniden paylaştırır. PC1 toplamın yüzde {p1:1} kadarını, PC2 yüzde {p2:1} kadarını taşıyor."
+  indirgeme:
+    baslik: "İki sayıdan bir sayıya"
+    kisa: "İndirgeme"
+    metin: "Her günü yalnızca PC1 üzerindeki yeriyle anlatalım: noktalar PC1'in üstüne indi. Örneğin ilk günün PC1'deki yeri {ilkS:2}. İki sayı yerine bir sayı kaldı; kaybolan, PC2 yönündeki sapmalar. Bu indirgeme varyansın yüzde {p1:1} kadarını korur. Yüzlerce özelliği olan veride de aynısı yapılır: ilk birkaç bileşen tutulur, gerisi atılır."
+  ozet:
+    baslik: "PCA'nın özeti"
+    kisa: "Özet"
+    metin: "PCA dört adımda çalışır: özellikleri standartlaştır, kovaryans matrisini kur, özvektörleri ve özdeğerleri bul, özdeğeri büyük olan bileşenleri tut. Özvektörler yeni eksenlerin yönü, özdeğerler o eksenlerdeki varyans. PCA etiket kullanmaz, yalnızca verinin yayılımına bakar. Tablodaki sayıları değiştir ya da noktaları sürükle; eksenlerin ve varyansların nasıl değiştiğine bak."
+hesap:
+  - "z = (değer − ortalama) / standart sapma"
+  - "C = [[{a:2}, {kov:2}], [{kov:2}, {d:2}]]"
+  - "λ₁ = {l1:2}, λ₂ = {l2:2}, PC1 {pc1Aci}°"
+  - "λ₁ / (λ₁ + λ₂) = {oran:3}"
+  - "{aci}° yönünde varyans {v:2}"
+girdiler:
+  aci:
+    etiket: "Yön açısı"
+    ipucu: "0 ile 175 derece arasında. Merkezden geçen yönün yatay eksenle yaptığı açı; bu yöndeki varyans hesaplanır."
+uyarilar:
+  sabit: "Bir özelliğin bütün günlerde değeri aynı. Standart sapması sıfır olduğu için standart değerleri 0 alındı: bu özellik hiç yayılmıyor, bütün varyans öteki özellikte."
+  iliskisiz: "İki özelliğin kovaryansı sıfır: her yönde varyans aynı, en iyi tek bir yön yok. Sahne PC1 olarak yatay ekseni gösteriyor; başka bir yön de aynı varyansı verirdi."
+etiketler:
+  x: "standart sıcaklık"
+  y: "standart satış"
+  sutunX: "sıcaklık"
+  sutunY: "satış"
+  yon: "varyans {v:2}"
+  pc1: "PC1"
+  pc2: "PC2"
+dene: "Tablodaki bir sayıya tıklayıp değiştirebilir ya da noktaları sürükleyebilirsin. Bir günü ötekilerin tersine taşı, örneğin sıcak ama satışı düşük bir gün yap: kovaryans küçülür, PC1'in payı azalır."
+cozumluSoru:
+  soru: "Standartlaştırılmış iki özelliğin kovaryansı 0,6. Kovaryans matrisinin özdeğerleri nedir, birinci temel bileşen hangi yönde ve varyansın ne kadarını açıklar?"
+  adimlar:
+    - "Standart veride iki özelliğin varyansı da 1. Matrisin köşegeninde 1 ve 1, köşegenin dışında 0,6 var."
+    - "Bu biçimdeki bir matrisin özdeğerleri 1 artı ve eksi kovaryanstır: 1,6 ve 0,4."
+    - "1,6'nın özvektörü iki bileşeni eşit olan yön, yani 45 derece. Matrisle çarpınca bu yön değişmez, 1,6 katına uzar."
+    - "Açıklanan oran 1,6 / (1,6 + 0,4) = 0,8."
+  cevap: "Özdeğerler 1,6 ve 0,4. PC1 45 derecede ve varyansın yüzde 80'ini açıklar; PC2 135 derecede, yüzde 20'sini."
+sorular:
+  - soru: "PCA'dan önce özellikler neden standartlaştırılır?"
+    secenekler:
+      - "Birimi farklı özelliklerden sayıları büyük olan, yayılımı tek başına belirlemesin diye"
+      - "Günlerin sayısı azalsın diye"
+      - "Etiketler hesaba katılsın diye"
+    dogru: 0
+    aciklama: "Varyans birime bağlıdır. Satış adetle, sıcaklık dereceyle ölçülünce sayıları büyük olan özelliğin varyansı da büyük çıkar ve PC1 ona yönelir. Standartlaştırma iki özelliğin de varyansını 1 yapar."
+  - soru: "Birinci temel bileşen hangi yöndür?"
+    secenekler:
+      - "İzdüşümlerin varyansının en büyük olduğu yön"
+      - "Satışı sıcaklıktan tahmin eden regresyon doğrusu"
+      - "Verinin ilk özelliğinin, yani yatay eksenin yönü"
+    dogru: 0
+    aciklama: "PC1, izdüşümlerin varyansını en büyük yapan yöndür. Aynı yön, noktaların doğruya dik uzaklıklarının kareleri toplamını en küçük yapar. Regresyon doğrusu ise dikey hataları küçültür ve bir özelliği ötekinden tahmin eder; iki doğru genelde farklıdır."
+  - soru: "Kovaryans matrisinin özdeğerleri neyi gösterir?"
+    secenekler:
+      - "Özelliklerin ortalamalarını"
+      - "Her temel bileşen yönündeki varyansı"
+      - "Kaç bileşen tutulması gerektiğini kesin olarak"
+    dogru: 1
+    aciklama: "Bir özvektör yönündeki izdüşümlerin varyansı o özvektörün özdeğeridir. Özdeğerlerin toplamı özelliklerin varyanslarının toplamına eşittir; her özdeğerin bu toplamdaki payı, bileşenin açıkladığı orandır."
+  - soru: "PC1 varyansın yüzde 99'unu açıklıyorsa veriyi yalnızca PC1'le anlatmak neyi kaybettirir?"
+    secenekler:
+      - "Günlerin yarısını"
+      - "PC2 yönündeki küçük sapmaları"
+      - "Sıcaklık özelliğini tamamen"
+    dogru: 1
+    aciklama: "Her gün PC1 üzerindeki yeriyle anlatılır, PC2 yönündeki sapması atılır. Bu sapmalar varyansın yalnızca yüzde 1'ini taşıdığı için kayıp küçüktür. İki özellik de PC1'in içinde yer almaya devam eder."
+kaynaklar:
+  - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"
+    bolum: "12.2.1"
+    baslik: "What Are Principal Components?"
+  - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"
+    bolum: "12.2.3"
+    baslik: "The Proportion of Variance Explained"
+  - eser: "Deisenroth, Faisal ve Ong, Mathematics for Machine Learning, Cambridge University Press, 2020"
+    bolum: "10.6"
+    baslik: "Key Steps of PCA in Practice"
+---
