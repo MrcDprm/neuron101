@@ -43,7 +43,8 @@ export interface DuzlemTanimi {
 }
 
 // Veri tahtasının eksenleri. İki eksenin ölçeği ayrıdır: sıcaklık ile satış gibi farklı birimler aynı grafikte
-// durur. Çentikler verilen adımın katlarına konur. tablo: solda örneklerin tablosu da çizilir.
+// durur. Çentikler verilen adımın katlarına konur. tablo: solda örneklerin tablosu da çizilir. dendrogram: solda,
+// tablonun yerinde, hiyerarşik kümelemenin ağacı çizilir. İkisi de grafiği sağda daraltır.
 export interface VeriTanimi {
   readonly xMin: number;
   readonly xMax: number;
@@ -52,6 +53,7 @@ export interface VeriTanimi {
   readonly xAdim: number;
   readonly yAdim: number;
   readonly tablo?: boolean;
+  readonly dendrogram?: boolean;
 }
 
 // Labirent hücrelerinde yazan sayı: BFS'te başlangıçtan adım, uniform cost'ta g, sezgiselde h, A*'da f; DFS'te sayı yok.
