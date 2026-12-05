@@ -113,7 +113,8 @@ export function egriNoktalari(o: VeriOlcek, f: (x: number) => number): [number, 
 export const egriYolu = (parcalar: readonly (readonly [number, number])[][]): string =>
   parcalar.flatMap((p) => p.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`)).join(' ');
 
-// Bir karedeki her şeyin sahnedeki yeri. Sahne de çakışma testi de bunu kullanır.
+// Bir karedeki her şeyin sahnedeki yeri. Sahne de çakışma testi de bunu kullanır. onceki, sürüklerken bir önceki
+// çizimin etiketleridir; etiketler önceki yuvalarında kalmaya çalışır.
 export function veriYerlesimi(
   v: VeriTanimi,
   frame: SceneState,
@@ -122,6 +123,7 @@ export function veriYerlesimi(
   dil: 'tr' | 'en',
   dar = false,
   tutamaclar: readonly TutamacYeri[] = [],
+  onceki: readonly Etiket[] = [],
 ) {
   const o = olcekOf(v);
   const boy = dar ? ETIKET_BOYU_DAR : ETIKET_BOYU;
@@ -305,7 +307,7 @@ export function veriYerlesimi(
     engeller,
     kareEngelleri,
     cizgiEngelleri,
-    etiketler: ayir(etiketlerOut, engeller, { zeminler: kareEngelleri, cizgiler: cizgiEngelleri }),
+    etiketler: ayir(etiketlerOut, engeller, { zeminler: kareEngelleri, cizgiler: cizgiEngelleri }, onceki),
   };
 }
 
@@ -325,14 +327,15 @@ interface Props {
   readonly dil: 'tr' | 'en';
   readonly dar?: boolean;
   readonly tutamaclar?: readonly TutamacYeri[];
+  readonly onceki?: readonly Etiket[] | undefined;
   // Kalem varsa noktalara dokunulur: dokunulan noktanın kimliği, örneğin nokta-p2, onBoya ile gider.
   readonly kalem?: string | null;
   readonly onBoya?: ((id: string) => void) | undefined;
 }
 
-export default function VeriSahnesi({ veri, frame, baslik, etiketler, degerler, dil, dar = false, tutamaclar = [], kalem = null, onBoya }: Props) {
+export default function VeriSahnesi({ veri, frame, baslik, etiketler, degerler, dil, dar = false, tutamaclar = [], onceki, kalem = null, onBoya }: Props) {
   const dokunur = Boolean(kalem && onBoya);
-  const y = veriYerlesimi(veri, frame, etiketler, degerler, dil, dar, tutamaclar);
+  const y = veriYerlesimi(veri, frame, etiketler, degerler, dil, dar, tutamaclar, onceki);
   const { o } = y;
   const tabanY = o.alan.y + o.alan.yukseklik;
   const ek = dar ? ' buyuk' : '';

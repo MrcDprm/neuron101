@@ -2,7 +2,7 @@ import { resolveStates, type Rect } from '@root101/cekirdek';
 import { describe, expect, it } from 'vitest';
 import { arayaGirer, ayir, etiketHarfleri, etiketKutusu, kutudakiBoy, type CizgiEngeli, type Etiket } from '@/components/sahneler/DuzlemSahnesi.tsx';
 import { veriYerlesimi } from '@/components/sahneler/VeriSahnesi.tsx';
-import { varsayilanGirdi } from '@/lib/konu';
+import { uydur, varsayilanGirdi } from '@/lib/konu';
 import { tutamaclarOf, veriKonusu } from './etiket-denetimi';
 import { dilMetinleri } from './etiket-metinleri';
 
@@ -137,6 +137,85 @@ describe('ayir ve hafif engeller', () => {
   });
 });
 
+describe('sürüklerken önceki yuva', () => {
+  // Sağ üstü yeğleyen tek çapalı etiket. Sağ üstü kapatan bir engel onu başka bir yana yazdırır; sürüklerken bir
+  // sonraki çizimde o yan, önceki yuvası olur.
+  const capa = { x: 200, y: 150, r: 10, yon: [1, -1] as const };
+  const etiket: Etiket = { id: 'nokta-a', metin: 'model', x: 0, y: 0, hiza: 'start', boy: 15, capalar: [capa] };
+  const ilk = ayir([etiket])[0]!;
+  const kacan = ayir([etiket], [{ kutu: etiketKutusu(ilk) }])[0]!;
+  // Bir harf satırından geçen yatay çizgi.
+  const satirdan = (e: Etiket) => ({ x1: 0, y1: e.y - 4, x2: 560, y2: e.y - 4 });
+
+  it('önceki yuvası boşsa orada kalır, en iyi yer boşalsa da', () => {
+    expect(kacan.y).not.toBeCloseTo(ilk.y);
+    expect(ayir([etiket], [], {}, [kacan])[0]).toEqual(kacan);
+  });
+
+  it('çapası kayınca yuvasıyla birlikte kayar', () => {
+    const kayan = { ...etiket, capalar: [{ ...capa, x: capa.x + 5, y: capa.y + 3 }] };
+    const e = ayir([kayan], [], {}, [kacan])[0]!;
+    expect([e.x, e.y, e.hiza]).toEqual([kacan.x + 5, kacan.y + 3, kacan.hiza]);
+  });
+
+  it('yuvası dolunca bu çizimin en iyi yerine geçer', () => {
+    expect(ayir([etiket], [{ kutu: etiketKutusu(kacan) }], {}, [kacan])[0]).toEqual(ilk);
+  });
+
+  it('yuvası en iyi yerden yarım boydan çok uzaksa en iyi yere geçer', () => {
+    // Sağ üstün bir boy ve beşte bir ötesi.
+    const uzak = { ...ilk, yuva: { tur: 'yan', capa: 0, yon: 0, kat: 1 } as const };
+    expect(ayir([etiket], [], {}, [uzak])[0]).toEqual(ilk);
+  });
+
+  it('harflerinin üstünden payı aşan bir çizgi geçerken en iyi yer temizse en iyi yere geçer', () => {
+    const cizgi = satirdan(kacan);
+    // Pay, dörtte bir boy çizgidir; bu çizgi bütün harflerin üstünden geçer.
+    expect(etiketHarfleri(kacan).reduce((t, h) => t + kutudakiBoy(h, cizgi), 0)).toBeGreaterThan(etiket.boy / 4);
+    expect(etiketHarfleri(ilk).every((h) => kutudakiBoy(h, cizgi) === 0)).toBe(true);
+    expect(ayir([etiket], [], { cizgiler: [cizgi] }, [kacan])[0]).toEqual(ilk);
+  });
+
+  it('harflerine payı aşan bir kare değerken en iyi yer temizse en iyi yere geçer', () => {
+    // İlk harfin sol alt köşesine 5 x 5 binen kare. 15 boyunda pay, 15² / 16, yaklaşık 14 birim karedir.
+    const m = etiketHarfleri(kacan)[0]!;
+    const kare = { x: m.x - 20, y: m.y + m.height - 5, width: 25, height: 25 };
+    expect(ayir([etiket], [], { zeminler: [kare] })[0]).toEqual(ilk);
+    expect(ayir([etiket], [], { zeminler: [kare] }, [kacan])[0]).toEqual(ilk);
+  });
+
+  it('harflerine payın içinde bir kare ya da çizgi değerse, en iyi yer temiz olsa da yuvasında kalır', () => {
+    // Aynı köşeye 3 x 3 binen kare ve köşeyi 2,8 birim boyunca kesen çizgi; pay yaklaşık 14 birim kare ve 3,75
+    // birimdir. Sürüklenmeden açılan sahnede etiket ikisinde de en iyi yerdedir.
+    const m = etiketHarfleri(kacan)[0]!;
+    const [x, y] = [m.x, m.y + m.height];
+    const kare = { x: x - 20, y: y - 3, width: 23, height: 23 };
+    const cizgi = { x1: x - 5, y1: y - 7, x2: x + 5, y2: y + 3 };
+    expect(ayir([etiket], [], { zeminler: [kare] })[0]).toEqual(ilk);
+    expect(ayir([etiket], [], { cizgiler: [cizgi] })[0]).toEqual(ilk);
+    expect(ayir([etiket], [], { zeminler: [kare] }, [kacan])[0]).toEqual(kacan);
+    expect(ayir([etiket], [], { cizgiler: [cizgi] }, [kacan])[0]).toEqual(kacan);
+  });
+
+  it('yuvası temizse en iyi yerin harflerine çizgi değse de yuvasında kalır', () => {
+    const cizgi = satirdan(ilk);
+    expect(etiketHarfleri(ilk).some((h) => kutudakiBoy(h, cizgi) > 0)).toBe(true);
+    expect(etiketHarfleri(kacan).every((h) => kutudakiBoy(h, cizgi) === 0)).toBe(true);
+    expect(ayir([etiket], [], { cizgiler: [cizgi] }, [kacan])[0]).toEqual(kacan);
+  });
+
+  it('yuvasının çapası artık yoksa en iyi yere geçer', () => {
+    expect(ayir([etiket], [], {}, [{ ...kacan, yuva: { tur: 'yan', capa: 3, yon: 2, kat: 0 } }])[0]).toEqual(ilk);
+  });
+
+  it('çapasız etiket, kendi yeri boşalınca oraya döner: öteki yerleri yarım boydan uzaktır', () => {
+    const serbest: Etiket = { id: 'yazi-bolge', metin: 'bölge', x: 300, y: 200, hiza: 'middle', boy: 15 };
+    const kayan = ayir([serbest], [{ kutu: etiketKutusu(serbest) }])[0]!;
+    expect(kayan.y).not.toBeCloseTo(serbest.y);
+    expect(ayir([serbest], [], {}, [kayan])[0]).toEqual(ayir([serbest])[0]);
+  });
+});
+
 describe('çapasız etiket ve hafif engeller', () => {
   // Bir bölgenin adı gibi çapası olmayan bir etiket. Öteki yerleri kendi yerinin bir ve iki satır üstü ve altı,
   // sonra iki yanıdır.
@@ -181,5 +260,29 @@ describe('bildirilen durum', () => {
       });
     }
     expect(denenen).toBeGreaterThan(0);
+  });
+
+  it('kayıp fonksiyonunda telefon boyunda w sürüklenirken model etiketi bıraktığı yuvaya dönmez', () => {
+    const { konu, klasor, tanim } = veriKonusu('ornekten-ogrenmek/kayip-fonksiyonu');
+    const metinler = dilMetinleri(klasor, 'tr');
+    const g = konu.girdiler.find((x) => x.id === 'w')!;
+    const artan = Array.from({ length: 9 }, (_, k) => uydur(g, 0.35 + k * 0.05));
+    for (const yol of [artan, [...artan].reverse()]) {
+      let onceki: readonly Etiket[] = [];
+      const yuvalar: string[] = [];
+      for (const w of yol) {
+        const girdi = { ...varsayilanGirdi(konu), w };
+        // Beşinci adım: hataların kareleri çizilmiştir; w büyüdükçe kareler büyür ve etiketin yerlerini örter.
+        const d = resolveStates(konu.uret(girdi).timeline)[4]!;
+        const y = veriYerlesimi(tanim, d, metinler, { ...d['deger'], ...d['hesap'] }, 'tr', true, tutamaclarOf(konu, girdi, d), onceki);
+        onceki = y.etiketler;
+        const etiket = y.etiketler.find((e) => e.id === 'cizgi-model');
+        expect(etiket?.yuva, `w ${w}`).toBeDefined();
+        yuvalar.push(JSON.stringify(etiket?.yuva));
+      }
+      // Etiket bir yuvadan ayrılınca sürükleme boyunca oraya bir daha dönmez: aynı yuvada kaldığı adımlar art arda gelir.
+      const art = yuvalar.filter((y, k) => y !== yuvalar[k - 1]);
+      expect(new Set(art).size, yol.join(' ')).toBe(art.length);
+    }
   });
 });
