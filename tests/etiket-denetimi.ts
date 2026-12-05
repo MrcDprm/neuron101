@@ -2,7 +2,7 @@ import { polygonsIntersect, rectPolygon, type Rect, type SceneState, type Vec2 }
 import { etiketGenisligi, PENCERE, type Etiket } from '@/components/sahneler/DuzlemSahnesi.tsx';
 import { donusumOf, tutamacYeri, type TutamacYeri } from '@/lib/donusum';
 import { YAZILMIS } from '@/lib/katalog';
-import type { Konu } from '@/lib/konu';
+import { uydur, varsayilanGirdi, type Konu } from '@/lib/konu';
 import { sahneVerisi } from '@/lib/sahne';
 import { KALABALIK } from '@/lib/tutamac';
 
@@ -87,6 +87,33 @@ export function veriKonusu(yol: string) {
   if (!y || y.konu.sahne.tur !== 'veri') throw new Error(`${yol} bir veri sahnesi değil`);
   return { konu: y.konu, klasor: y.klasor, tanim: y.konu.sahne.veri };
 }
+
+// Bir konunun çakışma testlerinde denenen girdileri, sürükleme yolları olarak: önce varsayılan girdi, sonra her
+// girdi bir uçtan ötekine, en son iki değeri birlikte taşıyan her parça bütün köşelere ve araya, satır satır yön
+// değiştirerek. Yolda her girdi bir öncekinin yanındadır; sürüklerken etiketlerin önceki yerlerinde kalması bu
+// sırayla denenir.
+export function suruklemeYollari(konu: Konu): Record<string, number>[][] {
+  const v = varsayilanGirdi(konu);
+  const yollar = [[v]];
+  for (const g of konu.girdiler) yollar.push(Array.from({ length: 9 }, (_, k) => ({ ...v, [g.id]: g.min + ((g.max - g.min) * k) / 8 })));
+  for (const a of konu.aletler ?? []) {
+    const [g0, g1] = a.girdiler.map((id) => konu.girdiler.find((g) => g.id === id));
+    if (!g0 || !g1) continue;
+    const yol: Record<string, number>[] = [];
+    for (let i = 0; i <= 4; i++) {
+      for (let s = 0; s <= 4; s++) {
+        const j = i % 2 === 0 ? s : 4 - s;
+        yol.push({ ...v, [g0.id]: uydur(g0, g0.min + ((g0.max - g0.min) * i) / 4), [g1.id]: uydur(g1, g1.min + ((g1.max - g1.min) * j) / 4) });
+      }
+    }
+    yollar.push(yol);
+  }
+  return yollar;
+}
+
+// İki yerleşimde etiketler aynı yerde mi; aynıysa ikincisini yeniden denetlemeye gerek yoktur.
+export const ayniYerde = (a: readonly Etiket[], b: readonly Etiket[]) =>
+  a.length === b.length && a.every((e, k) => e.id === b[k]?.id && e.x === b[k]?.x && e.y === b[k]?.y && e.hiza === b[k]?.hiza);
 
 // Konunun tutamaçlarının bir karedeki yerleri, oynatıcının çizdiği gibi.
 export function tutamaclarOf(konu: Konu, girdi: Readonly<Record<string, number>>, frame: SceneState): TutamacYeri[] {

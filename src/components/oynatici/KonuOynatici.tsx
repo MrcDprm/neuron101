@@ -3,7 +3,8 @@ import { useStepPlayer } from '@root101/cekirdek/react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import CozumluSoru from '@/components/konu/CozumluSoru.tsx';
 import KendiniSina, { type Soru } from '@/components/konu/KendiniSina.tsx';
-import Sahne, { secilebilirMi, secimBilgisi } from '@/components/sahneler/Sahne.tsx';
+import Sahne, { sahneEtiketleri, secilebilirMi, secimBilgisi } from '@/components/sahneler/Sahne.tsx';
+import type { Etiket } from '@/components/sahneler/DuzlemSahnesi.tsx';
 import type { SahneVerisi } from '@/lib/sahne.ts';
 import { doldur } from '@/lib/bicim.ts';
 import { donusumOf, tutamacYeri } from '@/lib/donusum.ts';
@@ -105,8 +106,9 @@ export default function KonuOynatici(props: Props) {
   const [hata, setHata] = useState<string | null>(null);
   // Konunun adımları. Değer değişince adımlar yeniden hesaplanır ve oynatıcı başa döner; hedefAdim, oynatıcının
   // geri gideceği adımın sırasıdır. Adımlarla aynı durumda tutulur: sürüklerken değişiklikler art arda gelir ve her
-  // yeni adım listesi kendi hedefini taşır, biri ötekinin hedefini silemez.
-  const [uretim, setUretim] = useState<Uretim & { readonly hedefAdim?: number }>({
+  // yeni adım listesi kendi hedefini taşır, biri ötekinin hedefini silemez. onceki, değer değişmeden hemen önce o
+  // adımda ekranda olan etiketlerdir.
+  const [uretim, setUretim] = useState<Uretim & { readonly hedefAdim?: number; readonly onceki?: { readonly adim: number; readonly etiketler: readonly Etiket[] } }>({
     timeline: props.timeline,
     uyari: props.uyari,
   });
@@ -161,6 +163,9 @@ export default function KonuOynatici(props: Props) {
   });
   const secilebilir = secilebilirMi(sahne);
   const secimBilgi = secimBilgisi(sahne, frame, secim, ui, dil);
+  // Değerin değiştirildiği adımda etiketler bir önceki çizimdeki yerlerinde kalmaya çalışır, böylece sürüklerken
+  // yer değiştirip durmazlar. Başka bir adımda yerleşim her çizimde baştan yapılır.
+  const oncekiEtiketler = uretim.onceki?.adim === player.step ? uretim.onceki.etiketler : undefined;
 
   // Ok tuşları ve boşluk adım değiştirir; sekme kartındaki kutular, sekmeler ve düğmeler kendi işini yapar.
   function tusaBas(e: KeyboardEvent<HTMLElement>) {
@@ -197,7 +202,9 @@ export default function KonuOynatici(props: Props) {
     setGirdi(yeni);
     setTaslak(Object.fromEntries(girdiler.map((g) => [g.id, String(yeni[g.id])])));
     if (sahne.tur === 'labirent') setSecim(null);
-    setUretim({ ...k.uret(yeni), hedefAdim: player.step });
+    // Ekrandaki etiketler, bu çizimin girdileriyle; bir sonraki çizimde her etiket önceki yuvasında kalmaya çalışır.
+    const ekrandaki = sahneEtiketleri(sahne, frame, metin.etiketler, doldurulan, dil, dar, tutamaclar, oncekiEtiketler);
+    setUretim({ ...k.uret(yeni), hedefAdim: player.step, onceki: ekrandaki && { adim: player.step, etiketler: ekrandaki } });
   }
 
   // Yazı kutusundaki değer, kutudan çıkınca ya da Enter'a basınca uygulanır; sınırın dışındaysa uyarı çıkar.
@@ -347,6 +354,7 @@ export default function KonuOynatici(props: Props) {
                 dil={dil}
                 dar={dar}
                 tutamaclar={tutamaclar}
+                onceki={oncekiEtiketler}
                 secim={secim}
                 onSec={secilebilir ? setSecim : undefined}
                 kalem={etkinKalem}
