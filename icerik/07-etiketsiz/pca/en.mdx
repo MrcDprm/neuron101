@@ -1,0 +1,122 @@
+---
+baslik: "What is PCA and how are principal components found"
+terim: "principal component analysis"
+karsilik: "principal component analysis"
+tanim: "A method that describes data with new axes built along the directions in which the data spreads most. The first principal component is the direction of the largest spread, the second is the direction perpendicular to it. Keeping the first few components and dropping the rest describes the data with fewer numbers and little loss of information."
+zorluk: orta
+sure: 10
+adimlar:
+  veri:
+    baslik: "{n} days of the ice cream seller"
+    kisa: "Data"
+    metin: "These are {n} days of the ice cream seller from unit 3: the temperature and the number of ice creams sold. PCA finds the direction in which the data spreads most and describes each day by its position along it, that is with fewer numbers. First the two features have to share one scale, because one is in degrees and the other is a count; the axes of the plot use this scale, and the days appear on it in the next step."
+  standart:
+    baslik: "Both features on the same scale"
+    kisa: "Standardizing"
+    metin: "The mean temperature is {xOrt:2} and its standard deviation {xS:2}; the mean of sales is {yOrt:2} and its standard deviation {yS:2}. From each value we subtracted its own mean and divided by its standard deviation. For example, the first day had {ilkX} degrees and {ilkY} sales; its standardized values are {ilkZx:2} and {ilkZy:2}. Now both features have mean 0 and variance 1. Sales, whose numbers are larger, no longer decide the spread alone."
+  eksen:
+    baslik: "The spread along one direction"
+    kisa: "One direction"
+    metin: "We picked a direction through the center; it makes {aci} degrees with the horizontal axis. From each point we dropped a perpendicular to this direction: where the dashed lines end are the projections of the points. The variance of the projections is {v:2}; this is how much the data spreads in this direction. PCA looks for the direction with the largest variance. Grab the ring at the end of the line, turn it and watch how the variance changes."
+  kovaryans:
+    baslik: "The covariance matrix"
+    kisa: "Covariance"
+    metin: "The covariance matrix tells how much spread there is in which direction. Its diagonal holds the variances of the two features: {a:2} and {d:2}. Off the diagonal is the covariance, the mean of the products of the two standardized values: {kov:2}. Days with both values of the same sign: {pozitif}; their products are positive and they are blue. Days with values of opposite signs: {negatif}; their products are negative and they are red. A positive covariance means the two features rise together, a negative one means one falls as the other rises. The covariance of standardized data equals the correlation coefficient of the two features."
+  kovaryans-ayni:
+    baslik: "The covariance matrix"
+    kisa: "Covariance"
+    metin: "The covariance matrix tells how much spread there is in which direction. Its diagonal holds the variances of the two features: {a:2} and {d:2}. Off the diagonal is the covariance, the mean of the products of the two standardized values: {kov:2}. Days with both values of the same sign: {pozitif}; their products are positive and they are blue. No day has values of opposite signs, so the covariance is positive: the two features rise together. The covariance of standardized data equals the correlation coefficient of the two features."
+  kovaryans-ters:
+    baslik: "The covariance matrix"
+    kisa: "Covariance"
+    metin: "The covariance matrix tells how much spread there is in which direction. Its diagonal holds the variances of the two features: {a:2} and {d:2}. Off the diagonal is the covariance, the mean of the products of the two standardized values: {kov:2}. Days with values of opposite signs: {negatif}; their products are negative and they are red. No day has values of the same sign, so the covariance is negative: one feature falls as the other rises. The covariance of standardized data equals the correlation coefficient of the two features."
+  kovaryans-sifir:
+    baslik: "The covariance matrix"
+    kisa: "Covariance"
+    metin: "The covariance matrix tells how much spread there is in which direction. Its diagonal holds the variances of the two features: {a:2} and {d:2}. Off the diagonal is the covariance, the mean of the products of the two standardized values. On every day at least one of the two standardized values is zero, so every product is zero and the covariance is zero too."
+  pc1:
+    baslik: "The first principal component"
+    kisa: "PC1"
+    metin: "The direction with the largest variance is the eigenvector of the larger eigenvalue of the covariance matrix. It makes {pc1Aci} degrees with the horizontal axis; this direction is the first principal component, PC1 for short. The variance of the projections is the eigenvalue itself: {l1:2}. In the direction of {aci} degrees you picked the variance was {v:2}; no direction beats PC1. Once both features are standardized, PC1 falls on one of the diagonals: 45 degrees if the covariance is positive, 135 if it is negative."
+  pc2:
+    baslik: "The second principal component"
+    kisa: "PC2"
+    metin: "The second principal component is the direction perpendicular to PC1: {pc2Aci} degrees. Its variance is the other eigenvalue, {l2:2}. The two variances add up to {toplam:2}, the same as the sum of the variances of the two features. Rotating the axes does not change the total spread, it only shares it out again. PC1 carries {p1:1} percent of the total and PC2 {p2:1} percent."
+  indirgeme:
+    baslik: "From two numbers to one"
+    kisa: "Reduction"
+    metin: "Let us describe each day only by its position on PC1: the points moved onto PC1. For example, the first day sits at {ilkS:2} on PC1. One number is left instead of two; what is lost are the deviations along PC2. This reduction keeps {p1:1} percent of the variance. Data with hundreds of features is treated the same way: the first few components are kept and the rest are dropped."
+  ozet:
+    baslik: "PCA in summary"
+    kisa: "Summary"
+    metin: "PCA works in four steps: standardize the features, build the covariance matrix, find its eigenvectors and eigenvalues, keep the components with large eigenvalues. The eigenvectors are the directions of the new axes, the eigenvalues the variance along them. PCA uses no labels, it only looks at how the data spreads. Change the numbers in the table or drag the points and watch how the axes and the variances change."
+hesap:
+  - "z = (value − mean) / standard deviation"
+  - "C = [[{a:2}, {kov:2}], [{kov:2}, {d:2}]]"
+  - "λ₁ = {l1:2}, λ₂ = {l2:2}, PC1 {pc1Aci}°"
+  - "λ₁ / (λ₁ + λ₂) = {oran:3}"
+  - "variance along {aci}°: {v:2}"
+girdiler:
+  aci:
+    etiket: "Direction angle"
+    ipucu: "Between 0 and 175 degrees. The angle between the direction through the center and the horizontal axis; the variance along this direction is computed."
+uyarilar:
+  sabit: "One feature has the same value on every day. Its standard deviation is zero, so its standardized values were set to 0: this feature does not spread at all, and all the variance is in the other feature."
+  iliskisiz: "The covariance of the two features is zero: the variance is the same in every direction and there is no single best direction. The scene shows the horizontal axis as PC1; any other direction would give the same variance."
+etiketler:
+  x: "standardized temperature"
+  y: "standardized sales"
+  sutunX: "temperature"
+  sutunY: "sales"
+  yon: "variance {v:2}"
+  pc1: "PC1"
+  pc2: "PC2"
+dene: "Click a number in the table to change it, or drag the points. Move one day against the others, for example make a hot day with low sales: the covariance shrinks and the share of PC1 drops."
+cozumluSoru:
+  soru: "The covariance of two standardized features is 0.6. What are the eigenvalues of the covariance matrix, in which direction is the first principal component and how much of the variance does it explain?"
+  adimlar:
+    - "In standardized data both features have variance 1. The diagonal of the matrix holds 1 and 1, the off-diagonal entries are 0.6."
+    - "The eigenvalues of a matrix of this form are 1 plus and minus the covariance: 1.6 and 0.4."
+    - "The eigenvector of 1.6 is the direction whose two components are equal, that is 45 degrees. Multiplying by the matrix keeps this direction and stretches it 1.6 times."
+    - "The explained share is 1.6 / (1.6 + 0.4) = 0.8."
+  cevap: "The eigenvalues are 1.6 and 0.4. PC1 is at 45 degrees and explains 80 percent of the variance; PC2 is at 135 degrees and explains 20 percent."
+sorular:
+  - soru: "Why are the features standardized before PCA?"
+    secenekler:
+      - "So that among features with different units the one with larger numbers does not decide the spread alone"
+      - "So that the number of days goes down"
+      - "So that the labels are taken into account"
+    dogru: 0
+    aciklama: "Variance depends on the unit. With sales counted in units and temperature in degrees, the feature with larger numbers also has the larger variance and PC1 turns toward it. Standardizing gives both features variance 1."
+  - soru: "Which direction is the first principal component?"
+    secenekler:
+      - "The direction in which the variance of the projections is largest"
+      - "The regression line that predicts sales from temperature"
+      - "The direction of the first feature, that is the horizontal axis"
+    dogru: 0
+    aciklama: "PC1 is the direction that makes the variance of the projections largest. The same direction makes the sum of squared perpendicular distances of the points to the line smallest. A regression line instead shrinks the vertical errors and predicts one feature from the other; the two lines usually differ."
+  - soru: "What do the eigenvalues of the covariance matrix show?"
+    secenekler:
+      - "The means of the features"
+      - "The variance along each principal component"
+      - "Exactly how many components should be kept"
+    dogru: 1
+    aciklama: "The variance of the projections along an eigenvector is that eigenvector's eigenvalue. The eigenvalues add up to the sum of the variances of the features; each eigenvalue's share of this sum is the proportion its component explains."
+  - soru: "If PC1 explains 99 percent of the variance, what is lost by describing the data with PC1 alone?"
+    secenekler:
+      - "Half of the days"
+      - "The small deviations along PC2"
+      - "The temperature feature entirely"
+    dogru: 1
+    aciklama: "Each day is described by its position on PC1 and its deviation along PC2 is dropped. These deviations carry only 1 percent of the variance, so little is lost. Both features still take part in PC1."
+kaynaklar:
+  - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"
+    bolum: "12.2.1"
+    baslik: "What Are Principal Components?"
+  - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"
+    bolum: "12.2.3"
+    baslik: "The Proportion of Variance Explained"
+  - eser: "Deisenroth, Faisal and Ong, Mathematics for Machine Learning, Cambridge University Press, 2020"
+    bolum: "10.6"
+    baslik: "Key Steps of PCA in Practice"
+---

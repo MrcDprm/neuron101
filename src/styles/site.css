@@ -2674,6 +2674,11 @@ a.dugme {
   font-size: 16px;
 }
 
+/* Dendrogramın yaprak harfleri: noktaların yanındaki harflerle aynı mürekkep rengi */
+.veri-sahnesi .sahne-etiketi.yaprak {
+  fill: #22302b;
+}
+
 /* Tutamaç halkasının altında kalan sabit yazı, örneğin eksenin başındaki 0, soluklaşır; halka okunur. Halka
    sürüklenirken yazılar yumuşakça soluklaşıp geri gelir. */
 .veri-sahnesi .veri-centik,

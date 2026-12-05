@@ -25,10 +25,14 @@ import {
 } from './DuzlemSahnesi.tsx';
 
 // Veri tahtası: iki ekseni ayrı ölçekli bir saçılım grafiği. Noktalar örneklerdir; üstüne doğrular, kesik hata
-// çizgileri ve hatanın karesi kadar kareler çizilir. İstenirse solda örneklerin tablosu, üstte bir kayıp
-// göstergesi durur. Arkada ızgara yoktur; eksenlerde sayılı çentikler vardır.
+// çizgileri ve hatanın karesi kadar kareler çizilir. İstenirse solda örneklerin tablosu ya da hiyerarşik
+// kümelemenin dendrogramı, üstte bir kayıp göstergesi durur. Arkada ızgara yoktur; eksenlerde sayılı çentikler vardır.
 export const SAHNE = { genislik: 560, yukseklik: 336 } as const;
 export const TABLO = { x: 18, y: 58, sutun: [88, 88], satir: 28 } as const;
+// Dendrogram paneli, tablonun yerinde. x dikey eksenin yeri; yapraklar ilk ile sag arasına eşit aralıkla dizilir,
+// grafiğin tabanı hizasında. Dikey eksen birleşme yüksekliğidir; grafiğin alanıyla aynı yükseklikte. kutu, panelin
+// yazılarıyla birlikte kapladığı yer: etiketler oraya girmez.
+export const DENDROGRAM = { x: 50, ilk: 64, sag: 214, kutu: { x: 18, y: 14, width: 204, height: 302 } } as const;
 export const METRE = { x: 330, y: 10, genislik: 150, yukseklik: 12 } as const;
 // Telefonda yazılar büyüdüğü için gösterge sağa kayar ve kısalır; yazısı dikey eksenin adına binmez.
 export const METRE_DAR = { x: 424, y: 10, genislik: 128, yukseklik: 12 } as const;
@@ -40,9 +44,10 @@ export const SABIT_YAZI = {
   dar: { centik: 16, eksen: 18, centikAlti: 21, eksenAlti: 40 },
 } as const;
 
-// Grafiğin alanı: tablo varsa sağda daralır. Üstte kayıp göstergesine, altta çentik sayılarına yer kalır.
+// Grafiğin alanı: tablo ya da dendrogram varsa sağda daralır. Üstte kayıp göstergesine, altta çentik sayılarına yer
+// kalır.
 export function alanOf(v: VeriTanimi) {
-  return v.tablo ? { x: 252, y: 40, genislik: 284, yukseklik: 250 } : { x: 60, y: 40, genislik: 476, yukseklik: 250 };
+  return v.tablo || v.dendrogram ? { x: 252, y: 40, genislik: 284, yukseklik: 250 } : { x: 60, y: 40, genislik: 476, yukseklik: 250 };
 }
 
 export interface VeriOlcek {
@@ -241,7 +246,8 @@ export function veriYerlesimi(
   const noktalar = tur('nokta-').map(([id, e]) => {
     const x = kx(o, sayiOf(e['x']));
     const y = ky(o, sayiOf(e['y']));
-    const metin = metinOf(yaziOf(e['etiket']));
+    // harf: noktanın dile bağlı olmayan adı, örneğin müşteri A; metin dosyasına bakılmadan yazılır.
+    const metin = yaziOf(e['harf']) || metinOf(yaziOf(e['etiket']));
     // Etiket noktanın sağ üstünde; yer: 'alt' ise sağ altında. Orası doluysa noktanın çevresinde başka bir yerde.
     const alt = yaziOf(e['yer']) === 'alt';
     if (metin) etiketlerOut.push({ id, metin, boy, x, y, hiza: 'start', capalar: [{ x, y, r: uzak, yon: alt ? [1, 1] : [1, -1] }] });
@@ -273,6 +279,43 @@ export function veriYerlesimi(
     engeller.push({ kutu: { x: TABLO.x, y: TABLO.y - TABLO.satir, width: TABLO.sutun[0] + TABLO.sutun[1], height: TABLO.satir * (tablo.satirlar.length + 1) + 4 } });
   }
 
+  // Dendrogram: dendrogram varlığı ekseni kurar. ust eksenin tepesindeki uzaklık, adim çentik aralığı; kesim ağacın
+  // kesildiği yükseklik, eksiyse kesim çizgisi çizilmez. yaprak-* bir yaprağın harfi ve soldan sırası. dal-* bir
+  // birleşme: x0 ve x1 iki çocuğun yaprak sırası cinsinden yeri, y0 ve y1 yükseklikleri, h birleşmenin yüksekliği.
+  const dendrogramE = frame['dendrogram'];
+  const dendrogram = dendrogramE
+    ? (() => {
+        const ust = Math.max(1e-9, sayiOf(dendrogramE['ust'], 1));
+        const hy = (h: number) => tabanY - (Math.min(ust, Math.max(0, h)) / ust) * o.alan.yukseklik;
+        const yaprakE = tur('yaprak-');
+        const aralik = (DENDROGRAM.sag - DENDROGRAM.ilk) / Math.max(1, yaprakE.length - 1);
+        const px = (k: number) => DENDROGRAM.ilk + k * aralik;
+        const kesim = sayiOf(dendrogramE['kesim'], -1);
+        return {
+          opak: sayiOf(dendrogramE['opacity'], 1),
+          centikler: centikler(0, ust, Math.max(ust / 20, sayiOf(dendrogramE['adim'], ust))).map((k) => ({
+            k,
+            cy: hy(k),
+            ...sabitYazi(sayi(k, dil), DENDROGRAM.x - 9, hy(k) + 4, 'end', sy.centik),
+          })),
+          ad: etiketler['dendrogram'] ? sabitYazi(doldur(etiketler['dendrogram'], degerler, dil), DENDROGRAM.x + 8, o.alan.y - 8, 'start', sy.eksen) : null,
+          yapraklar: yaprakE.map(([id, e]) => ({
+            id,
+            ...sabitYazi(yaziOf(e['harf']), px(sayiOf(e['sira'])), tabanY + sy.centikAlti, 'middle', sy.eksen),
+            opak: sayiOf(e['opacity'], 1),
+          })),
+          dallar: tur('dal-').map(([id, e]) => {
+            const [x0, x1] = [px(sayiOf(e['x0'])), px(sayiOf(e['x1']))];
+            const [y0, y1, h] = [hy(sayiOf(e['y0'])), hy(sayiOf(e['y1'])), hy(sayiOf(e['h']))];
+            const yol = `M${x0.toFixed(1)} ${y0.toFixed(1)}V${h.toFixed(1)}H${x1.toFixed(1)}V${y1.toFixed(1)}`;
+            return { id, x0, y0, x1, y1, h, yol, renk: renkOf(e['renk'], RENK.murekkep), opak: sayiOf(e['opacity'], 1) };
+          }),
+          kesimY: kesim >= 0 ? hy(kesim) : null,
+        };
+      })()
+    : null;
+  if (dendrogram && dendrogram.opak >= GORUNUR) engeller.push({ kutu: DENDROGRAM.kutu });
+
   // Kayıp göstergesi: sağ üstte bir çubuk, solunda değeri.
   const metreE = frame['metre'];
   const m = dar ? METRE_DAR : METRE;
@@ -300,6 +343,7 @@ export function veriYerlesimi(
     kareler,
     noktalar,
     tablo,
+    dendrogram,
     metre,
     xCentikleri,
     yCentikleri,
@@ -377,6 +421,36 @@ export default function VeriSahnesi({ veri, frame, baslik, etiketler, degerler, 
                 {s.bos ? '?' : sayi(s.y, dil)}
               </text>
             </g>
+          ))}
+        </g>
+      )}
+
+      {y.dendrogram && (
+        <g opacity={y.dendrogram.opak}>
+          <line x1={DENDROGRAM.x} y1={o.alan.y} x2={DENDROGRAM.x} y2={tabanY} stroke={RENK.murekkep} strokeWidth={1.4} />
+          {y.dendrogram.centikler.map((c) => (
+            <g key={`d${c.k}`}>
+              <line x1={DENDROGRAM.x - 5} y1={c.cy} x2={DENDROGRAM.x} y2={c.cy} stroke={RENK.murekkep} strokeWidth={1.2} />
+              <text x={c.x} y={c.y} textAnchor={c.hiza} className={sinif('veri-centik', c.soluk)}>
+                {c.metin}
+              </text>
+            </g>
+          ))}
+          {y.dendrogram.ad && (
+            <text x={y.dendrogram.ad.x} y={y.dendrogram.ad.y} textAnchor={y.dendrogram.ad.hiza} className={sinif('sahne-etiketi', y.dendrogram.ad.soluk)}>
+              {y.dendrogram.ad.metin}
+            </text>
+          )}
+          {y.dendrogram.dallar.map((d) => (
+            <path key={d.id} d={d.yol} fill="none" stroke={d.renk} strokeWidth={2.2} strokeLinejoin="round" opacity={d.opak} />
+          ))}
+          {y.dendrogram.kesimY !== null && (
+            <line x1={DENDROGRAM.x} y1={y.dendrogram.kesimY} x2={DENDROGRAM.sag + 8} y2={y.dendrogram.kesimY} stroke={RENK.murekkep} strokeWidth={1.4} strokeDasharray="6 4" />
+          )}
+          {y.dendrogram.yapraklar.map((a) => (
+            <text key={a.id} x={a.x} y={a.y} textAnchor="middle" className={`${sinif('sahne-etiketi', a.soluk)} yaprak`} opacity={a.opak}>
+              {a.metin}
+            </text>
           ))}
         </g>
       )}
