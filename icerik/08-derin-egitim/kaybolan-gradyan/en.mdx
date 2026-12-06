@@ -1,0 +1,132 @@
+---
+baslik: "What are vanishing and exploding gradients, and why are deep networks hard to train"
+terim: "Vanishing gradient, exploding gradient"
+karsilik: "Vanishing gradient, exploding gradient"
+tanim: "In backpropagation the error is multiplied by a weight and by the slope of the activation each time it passes a layer. If these factors are below 1, the error shrinks towards zero before it reaches the first layers, and those layers barely learn; if they are above 1, the error grows with every layer and training swings out of control."
+zorluk: orta
+sure: 8
+adimlar:
+  zincir:
+    baslik: "One neuron per layer"
+    kisa: "Chain"
+    metin: "A network with {L} layers, but each layer has a single neuron. The input is x = 1 and every link has the same weight: w = {w}. There is no bias. In this plain chain you can follow what happens to the gradient number by number; large networks do the same multiplications, only with matrices."
+  ileri:
+    baslik: "Forward pass"
+    kisa: "Forward"
+    metin: "The value flows from left to right: each neuron multiplies the previous output by w and passes it through the activation. a₁ = f(w · x) = {a1}, and the last neuron outputs {aL}. The target is t = 0, so the loss is C = ½ (a − t)² = {C:e}."
+  turev:
+    baslik: "The slope of each neuron"
+    kisa: "Slopes"
+    metin: "The numbers on the board are now each neuron's slope, f′(z). In backpropagation the error is multiplied by w · f′(z) as it passes a layer; in this network that factor lies between {cmin:e} and {cmax:e}. The slope of the sigmoid is at most 0.25, that of tanh at most 1, and that of ReLU exactly 1 on the positive side."
+  cikti-hatasi:
+    baslik: "The error of the last neuron"
+    kisa: "Output error"
+    metin: "Backpropagation starts at the end. The error of the last neuron is δ = (a − t) · f′(z) = {aL:e} · {egimL:e} = {dL:e}. This is the derivative of the loss with respect to the last neuron's sum; every other error will be derived from it."
+  geri:
+    baslik: "The error of neuron {k}"
+    kisa: "Back, neuron {k}"
+    metin: "The error of neuron {k} is the error of the neuron to its right times w times its own slope: {dsonra:e} · {w} · {egimk:e} = {dk:e}. Each layer adds one more factor. If the factor is below 1 the error shrinks on its way back; if it is above 1 it grows."
+  ilk-katman-kaybolur:
+    baslik: "The gradient vanished"
+    kisa: "First layer"
+    metin: "The first neuron's error is {d1:e} and the last one's is {dL:e}: the error that reaches the first layer is {oran:e} times the one at the end. The gradient of the first weight is δ₁ · x = {g1:e}; with a learning rate of 0.1 this weight moves by only {adim1:e} in one step. The last layers learn while the first ones barely move."
+  ilk-katman-patlar:
+    baslik: "The gradient exploded"
+    kisa: "First layer"
+    metin: "The first neuron's error is {d1:e} and the last one's is {dL:e}: the error that reaches the first layer is {oran:e} times the one at the end. The gradient of the first weight is δ₁ · x = {g1:e}; with a learning rate of 0.1 this weight moves by {adim1:e} in one step. Steps this large throw the weights around, and the loss jumps instead of going down."
+  ilk-katman-dengede:
+    baslik: "The gradient held"
+    kisa: "First layer"
+    metin: "The first neuron's error is {d1:e} and the last one's is {dL:e}: the error that reaches the first layer is {oran:e} times the one at the end. Because the factors are close to 1, the error reached the first neuron without shrinking or growing much; the gradient of the first weight is δ₁ · x = {g1:e}."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "In a deep network the gradient of the first layer is a product of as many w · f′(z) factors as there are layers. As sigmoid and tanh saturate, their slopes drop to zero and the gradient vanishes; if the weights are large, the product explodes. The next topics of this unit are ways to keep this product near 1: ReLU with its slope of 1, initial weights that keep the scale, and batch normalization."
+hesap:
+  - "aₖ = f(w · aₖ₋₁), a₀ = x = 1"
+  - "δ_last = (a_last − t) · f′(z_last) = {dL:e}"
+  - "δₖ = δₖ₊₁ · w · f′(zₖ)"
+  - "δ₁ = {d1:e}, δ₁ / δ_last = {oran:e}"
+  - "∂C/∂w₁ = δ₁ · x = {g1:e}"
+girdiler:
+  aktivasyon:
+    etiket: "Activation"
+    ipucu: "1 sigmoid, 2 tanh, 3 ReLU."
+  w:
+    etiket: "Weight, w"
+    ipucu: "Between 0.5 and 2; the same on every link."
+  derinlik:
+    etiket: "Number of layers"
+    ipucu: "Between 2 and 6."
+etiketler:
+  x: "x"
+  a1: "a₁"
+  a2: "a₂"
+  a3: "a₃"
+  a4: "a₄"
+  a5: "a₅"
+  a6: "a₆"
+  f1: "f′₁"
+  f2: "f′₂"
+  f3: "f′₃"
+  f4: "f′₄"
+  f5: "f′₅"
+  f6: "f′₆"
+  d1: "δ₁"
+  d2: "δ₂"
+  d3: "δ₃"
+  d4: "δ₄"
+  d5: "δ₅"
+  d6: "δ₆"
+  sigmoid: "sigmoid, w = {w} on every link"
+  tanh: "tanh, w = {w} on every link"
+  relu: "ReLU, w = {w} on every link"
+dene: "Pick ReLU first: with w = 1 the error reaches the first neuron without shrinking at all. Then set w to 2 to watch it explode, and to 0.5 to watch it vanish. With the sigmoid the error shrinks on its way back whatever w is."
+cozumluSoru:
+  soru: "In a 6-layer chain with sigmoid activations, let the factor w · f′(z) of every layer be about 0.22. If the last neuron's error is 0.15, roughly what error reaches the first neuron?"
+  adimlar:
+    - "From the last neuron to the first, the error crosses 5 links and is multiplied by 0.22 at each one."
+    - "0.22⁵ ≈ 0.00052."
+    - "0.15 · 0.00052 ≈ 0.000077, that is 7.7e−5."
+  cevap: "About 7.7e−5: roughly one two-thousandth of the last neuron's error."
+sorular:
+  - soru: "Why do the first layers of a deep sigmoid network learn slowly?"
+    secenekler:
+      - "The sigmoid's slope is at most 0.25, so the error shrinks at every layer"
+      - "The sigmoid cannot output negative values"
+      - "The first layers have fewer neurons"
+    dogru: 0
+    aciklama: "In backpropagation the error is multiplied by w · σ′(z) at every layer. Since σ′ is at most 0.25, the factor stays below 1 unless the weights are large; a product of as many factors as there are layers pushes the gradient of the first layers towards zero."
+  - soru: "In a chain with one ReLU neuron per layer, every weight is 2 and the neurons are in the positive region. By how much does the error grow after going back 5 layers?"
+    secenekler:
+      - "10"
+      - "32"
+      - "It does not change"
+    dogru: 1
+    aciklama: "ReLU's slope is 1 on the positive side, so each layer's factor is just w = 2. Over five layers that is 2⁵ = 32 times: the gradient explodes."
+  - soru: "Does making the weights larger fix the vanishing gradient in a sigmoid chain?"
+    secenekler:
+      - "Yes, the factor always grows with w"
+      - "No, as z grows the sigmoid saturates and its slope shrinks"
+      - "Yes, but only in the last layer"
+    dogru: 1
+    aciklama: "In the factor w · σ′(w · a), σ′ falls quickly as w grows, because the neuron saturates. Even at its best the factor stays well below 1."
+  - soru: "Which sign during training points to an exploding gradient?"
+    secenekler:
+      - "The loss decreases slowly and steadily"
+      - "The loss jumps around or becomes infinite, and the weights grow very large"
+      - "The weights of the first layers never change"
+    dogru: 1
+    aciklama: "When the gradient is very large, a single step moves the weights far away; the loss jumps instead of falling and the numbers can overflow into NaN. First layers that never change are the sign of a vanishing gradient instead."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "8.2.5"
+    baslik: "Long-Term Dependencies"
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "6.3.2"
+    baslik: "Logistic Sigmoid and Hyperbolic Tangent"
+  - eser: "Bengio, Simard and Frasconi, Learning long-term dependencies with gradient descent is difficult, IEEE Transactions on Neural Networks 5(2), 1994"
+    baslik: "Learning long-term dependencies with gradient descent is difficult"
+  - eser: "Glorot and Bengio, Understanding the difficulty of training deep feedforward neural networks, AISTATS, 2010"
+    baslik: "Understanding the difficulty of training deep feedforward neural networks"
+---
