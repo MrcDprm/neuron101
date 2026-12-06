@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { doldur, koduDoldur } from '@/lib/bicim';
 import { YAZILMIS } from '@/lib/katalog';
-import { adimAnahtari, girdiHatasi, varsayilanGirdi, type Konu } from '@/lib/konu';
+import { adimAnahtari, girdiHatasi, varsayilanGirdi, yamaBirlestir, type Konu } from '@/lib/konu';
 import { konuMetniSemasi } from '@/lib/metin-semasi';
 import { konuBul, YOL } from '@/lib/yol';
 
@@ -77,5 +77,19 @@ describe.each(YAZILMIS.map((y) => [y.yol, y] as const))('%s', (_, { klasor, yol,
         for (const n of satirlar) expect(sekme.satirlar[n - 1], `satır yok: ${n}`).toBeTruthy();
       }
     }
+  });
+});
+
+describe('yamaBirlestir', () => {
+  it('aynı varlığın alanlarını birleştirir, sonraki parça aynı alanın üstüne yazar', () => {
+    expect(yamaBirlestir({ a: { x: 1, y: 2 } }, { a: { y: 3 } }, { b: null })).toEqual({ a: { x: 1, y: 3 }, b: null });
+  });
+
+  it('yazılan varlığı sonraki parça silebilir', () => {
+    expect(yamaBirlestir({ a: { x: 1 } }, { a: null })).toEqual({ a: null });
+  });
+
+  it('silinen varlığı aynı adımda yeniden yazmak hata verir', () => {
+    expect(() => yamaBirlestir({ a: null }, { a: { x: 1 } })).toThrow('a aynı adımda hem siliniyor hem yazılıyor');
   });
 });

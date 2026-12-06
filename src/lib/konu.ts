@@ -84,10 +84,15 @@ export interface Uretim {
 
 // Bir adımın parça yamalarını birleştirir. Nesne yayılımında aynı varlık iki parçada yazılırsa ilki bütünüyle
 // silinirdi; burada alanlar varlık varlık birleşir ve sonraki parça yalnızca aynı alanın üstüne yazar.
+// Bir parçanın sildiği varlığı sonraki parça yazamaz: tek yama bir varlığı hem silip hem yeniden kuramaz, silme
+// kaybolur ve eski alanlar sahnede kalırdı. Böyle bir adım hata verir; konu testleri her konuyu uç girdilerde üretir.
 export function yamaBirlestir(...parcalar: readonly StatePatch[]): StatePatch {
   const sonuc: Record<string, Record<string, Value> | null> = {};
   for (const parca of parcalar) {
-    for (const [id, degisim] of Object.entries(parca)) sonuc[id] = degisim === null ? null : { ...(sonuc[id] ?? {}), ...degisim };
+    for (const [id, degisim] of Object.entries(parca)) {
+      if (degisim !== null && sonuc[id] === null) throw new Error(`${id} aynı adımda hem siliniyor hem yazılıyor`);
+      sonuc[id] = degisim === null ? null : { ...(sonuc[id] ?? {}), ...degisim };
+    }
   }
   return sonuc;
 }
