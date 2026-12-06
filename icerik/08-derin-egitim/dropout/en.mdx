@@ -1,0 +1,98 @@
+---
+baslik: "What is dropout, and how does switching neurons off at random reduce overfitting"
+terim: "Dropout"
+karsilik: "Dropout"
+tanim: "At every training step each hidden neuron is switched off with probability p. The outputs of the remaining neurons are scaled up by 1/(1 − p). Because the network cannot lean on individual neurons, overfitting drops; dropout is off when the network makes predictions."
+zorluk: orta
+sure: 7
+adimlar:
+  ag:
+    baslik: "The network without dropout"
+    kisa: "Network"
+    metin: "A small network with two inputs and two hidden layers of four neurons each; the hidden neurons use ReLU and the weights are fixed. Without dropout the output is ŷ = {y}. During training we will thin this network a little at every step."
+  maske:
+    baslik: "The mask"
+    kisa: "Mask"
+    metin: "At this training step each hidden neuron is switched off with probability p = {p}, independently of the others. This mask switched off {d1} neurons in the first layer and {d2} in the second. A switched-off neuron outputs 0; its links carry nothing at this step."
+  olcek:
+    baslik: "Scaling up the survivors"
+    kisa: "Scale"
+    metin: "The outputs of the remaining neurons are multiplied by 1/(1 − p) = {olcek}. This way the sum a layer passes on stays, on average, the same as in the network without dropout. This is called inverted dropout, and PyTorch does the same."
+  ileri:
+    baslik: "The output of the thinned network"
+    kisa: "Forward"
+    metin: "The second layer sums only what comes from the remaining neurons, and is then masked and scaled as well. This thinned network outputs {y1}; the network without dropout gives {y}. At this step the loss and the gradient are computed only for the remaining neurons."
+  ikinci-maske:
+    baslik: "A new mask at every step"
+    kisa: "New mask"
+    metin: "At the next training step a new mask is drawn: this time {e1} and {e2} neurons are off, and the output is {y2}. Every step trains a different subnetwork. Since no neuron can count on a particular neighbor being there, each one learns features that are useful on their own."
+  cikarim:
+    baslik: "When making predictions"
+    kisa: "Inference"
+    metin: "When the network makes predictions, dropout is off: every neuron works and nothing is scaled. The output is {y} again. Because the scaling was done during training, the weights need no change at inference."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Dropout is a cheap guard against overfitting: the network cannot memorize by relying on a few neurons working together. It is like training many subnetworks that share the same weights. In hidden layers p is usually chosen between 0.1 and 0.5."
+hesap:
+  - "mask: each neuron is 0 with probability p = {p}"
+  - "survivors: h · 1/(1 − p), 1/(1 − p) = {olcek}"
+  - "outputs in training: {y1} and {y2}"
+  - "no mask at inference: ŷ = {y}"
+girdiler:
+  p:
+    etiket: "Drop probability, p"
+    ipucu: "Between 0 and 0.8. At 0 dropout does nothing."
+  tohum:
+    etiket: "Seed"
+    ipucu: "Between 1 and 20. The start of the random numbers that draw the masks."
+uyarilar:
+  hicKapanmaz: "With p = 0 no neuron is switched off and the scale is 1: training and inference use the same network, and dropout does nothing."
+  katmanBos: "In one of these masks all four neurons of a hidden layer are off; only the biases reach the next layer. In real layers with hundreds of neurons this almost never happens."
+etiketler:
+  x1: "x₁"
+  x2: "x₂"
+  yhat: "ŷ"
+  gizli1: "hidden layer 1"
+  gizli2: "hidden layer 2"
+  tamAg: "no dropout"
+  olasilik: "p = {p}: each neuron drops with this chance"
+  olcek: "survivors × 1/(1 − p) = {olcek}"
+  ikinciMaske: "next step, new mask"
+  cikarim: "inference: every neuron on"
+dene: "Change the seed to draw other masks; as you raise p, watch more neurons drop and the output swing more. At p = 0 the mask changes nothing."
+cozumluSoru:
+  soru: "With p = 0.5, the four neurons of a layer output 0.9, 0.35, 0.7 and 0.65. The mask switches off the second and third neurons. What does the layer output after inverted dropout?"
+  adimlar:
+    - "The switched-off neurons become 0: 0.9, 0, 0, 0.65."
+    - "The survivors are multiplied by 1/(1 − 0.5) = 2: 1.8 and 1.3."
+  cevap: "1.8, 0, 0 and 1.3."
+sorular:
+  - soru: "Why are the outputs of the remaining neurons multiplied by 1/(1 − p) in inverted dropout?"
+    secenekler:
+      - "So that the layer's output stays, on average, the same as without dropout"
+      - "So that the gradient of switched-off neurons is not zero"
+      - "To lower the learning rate"
+    dogru: 0
+    aciklama: "Each neuron survives with probability 1 − p; scaling the survivors by 1/(1 − p) leaves the expected value unchanged. That way no correction is needed at inference, when every neuron is on."
+  - soru: "What happens to dropout when the network makes predictions?"
+    secenekler:
+      - "Random neurons are switched off as in training"
+      - "It is turned off; every neuron works"
+      - "It stays only in the last layer"
+    dogru: 1
+    aciklama: "Dropout only works during training. In PyTorch model.eval() turns it off; thanks to inverted dropout the weights are used as they are."
+  - soru: "How does dropout reduce overfitting?"
+    secenekler:
+      - "By pushing the weights towards zero"
+      - "By adding more training data"
+      - "By making it hard for neurons to memorize by leaning on each other"
+    dogru: 2
+    aciklama: "A neuron cannot count on particular neighbors being there at every step. So groups of neurons that memorize together do not form; each neuron learns features that are useful on their own. The result resembles an average of many subnetworks that share weights."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "7.12"
+    baslik: "Dropout"
+  - eser: "Srivastava, Hinton, Krizhevsky, Sutskever and Salakhutdinov, Dropout: A Simple Way to Prevent Neural Networks from Overfitting, Journal of Machine Learning Research 15, 2014"
+    baslik: "Dropout: A Simple Way to Prevent Neural Networks from Overfitting"
+---
