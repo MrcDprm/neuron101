@@ -1,0 +1,115 @@
+---
+baslik: "What is batch normalization, and how are the inputs of a layer brought to the same scale"
+terim: "Batch normalization"
+karsilik: "Batch normalization"
+tanim: "An operation that normalizes each feature of a layer with the mean and standard deviation of the current batch, then multiplies it by a learned γ and shifts it by β. It keeps the inputs of the layers on the same scale; at prediction time the statistics gathered during training are used instead of the batch's."
+zorluk: orta
+sure: 8
+adimlar:
+  batch:
+    baslik: "A batch"
+    kisa: "Batch"
+    metin: "During training the network sees a small group of the data at every step; this group is called a batch. Here days {ilk} to {son} of the ice cream seller's eight days form a batch. Rows are days, columns are temperature and sales. The two columns have different scales: temperature lies between 12 and 32, sales between 25 and 56."
+  ortalama:
+    baslik: "The mean of each column"
+    kisa: "Mean"
+    metin: "Batch normalization treats each column, that is each feature, on its own. First it finds the mean of the four days in the batch: μ₁ = {mu1} for temperature, μ₂ = {mu2} for sales."
+  sapma:
+    baslik: "The spread of each column"
+    kisa: "Spread"
+    metin: "Then it finds how far each column strays from its mean. The mean of the squared differences is the variance, and its square root is the standard deviation. To avoid dividing by zero, a very small ε = 0.00001 is added to the variance. σ₁ = {s1} for temperature, σ₂ = {s2} for sales."
+  normallestir:
+    baslik: "Normalizing"
+    kisa: "Normalize"
+    metin: "The column's mean is subtracted from each number and the result is divided by the standard deviation. The first day's temperature is {a1} degrees and its normalized value is x̂₁₁ = {xh11}. Now both columns have mean 0 and standard deviation 1; temperature and sales are on the same scale. This is the standardization from PCA, done over a batch."
+  parametreler:
+    baslik: "γ and β"
+    kisa: "γ and β"
+    metin: "Values with mean 0 and standard deviation 1 may not be the best for every layer. So each column has two learned numbers: the values are multiplied by γ and β is added. Training starts with γ = 1 and β = 0, and both are updated by gradient descent like the weights. Here γ₁ = {gam1} and β₁ = {bet1} for temperature, γ₂ = {gam2} and β₂ = {bet2} for sales."
+  olcekle:
+    baslik: "Scaling and shifting"
+    kisa: "Scale"
+    metin: "Each x̂ is multiplied by its column's γ and its β is added: y = γ · x̂ + β. For the first day's temperature y₁₁ = {y11}. These are the values the layer passes on to the next layer. With γ = σ and β = μ the normalization would be undone completely; the network can learn that too if it needs to."
+  cikarim:
+    baslik: "When making predictions"
+    kisa: "Inference"
+    metin: "At prediction time a single day may come in, and the output for one example should not depend on the examples next to it. So the mean and variance gathered during training are used instead of the batch's statistics. PyTorch updates them with a running average after every batch; here those of all eight days were taken: μ₁ = {mut1}, σ₁ = {st1}. The same four days now give a different output, y₁₁ = {yt11} for the first day."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Batch normalization keeps the inputs of every layer on the same scale. Ioffe and Szegedy showed that with it, training works with larger learning rates and depends less on the initial weights. It usually comes right after a linear layer. If the batch is small, the statistics are noisy; then layer normalization, which normalizes each example over its own features, is chosen."
+hesap:
+  - "μ₁ = ({a1} + {a2} + {a3} + {a4}) / 4 = {mu1}"
+  - "σ₁ = √({var1:3} + ε) = {s1:3}"
+  - "x̂₁₁ = ({a1} − {mu1}) / {s1:3} = {xh11:3}"
+  - "y₁₁ = {gam1} · {xh11:3} + {bet1} = {y11:3}"
+  - "at prediction μ₁ = {mut1:3}, σ₁ = {st1:3}, y₁₁ = {yt11:3}"
+girdiler:
+  batch:
+    etiket: "Batch"
+    ipucu: "1 the first four days, 2 the last four days."
+  gamma1:
+    etiket: "Temperature γ"
+    ipucu: "Between 0.5 and 3. The normalized temperature is multiplied by it."
+  beta1:
+    etiket: "Temperature β"
+    ipucu: "Between −3 and 3. It is added to the normalized temperature."
+  gamma2:
+    etiket: "Sales γ"
+    ipucu: "Between 0.5 and 3. The normalized sales are multiplied by it."
+  beta2:
+    etiket: "Sales β"
+    ipucu: "Between −3 and 3. It is added to the normalized sales."
+etiketler:
+  X: "X"
+  mu: "μ"
+  sigma: "σ"
+  Xhat: "X̂"
+  gamma: "γ"
+  beta: "β"
+  Y: "Y"
+dene: "Set γ to 1 and β to 0: the output equals the normalized values. Change the batch: during training the mean and standard deviation change with the batch, while the statistics used for prediction stay the same."
+cozumluSoru:
+  soru: "In a batch, the values of a column are 2, 4, 6 and 8. Ignoring ε, what is the normalized value of 8? What is the output if γ = 2 and β = 1?"
+  adimlar:
+    - "Mean μ = (2 + 4 + 6 + 8) / 4 = 5."
+    - "Variance (9 + 1 + 1 + 9) / 4 = 5, standard deviation σ = √5 ≈ 2.236."
+    - "x̂ = (8 − 5) / 2.236 ≈ 1.342."
+    - "y = 2 · 1.342 + 1 ≈ 3.683."
+  cevap: "The normalized value is about 1.342 and the output about 3.683."
+sorular:
+  - soru: "Over what does batch normalization compute the mean and the standard deviation?"
+    secenekler:
+      - "For each feature, over the examples in the batch"
+      - "For each example, over that example's features"
+      - "Over all the training data, at every step"
+    dogru: 0
+    aciklama: "Each column, that is each feature, is normalized with the values of the examples in the batch. Normalizing an example over its own features is layer normalization."
+  - soru: "What are γ and β for?"
+    secenekler:
+      - "They prevent division by zero"
+      - "They let the network rescale and shift the normalized values as it needs"
+      - "They store the batch's mean"
+    dogru: 1
+    aciklama: "γ and β are learned parameters. With γ = σ and β = μ the network can undo the normalization completely, so normalization does not limit what the network can learn. Division by zero is prevented by ε."
+  - soru: "Which statistics does batch normalization use when making predictions?"
+    secenekler:
+      - "The mean and variance of the incoming batch"
+      - "The mean and variance gathered during training"
+      - "None, it is turned off at prediction time"
+    dogru: 1
+    aciklama: "At prediction time a single example may come in, and the output should not depend on the examples next to it. So the statistics gathered during training are used; in PyTorch model.eval() switches to them."
+  - soru: "Why does batch normalization not work well with very small batches?"
+    secenekler:
+      - "The mean and variance are computed from a few examples, so they are noisy"
+      - "γ and β cannot be learned"
+      - "The gradient cannot be computed"
+    dogru: 0
+    aciklama: "The mean of two or four examples can be far from the true mean of the data; the normalization shifts in a different direction at every step. In that case methods that do not depend on the batch, such as layer normalization, are used."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "8.7.1"
+    baslik: "Batch Normalization"
+  - eser: "Ioffe and Szegedy, Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift, ICML, 2015"
+    baslik: "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift"
+---
