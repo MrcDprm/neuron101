@@ -1,10 +1,11 @@
 import type { SceneState, Value } from '@root101/cekirdek';
 import { RENK } from '@neuron101/cizim';
-import { doldur, sayi } from '@/lib/bicim.ts';
+import { doldur, kisaSayi, sayi } from '@/lib/bicim.ts';
 
 // Ağ tahtası: düğümler daire, bağlantılar çizgi. Pozitif ağırlık rota kırmızısı, negatif göl mavisi; çizginin
 // kalınlığı ağırlığın büyüklüğüdür. Ağırlık değeri çizginin üstünde küçük bir kutuda yazar. Düğümün içinde o
-// anki değeri, yanında adı durur. Yerler sahne pikselindedir.
+// anki değeri, yanında adı durur. Düşen nöron, dropout'taki gibi, kesik çizgili soluk bir daire ve üstünde
+// çarpıdır. Yerler sahne pikselindedir.
 export const SAHNE = { genislik: 560, yukseklik: 336 } as const;
 export const DUGUM_R = 24;
 export const AGIRLIK_KUTU = { genislik: 52, yukseklik: 22 } as const;
@@ -34,6 +35,9 @@ export interface Dugum {
   readonly vurgu: boolean;
   readonly renk: string;
   readonly opak: number;
+  readonly dusuk: boolean;
+  // kisa: 0,01'den küçük değerler 6e−5 gibi yazılır; kaybolan gradyan iki ondalıkta sıfır görünmesin diye.
+  readonly kisa: boolean;
 }
 
 export interface Kenar {
@@ -73,6 +77,8 @@ export function agYerlesimi(frame: SceneState, etiketler: Readonly<Record<string
         vurgu: sayiOf(e['vurgu']) >= 0.5,
         renk: RENKLER[yaziOf(e['renk'])] ?? RENK.levha,
         opak: sayiOf(e['opacity'], 1),
+        dusuk: sayiOf(e['dusuk']) >= 0.5,
+        kisa: yaziOf(e['bicim']) === 'kisa',
       };
     });
   const bul = (id: string) => dugumler.find((d) => d.id === id);
@@ -98,6 +104,12 @@ export function agYerlesimi(frame: SceneState, etiketler: Readonly<Record<string
     .filter((y) => y.metin);
   return { dugumler, kenarlar, yazilar };
 }
+
+// Serbest yazının kutusu: 15 piksellik italik yazı, karakter başına 0,6 em; çakışma testi de bunu kullanır.
+export const yaziKutusu = (t: { x: number; y: number; metin: string }) => {
+  const genislik = t.metin.length * 15 * 0.6;
+  return { x: t.x - genislik / 2, y: t.y - 14, width: genislik, height: 18 };
+};
 
 // Düğüm adının kutusu: çakışma testi de bunu kullanır.
 export function adKutusu(d: Dugum) {
@@ -156,10 +168,18 @@ export default function AgSahnesi({ frame, baslik, etiketler, degerler, dil }: P
         return (
           <g key={d.id} opacity={d.opak}>
             {d.vurgu && <circle cx={d.x} cy={d.y} r={DUGUM_R + 6} fill="none" stroke={RENK.rota} strokeWidth={2.5} />}
-            <circle cx={d.x} cy={d.y} r={DUGUM_R} fill={d.renk} stroke={RENK.murekkep} strokeWidth={2} />
-            {d.deger !== null && (
+            <circle cx={d.x} cy={d.y} r={DUGUM_R} fill={d.renk} stroke={RENK.murekkep} strokeWidth={2} strokeDasharray={d.dusuk ? '5 4' : undefined} opacity={d.dusuk ? 0.45 : 1} />
+            {d.dusuk && (
+              <path
+                d={`M${d.x - DUGUM_R * 0.7} ${d.y - DUGUM_R * 0.7} L${d.x + DUGUM_R * 0.7} ${d.y + DUGUM_R * 0.7} M${d.x + DUGUM_R * 0.7} ${d.y - DUGUM_R * 0.7} L${d.x - DUGUM_R * 0.7} ${d.y + DUGUM_R * 0.7}`}
+                stroke={RENK.murekkep}
+                strokeWidth={1.6}
+                opacity={0.6}
+              />
+            )}
+            {d.deger !== null && !d.dusuk && (
               <text x={d.x} y={d.y + 5} textAnchor="middle" className="ag-deger">
-                {sayi(d.deger, dil)}
+                {d.kisa ? kisaSayi(d.deger, dil) : sayi(d.deger, dil)}
               </text>
             )}
             {d.ad && (

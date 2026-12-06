@@ -1,0 +1,115 @@
+---
+baslik: "Batch normalization nedir, katmanın girdileri nasıl aynı ölçeğe getirilir"
+terim: "Batch normalization"
+karsilik: "Batch normalization, toplu normalleştirme"
+tanim: "Bir katmanın her özelliğini o anki batch'in ortalaması ve standart sapmasıyla normalleştiren, sonra öğrenilen γ ile çarpıp β kadar kaydıran işlem. Katmanların girdilerini aynı ölçekte tutar; tahminde batch'in istatistiği yerine eğitim boyunca biriken istatistik kullanılır."
+zorluk: orta
+sure: 8
+adimlar:
+  batch:
+    baslik: "Bir batch"
+    kisa: "Batch"
+    metin: "Eğitimde ağ her adımda verinin küçük bir grubunu görür; buna batch denir. Burada dondurmacının sekiz gününden {ilk}. ile {son}. günler bir batch oluşturuyor. Satırlar günler, sütunlar sıcaklık ve satış. İki sütunun ölçeği farklı: sıcaklık 12 ile 32, satış 25 ile 56 arasında."
+  ortalama:
+    baslik: "Her sütunun ortalaması"
+    kisa: "Ortalama"
+    metin: "Batch normalization her sütunu, yani her özelliği ayrı ele alır. Önce batch'teki dört günün ortalamasını bulur: sıcaklıkta μ₁ = {mu1}, satışta μ₂ = {mu2}."
+  sapma:
+    baslik: "Her sütunun sapması"
+    kisa: "Sapma"
+    metin: "Sonra her sütunun ortalamadan ne kadar saptığını bulur. Farkların karelerinin ortalaması varyanstır, karekökü standart sapma. Sıfıra bölmemek için varyansa çok küçük bir ε = 0,00001 eklenir. Sıcaklıkta σ₁ = {s1}, satışta σ₂ = {s2}."
+  normallestir:
+    baslik: "Normalleştirmek"
+    kisa: "Normalleştir"
+    metin: "Her sayıdan sütununun ortalaması çıkarılır, sonuç sapmaya bölünür. İlk günün sıcaklığı {a1} derece ve normalleştirilmiş değeri x̂₁₁ = {xh11}. Artık iki sütunun da ortalaması 0, sapması 1; sıcaklık ve satış aynı ölçekte. Bu, PCA'daki standartlaştırmanın batch üzerinde yapılanıdır."
+  parametreler:
+    baslik: "γ ve β"
+    kisa: "γ ve β"
+    metin: "Ortalaması 0, sapması 1 olan değerler her katman için en iyisi olmayabilir. Bu yüzden her sütunun öğrenilen iki sayısı vardır: değerler γ ile çarpılır ve β eklenir. Eğitim γ = 1 ve β = 0 ile başlar, ikisi de ağırlıklar gibi gradyan inişiyle güncellenir. Burada sıcaklık için γ₁ = {gam1} ve β₁ = {bet1}, satış için γ₂ = {gam2} ve β₂ = {bet2}."
+  olcekle:
+    baslik: "Ölçeklemek ve kaydırmak"
+    kisa: "Ölçekle"
+    metin: "Her x̂ sütununun γ'sıyla çarpılır ve β'sı eklenir: y = γ · x̂ + β. İlk günün sıcaklığı için y₁₁ = {y11}. Katmanın sonraki katmana verdiği değerler bunlardır. γ = σ ve β = μ olsaydı normalleştirme tamamen geri alınırdı; ağ gerekirse bunu da öğrenebilir."
+  cikarim:
+    baslik: "Tahmin yaparken"
+    kisa: "Çıkarım"
+    metin: "Tahminde ağa tek bir gün de gelebilir ve bir örneğin çıktısı yanındaki örneklere bağlı olmamalı. Bu yüzden batch'in istatistiği yerine eğitim boyunca biriken ortalama ve varyans kullanılır. PyTorch bunları her batch'ten sonra yürüyen ortalamayla günceller; burada sekiz günün tamamınınki alındı: μ₁ = {mut1}, σ₁ = {st1}. Aynı dört gün artık başka bir çıktı veriyor, ilk gün için y₁₁ = {yt11}."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Batch normalization her katmanın girdilerini aynı ölçekte tutar. Ioffe ve Szegedy bununla daha büyük öğrenme oranlarıyla ve başlangıç ağırlıklarına daha az bağlı bir eğitim yapılabildiğini gösterdi. Genelde doğrusal katmandan hemen sonra gelir. Batch küçükse istatistik gürültülü olur; o zaman her örneği kendi özellikleri üzerinden normalleştiren layer normalization seçilir."
+hesap:
+  - "μ₁ = ({a1} + {a2} + {a3} + {a4}) / 4 = {mu1}"
+  - "σ₁ = √({var1:3} + ε) = {s1:3}"
+  - "x̂₁₁ = ({a1} − {mu1}) / {s1:3} = {xh11:3}"
+  - "y₁₁ = {gam1} · {xh11:3} + {bet1} = {y11:3}"
+  - "tahminde μ₁ = {mut1:3}, σ₁ = {st1:3}, y₁₁ = {yt11:3}"
+girdiler:
+  batch:
+    etiket: "Batch"
+    ipucu: "1 ilk dört gün, 2 son dört gün."
+  gamma1:
+    etiket: "Sıcaklığın γ'sı"
+    ipucu: "0,5 ile 3 arasında. Normalleştirilmiş sıcaklık bununla çarpılır."
+  beta1:
+    etiket: "Sıcaklığın β'sı"
+    ipucu: "−3 ile 3 arasında. Normalleştirilmiş sıcaklığa eklenir."
+  gamma2:
+    etiket: "Satışın γ'sı"
+    ipucu: "0,5 ile 3 arasında. Normalleştirilmiş satış bununla çarpılır."
+  beta2:
+    etiket: "Satışın β'sı"
+    ipucu: "−3 ile 3 arasında. Normalleştirilmiş satışa eklenir."
+etiketler:
+  X: "X"
+  mu: "μ"
+  sigma: "σ"
+  Xhat: "X̂"
+  gamma: "γ"
+  beta: "β"
+  Y: "Y"
+dene: "γ'yı 1, β'yı 0 yap: çıktı normalleştirilmiş değerlerin aynısı olur. Batch'i değiştir: eğitimde ortalama ve sapma batch'e göre değişir, tahmindeki istatistik aynı kalır."
+cozumluSoru:
+  soru: "Bir batch'te bir sütunun değerleri 2, 4, 6 ve 8. ε'yi yok sayarsan 8'in normalleştirilmiş değeri kaçtır? γ = 2 ve β = 1 ise çıktı ne olur?"
+  adimlar:
+    - "Ortalama μ = (2 + 4 + 6 + 8) / 4 = 5."
+    - "Varyans (9 + 1 + 1 + 9) / 4 = 5, sapma σ = √5 ≈ 2,236."
+    - "x̂ = (8 − 5) / 2,236 ≈ 1,342."
+    - "y = 2 · 1,342 + 1 ≈ 3,683."
+  cevap: "Normalleştirilmiş değer yaklaşık 1,342, çıktı yaklaşık 3,683."
+sorular:
+  - soru: "Batch normalization ortalamayı ve sapmayı neyin üzerinden hesaplar?"
+    secenekler:
+      - "Her özellik için batch'teki örnekler üzerinden"
+      - "Her örnek için o örneğin özellikleri üzerinden"
+      - "Her adımda bütün eğitim verisi üzerinden"
+    dogru: 0
+    aciklama: "Her sütun, yani her özellik, batch'teki örneklerin değerleriyle normalleştirilir. Bir örneği kendi özellikleri üzerinden normalleştirmek layer normalization'dır."
+  - soru: "γ ve β ne işe yarar?"
+    secenekler:
+      - "Sıfıra bölmeyi önler"
+      - "Ağın normalleştirilmiş değerleri ihtiyacına göre yeniden ölçeklemesini ve kaydırmasını sağlar"
+      - "Batch'in ortalamasını saklar"
+    dogru: 1
+    aciklama: "γ ve β öğrenilen parametrelerdir. γ = σ ve β = μ olursa ağ normalleştirmeyi tamamen geri alabilir; normalleştirme ağın öğrenebileceklerini kısıtlamaz. Sıfıra bölmeyi önleyen ε'dur."
+  - soru: "Tahmin yaparken batch normalization hangi istatistiği kullanır?"
+    secenekler:
+      - "Gelen batch'in ortalamasını ve varyansını"
+      - "Eğitim boyunca biriken ortalamayı ve varyansı"
+      - "Hiçbirini, tahminde kapatılır"
+    dogru: 1
+    aciklama: "Tahminde tek bir örnek gelebilir ve çıktı yanındaki örneklere bağlı olmamalıdır. Bu yüzden eğitimde biriken istatistik kullanılır; PyTorch'ta model.eval() buna geçirir."
+  - soru: "Batch normalization çok küçük batch'lerle neden iyi çalışmaz?"
+    secenekler:
+      - "Ortalama ve varyans birkaç örnekten hesaplandığı için gürültülü olur"
+      - "γ ve β öğrenilemez"
+      - "Gradyan hesaplanamaz"
+    dogru: 0
+    aciklama: "İki ya da dört örneğin ortalaması verinin gerçek ortalamasından çok sapabilir; normalleştirme her adımda başka bir yöne kayar. Bu durumda layer normalization gibi batch'e bağlı olmayan yöntemler kullanılır."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "8.7.1"
+    baslik: "Batch Normalization"
+  - eser: "Ioffe ve Szegedy, Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift, ICML, 2015"
+    baslik: "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift"
+---

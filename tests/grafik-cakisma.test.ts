@@ -1,7 +1,6 @@
 import { findOverlaps, outOfView, rectPolygon, resolveStates, type Shape } from '@root101/cekirdek';
 import { describe, expect, it } from 'vitest';
-import { ALAN, DILIM_YAZISI, grafikYerlesimi, IBRE_BOYU, SAHNE, SERIT, UST_YAZI_PAYI } from '@/components/sahneler/GrafikSahnesi.tsx';
-import { sabitSayi } from '@/lib/bicim';
+import { ALAN, DILIM_YAZISI, grafikYerlesimi, IBRE_BOYU, SAHNE, SERIT, UST_YAZI_PAYI, ustYazisi } from '@/components/sahneler/GrafikSahnesi.tsx';
 import { YAZILMIS } from '@/lib/katalog';
 import { varsayilanGirdi } from '@/lib/konu';
 import { etiketMetinleri } from './etiket-metinleri';
@@ -46,7 +45,7 @@ describe.each(grafikKonulari.map((y) => [y.yol, y] as const))('%s grafiği', (_,
           const orta = c.x + c.genislik / 2;
           if (c.ust !== null) {
             // Çubuk üstü sayı: 11 piksel Martian Mono, karakter başına 0,68 em.
-            const genislik = sabitSayi(c.ust, 2, 'tr').length * 11 * 0.68 + 2;
+            const genislik = ustYazisi(c, 'tr').length * 11 * 0.68 + 2;
             sekiller.push({ id: `ust-${c.id}`, parts: [rectPolygon({ x: orta - genislik / 2, y: c.y - UST_YAZI_PAYI - 11, width: genislik, height: 13 })] });
           }
           const ad = metinler[c.etiket];

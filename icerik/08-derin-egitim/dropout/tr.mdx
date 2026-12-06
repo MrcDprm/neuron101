@@ -1,0 +1,98 @@
+---
+baslik: "Dropout nedir, nöronları rastgele kapatmak aşırı öğrenmeyi nasıl azaltır"
+terim: "Dropout"
+karsilik: "Dropout, rastgele nöron kapatma"
+tanim: "Eğitimin her adımında gizli nöronların her birinin p olasılıkla kapatılması. Kalan nöronların çıktısı 1/(1 − p) ile büyütülür. Ağ tek tek nöronlara yaslanamadığı için aşırı öğrenme azalır; tahmin yaparken dropout kapalıdır."
+zorluk: orta
+sure: 7
+adimlar:
+  ag:
+    baslik: "Dropout'suz ağ"
+    kisa: "Ağ"
+    metin: "İki girdili, dörder nöronlu iki gizli katmanı olan küçük bir ağ; gizli nöronlar ReLU, ağırlıklar sabit. Dropout'suz ağın çıktısı ŷ = {y}. Eğitimde bu ağı her adımda biraz eksilteceğiz."
+  maske:
+    baslik: "Maske"
+    kisa: "Maske"
+    metin: "Eğitimin bu adımında her gizli nöron, ötekilerden bağımsız olarak p = {p} olasılıkla kapanır. Bu maskede birinci katmandan {d1}, ikinci katmandan {d2} nöron kapandı. Kapanan nöronun çıktısı 0 sayılır; bağlantıları bu adımda hiçbir şey taşımaz."
+  olcek:
+    baslik: "Kalanları büyütmek"
+    kisa: "Ölçek"
+    metin: "Kalan nöronların çıktısı 1/(1 − p) = {olcek} ile çarpılır. Böylece katmanın bir sonraki katmana verdiği toplam ortalamada dropout'suz ağdakiyle aynı kalır. Buna ters dropout denir; PyTorch da böyle yapar."
+  ileri:
+    baslik: "İnceltilmiş ağın çıktısı"
+    kisa: "İleri"
+    metin: "İkinci katman yalnızca kalan nöronlardan geleni toplar, sonra o da maskelenip ölçeklenir. Bu inceltilmiş ağın çıktısı {y1}, dropout'suz ağınki {y}. Kayıp ve gradyan bu adımda yalnızca kalan nöronlar için hesaplanır."
+  ikinci-maske:
+    baslik: "Her adımda başka bir maske"
+    kisa: "Yeni maske"
+    metin: "Bir sonraki eğitim adımında yeni bir maske çekilir: bu kez {e1} ve {e2} nöron kapandı, çıktı {y2}. Her adım ağın başka bir alt ağını eğitir. Hiçbir nöron belirli bir komşusunun orada olacağına güvenemediği için her biri kendi başına işe yarayan özellikler öğrenir."
+  cikarim:
+    baslik: "Tahmin yaparken"
+    kisa: "Çıkarım"
+    metin: "Tahmin yaparken dropout kapanır: bütün nöronlar çalışır ve ölçekleme yapılmaz. Çıktı yeniden {y}. Ölçekleme eğitimde yapıldığı için çıkarımda ağırlıklara dokunmaya gerek kalmaz."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Dropout aşırı öğrenmeye karşı ucuz bir yöntemdir: ağ ezberlemek için birkaç nöronun birlikte çalışmasına güvenemez. Aynı ağırlıkları paylaşan pek çok alt ağı birlikte eğitmeye benzer. Gizli katmanlarda p genelde 0,1 ile 0,5 arasında seçilir."
+hesap:
+  - "maske: her nöron p = {p} olasılıkla 0"
+  - "kalanlar: h · 1/(1 − p), 1/(1 − p) = {olcek}"
+  - "eğitimde çıktılar: {y1} ve {y2}"
+  - "çıkarımda maske yok: ŷ = {y}"
+girdiler:
+  p:
+    etiket: "Kapanma olasılığı, p"
+    ipucu: "0 ile 0,8 arasında. 0 iken dropout hiçbir şey yapmaz."
+  tohum:
+    etiket: "Tohum"
+    ipucu: "1 ile 20 arasında. Maskeleri çeken rastgele sayıların başlangıcı."
+uyarilar:
+  hicKapanmaz: "p = 0 iken hiçbir nöron kapanmaz ve ölçek 1'dir: eğitim ve çıkarım aynı ağı kullanır, dropout hiçbir şey yapmaz."
+  katmanBos: "Bu maskelerden birinde bir gizli katmanın dört nöronu da kapandı; sonraki katmana yalnızca sabit terimler ulaşır. Yüzlerce nöronlu gerçek katmanlarda bu neredeyse hiç olmaz."
+etiketler:
+  x1: "x₁"
+  x2: "x₂"
+  yhat: "ŷ"
+  gizli1: "1. gizli katman"
+  gizli2: "2. gizli katman"
+  tamAg: "dropout yok"
+  olasilik: "p = {p}: her nöron bu olasılıkla kapanır"
+  olcek: "kalanlar × 1/(1 − p) = {olcek}"
+  ikinciMaske: "sonraki adım, yeni maske"
+  cikarim: "çıkarım: bütün nöronlar açık"
+dene: "Tohumu değiştirip başka maskeler çek; p'yi büyüttükçe kapanan nöron sayısının ve çıktıdaki oynamanın arttığını gör. p = 0'da maske hiçbir şeyi değiştirmez."
+cozumluSoru:
+  soru: "p = 0,5 ile bir katmanın dört nöronunun çıktısı 0,9, 0,35, 0,7 ve 0,65. Maske ikinci ve üçüncü nöronu kapatıyor. Ters dropout'tan sonra katmanın çıktısı nedir?"
+  adimlar:
+    - "Kapanan nöronlar 0 olur: 0,9, 0, 0, 0,65."
+    - "Kalanlar 1/(1 − 0,5) = 2 ile çarpılır: 1,8 ve 1,3."
+  cevap: "1,8, 0, 0 ve 1,3."
+sorular:
+  - soru: "Ters dropout'ta kalan nöronların çıktısı neden 1/(1 − p) ile çarpılır?"
+    secenekler:
+      - "Katmanın çıktısı ortalamada dropout'suz ağdakiyle aynı kalsın diye"
+      - "Kapanan nöronların gradyanı sıfır olmasın diye"
+      - "Öğrenme oranını küçültmek için"
+    dogru: 0
+    aciklama: "Her nöron 1 − p olasılıkla kalır; kalanı 1/(1 − p) ile büyütmek beklenen değeri değiştirmez. Böylece çıkarımda bütün nöronlar açıkken hiçbir düzeltme gerekmez."
+  - soru: "Tahmin yaparken dropout ne olur?"
+    secenekler:
+      - "Eğitimdeki gibi rastgele nöronlar kapanır"
+      - "Kapatılır; bütün nöronlar çalışır"
+      - "Yalnızca son katmanda kalır"
+    dogru: 1
+    aciklama: "Dropout yalnızca eğitimde çalışır. PyTorch'ta model.eval() bunu kapatır; ters dropout sayesinde ağırlıklar olduğu gibi kullanılır."
+  - soru: "Dropout aşırı öğrenmeyi nasıl azaltır?"
+    secenekler:
+      - "Ağırlıkları sıfıra yaklaştırarak"
+      - "Eğitim verisini çoğaltarak"
+      - "Nöronların birbirine yaslanarak ezber yapmasını zorlaştırarak"
+    dogru: 2
+    aciklama: "Bir nöron, belirli komşularının her adımda orada olacağına güvenemez. Bu yüzden birlikte ezberleyen nöron grupları oluşmaz; her nöron kendi başına işe yarar özellikler öğrenir. Sonuç, ağırlıkları paylaşan pek çok alt ağın ortalamasına benzer."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "7.12"
+    baslik: "Dropout"
+  - eser: "Srivastava, Hinton, Krizhevsky, Sutskever ve Salakhutdinov, Dropout: A Simple Way to Prevent Neural Networks from Overfitting, Journal of Machine Learning Research 15, 2014"
+    baslik: "Dropout: A Simple Way to Prevent Neural Networks from Overfitting"
+---

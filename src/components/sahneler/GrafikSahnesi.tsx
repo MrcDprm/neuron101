@@ -1,6 +1,6 @@
 import type { SceneState, Value } from '@root101/cekirdek';
 import { RENK } from '@neuron101/cizim';
-import { doldur, sabitSayi, sayi } from '@/lib/bicim.ts';
+import { doldur, kisaSayi, sabitSayi, sayi } from '@/lib/bicim.ts';
 
 // Grafik tahtası: çubuklar, üstüne oturan bir eğri, üstte bir ölçek çubuğu ya da dilimli bir rulet şeridi.
 // Eksenler adım adım yeniden ölçeklenir; çubuklar ve eğri bu ölçeğe göre akarak yer değiştirir.
@@ -36,7 +36,8 @@ export function grafikYerlesimi(frame: SceneState) {
     .map(([id, e]) => {
       const x = sayiOf(e['x']);
       const h = sayiOf(e['h']);
-      // vurgu: 1 seçilen birey, 0,5 turnuvaya giren aday; ust: çubuğun tepesine yazılan sayı.
+      // vurgu: 1 seçilen birey, 0,5 turnuvaya giren aday; ust: çubuğun tepesine yazılan sayı. bicim 'kisa' iken
+      // sayı kısa yazılır: katmanların sapması gibi 3e−8 ile 3520 arasında gezen sayılar için.
       const ust = e['ust'];
       return {
         id,
@@ -48,6 +49,7 @@ export function grafikYerlesimi(frame: SceneState) {
         etiket: yaziOf(e['etiket']),
         vurgu: sayiOf(e['vurgu']),
         ust: typeof ust === 'number' ? ust : null,
+        kisa: yaziOf(e['bicim']) === 'kisa',
         opak: sayiOf(e['opacity'], 1),
       };
     });
@@ -86,6 +88,10 @@ export function grafikYerlesimi(frame: SceneState) {
   return { cubuklar, centikler, egri, egriOpak: sayiOf(e?.['opacity'], 1), olcek: olcekCubugu, dilimler, ibre, xEtiket: yaziOf(g?.['xEtiket']) };
 }
 
+// Çubuğun üstündeki sayının yazısı; çakışma testi de genişliği bundan ölçer.
+export const ustYazisi = (c: { readonly ust: number | null; readonly kisa: boolean }, dil: 'tr' | 'en'): string =>
+  c.ust === null ? '' : c.kisa ? kisaSayi(c.ust, dil, 2) : sabitSayi(c.ust, 2, dil);
+
 interface Props {
   readonly frame: SceneState;
   readonly baslik: string;
@@ -105,7 +111,7 @@ export default function GrafikSahnesi({ frame, baslik, etiketler, degerler, dil 
           <rect x={c.x} y={c.y} width={c.genislik} height={Math.max(0, c.yukseklik)} fill={vurguRengi(c.vurgu)} stroke={RENK.murekkep} strokeWidth={1.2} />
           {c.ust !== null && (
             <text x={c.x + c.genislik / 2} y={c.y - UST_YAZI_PAYI} textAnchor="middle" className="grafik-centik">
-              {sabitSayi(c.ust, 2, dil)}
+              {ustYazisi(c, dil)}
             </text>
           )}
           {c.etiket && etiketler[c.etiket] && (

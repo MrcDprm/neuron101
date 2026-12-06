@@ -1,6 +1,6 @@
 import { YAPRAK_BOY, YAPRAK_Y, yaprakX } from '@/components/sahneler/AgacSahnesi.tsx';
 import { AGIRLIK_KUTU, DUGUM_R, kutuMerkezi } from '@/components/sahneler/AgSahnesi.tsx';
-import { HUCRE } from '@/components/sahneler/TezgahSahnesi.tsx';
+import { HUCRE, hucreGenisligi } from '@/components/sahneler/TezgahSahnesi.tsx';
 import { esitMi, type Alet } from './konu.ts';
 import { YAPRAK, yaprakGirdisi } from './oyun-agaci.ts';
 
@@ -17,12 +17,8 @@ export function hucreAleti(matris: string, i: number, j: number, girdi: string):
       const x = m?.['x'];
       const y = m?.['y'];
       if (typeof v !== 'number' || typeof x !== 'number' || typeof y !== 'number' || !esitMi(v, g[girdi] ?? Number.NaN)) return null;
-      return {
-        x: x + (j + 0.5) * HUCRE.genislik,
-        y: y + (i + 0.5) * HUCRE.yukseklik,
-        genislik: HUCRE.genislik,
-        yukseklik: HUCRE.yukseklik,
-      };
+      const genislik = hucreGenisligi(m);
+      return { x: x + (j + 0.5) * genislik, y: y + (i + 0.5) * HUCRE.yukseklik, genislik, yukseklik: HUCRE.yukseklik };
     },
     tasi: () => ({}),
   };

@@ -1,0 +1,121 @@
+---
+baslik: "How are initial weights chosen, and what are Xavier and He initialization"
+terim: "Weight initialization, Xavier initialization, He initialization"
+karsilik: "Weight initialization, Xavier initialization, He initialization"
+tanim: "The scale of the random values the weights get before training starts. If the spread is too small, the signal fades layer by layer; if it is too large, the signal explodes or saturates the neurons. Xavier and He initialization choose the spread from the number of neurons entering a layer and keep the scale of the signal."
+zorluk: orta
+sure: 8
+adimlar:
+  girdi:
+    baslik: "The network and its inputs"
+    kisa: "Input"
+    metin: "64 examples enter a network with 6 layers of 32 neurons; each example is 32 random numbers with mean 0 and standard deviation 1. A bar is the standard deviation of all numbers in a layer: {s0} at the input. The 32 × 32 weights of each layer are drawn from a normal distribution with mean 0 and standard deviation σ = {sigma:3}."
+  katman:
+    baslik: "The first layer"
+    kisa: "First layer"
+    metin: "Each neuron takes a weighted sum of its 32 inputs. Because the variances of independent terms add up, the spread of the sums is about σ · √32 · {s0} = {tahmin:e}; the actual value is {z1:e}. After the activation the spread is {s1:e}."
+  ileri-soner:
+    baslik: "The signal fades"
+    kisa: "Forward"
+    metin: "After six layers the spread is {s6:e}, {ileriOran:e} times that of the input: the signal shrinks at every layer. In a deeper network it reaches zero and the last layers can no longer tell the inputs apart."
+  ileri-buyur:
+    baslik: "The signal explodes"
+    kisa: "Forward"
+    metin: "After six layers the spread is {s6:e}, {ileriOran:e} times that of the input: every layer enlarges the signal. In a deeper network the numbers overflow and the loss comes out infinite."
+  ileri-doyar:
+    baslik: "The neurons saturated"
+    kisa: "Forward"
+    metin: "The spread stays around {s6:e}, but that is not good news. The sums are so large that tanh is saturated: out of every 100 numbers in the last layer, {doyanYuzde} lie outside ±0.99. These neurons are stuck at ±1 and their slopes are almost zero."
+  ileri-korunur:
+    baslik: "The signal holds"
+    kisa: "Forward"
+    metin: "After six layers the spread is {s6:e}, {ileriOran:e} times that of the input. The signal neither fades nor explodes across the layers; each layer receives numbers it can still tell apart."
+  geri-baslangic:
+    baslik: "Backpropagation starts"
+    kisa: "Backward"
+    metin: "Now the other direction. Let the error δ of the last layer be random numbers with a spread of {g6:e}. Each layer multiplies the error by the transpose of its weights and by the slope of the activation, and passes it to the layer before; the bars now show the spread of the errors."
+  geri-soner:
+    baslik: "The gradient vanishes"
+    kisa: "Backward result"
+    metin: "The spread of the first layer's error is {g1:e}, {geriOran:e} times that of the last layer. The gradient shrinks on its way back; the first layers learn much more slowly than the last ones."
+  geri-buyur:
+    baslik: "The gradient explodes"
+    kisa: "Backward result"
+    metin: "The spread of the first layer's error is {g1:e}, {geriOran:e} times that of the last layer. The gradient grows on its way back; the weights of the first layers are thrown around at every step."
+  geri-korunur:
+    baslik: "The gradient holds"
+    kisa: "Backward result"
+    metin: "The spread of the first layer's error is {g1:e}, {geriOran:e} times that of the last layer. The gradient keeps its scale on the way back as well; every layer learns at a similar pace."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "The rule is: if n numbers enter a layer, draw its weights with a standard deviation of √(1/n) for tanh and √(2/n) for ReLU. The first is Xavier initialization, the second He initialization; He has the 2 because ReLU sets about half of the numbers to zero. This way each layer roughly keeps the scale of the signal in both directions. With these inputs the forward spread changed by a factor of {ileriOran:e} and the gradient by {geriOran:e}."
+hesap:
+  - "σ = {sigma:3}, n = 32"
+  - "Var(z) = n · σ² · E[h²], std(z₁) = {z1:e}"
+  - "forward: std(h₆) / std(h₀) = {ileriOran:e}"
+  - "backward: std(δ₁) / std(δ₆) = {geriOran:e}"
+  - "Xavier: σ = √(1/n), He: σ = √(2/n)"
+girdiler:
+  kural:
+    etiket: "Initialization rule"
+    ipucu: "1 small, σ = 0.01; 2 large, σ = 1; 3 Xavier, σ = √(1/n); 4 He, σ = √(2/n)."
+  aktivasyon:
+    etiket: "Activation"
+    ipucu: "1 tanh, 2 ReLU."
+etiketler:
+  k0: "input"
+  k1: "1"
+  k2: "2"
+  k3: "3"
+  k4: "4"
+  k5: "5"
+  k6: "6"
+  katman: "layer"
+  katmanGeri: "layer, backward"
+dene: "Rules 1 and 2 show the two extremes: one fades the signal, the other explodes it or saturates the neurons. Pick Xavier with tanh and He with ReLU and watch the bars level out. Try ReLU with Xavier: the signal drops a little at every layer."
+cozumluSoru:
+  soru: "256 neurons enter a layer and the activation is ReLU. What standard deviation should the weights have under He initialization? What would happen with Xavier?"
+  adimlar:
+    - "He: σ = √(2/n) = √(2/256) ≈ 0.088."
+    - "Xavier: σ = √(1/256) = 1/16 = 0.0625."
+    - "Because ReLU zeroes half of the sums, with Xavier the variance of the sums halves at every layer; the spread is multiplied by about 1/√2 per layer."
+  cevap: "With He, σ ≈ 0.088. Xavier's 0.0625 is too small for ReLU and the signal fades layer by layer."
+sorular:
+  - soru: "What happens in a deep network if the spread of the weights is chosen too small?"
+    secenekler:
+      - "The outputs of the layers approach zero and the gradient vanishes"
+      - "The network learns faster"
+      - "The neurons saturate"
+    dogru: 0
+    aciklama: "Each layer multiplies the spread of the sum by about σ · √n. If this factor is below 1, the signal shrinks layer by layer; the backward pass uses the same weights, so the gradient vanishes as well."
+  - soru: "Why does He initialization use √(2/n) instead of √(1/n)?"
+    secenekler:
+      - "Because the slope of ReLU is 2"
+      - "Because ReLU sets about half of the sums to zero"
+      - "Because the layers are twice as wide"
+    dogru: 1
+    aciklama: "Negative sums come out of ReLU as 0, so the variance of the next layer's sum halves. Multiplying the variance of the weights by 2 makes up for this loss."
+  - soru: "A tanh network is initialized with σ = 1 and 32 neurons enter each layer. What do you see in the forward pass?"
+    secenekler:
+      - "The spread holds and training starts without trouble"
+      - "The sums grow very large, tanh saturates and the outputs stick to ±1"
+      - "All outputs become zero"
+    dogru: 1
+    aciklama: "The spread of the sum becomes about √32 ≈ 5.7. For sums this large tanh sticks to ±1 and its slope is almost zero. Because the spread of the outputs stays around 1, the problem is not visible at first sight."
+  - soru: "What is wrong with initializing every weight with the same number, say 0.1?"
+    secenekler:
+      - "The loss cannot be computed"
+      - "The network can only learn linear functions"
+      - "All neurons in a layer compute the same thing and always get the same gradient"
+    dogru: 2
+    aciklama: "Neurons that start with the same weights give the same output, get the same gradient and are updated the same way; the symmetry never breaks. The first job of random initialization is to break this symmetry."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "8.4"
+    baslik: "Parameter Initialization Strategies"
+  - eser: "Glorot and Bengio, Understanding the difficulty of training deep feedforward neural networks, AISTATS, 2010"
+    baslik: "Understanding the difficulty of training deep feedforward neural networks"
+  - eser: "He, Zhang, Ren and Sun, Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification, ICCV, 2015"
+    baslik: "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification"
+---

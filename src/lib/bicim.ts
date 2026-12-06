@@ -2,14 +2,30 @@ import type { Value } from '@root101/cekirdek';
 
 // Metindeki {ad} yerlerini doldurur. Sayılar dile göre biçimlenir: Türkçede ondalık virgül. {ad:3} gibi bir yer
 // sayıyı tam o kadar ondalık basamakla yazar; gradyan gibi küçük sayılar iki basamakta sıfır görünmesin diye.
+// {ad:e} kısa yazımdır: 0,01'den küçük sayılar iki anlamlı basamakla, 6,1e−5 gibi; büyükler ondalıksız.
 // Bilinmeyen bir ad olduğu gibi bırakılır; bunu metin testleri yakalar.
 export function doldur(metin: string, degerler: Readonly<Record<string, Value | undefined>>, dil: 'tr' | 'en' = 'tr'): string {
-  return metin.replace(/\{(\w+)(?::(\d))?\}/g, (tam, ad: string, basamak?: string) => {
+  return metin.replace(/\{(\w+)(?::([\de]))?\}/g, (tam, ad: string, basamak?: string) => {
     const v = degerler[ad];
     if (v === undefined) return tam;
     if (typeof v !== 'number') return String(v);
+    if (basamak === 'e') return kisaSayi(v, dil, 2);
     return basamak === undefined ? sayi(v, dil) : sabitSayi(v, Number(basamak), dil);
   });
+}
+
+// Dar yerler için kısa yazım, ağ düğümünün dairesi ya da grafik çubuğunun üstü gibi. 0,01 ile 10 arası iki
+// ondalıkla, 10 ile 100 arası tek ondalıkla, 100 000'e kadar ondalıksız yazılır. Daha küçük ve daha büyük sayılar
+// üslüdür: 6e−5 gibi. anlamli 1 iken yazı en çok beş karakterdir, eksi işareti dahil.
+export function kisaSayi(v: number, dil: 'tr' | 'en' = 'tr', anlamli = 1): string {
+  if (v === 0 || !Number.isFinite(v)) return sayi(v, dil);
+  const m = Math.abs(v);
+  const yuvarla = (basamak: number) => Math.round(m * 10 ** basamak) / 10 ** basamak;
+  if (m >= 0.01 && yuvarla(2) < 10) return sayi(v, dil);
+  if (m >= 0.01 && yuvarla(1) < 100) return Number.isInteger(yuvarla(1)) ? sayi(Math.sign(v) * yuvarla(1), dil) : sabitSayi(v, 1, dil);
+  if (m >= 0.01 && yuvarla(0) < 1e5) return sayi(Math.round(v), dil);
+  const [mantis = '', us = ''] = v.toExponential(anlamli - 1).split('e');
+  return `${dil === 'tr' ? mantis.replace('.', ',') : mantis}e${us.replace('+', '')}`.replace(/-/g, '−');
 }
 
 // Sabit ondalık basamakla yazım: −0,024 gibi.
