@@ -1,0 +1,121 @@
+---
+baslik: "Başlangıç ağırlıkları nasıl seçilir, Xavier ve He başlangıcı nedir"
+terim: "Weight initialization, Xavier initialization, He initialization"
+karsilik: "Ağırlık başlatma, Xavier başlangıcı, He başlangıcı"
+tanim: "Eğitim başlamadan ağırlıklara verilen rastgele değerlerin ölçeği. Sapma çok küçükse sinyal katman katman söner, çok büyükse patlar ya da nöronları doyurur. Xavier ve He başlangıcı sapmayı katmana giren nöron sayısına göre seçer ve sinyalin ölçeğini korur."
+zorluk: orta
+sure: 8
+adimlar:
+  girdi:
+    baslik: "Ağ ve girdiler"
+    kisa: "Girdi"
+    metin: "6 katmanlı, her katmanında 32 nöron olan bir ağa 64 örnek giriyor; her örnek ortalaması 0, sapması 1 olan 32 rastgele sayı. Çubuk, bir katmandaki bütün sayıların sapması: girdide {s0}. Her katmanın 32 × 32 ağırlığı ortalaması 0, sapması σ = {sigma:3} olan normal dağılımdan çekiliyor."
+  katman:
+    baslik: "İlk katman"
+    kisa: "İlk katman"
+    metin: "Her nöron 32 girdinin ağırlıklı toplamını alır. Bağımsız terimlerin varyansları toplandığı için toplamların sapması yaklaşık σ · √32 · {s0} = {tahmin:e}; gerçekte {z1:e}. Aktivasyondan sonra sapma {s1:e}."
+  ileri-soner:
+    baslik: "Sinyal sönüyor"
+    kisa: "İleri"
+    metin: "Altı katmanın sonunda sapma {s6:e}, girdidekinin {ileriOran:e} katı: sinyal her katmanda küçülüyor. Daha derin bir ağda sıfıra iner ve son katmanlar girdiler arasındaki farkı göremez."
+  ileri-buyur:
+    baslik: "Sinyal patlıyor"
+    kisa: "İleri"
+    metin: "Altı katmanın sonunda sapma {s6:e}, girdidekinin {ileriOran:e} katı: her katman sinyali büyütüyor. Daha derin bir ağda sayılar taşar ve kayıp sonsuz çıkar."
+  ileri-doyar:
+    baslik: "Nöronlar doydu"
+    kisa: "İleri"
+    metin: "Sapma {s6:e} civarında kalıyor ama bu iyi haber değil. Toplamlar çok büyük olduğu için tanh doymuş: son katmandaki her 100 sayıdan {doyanYuzde} tanesi ±0,99'un dışında. Bu nöronların çıktısı ±1'e yapışmış, eğimleri neredeyse sıfır."
+  ileri-korunur:
+    baslik: "Sinyal korunuyor"
+    kisa: "İleri"
+    metin: "Altı katmanın sonunda sapma {s6:e}, girdidekinin {ileriOran:e} katı. Sinyal katmanlar boyunca ne sönüyor ne patlıyor; her katman bir öncekinden ayırt edilebilir sayılar alıyor."
+  geri-baslangic:
+    baslik: "Geri yayılım başlıyor"
+    kisa: "Geri"
+    metin: "Şimdi ters yön. Son katmanın hatası δ, sapması {g6:e} olan rastgele sayılar olsun. Her katman hatayı ağırlıklarının devriğiyle ve aktivasyonun eğimiyle çarparak bir öncekine verir; çubuklar artık hataların sapması."
+  geri-soner:
+    baslik: "Gradyan kayboluyor"
+    kisa: "Geri sonuç"
+    metin: "İlk katmanın hatasının sapması {g1:e}, son katmanınkinin {geriOran:e} katı. Gradyan geriye doğru küçülüyor; ilk katmanlar son katmanlardan çok daha yavaş öğrenir."
+  geri-buyur:
+    baslik: "Gradyan patlıyor"
+    kisa: "Geri sonuç"
+    metin: "İlk katmanın hatasının sapması {g1:e}, son katmanınkinin {geriOran:e} katı. Gradyan geriye doğru büyüyor; ilk katmanların ağırlıkları her adımda savrulur."
+  geri-korunur:
+    baslik: "Gradyan korunuyor"
+    kisa: "Geri sonuç"
+    metin: "İlk katmanın hatasının sapması {g1:e}, son katmanınkinin {geriOran:e} katı. Gradyan geriye giderken de ölçeğini koruyor; her katman benzer hızda öğrenir."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Kural şu: bir katmana n sayı giriyorsa ağırlıkların sapması tanh için √(1/n), ReLU için √(2/n) olsun. İlki Xavier, ikincisi He başlangıcıdır; ReLU sayıların yarısını sıfırladığı için He'de 2 vardır. Böylece her katman sinyalin ölçeğini ileri ve geri yönde aşağı yukarı korur. Bu girdilerde ileri sapma {ileriOran:e}, gradyan {geriOran:e} katına değişti."
+hesap:
+  - "σ = {sigma:3}, n = 32"
+  - "Var(z) = n · σ² · E[h²], sapma(z₁) = {z1:e}"
+  - "ileri: sapma(h₆) / sapma(h₀) = {ileriOran:e}"
+  - "geri: sapma(δ₁) / sapma(δ₆) = {geriOran:e}"
+  - "Xavier: σ = √(1/n), He: σ = √(2/n)"
+girdiler:
+  kural:
+    etiket: "Başlangıç kuralı"
+    ipucu: "1 küçük, σ = 0,01; 2 büyük, σ = 1; 3 Xavier, σ = √(1/n); 4 He, σ = √(2/n)."
+  aktivasyon:
+    etiket: "Aktivasyon"
+    ipucu: "1 tanh, 2 ReLU."
+etiketler:
+  k0: "girdi"
+  k1: "1"
+  k2: "2"
+  k3: "3"
+  k4: "4"
+  k5: "5"
+  k6: "6"
+  katman: "katman"
+  katmanGeri: "katman, geri yönde"
+dene: "Kural 1 ve 2 iki ucu gösterir: biri sinyali söndürür, öteki patlatır ya da nöronları doyurur. tanh ile Xavier'i, ReLU ile He'yi seç ve çubukların düzleştiğini gör. ReLU'yu Xavier'le dene: sinyal her katmanda biraz azalır."
+cozumluSoru:
+  soru: "Bir katmana 256 nöron giriyor ve aktivasyon ReLU. He başlangıcında ağırlıkların sapması kaç olmalı? Xavier seçilseydi ne olurdu?"
+  adimlar:
+    - "He: σ = √(2/n) = √(2/256) ≈ 0,088."
+    - "Xavier: σ = √(1/256) = 1/16 = 0,0625."
+    - "ReLU toplamların yarısını sıfırladığı için Xavier'de her katmanda toplamların varyansı yarıya iner; sapma her katmanda yaklaşık 1/√2 ile çarpılır."
+  cevap: "He ile σ ≈ 0,088. Xavier'in 0,0625'i ReLU için küçük kalır ve sinyal katman katman söner."
+sorular:
+  - soru: "Ağırlıkların sapması çok küçük seçilirse derin bir ağda ne olur?"
+    secenekler:
+      - "Katmanların çıktısı sıfıra yaklaşır ve gradyan kaybolur"
+      - "Ağ daha hızlı öğrenir"
+      - "Nöronlar doyar"
+    dogru: 0
+    aciklama: "Her katman toplamın sapmasını yaklaşık σ · √n ile çarpar. Bu çarpan 1'den küçükse sinyal katman katman küçülür; geri yönde de aynı ağırlıklar kullanıldığı için gradyan da kaybolur."
+  - soru: "He başlangıcında neden √(1/n) değil √(2/n) kullanılır?"
+    secenekler:
+      - "ReLU'nun eğimi 2 olduğu için"
+      - "ReLU toplamların yaklaşık yarısını sıfırladığı için"
+      - "Katmanlar iki kat geniş olduğu için"
+    dogru: 1
+    aciklama: "Negatif toplamlar ReLU'dan 0 olarak çıkar; bu yüzden bir sonraki katmanın toplamının varyansı yarıya iner. Ağırlıkların varyansını 2 ile çarpmak bu kaybı karşılar."
+  - soru: "tanh kullanan bir ağda ağırlıklar σ = 1 ile başlatılmış ve her katmana 32 nöron giriyor. İleri yönde ne görülür?"
+    secenekler:
+      - "Sapma korunur ve eğitim sorunsuz başlar"
+      - "Toplamlar çok büyür, tanh doyar ve çıktılar ±1'e yapışır"
+      - "Bütün çıktılar sıfır olur"
+    dogru: 1
+    aciklama: "Toplamın sapması yaklaşık √32 ≈ 5,7 olur. Bu kadar büyük toplamlarda tanh ±1'e yapışır ve eğimi neredeyse sıfırdır. Çıktıların sapması 1 civarında kaldığı için sorun ilk bakışta görünmez."
+  - soru: "Bütün ağırlıkları aynı sayıyla, örneğin 0,1 ile başlatmanın sakıncası nedir?"
+    secenekler:
+      - "Kayıp hesaplanamaz"
+      - "Ağ yalnızca doğrusal fonksiyon öğrenebilir"
+      - "Bir katmandaki bütün nöronlar aynı şeyi hesaplar ve hep aynı gradyanı alır"
+    dogru: 2
+    aciklama: "Aynı ağırlıklarla başlayan nöronlar aynı çıktıyı verir, aynı gradyanı alır ve aynı şekilde güncellenir; simetri hiç bozulmaz. Rastgele başlatmanın ilk görevi bu simetriyi kırmaktır."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "8.4"
+    baslik: "Parameter Initialization Strategies"
+  - eser: "Glorot ve Bengio, Understanding the difficulty of training deep feedforward neural networks, AISTATS, 2010"
+    baslik: "Understanding the difficulty of training deep feedforward neural networks"
+  - eser: "He, Zhang, Ren ve Sun, Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification, ICCV, 2015"
+    baslik: "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification"
+---
