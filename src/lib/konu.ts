@@ -1,4 +1,4 @@
-import type { SceneState, Timeline } from '@root101/cekirdek';
+import type { SceneState, StatePatch, Timeline, Value } from '@root101/cekirdek';
 import type { YuzeyAdi } from './yuzey.ts';
 
 // Kendin dene bölümündeki bir sayı girdisi. Sınırlar kaydırıcıyı da, doğrulamayı da belirler.
@@ -80,6 +80,16 @@ export interface Uretim {
   readonly timeline: Timeline;
   // Uç durum uyarısının anahtarı, örneğin öğrenme oranı çok büyükse.
   readonly uyari?: string;
+}
+
+// Bir adımın parça yamalarını birleştirir. Nesne yayılımında aynı varlık iki parçada yazılırsa ilki bütünüyle
+// silinirdi; burada alanlar varlık varlık birleşir ve sonraki parça yalnızca aynı alanın üstüne yazar.
+export function yamaBirlestir(...parcalar: readonly StatePatch[]): StatePatch {
+  const sonuc: Record<string, Record<string, Value> | null> = {};
+  for (const parca of parcalar) {
+    for (const [id, degisim] of Object.entries(parca)) sonuc[id] = degisim === null ? null : { ...(sonuc[id] ?? {}), ...degisim };
+  }
+  return sonuc;
 }
 
 // Sahnede tutulup sürüklenen ya da tıklanıp sağ panelde değiştirilen bir parça, örneğin bir vektörün ucu.
