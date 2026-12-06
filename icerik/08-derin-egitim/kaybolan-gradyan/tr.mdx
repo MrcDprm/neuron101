@@ -1,0 +1,132 @@
+---
+baslik: "Kaybolan ve patlayan gradyan nedir, derin ağ neden zor eğitilir"
+terim: "Vanishing gradient, exploding gradient"
+karsilik: "Kaybolan gradyan, patlayan gradyan"
+tanim: "Geri yayılımda hata her katmandan geçerken ağırlıkla ve aktivasyonun eğimiyle çarpılır. Çarpanlar 1'den küçükse hata ilk katmanlara ulaşana kadar sıfıra yaklaşır ve o katmanlar neredeyse hiç öğrenmez; büyükse hata katlanarak büyür ve eğitim savrulur."
+zorluk: orta
+sure: 8
+adimlar:
+  zincir:
+    baslik: "Her katmanda tek nöron"
+    kisa: "Zincir"
+    metin: "{L} katmanlı bir ağ, ama her katmanda yalnızca bir nöron var. Girdi x = 1 ve her bağlantının ağırlığı aynı: w = {w}. Sabit terim yok. Bu sade zincirde gradyana ne olduğu tek tek sayılarla izlenebilir; büyük ağlarda da aynı çarpımlar olur, yalnızca matrislerle."
+  ileri:
+    baslik: "İleri geçiş"
+    kisa: "İleri"
+    metin: "Değer soldan sağa akar: her nöron bir öncekinin çıktısını w ile çarpar ve aktivasyondan geçirir. a₁ = f(w · x) = {a1}, son nöronun çıktısı {aL}. Hedef t = 0, kayıp C = ½ (a − t)² = {C:e}."
+  turev:
+    baslik: "Her nöronun eğimi"
+    kisa: "Eğimler"
+    metin: "Sahnedeki sayılar artık her nöronun eğimi, f′(z). Geri yayılımda hata bir katmandan geçerken w · f′(z) ile çarpılır; bu ağda bu çarpan {cmin:e} ile {cmax:e} arasında. Sigmoidin eğimi en çok 0,25, tanh'inki en çok 1, ReLU'nunki pozitif tarafta her yerde 1."
+  cikti-hatasi:
+    baslik: "Son nöronun hatası"
+    kisa: "Çıktı hatası"
+    metin: "Geri yayılım sondan başlar. Son nöronun hatası δ = (a − t) · f′(z) = {aL:e} · {egimL:e} = {dL:e}. Bu sayı kaybın son nöronun toplamına göre türevidir; öteki hataların hepsi bundan türeyecek."
+  geri:
+    baslik: "{k}. nöronun hatası"
+    kisa: "Geri, {k}. nöron"
+    metin: "{k}. nöronun hatası, sağındakinin hatası çarpı w çarpı kendi eğimi: {dsonra:e} · {w} · {egimk:e} = {dk:e}. Her katmanda yeni bir çarpan biniyor. Çarpan 1'den küçükse hata geriye giderken küçülür, büyükse büyür."
+  ilk-katman-kaybolur:
+    baslik: "Gradyan kayboldu"
+    kisa: "İlk katman"
+    metin: "İlk nöronun hatası {d1:e}, sonuncununki {dL:e}: ilk katmana ulaşan hata sondakinin {oran:e} katı. İlk ağırlığın gradyanı δ₁ · x = {g1:e}; öğrenme oranı 0,1 ile bu ağırlık bir adımda yalnızca {adim1:e} değişir. Son katmanlar öğrenirken ilk katmanlar neredeyse yerinde sayar."
+  ilk-katman-patlar:
+    baslik: "Gradyan patladı"
+    kisa: "İlk katman"
+    metin: "İlk nöronun hatası {d1:e}, sonuncununki {dL:e}: ilk katmana ulaşan hata sondakinin {oran:e} katı. İlk ağırlığın gradyanı δ₁ · x = {g1:e}; öğrenme oranı 0,1 ile bu ağırlık bir adımda {adim1:e} değişir. Bu kadar büyük adımlar ağırlıkları savurur, kayıp düşmek yerine zıplar."
+  ilk-katman-dengede:
+    baslik: "Gradyan korundu"
+    kisa: "İlk katman"
+    metin: "İlk nöronun hatası {d1:e}, sonuncununki {dL:e}: ilk katmana ulaşan hata sondakinin {oran:e} katı. Çarpanlar 1'e yakın olduğu için hata katmanlar boyunca çok küçülmeden ya da büyümeden ilk nörona ulaştı; ilk ağırlığın gradyanı δ₁ · x = {g1:e}."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Derin bir ağda ilk katmanın gradyanı, katman sayısı kadar w · f′(z) çarpanının çarpımıdır. Sigmoid ve tanh doydukça eğimleri sıfıra iner ve gradyan kaybolur; ağırlıklar büyükse çarpım patlar. Bu ünitenin sonraki konuları bu çarpımı 1 civarında tutmanın yollarıdır: eğimi 1 olan ReLU, ölçeği koruyan başlangıç ağırlıkları ve batch normalization."
+hesap:
+  - "aₖ = f(w · aₖ₋₁), a₀ = x = 1"
+  - "δ_son = (a_son − t) · f′(z_son) = {dL:e}"
+  - "δₖ = δₖ₊₁ · w · f′(zₖ)"
+  - "δ₁ = {d1:e}, δ₁ / δ_son = {oran:e}"
+  - "∂C/∂w₁ = δ₁ · x = {g1:e}"
+girdiler:
+  aktivasyon:
+    etiket: "Aktivasyon"
+    ipucu: "1 sigmoid, 2 tanh, 3 ReLU."
+  w:
+    etiket: "Ağırlık, w"
+    ipucu: "0,5 ile 2 arasında; bütün bağlantılarda aynı."
+  derinlik:
+    etiket: "Katman sayısı"
+    ipucu: "2 ile 6 arasında."
+etiketler:
+  x: "x"
+  a1: "a₁"
+  a2: "a₂"
+  a3: "a₃"
+  a4: "a₄"
+  a5: "a₅"
+  a6: "a₆"
+  f1: "f′₁"
+  f2: "f′₂"
+  f3: "f′₃"
+  f4: "f′₄"
+  f5: "f′₅"
+  f6: "f′₆"
+  d1: "δ₁"
+  d2: "δ₂"
+  d3: "δ₃"
+  d4: "δ₄"
+  d5: "δ₅"
+  d6: "δ₆"
+  sigmoid: "sigmoid, her bağlantıda w = {w}"
+  tanh: "tanh, her bağlantıda w = {w}"
+  relu: "ReLU, her bağlantıda w = {w}"
+dene: "Önce ReLU'yu seç: w = 1 iken hata hiç küçülmeden ilk nörona ulaşır. Sonra w'yi 2 yapıp patlamayı, 0,5 yapıp kaybolmayı izle. Sigmoidde w ne olursa olsun hata geriye giderken küçülür."
+cozumluSoru:
+  soru: "Sigmoidli, 6 katmanlı bir zincirde her katmanın çarpanı w · f′(z) yaklaşık 0,22 olsun. Son nöronun hatası 0,15 ise ilk nörona ulaşan hata yaklaşık kaçtır?"
+  adimlar:
+    - "Hata son nörondan ilk nörona 5 bağlantı geçer ve her geçişte 0,22 ile çarpılır."
+    - "0,22⁵ ≈ 0,00052."
+    - "0,15 · 0,00052 ≈ 0,000077, yani 7,7e−5."
+  cevap: "Yaklaşık 7,7e−5: son nöronunkinin iki binde biri kadar."
+sorular:
+  - soru: "Sigmoid kullanan derin bir ağda ilk katmanlar neden yavaş öğrenir?"
+    secenekler:
+      - "Sigmoidin eğimi en çok 0,25 olduğu için hata her katmanda küçülür"
+      - "Sigmoid negatif değer üretemediği için"
+      - "İlk katmanlarda daha az nöron olduğu için"
+    dogru: 0
+    aciklama: "Geri yayılımda hata her katmanda w · σ′(z) ile çarpılır. σ′ en çok 0,25 olduğundan ağırlıklar büyük değilse çarpan 1'in altında kalır; katman sayısı kadar çarpım ilk katmanların gradyanını sıfıra yaklaştırır."
+  - soru: "Her katmanda tek ReLU nöronu olan bir zincirde bütün ağırlıklar 2 ve nöronlar pozitif bölgede. Hata 5 katman geriye gidince kaç katına çıkar?"
+    secenekler:
+      - "10"
+      - "32"
+      - "Değişmez"
+    dogru: 1
+    aciklama: "ReLU'nun eğimi pozitif tarafta 1'dir, yani her katmanın çarpanı yalnızca w = 2. Beş katmanda 2⁵ = 32 katına çıkar: gradyan patlar."
+  - soru: "Ağırlıkları büyütmek sigmoidli bir zincirde kaybolan gradyanı çözer mi?"
+    secenekler:
+      - "Evet, w büyüdükçe çarpan hep büyür"
+      - "Hayır, z büyüdükçe sigmoid doyar ve eğimi küçülür"
+      - "Evet, ama yalnızca son katmanda"
+    dogru: 1
+    aciklama: "w · σ′(w · a) çarpanında w büyürken σ′ hızla küçülür, çünkü nöron doyar. Çarpan en iyi durumda bile 1'in çok altında kalır."
+  - soru: "Patlayan gradyanın eğitimdeki belirtisi hangisidir?"
+    secenekler:
+      - "Kayıp düzenli ve yavaş azalır"
+      - "Kayıp zıplar ya da sonsuz olur, ağırlıklar çok büyür"
+      - "İlk katmanların ağırlıkları hiç değişmez"
+    dogru: 1
+    aciklama: "Gradyan çok büyükse tek bir adım ağırlıkları çok uzağa taşır; kayıp düşmek yerine zıplar, sayılar taşarak NaN olabilir. Hiç değişmeyen ilk katmanlar ise kaybolan gradyanın belirtisidir."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "8.2.5"
+    baslik: "Long-Term Dependencies"
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "6.3.2"
+    baslik: "Logistic Sigmoid and Hyperbolic Tangent"
+  - eser: "Bengio, Simard ve Frasconi, Learning long-term dependencies with gradient descent is difficult, IEEE Transactions on Neural Networks 5(2), 1994"
+    baslik: "Learning long-term dependencies with gradient descent is difficult"
+  - eser: "Glorot ve Bengio, Understanding the difficulty of training deep feedforward neural networks, AISTATS, 2010"
+    baslik: "Understanding the difficulty of training deep feedforward neural networks"
+---

@@ -1,6 +1,6 @@
 import { findOverlaps, outOfView, rectPolygon, resolveStates, type Shape } from '@root101/cekirdek';
 import { describe, expect, it } from 'vitest';
-import { matrisKutusu, SAHNE, tezgahYerlesimi, type Kutu } from '@/components/sahneler/TezgahSahnesi.tsx';
+import { hucreYazisi, matrisKutusu, SAHNE, tezgahYerlesimi, type Kutu } from '@/components/sahneler/TezgahSahnesi.tsx';
 import { YAZILMIS } from '@/lib/katalog';
 import { varsayilanGirdi } from '@/lib/konu';
 
@@ -28,6 +28,17 @@ describe.each(tezgahKonulari.map((y) => [y.yol, y] as const))('%s tezgahı', (_,
           sekiller.push({ id: 'ifade', parts: [rectPolygon({ x: y.ifade.x, y: y.ifade.y - 16, width: y.ifade.metin.length * 16 * 0.68, height: 21 })] });
         }
         const yer = `girdi ${JSON.stringify(girdi)}, adım ${i + 1}`;
+        // Hücredeki sayı, 18 piksel Martian Mono için karakter başına 0,68 em, hücrede iki yanda en az 6 piksel
+        // boşluk bırakır. Daha dar boşlukta yan yana iki hücrenin sayıları tek bir sayı gibi okunur.
+        for (const m of y.matrisler) {
+          for (const c of m.hucreler) {
+            if (c.deger === null) continue;
+            for (const dil of ['tr', 'en'] as const) {
+              const yazi = hucreYazisi(m, c.deger, dil);
+              expect(yazi.length * 18 * 0.68, `${yer}: ${m.id} ${yazi}`).toBeLessThanOrEqual(m.hucreGenislik - 12);
+            }
+          }
+        }
         expect(findOverlaps(sekiller), yer).toEqual([]);
         expect(outOfView(sekiller, SAHNE.genislik, SAHNE.yukseklik), yer).toEqual([]);
       });

@@ -1,6 +1,6 @@
 import type { SceneState, Value } from '@root101/cekirdek';
 import { RENK } from '@neuron101/cizim';
-import { sayi } from '@/lib/bicim.ts';
+import { sabitSayi, sayi } from '@/lib/bicim.ts';
 
 // Matris tezgahı: sayı hücrelerinden matrisler, satır ve sütun vurguları, dolan sonuç hücreleri.
 // Sahne masadaki sahne alanının oranındadır; telefonda da hücreler okunur boyda kalır, kamera gerekmez.
@@ -11,6 +11,9 @@ export const YAZI_BOYU = 18;
 const sayiOf = (v: Value | undefined, varsayilan = 0): number => (typeof v === 'number' ? v : varsayilan);
 const yaziOf = (v: Value | undefined): string => (typeof v === 'string' ? v : '');
 
+// Bir matris varlığının hücre genişliği; hücre aletleri de sahneyle aynı genişliği kullanır.
+export const hucreGenisligi = (e: Readonly<Record<string, Value>> | undefined): number => sayiOf(e?.['hucreGenislik'], HUCRE.genislik);
+
 export interface Matris {
   readonly id: string;
   readonly ad: string;
@@ -20,6 +23,11 @@ export interface Matris {
   readonly y: number;
   readonly hucreler: readonly { readonly i: number; readonly j: number; readonly deger: number | null }[];
   readonly opak: number;
+  // Hücredeki sayının ondalık basamağı; verilmezse tam sayılar ondalıksız, ötekiler iki ondalıkla yazılır.
+  readonly basamak: number | null;
+  // Hücrenin genişliği; verilmezse HUCRE.genislik. 54 piksellik hücreye üç karakter rahat sığar. −1,3 gibi dört
+  // karakterli sayılar 64 piksel ister: dar hücrede yan yana iki sayı, 16,3 ile 29,8 gibi, tek sayı gibi okunur.
+  readonly hucreGenislik: number;
 }
 
 export interface Kutu {
@@ -33,7 +41,7 @@ export interface Kutu {
 export const matrisKutusu = (m: Matris): Kutu => ({
   x: m.x - 8,
   y: m.y - 30,
-  genislik: m.sutun * HUCRE.genislik + 16,
+  genislik: m.sutun * m.hucreGenislik + 16,
   yukseklik: m.satir * HUCRE.yukseklik + 56,
 });
 
@@ -51,7 +59,19 @@ export function tezgahYerlesimi(frame: SceneState) {
           hucreler.push({ i, j, deger: gorunur ? sayiOf(e[`v${i}${j}`]) : null });
         }
       }
-      return { id, ad: yaziOf(e['ad']), satir, sutun, x: sayiOf(e['x']), y: sayiOf(e['y']), hucreler, opak: sayiOf(e['opacity'], 1) };
+      const basamak = typeof e['basamak'] === 'number' ? e['basamak'] : null;
+      return {
+        id,
+        ad: yaziOf(e['ad']),
+        satir,
+        sutun,
+        x: sayiOf(e['x']),
+        y: sayiOf(e['y']),
+        hucreler,
+        opak: sayiOf(e['opacity'], 1),
+        basamak,
+        hucreGenislik: hucreGenisligi(e),
+      };
     });
   const bul = (ad: string) => matrisler.find((m) => m.ad === ad);
   // Vurgular: bir matrisin bir satırı, bir sütunu ya da tek hücresi kırmızı çerçeveyle işaretlenir.
@@ -63,9 +83,9 @@ export function tezgahYerlesimi(frame: SceneState) {
       const tip = yaziOf(e['tip']);
       const i = sayiOf(e['i']);
       const j = sayiOf(e['j']);
-      const x = m.x + (tip === 'satir' ? 0 : j * HUCRE.genislik);
+      const x = m.x + (tip === 'satir' ? 0 : j * m.hucreGenislik);
       const y = m.y + (tip === 'sutun' ? 0 : i * HUCRE.yukseklik);
-      const genislik = tip === 'satir' ? m.sutun * HUCRE.genislik : HUCRE.genislik;
+      const genislik = tip === 'satir' ? m.sutun * m.hucreGenislik : m.hucreGenislik;
       const yukseklik = tip === 'sutun' ? m.satir * HUCRE.yukseklik : HUCRE.yukseklik;
       return [{ id, x, y, genislik, yukseklik, opak: sayiOf(e['opacity'], 1) }];
     });
@@ -76,6 +96,10 @@ export function tezgahYerlesimi(frame: SceneState) {
   const ifade = toplam ? { metin: yaziOf(toplam['metin']), x: sayiOf(toplam['x']), y: sayiOf(toplam['y']), opak: sayiOf(toplam['opacity'], 1) } : null;
   return { matrisler, vurgular, isaretler, ifade };
 }
+
+// Hücrenin yazısı; çakışma testi de hücreye sığıp sığmadığını bundan ölçer.
+export const hucreYazisi = (m: Pick<Matris, 'basamak'>, deger: number, dil: 'tr' | 'en'): string =>
+  m.basamak === null ? sayi(deger, dil) : sabitSayi(deger, m.basamak, dil);
 
 interface Props {
   readonly frame: SceneState;
@@ -90,16 +114,16 @@ export default function TezgahSahnesi({ frame, baslik, etiketler, dil }: Props) 
     <svg viewBox={`0 0 ${SAHNE.genislik} ${SAHNE.yukseklik}`} role="img" aria-label={baslik} className="tezgah-sahnesi">
       <rect width={SAHNE.genislik} height={SAHNE.yukseklik} fill={RENK.levha} />
       {y.matrisler.map((m) => {
-        const w = m.sutun * HUCRE.genislik;
+        const w = m.sutun * m.hucreGenislik;
         const h = m.satir * HUCRE.yukseklik;
         return (
           <g key={m.id} opacity={m.opak}>
             {m.hucreler.map((c) => (
               <g key={`${c.i}-${c.j}`}>
                 <rect
-                  x={m.x + c.j * HUCRE.genislik}
+                  x={m.x + c.j * m.hucreGenislik}
                   y={m.y + c.i * HUCRE.yukseklik}
-                  width={HUCRE.genislik}
+                  width={m.hucreGenislik}
                   height={HUCRE.yukseklik}
                   fill={c.deger === null ? RENK.levha : m.ad === 'C' ? RENK.toprak[1] : RENK.toprak[0]}
                   stroke={RENK.murekkep}
@@ -108,12 +132,12 @@ export default function TezgahSahnesi({ frame, baslik, etiketler, dil }: Props) 
                 />
                 {c.deger !== null && (
                   <text
-                    x={m.x + c.j * HUCRE.genislik + HUCRE.genislik / 2}
+                    x={m.x + c.j * m.hucreGenislik + m.hucreGenislik / 2}
                     y={m.y + c.i * HUCRE.yukseklik + HUCRE.yukseklik / 2 + 6}
                     textAnchor="middle"
                     className="tezgah-sayi"
                   >
-                    {sayi(c.deger, dil)}
+                    {hucreYazisi(m, c.deger, dil)}
                   </text>
                 )}
               </g>
