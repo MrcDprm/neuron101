@@ -122,6 +122,11 @@ describe('başlangıç ağırlıkları', () => {
     expect(katmanIstatistigi('buyuk', 'relu').doyan).toBe(0);
   });
 
+  it('doyma sınırı: tam yarısı doymuş sayılmaz, yarısından çoğu sayılır', () => {
+    expect(gidisOf(1, 0.5)).toBe('korunur');
+    expect(gidisOf(1, 0.51)).toBe('doyar');
+  });
+
   it('aynı tohum her seferinde aynı sayıları verir', () => {
     expect(katmanIstatistigi('xavier', 'tanh')).toEqual(katmanIstatistigi('xavier', 'tanh'));
   });

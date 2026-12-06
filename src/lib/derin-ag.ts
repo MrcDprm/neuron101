@@ -112,7 +112,7 @@ export type Gidis = 'soner' | 'buyur' | 'korunur' | 'doyar';
 
 // Son katmanın ilk katmana oranına göre gidişat: beşte birin altı söner, beş katın üstü büyür. tanh'te
 // son katmandaki nöronların yarısından çoğu ±0,99'un dışındaysa sapma korunsa bile nöronlar doymuştur.
-export const gidisOf = (oran: number, doyan = 0): Gidis => (doyan >= 0.5 ? 'doyar' : oran < 0.2 ? 'soner' : oran > 5 ? 'buyur' : 'korunur');
+export const gidisOf = (oran: number, doyan = 0): Gidis => (doyan > 0.5 ? 'doyar' : oran < 0.2 ? 'soner' : oran > 5 ? 'buyur' : 'korunur');
 
 // İleri: H₀ = X, Zₖ = Hₖ₋₁ · Wₖ, Hₖ = f(Zₖ); her katmanın çıktısının sapması. Geri: son katmanın hatası δ, sapması
 // 1 olan rastgele sayılar; δₖ₋₁ = (δₖ · Wₖᵀ) ⊙ f′(Zₖ₋₁). ileri[0] girdinin sapması, geri[k − 1] k. katmanınki,
