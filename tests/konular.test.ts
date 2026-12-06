@@ -62,7 +62,7 @@ describe.each(YAZILMIS.map((y) => [y.yol, y] as const))('%s', (_, { klasor, yol,
         const d = { ...durumlar[i]?.['deger'], ...durumlar[i]?.['hesap'] };
         for (const v of Object.values(d)) if (typeof v === 'number') expect(Number.isNaN(v)).toBe(false);
         for (const s of [yazi?.baslik ?? '', yazi?.metin ?? '', ...metin.hesap]) {
-          expect(doldur(s, d, 'tr'), `doldurulmamış yer: ${s}`).not.toMatch(/\{\w+(:\d)?\}/);
+          expect(doldur(s, d, 'tr'), `doldurulmamış yer: ${s}`).not.toMatch(/\{\w+(:[\de])?\}/);
         }
       });
     }
