@@ -1,7 +1,7 @@
 import type { SceneState, Value } from '@root101/cekirdek';
 import { useRef, type PointerEvent } from 'react';
 import { RENK } from '@neuron101/cizim';
-import { doldur, sayi } from '@/lib/bicim.ts';
+import { doldur, sabitSayi, sayi } from '@/lib/bicim.ts';
 
 // Piksel tahtası: rakam çizilen ızgara, gizli katmanın küçük ızgarası, bir nöronun ağırlık haritası ve on
 // olasılık çubuğu. Izgaralar üç biçimde boyanır: ikili, dolu hücre mürekkep; gri, değer kadar koyu; ısı, artı
@@ -26,7 +26,8 @@ export interface Izgara {
   readonly dokun: string;
   readonly vurgu: number;
   readonly opak: number;
-  // Hücrelere yazılan sayılar, büyüteçte olduğu gibi; boş bırakılan hücreye yazı yazılmaz.
+  // Hücrelere yazılan sayılar, büyüteçte olduğu gibi; boş bırakılan hücreye yazı yazılmaz. Ondalık sayılar nokta
+  // ile verilir ve dile göre yazılır, Türkçede virgülle; verilen kadar ondalık basamakla, 1.1 hücrede 1,1 olur.
   readonly sayi: readonly string[];
 }
 
@@ -48,7 +49,31 @@ export interface Histogram {
   readonly h: number;
   readonly v: readonly number[];
   readonly cizgi: readonly number[];
+  // Karşılaştırma için ikinci eğri, kesikli ve göl mavisi: ör. veri artırmasız ağın doğruluğu.
+  readonly cizgi2: readonly number[];
   readonly esik: number;
+}
+
+// Mimari şeridindeki bir katmanın tensörü: türüne göre dolgulu bir blok. Genişlik kanal sayısını, yükseklik
+// haritanın boyunu gösterir; ölçeği konu seçer.
+export type TensorTuru = 'girdi' | 'conv' | 'pool' | 'fc' | 'artik';
+export interface TensorBlogu {
+  readonly id: string;
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+  readonly tur: TensorTuru;
+  readonly vurgu: boolean;
+}
+const TENSOR_TURLERI: readonly TensorTuru[] = ['girdi', 'conv', 'pool', 'fc', 'artik'];
+
+// Hücre yazısı: noktalı sayı verilen ondalık basamak sayısıyla dile göre yazılır; sayı olmayan yazı olduğu gibi,
+// yalnızca eksi işareti düzeltilerek.
+function hucreYazisi(t: string, dil: 'tr' | 'en'): string {
+  const m = /^-?\d+(?:\.(\d+))?$/.exec(t);
+  if (!m) return t.replace('-', '−');
+  return m[1] ? sabitSayi(Number(t), m[1].length, dil) : sayi(Number(t), dil);
 }
 
 export interface Aktarim {
@@ -145,13 +170,28 @@ export function pikselYerlesimi(frame: SceneState, etiketler: Readonly<Record<st
       h: sayiOf(e['h']),
       v: sayilar(e['v']),
       cizgi: sayilar(e['cizgi']),
+      cizgi2: sayilar(e['cizgi2']),
       esik: sayiOf(e['esik'], -1),
     }));
+  const tensorler: TensorBlogu[] = varliklar
+    .filter(([id]) => id.startsWith('tensor-'))
+    .map(([id, e]) => {
+      const tur = yaziOf(e['tur']) as TensorTuru;
+      return {
+        id,
+        x: sayiOf(e['x']),
+        y: sayiOf(e['y']),
+        w: sayiOf(e['w']),
+        h: sayiOf(e['h']),
+        tur: TENSOR_TURLERI.includes(tur) ? tur : 'conv',
+        vurgu: sayiOf(e['vurgu']) >= 0.5,
+      };
+    });
   const a = frame['aktarim'];
   const aktarim: Aktarim | null = a ? { x: sayiOf(a['x']), y: sayiOf(a['y']), w: sayiOf(a['w']), h: sayiOf(a['h']), v: sayilar(a['v']) } : null;
   const b = frame['buyutec'];
   const buyutec = b ? { x: sayiOf(b['x']), y: sayiOf(b['y']), s: sayiOf(b['s']), ax: sayiOf(b['ax']), ay: sayiOf(b['ay']), as: sayiOf(b['as']) } : null;
-  return { izgaralar, cubuklar, kutular, yazilar, resimler, histogramlar, aktarim, buyutec };
+  return { izgaralar, cubuklar, kutular, yazilar, resimler, histogramlar, tensorler, aktarim, buyutec };
 }
 
 // 0-1 arası değerleri kutunun içinde soldan sağa çizgi olarak çizer.
@@ -173,6 +213,9 @@ function hucreRengi(z: Izgara, v: number): { fill: string; opacity: number } {
   if (z.mod === 'gri') return { fill: RENK.murekkep, opacity: Math.min(1, Math.max(0, v)) };
   return { fill: v >= 0 ? RENK.rota : RENK.gol, opacity: Math.min(1, Math.abs(v)) };
 }
+
+// Katman türlerinin rengi: evrişim rota kırmızısı, pooling göl mavisi, tam bağlı pirinç, artık blok koyu toprak.
+const TENSOR_RENGI: Readonly<Record<TensorTuru, string>> = { girdi: RENK.murekkep, conv: RENK.rota, pool: RENK.gol, fc: RENK.pirinc, artik: RENK.toprak[5] };
 
 export default function PikselSahnesi({ frame, baslik, etiketler, degerler, dil, kalem = null, onBoya }: Props) {
   const y = pikselYerlesimi(frame, etiketler, degerler, dil);
@@ -244,12 +287,26 @@ export default function PikselSahnesi({ frame, baslik, etiketler, degerler, dil,
         return (
           <g key={h.id}>
             <path d={h.v.map((d, i) => (d > 0 ? `M${(h.x + i * g).toFixed(2)} ${h.y + h.h}v${(-d * h.h).toFixed(2)}h${g.toFixed(2)}v${(d * h.h).toFixed(2)}z` : '')).join('')} fill={RENK.soluk} />
+            {h.cizgi2.length > 0 && <path d={egri(h.cizgi2, h.x, h.y, h.w, h.h)} fill="none" stroke={RENK.gol} strokeWidth={2} strokeDasharray="5 4" />}
             {h.cizgi.length > 0 && <path d={egri(h.cizgi, h.x, h.y, h.w, h.h)} fill="none" stroke={RENK.rota} strokeWidth={2} />}
             {h.esik >= 0 && <line x1={h.x + (h.esik + 0.5) * g} y1={h.y - 4} x2={h.x + (h.esik + 0.5) * g} y2={h.y + h.h} stroke={RENK.pirinc} strokeWidth={2.5} />}
             <line x1={h.x} y1={h.y + h.h} x2={h.x + h.w} y2={h.y + h.h} stroke={RENK.murekkep} strokeWidth={1.5} />
           </g>
         );
       })}
+      {y.tensorler.map((t) => (
+        <rect
+          key={t.id}
+          x={t.x}
+          y={t.y}
+          width={t.w}
+          height={t.h}
+          fill={TENSOR_RENGI[t.tur]}
+          fillOpacity={t.tur === 'girdi' ? 0.15 : 0.85}
+          stroke={t.vurgu ? RENK.pirinc : RENK.murekkep}
+          strokeWidth={t.vurgu ? 3 : 1.2}
+        />
+      ))}
       {y.aktarim && (
         <g>
           <rect x={y.aktarim.x} y={y.aktarim.y} width={y.aktarim.w} height={y.aktarim.h} fill="none" stroke={RENK.murekkep} strokeWidth={1.5} />
@@ -284,7 +341,7 @@ export default function PikselSahnesi({ frame, baslik, etiketler, degerler, dil,
                 className="piksel-sayisi"
                 fill={Math.abs(z.v[i] ?? 0) > 0.55 ? RENK.levha : RENK.murekkep}
               >
-                {t.replace('-', '−')}
+                {hucreYazisi(t, dil)}
               </text>
             ) : null,
           )}

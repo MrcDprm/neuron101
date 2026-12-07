@@ -30,6 +30,7 @@ describe.each(pikselKonulari.map((y) => [y.yol, y] as const))('%s piksel sahnesi
           ...y.resimler.map((r) => ({ id: r.id, parts: [rectPolygon({ x: r.x, y: r.y, width: r.w, height: r.h })] })),
           // Eşik çizgisi histogramın 4 piksel üstüne taşar.
           ...y.histogramlar.map((h) => ({ id: h.id, parts: [rectPolygon({ x: h.x, y: h.y - 4, width: h.w, height: h.h + 4 })] })),
+          ...y.tensorler.map((t) => ({ id: t.id, parts: [rectPolygon({ x: t.x, y: t.y, width: t.w, height: t.h })] })),
           ...(y.aktarim ? [{ id: 'aktarim', parts: [rectPolygon({ x: y.aktarim.x, y: y.aktarim.y, width: y.aktarim.w, height: y.aktarim.h })] }] : []),
         ];
         // Büyütecin karesi bilerek görüntünün üstündedir, büyütülmüş hali de izgara-buyutec olarak denetlenir; kare
