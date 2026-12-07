@@ -1,0 +1,117 @@
+---
+baslik: "What is the Fourier transform: an image's spectrum and filtering in frequency"
+terim: "Fourier transform"
+karsilik: "Fourier transform"
+tanim: "The Fourier transform writes an image as a sum of waves of different directions and frequencies. The magnitude spectrum shows how much of each wave is present; removing some frequencies and transforming back filters the image."
+zorluk: zor
+sure: 10
+adimlar:
+  dalga-x:
+    baslik: "One wave, two points"
+    kisa: "x wave"
+    metin: "On the left is a wave along x: {kx} full periods from left to right, red positive, blue negative. The Fourier transform writes an image as a sum of such waves. The center of the spectrum on the right is the zero frequency; with a single wave only two points light up: {kx} left and {kx} right of the center, both with value {tepe}."
+  dalga-y:
+    baslik: "Direction and frequency"
+    kisa: "y wave"
+    metin: "Now {ky} periods along y. The points moved to the vertical and sit {ky} away from the center. The direction of a point from the center gives the direction of the wave, its distance from the center gives the frequency: dense stripes are points far from the center, sparse stripes are points close to it."
+  toplam:
+    baslik: "A sum of waves"
+    kisa: "Sum"
+    metin: "When two waves are added their spectra add too and four points light up; the Fourier transform is linear. Every image is a sum of waves, each one a pair of points. A 64 × 64 image has 4096 frequencies and no information is lost: the inverse transform gives the image back exactly."
+  goruntu:
+    baslik: "The spectrum of the image"
+    kisa: "Spectrum"
+    metin: "The spectrum of the ice cream. The values differ hugely in size, so log(1 + |F|) is drawn. Low frequencies near the center are strong, because most of the image is slowly changing surfaces. Values weaken outward but never reach zero; sharp edges and noise live in the high frequencies."
+  merkez:
+    baslik: "The center: mean brightness"
+    kisa: "Center"
+    metin: "The point in the middle is the zero frequency, the wave that never changes. Its value is the sum of all pixels: {toplam}. Divided by 4096 it gives the mean brightness, {ortalama:1}. All the change in the image is in the other frequencies."
+  maske-alcak:
+    baslik: "A low-pass mask"
+    kisa: "Mask"
+    metin: "A low-pass filter keeps the frequencies at most {yaricap} from the center and sets the rest to zero. {frekans} frequencies remain and they hold {enerji:1} percent of the energy apart from the mean. A few low frequencies carry most of the energy; JPEG compression rests on a similar idea."
+  maske-yuksek:
+    baslik: "A high-pass mask"
+    kisa: "Mask"
+    metin: "A high-pass filter sets to zero the frequencies up to {yaricap} from the center, the mean included. {frekans} frequencies remain; they carry {enerji:1} percent of the energy apart from the mean."
+  ters-alcak:
+    baslik: "Inverse transform: a blurred image"
+    kisa: "Inverse"
+    metin: "The filtered spectrum was turned back into an image with the inverse transform. With the high frequencies gone, edges and noise softened and the image is blurred. Faint ripples may be visible around edges: the sharp border of the mask corresponds to a kernel that spreads out in rings in space. The smaller the radius, the stronger the blur."
+  ters-yuksek:
+    baslik: "Inverse transform: edges"
+    kisa: "Inverse"
+    metin: "Only fast changes remain after the inverse transform: edges, the waffle pattern of the cone and noise. The mean was removed too, so the values lie on both sides of zero and are drawn red for positive, blue for negative. This is the frequency counterpart of edge detection. The larger the radius, the finer the details that remain."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "The Fourier transform describes an image by frequencies instead of positions. Convolution in space becomes multiplication in frequency; filtering with large kernels is much faster with the FFT. The FFT does a 64 × 64 transform in about 4096 × 12 operations instead of the 4096 × 4096 multiplications of the direct computation. The spectrum also reveals texture: a regular pattern shows up as distinct points in the spectrum."
+hesap:
+  - "F(u, v) = Σ g(x, y) · e^(−2πi (ux + vy) / 64)"
+  - "F(0, 0) = Σ g = {toplam}, mean {ortalama:1}"
+  - "mask, r = {yaricap}: {frekans} frequencies, {enerji:1} percent of the energy apart from the mean"
+girdiler:
+  filtre:
+    etiket: "Filter"
+    ipucu: "0 low-pass: keeps the frequencies near the center. 1 high-pass: removes them and keeps the distant ones."
+  yaricap:
+    etiket: "Radius"
+    ipucu: "Between 1 and 32. Distance from the center in the centered spectrum; a frequency exactly on the border is kept by the low-pass filter."
+etiketler:
+  dalgaX: "{kx} periods along x"
+  dalgaY: "{ky} periods along y"
+  toplam: "sum of the two waves"
+  genlik: "magnitude spectrum"
+  gri: "grayscale image"
+  logGenlik: "log magnitude spectrum"
+  dc: "center: {toplam}"
+  maske-alcak: "low-pass, r = {yaricap}"
+  maske-yuksek: "high-pass, r = {yaricap}"
+  enerjiYazi: "{enerji:1} percent of energy kept"
+  sonuc-alcak: "inverse, blurred"
+  sonuc-yuksek: "inverse, edges"
+dene: "With low-pass, lower the radius to 2: only coarse shapes remain. Raise it to 20: the image looks almost the same, yet only about a third of the 4096 frequencies is used. Switch to high-pass and change the radius: with a small radius all edges remain, with a large one only noise and the fine lines of the waffle pattern."
+cozumluSoru:
+  soru: "A 64 × 64 image holds a cosine wave with 8 periods along x; its amplitude is 50 and its mean 100. Which points light up in the centered magnitude spectrum and what are their values?"
+  adimlar:
+    - "The mean is the wave that never changes and sits at the center. Its value is the sum of the pixels: 100 · 4096 = 409,600."
+    - "A cosine is half of two complex exponentials: cos θ = (e^(iθ) + e^(−iθ)) / 2. So two points appear, 8 left and 8 right of the center."
+    - "Each has the value amplitude · 4096 / 2 = 50 · 2048 = 102,400."
+  cevap: "Three points light up: 409,600 at the center, 102,400 at 8 left and 8 right of the center."
+sorular:
+  - soru: "How does the wave of a point change as it moves away from the spectrum center?"
+    secenekler:
+      - "It gets denser, with thinner stripes"
+      - "It gets sparser"
+      - "Its direction flips"
+    dogru: 0
+    aciklama: "Distance from the center is frequency; distant points are thin stripes that repeat every few pixels."
+  - soru: "What does a low-pass filter do to an image?"
+    secenekler:
+      - "It blurs it"
+      - "It sharpens the edges"
+      - "It rotates the image"
+    dogru: 0
+    aciklama: "Sharp edges and noise live in the high frequencies. When they are removed only slow changes remain."
+  - soru: "What does the value at the center of the spectrum give?"
+    secenekler:
+      - "The sum of the pixels, 4096 times the mean brightness"
+      - "The brightest pixel"
+      - "The number of edges in the image"
+    dogru: 0
+    aciklama: "At zero frequency the wave never changes; the transform multiplies every pixel by 1 and adds them up."
+  - soru: "What does convolution in space become in frequency?"
+    secenekler:
+      - "Multiplication"
+      - "Addition"
+      - "A derivative"
+    dogru: 0
+    aciklama: "This is the convolution theorem. The spectra of the image and the kernel are multiplied and transformed back."
+kaynaklar:
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "4.8"
+    baslik: "Image Smoothing Using Lowpass Frequency Domain Filters"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2nd edition, Springer, 2022"
+    bolum: "3.4"
+    baslik: "Fourier transforms"
+---

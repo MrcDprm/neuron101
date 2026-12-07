@@ -1,0 +1,114 @@
+---
+baslik: "What are color spaces: RGB, HSV and grayscale conversion"
+terim: "Color space"
+karsilik: "Color space"
+tanim: "A color space is a way of reading the three numbers of a pixel. RGB writes the amount of red, green and blue light; HSV splits a color into hue, saturation and value. Grayscale conversion is a weighted sum of the three channels: 0.299 R + 0.587 G + 0.114 B."
+zorluk: orta
+sure: 7
+adimlar:
+  renkli:
+    baslik: "Three numbers, several readings"
+    kisa: "Color"
+    metin: "In a color image each pixel is three numbers. There is more than one way to read them; each way of reading is called a color space. The pixel in the box is at the center of the strawberry scoop: R {r}, G {g}, B {b}."
+  kanallar:
+    baslik: "Channels"
+    kisa: "Channels"
+    metin: "On the right the three channels of the space you chose are drawn one by one in gray. In RGB each channel is the amount of one color of light. In HSV the hue is the place of the color on the color wheel, the saturation is how vivid the color is, and the value is the largest of the three channels. The same pixel in HSV is H {h}, S {s}, V {v}."
+  ton:
+    baslik: "Hue between 0 and 180"
+    kisa: "Hue"
+    metin: "Hue is an angle, between 0 and 360 degrees. 360 does not fit in a byte, so in an 8-bit image OpenCV writes the hue between 0 and 180, as half the degrees. The hue of the selected pixel is {h}, that is {derece}°. The hue channel can be at most 179, so it looks darker than the other channels. Red sits at both ends of the wheel: hues near 0 and near 180 are both red."
+  gri:
+    baslik: "Grayscale conversion"
+    kisa: "Gray"
+    metin: "A color image is turned into gray with a weighted sum of the three channels: 0.299 R + 0.587 G + 0.114 B. The eye is most sensitive to green and least to blue; the weights follow that. For the selected pixel the result is {gri}. OpenCV does this with integer coefficients and rounds the result."
+  kaydir:
+    baslik: "Shifting the hue"
+    kisa: "Shift"
+    metin: "{kayma} is added to the hue of every pixel; values past 180 wrap around to the start. Saturation and value stay as they are, then the image is converted back to RGB. The hue of the selected pixel went from {h} to {h2}. The colors changed, but the shadows and the light stayed in place."
+  parlaklik:
+    baslik: "Where brightness lives"
+    kisa: "Brightness"
+    metin: "The value channel did not change: the largest difference in V between the two images is {vFark}. The mean of the gray image went from {ort1:1} to {ort2:1}, a small change. Pixel by pixel the difference grows: the gray value moved {fark:1} levels on average, because the grayscale conversion weights green more than red and blue. In HSV brightness lives in the value, color in the hue."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "A color space writes the same color with other numbers. RGB is the language of screens and cameras; HSV separates color from brightness. That is why finding an object of a given color is easier in HSV: when the light changes, its hue changes little. Remember that in OpenCV the hue is between 0 and 180; other libraries use 0-360 or 0-1."
+hesap:
+  - "gray = 0.299 × {r} + 0.587 × {g} + 0.114 × {b} ≈ {gri}"
+  - "H {h} → {derece}°, S {s}, V {v}"
+  - "mean gray {ort1:1} → {ort2:1}, difference per pixel {fark:1}"
+girdiler:
+  uzay:
+    etiket: "Color space"
+    ipucu: "0 RGB, 1 HSV. Chooses which space's three channels are drawn on the right in the channels step."
+  kayma:
+    etiket: "Hue shift"
+    ipucu: "Between 0 and 170, in steps of 10. The number added to the hue in OpenCV units; 90 is 180 degrees on the color wheel."
+etiketler:
+  renkli: "color, RGB"
+  kanalR: "R {r}"
+  kanalG: "G {g}"
+  kanalB: "B {b}"
+  kanalH: "H {h}"
+  kanalS: "S {s}"
+  kanalV: "V {v}"
+  rgbKanal: "RGB: red, green, blue"
+  hsvKanal: "HSV: hue, saturation, value"
+  tonKanali: "hue channel, 0-179"
+  derece: "H {h} → {derece}°"
+  gri: "gray"
+  pikselGri: "{r}, {g}, {b} → {gri}"
+  formul: "0.299 R + 0.587 G + 0.114 B"
+  kayik: "hue + {kayma}"
+  tonDegisti: "H {h} → {h2}"
+  griOnce: "before, gray"
+  griSonra: "after the shift, gray"
+  ortalama1: "mean {ort1:1}"
+  ortalama2: "mean {ort2:1}"
+dene: "Move the hue shift from 0 to 170: the strawberry scoop turns yellow, then green and blue, while its shadows stay in place. Switch the color space to look at the HSV channels too."
+cozumluSoru:
+  soru: "A pixel's RGB value is 200, 100, 50. What is its gray value roughly? What is its value in HSV, and if its hue is 20° in degrees, which number is written in OpenCV's hue channel?"
+  adimlar:
+    - "Gray: 0.299 × 200 + 0.587 × 100 + 0.114 × 50 = 59.8 + 58.7 + 5.7 = 124.2, so 124."
+    - "The value is the largest of the three channels: V = 200."
+    - "OpenCV writes the hue as half the degrees: 20 / 2 = 10."
+  cevap: "Gray 124, V 200, 10 in the hue channel."
+sorular:
+  - soru: "In OpenCV's 8-bit HSV, what range is the hue in?"
+    secenekler:
+      - "Between 0 and 180"
+      - "Between 0 and 360"
+      - "Between 0 and 255"
+    dogru: 0
+    aciklama: "360 does not fit in a byte; OpenCV writes half the degrees."
+  - soru: "Which channel has the largest weight in grayscale conversion?"
+    secenekler:
+      - "Green"
+      - "Red"
+      - "Blue"
+    dogru: 0
+    aciklama: "Green, with 0.587; the eye is most sensitive to green."
+  - soru: "When the hue is shifted, which HSV channel does not change?"
+    secenekler:
+      - "The value, the largest channel"
+      - "The hue"
+      - "None, all three change"
+    dogru: 0
+    aciklama: "The shift touches only the hue; saturation and value stay as they are."
+  - soru: "Which space is better for finding a ball of a given color under different lights?"
+    secenekler:
+      - "HSV"
+      - "RGB"
+      - "Gray"
+    dogru: 0
+    aciklama: "In HSV color lives in the hue and brightness in the value; when the light changes, the hue changes little."
+kaynaklar:
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "6.2"
+    baslik: "Color Models"
+  - eser: "Smith, Color Gamut Transform Pairs, SIGGRAPH 1978"
+    baslik: "Color Gamut Transform Pairs"
+  - eser: "OpenCV documentation"
+    baslik: "Color conversions"
+---

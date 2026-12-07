@@ -1,0 +1,136 @@
+---
+baslik: "What are smoothing filters: how box, Gaussian and median filters suppress noise"
+terim: "Smoothing filters"
+karsilik: "Smoothing filters"
+tanim: "A smoothing filter computes each pixel from a window around it. The box filter takes a plain average, the Gaussian filter an average that gives more weight to the center, and the median filter takes the median of the values in the window."
+zorluk: orta
+sure: 8
+adimlar:
+  gurultu-gauss:
+    baslik: "Gaussian noise"
+    kisa: "Noise"
+    metin: "Gaussian noise was added to the image: each pixel got a random number with mean 0 and standard deviation 20. Every pixel is slightly corrupted; the mean difference from the original image is {hataGurultu:1} gray levels. Electronic noise in a camera sensor looks like this."
+  gurultu-tuz:
+    baslik: "Salt and pepper noise"
+    kisa: "Noise"
+    metin: "Salt and pepper noise was added to the image: about 10 percent of the pixels randomly became 0 or 255, the rest did not change at all. {bozuk} pixels are corrupted; the mean difference from the original image is {hataGurultu:1} gray levels. A faulty sensor cell or bits corrupted in transmission look like this."
+  pencere:
+    baslik: "The window"
+    kisa: "Window"
+    metin: "For each pixel, a smoothing filter looks at the {k} × {k} window around it; the dashed square is that window. The magnifier shows the 9 × 9 neighborhood at the left edge of the ice cream: sky on the left, ice cream on the right. The new value of the center pixel will be computed from the {adet} numbers in the window."
+  filtre-kutu:
+    baslik: "The box filter"
+    kisa: "Box"
+    metin: "The box filter is the plain average of the {adet} values in the window, each weight 1/{adet}. The output for the center pixel is {merkez}. It is a larger version of the 3 × 3 box kernel from convolution. Since every neighbor counts with the same weight, a pixel at the corner of the window has as much effect as the one in the middle."
+  filtre-gauss:
+    baslik: "The Gaussian filter"
+    kisa: "Gaussian"
+    metin: "In the Gaussian filter the weight drops with distance from the center. The one-dimensional weights are {wMerkez:3} in the middle and {wUc:3} at the ends; a two-dimensional weight is the product of a row weight and a column weight. That is why the rows are filtered first and then the columns, which makes the computation faster. When σ is not given, OpenCV uses a fixed table for small sizes; for size 7 the weights are 2, 7, 14, 18, 14, 7, 2 divided by 64. For larger sizes it derives σ from the size: σ = 0.3 × ((k − 1)/2 − 1) + 0.8. The output for the center pixel is {merkez}."
+  filtre-medyan:
+    baslik: "The median filter"
+    kisa: "Median"
+    metin: "The median filter does not average: it sorts the {adet} values in the window and picks the one exactly in the middle. The output for the center pixel is {merkez}. The output is always one of the values in the window; a single 0 or 255 stays at the end of the sorted list and does not enter the result. At the border OpenCV's medianBlur does not mirror; it repeats the border pixel."
+  sonuc:
+    baslik: "The filtered image"
+    kisa: "Result"
+    metin: "The window moved over the whole image. The mean difference from the original image is {hataGurultu:1} gray levels for the noisy image and {hataSonuc:1} for the filtered one. As the window grows, noise is suppressed more, but the image's own detail is lost as well."
+  yakindan-kutu:
+    baslik: "Close up: box"
+    kisa: "Close up"
+    metin: "The same neighborhood after filtering. The box filter mixes every pixel with its neighbors: in salt and pepper noise a 0 or 255 does not disappear, it spreads into a faint blot. The edge of the ice cream spread too: the difference between neighboring pixels on both sides of the edge is {kenarOzgun:1} on average in the original and {kenarSonuc:1} here."
+  yakindan-gauss:
+    baslik: "Close up: Gaussian"
+    kisa: "Close up"
+    metin: "The same neighborhood after filtering. The Gaussian filter gives more weight to close neighbors, but it is still an average: in salt and pepper noise a 0 or 255 does not disappear, it spreads into a soft blot. With Gaussian noise this spreading helps, because small errors cancel out in the average. The difference between neighboring pixels on both sides of the edge is {kenarOzgun:1} on average in the original and {kenarSonuc:1} here."
+  yakindan-medyan:
+    baslik: "Close up: median"
+    kisa: "Close up"
+    metin: "The same neighborhood after filtering. In salt and pepper noise the median pushes the pixels that are 0 and 255 to the ends of the sorted list and drops them; the corrupted pixels almost completely disappear. The edge is preserved too: if more than half of the window lies on one side of the edge, the median is a value from that side. The difference between neighboring pixels on both sides of the edge is {kenarOzgun:1} on average in the original and {kenarSonuc:1} here."
+  yakindan-medyan-gauss:
+    baslik: "Close up: median, Gaussian noise"
+    kisa: "Close up"
+    metin: "The same neighborhood after filtering. With Gaussian noise every pixel is slightly corrupted; there is no outlier to push to the end of the sorted list and drop. Here the error of the median is close to that of the averaging filters, and it does not preserve the edge either: the difference between neighboring pixels on both sides of the edge is {kenarOzgun:1} on average in the original and {kenarSonuc:1} here. In windows near the edge the values of both sides mix, and the middle value falls between them."
+  karsilastir-gauss:
+    baslik: "Three filters, Gaussian noise"
+    kisa: "Compare"
+    metin: "The three filters on the same Gaussian noise, with a {k} × {k} window. Mean difference from the original image: box {hataKutu:1}, Gaussian {hataGauss:1}, median {hataMedyan:1}. The difference at the edge is {kenarOzgun:1} in the original; {kenarKutu:1} with box, {kenarGauss:1} with Gaussian, {kenarMedyan:1} with median. When every pixel has a small error the three filters give close results; filters that average suit this kind of noise."
+  karsilastir-tuz:
+    baslik: "Three filters, salt and pepper"
+    kisa: "Compare"
+    metin: "The three filters on the same salt and pepper noise, with a {k} × {k} window. Mean difference from the original image: box {hataKutu:1}, Gaussian {hataGauss:1}, median {hataMedyan:1}. The difference at the edge is {kenarOzgun:1} in the original; {kenarKutu:1} with box, {kenarGauss:1} with Gaussian, {kenarMedyan:1} with median. Box and Gaussian turned the corrupted pixels into blots and spread the edge; the median removed the noise and kept the edge."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Smoothing is the simplest way to suppress noise and the first step of many methods: Canny smooths the image with a Gaussian before looking for edges. Box and Gaussian are linear filters, computed by convolution, and they blur everything a little. The median is not linear and cannot be written as a convolution; it drops outlier pixels and preserves edges. The type of noise chooses the filter: a small error in every pixel suits the Gaussian, rare but large errors suit the median."
+hesap:
+  - "box: the average of the {adet} values in the window"
+  - "Gaussian: weight {wMerkez:3} in the middle, {wUc:3} at the ends, rows and columns separately"
+  - "median: {adet} values are sorted, the middle one is picked"
+  - "mean difference: {hataGurultu:1} → {hataSonuc:1}"
+girdiler:
+  filtre:
+    etiket: "Filter"
+    ipucu: "0 box, 1 Gaussian, 2 median."
+  k:
+    etiket: "Kernel size"
+    ipucu: "3, 5 or 7. The window is k × k pixels; as it grows, both noise and detail are removed more."
+  gurultu:
+    etiket: "Noise type"
+    ipucu: "0 Gaussian noise, standard deviation 20; 1 salt and pepper, 10 percent of the pixels."
+etiketler:
+  ozgun: "original"
+  gurultulu: "noisy"
+  buyutec: "9 × 9 neighborhood"
+  merkez: "output: {merkez}"
+  baslik-kutu: "box, {k} × {k}"
+  baslik-gauss: "Gaussian, {k} × {k}"
+  baslik-medyan: "median, {k} × {k}"
+  suzulmus: "filtered neighborhood"
+  kutu: "box"
+  gauss: "Gaussian"
+  medyan: "median"
+  hataKutu: "diff. {hataKutu:1}"
+  hataGauss: "diff. {hataGauss:1}"
+  hataMedyan: "diff. {hataMedyan:1}"
+dene: "With salt and pepper noise set the filter to 2: the median removes the corrupted pixels and keeps the edge. Then set the noise type to 0 and compare the three filters again. Raise the kernel size to 7: the noise drops, but box and Gaussian spread the edge more."
+cozumluSoru:
+  soru: "In a 3 × 3 window the values are 100, 102, 98, 101, 255, 99, 103, 100 and 97. The 255 in the middle is a corrupted pixel. What do the box filter and the median filter give?"
+  adimlar:
+    - "The nine values add up to 1055; the box filter gives 1055 / 9 ≈ 117.2. A single corrupted pixel pulled the average up by 17 levels."
+    - "For the median the values are sorted: 97, 98, 99, 100, 100, 101, 102, 103, 255."
+    - "The middle of nine values is the fifth one: 100. The 255 stayed at the end of the list."
+  cevap: "Box 117.2, median 100. The median ignored the corrupted pixel completely."
+sorular:
+  - soru: "Which filter gives the best result on salt and pepper noise?"
+    secenekler:
+      - "Median"
+      - "Box"
+      - "Gaussian"
+    dogru: 0
+    aciklama: "Rare but large errors end up at the ends of the sorted list; the median drops them, while averaging filters spread them around."
+  - soru: "How does the Gaussian filter differ from the box filter?"
+    secenekler:
+      - "It gives more weight to close neighbors"
+      - "It takes the median instead of the average"
+      - "It is applied only to border pixels"
+    dogru: 0
+    aciklama: "Gaussian weights drop with distance from the center; in the box filter all weights are equal."
+  - soru: "What happens as the window grows?"
+    secenekler:
+      - "Noise is suppressed more, and detail is lost too"
+      - "The image gets sharper"
+      - "Nothing changes"
+    dogru: 0
+    aciklama: "Averaging over a wider area reduces noise, but it also spreads fine detail and edges."
+  - soru: "Which is true about the output of the median filter?"
+    secenekler:
+      - "It is always one of the values in the window"
+      - "It is always a decimal number"
+      - "It depends on the sum of the weights"
+    dogru: 0
+    aciklama: "The median picks the middle of the sorted values; it does not compute a new value."
+kaynaklar:
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "3.5"
+    baslik: "Smoothing (Lowpass) Spatial Filters"
+---

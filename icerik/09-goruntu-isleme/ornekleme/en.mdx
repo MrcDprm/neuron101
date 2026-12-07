@@ -1,0 +1,122 @@
+---
+baslik: "What are sampling and quantization: where blocks and false contours come from"
+terim: "Sampling, quantization"
+karsilik: "Sampling, quantization"
+tanim: "Sampling decides how many pixels are taken from an image, quantization decides how many brightness levels each pixel is written with. Sparse sampling erases detail and makes the image blocky; quantizing with few levels creates steps and false contours in smooth gradients."
+zorluk: kolay
+sure: 6
+adimlar:
+  goruntu:
+    baslik: "Two decisions"
+    kisa: "Image"
+    metin: "The original image is 64 × 64 pixels at 8 bits: each pixel takes one of 256 levels between 0 and 255. Turning a scene into numbers takes two decisions. How many pixels to take is called sampling, and how many levels to write each pixel with is called quantization."
+  seyrelt:
+    baslik: "Sparse sampling"
+    kisa: "Sampling"
+    metin: "Sampling step {adim}: in each row and column only one pixel out of {adim} is kept. The image shrinks to {kenar} × {kenar} = {piksel} pixels. On the right it is still drawn 224 pixels wide, so each pixel becomes a large square."
+  blok:
+    baslik: "Blocks"
+    kisa: "Blocks"
+    metin: "The magnifier looks at 7 × 7 pixels of the subsampled image. The same number repeats in every cell of a {adim} × {adim} block: the nearest kept pixel fills the place of the dropped ones. The detail inside the block, the noise and the thin edges, is gone and cannot be brought back."
+  blok-tam:
+    baslik: "Blocks"
+    kisa: "Blocks"
+    metin: "The magnifier looks at 7 × 7 pixels of the downsampled image. The sampling step is 1, so no pixel was dropped: the image is the same as the original, with no blocks and no loss. With a larger step the same number starts repeating block by block."
+  nicele:
+    baslik: "Quantizing with few levels"
+    kisa: "Quantization"
+    metin: "Now the number of pixels stays the same and the number of levels drops. {bit} bits can hold {duzey} levels. The range 0-255 is cut into slices {aralik} wide, and every value in a slice becomes one value. The image now has only {farkli} distinct values."
+  basamak:
+    baslik: "A slope turns into steps"
+    kisa: "Steps"
+    metin: "The magnifier is in the middle of the pistachio scoop, where the light fades. In the original image these 49 pixels had {kOzgun} distinct values, slowly falling from left to right. After quantization {kNicel} values remain. The smooth slope turned into steps: values inside a slice become the same number, and at a slice border the value jumps."
+  basamak-tam:
+    baslik: "The slope stays as it is"
+    kisa: "Steps"
+    metin: "The magnifier is in the middle of the pistachio scoop, where the light fades. At 8 bits all 256 levels are used; quantization changes no value. These 49 pixels had {kOzgun} distinct values and still have {kNicel}. With fewer bits the smooth slope turns into steps."
+  kontur:
+    baslik: "False contours"
+    kisa: "Contours"
+    metin: "The steps look like lines in the image. Look at the shadows of the scoops inside the box: borders that do not exist in reality have appeared. These are called false contours. With few bits the smooth gradient of the sky also breaks into patches. At 8 bits the eye cannot tell neighboring levels apart; below 4 bits the contours are clearly visible."
+  kontur-tam:
+    baslik: "No false contours"
+    kisa: "Contours"
+    metin: "At 8 bits the image is the same as the original and there are no false contours: the eye cannot tell neighboring levels apart. Below 4 bits, borders that do not exist in reality appear in the shadows of the scoops; these are called false contours."
+  ikisi:
+    baslik: "Both together"
+    kisa: "Memory"
+    metin: "Step {adim} and {bit} bits together. The original image takes 4096 pixels × 8 bits = 4096 bytes. This image takes {piksel} × {bit} / 8 = {bayt} bytes. Memory shrinks, but the dropped information does not come back."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Sampling sets the resolution in space, quantization the resolution in brightness. Sparse sampling erases fine detail, few bits create false contours in smooth gradients. A camera makes both decisions in hardware; shrinking or compressing an image makes them again."
+hesap:
+  - "step {adim}: 64 / {adim} = {kenar}, {kenar} × {kenar} = {piksel} pixels"
+  - "{bit} bits → {duzey} levels, slice width 256 / {duzey} = {aralik}"
+  - "memory: {piksel} × {bit} / 8 = {bayt} bytes"
+girdiler:
+  us:
+    etiket: "Subsampling"
+    ipucu: "Between 0 and 3. The sampling step is 2 to the power of this number: 0 keeps every pixel, 1 one pixel in two, 2 one in four, 3 one in eight."
+  bit:
+    etiket: "Bits"
+    ipucu: "Between 1 and 8. Each pixel is written with this many bits; 8 bits is the original image, 1 bit leaves only two tones."
+etiketler:
+  ozgun: "original, 64 × 64"
+  seyrek: "step {adim}: {kenar} × {kenar}"
+  ozgunPiksel: "4096 pixels"
+  piksel: "{piksel} pixels"
+  buyutec: "7 × 7 neighborhood"
+  blok: "{adim} × {adim} block, one value"
+  nicel: "{bit} bits, {duzey} levels"
+  farkli: "{farkli} distinct values"
+  basamak: "{kNicel} distinct values"
+  kontur: "false contours"
+  ikisi: "step {adim}, {bit} bits"
+  ozgunBayt: "4096 bytes"
+  bayt: "{bayt} bytes"
+dene: "Lower the bits from 8 to 1 and watch where the shadow on the scoops breaks into steps. Raising the subsampling turns the edge of the ice cream into jagged blocks."
+cozumluSoru:
+  soru: "A 256 × 256 grayscale image at 8 bits is first sampled by keeping every second pixel, then quantized to 4 bits. How many bytes does it take and how many levels remain?"
+  adimlar:
+    - "Every second pixel: 256 / 2 = 128, the new size is 128 × 128 = 16,384 pixels."
+    - "4 bits: 2⁴ = 16 levels; each pixel is half a byte."
+    - "16,384 × 4 / 8 = 8192 bytes. The original image was 65,536 bytes, so it shrank to one eighth."
+  cevap: "8192 bytes and 16 levels."
+sorular:
+  - soru: "What does quantization reduce?"
+    secenekler:
+      - "The number of values a pixel can take"
+      - "The number of pixels"
+      - "The width of the image"
+    dogru: 0
+    aciklama: "Quantization reduces the brightness levels; sampling sets the number of pixels."
+  - soru: "Where do false contours show up most?"
+    secenekler:
+      - "In smooth gradients, in shadows and in the sky"
+      - "At sharp edges"
+      - "In the corners of the image"
+    dogru: 0
+    aciklama: "Slowly changing values fall into the same slice and jump at the slice border; that jump looks like a line."
+  - soru: "At most how many distinct levels can a 3-bit image have?"
+    secenekler:
+      - "8"
+      - "3"
+      - "24"
+    dogru: 0
+    aciklama: "2³ = 8 levels."
+  - soru: "With a sampling step of 4, how many pixels does a 64 × 64 image shrink to?"
+    secenekler:
+      - "256"
+      - "1024"
+      - "16"
+    dogru: 0
+    aciklama: "64 / 4 = 16 and 16 × 16 = 256 pixels."
+kaynaklar:
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "2.4"
+    baslik: "Image Sampling and Quantization"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2nd edition, Springer, 2022"
+    bolum: "2.3"
+    baslik: "The digital camera"
+---

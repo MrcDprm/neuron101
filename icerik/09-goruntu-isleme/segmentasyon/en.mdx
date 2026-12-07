@@ -1,0 +1,103 @@
+---
+baslik: "What is region-based segmentation, and how does region growing work with BFS"
+terim: "Region growing"
+karsilik: "Region growing"
+tanim: "Region growing starts from a seed pixel and adds, step by step, the neighbors whose value is close enough to the seed's. The neighbors are visited in order through a queue; this is breadth-first search, BFS, on a graph, applied to an image."
+zorluk: orta
+sure: 8
+adimlar:
+  goruntu:
+    baslik: "The image"
+    kisa: "Image"
+    metin: "Segmentation splits an image into meaningful regions: the sky, the ice cream, the cone. Thresholding does this with one number, pixel by pixel. Region growing works with neighborhoods instead: it starts from one pixel and collects the connected pixels that are similar to it."
+  tohum:
+    baslik: "Seed and tolerance"
+    kisa: "Seed"
+    metin: "The seed is the pixel at row {satir}, column {sutun}, and its value is {tohum}. The tolerance is {tol}: a pixel with a value between {alt} and {ust} may join the region. Being in this range is not enough, though; the pixel must also be connected to the region. A pixel with the same value at the other end of the image does not join if the path between them is broken."
+  kuyruk:
+    baslik: "The queue, BFS"
+    kisa: "Queue"
+    metin: "The seed enters the queue. A pixel leaves the queue; those of its four neighbors that are not yet in the region and fit the range are added to the region and to the end of the queue. The numbers in the magnifier are the order in which the pixels entered the queue: 1 is the seed. The numbers grow ring by ring as you move away from the seed; this is exactly how BFS advances layer by layer in a maze. In this 7 × 7 area, {komsuSayisi} pixels joined the region."
+  dalga:
+    baslik: "Spreading like a wave"
+    kisa: "Wave"
+    metin: "On the right, the first {kDalga} pixels to enter the queue are painted, a quarter of the region. The region grows around the seed like a diamond: with four neighbors a step is only horizontal or vertical, and the pixels reached in the same number of steps form a diamond. A pixel outside the range stops the wave there, and the wave goes around it."
+  bolge:
+    baslik: "The region"
+    kisa: "Region"
+    metin: "When the queue is empty the region is done: {boyut} pixels, about {yuzde} percent of the image. Around the region there are {sinir} pixels; each is connected to the region but its value is outside the range. Every pixel enters the queue at most once, so the work grows in proportion to the number of pixels."
+  tolerans:
+    baslik: "If the tolerance grows"
+    kisa: "Tolerance"
+    metin: "On the left, the same seed with tolerance {tol2}: the region has {boyut2} pixels, the region on the right {boyut} pixels. A larger tolerance never makes the region smaller. A wide tolerance also collects noisy or slowly brightening areas, but at some point it spills into a neighboring object. A narrow tolerance gets stuck in the noise and breaks the region apart. The range is always measured from the seed's value; on a slowly changing surface the values leave the range far from the seed."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Region growing is a graph search: pixels are nodes, neighborhoods are edges, and the similarity rule says which edges can be crossed. The paint bucket in drawing programs uses the same method. The result depends on the seed and the tolerance; if the lit and shaded sides of the same object have different values, they do not end up in one region. Today objects are mostly separated with trained networks, but tools that speed up labeling still use region growing."
+hesap:
+  - "range: from {tohum} − {tol} to {tohum} + {tol}"
+  - "joins the region: connected and |value − {tohum}| ≤ {tol}"
+  - "region: {boyut} pixels, {sinir} pixels on the border"
+girdiler:
+  satir:
+    etiket: "Seed row"
+    ipucu: "Between 0 and 63. The row of the seed pixel; 0 is the top row."
+  sutun:
+    etiket: "Seed column"
+    ipucu: "Between 0 and 63. The column of the seed pixel; 0 is the leftmost column."
+  tol:
+    etiket: "Tolerance"
+    ipucu: "Between 0 and 60. A neighbor whose value differs from the seed's by at most this much joins the region."
+etiketler:
+  gri: "grayscale image"
+  tohum: "seed: {tohum}"
+  sira: "queue order"
+  aralik: "range {alt} - {ust}"
+  dalga: "first {kDalga} pixels"
+  bolge: "region"
+  sinir: "{boyut} pixels"
+  genis: "tolerance {tol2}"
+  genisBoyut: "{boyut2} pixels"
+  boyut: "tolerance {tol}: {boyut}"
+dene: "Move the seed onto the ice cream, for example row 20, column 30. Raise the tolerance from 10 to 40 and watch the region start from a shaded band and spread to the shaded sides of both scoops and to the cone. The lit sides stay out."
+cozumluSoru:
+  soru: "In a one-row image the pixels are 50, 52, 60, 51, 49. The seed is the first pixel, the tolerance is 5, with four neighbors. Which pixels are in the region?"
+  adimlar:
+    - "The range is 45 to 55. The seed 50 joins the region."
+    - "Its neighbor 52 is in the range and joins. Its neighbor 60 is outside the range and does not."
+    - "51 and 49 are in the range, but they are connected to the region only through 60. Since 60 did not join, they are never reached."
+  cevap: "Only the first two pixels, 50 and 52."
+sorular:
+  - soru: "Which search method is region growing based on?"
+    secenekler:
+      - "Breadth-first search, BFS"
+      - "Gradient descent"
+      - "Minimax"
+    dogru: 0
+    aciklama: "Pixels leave a queue in order and their neighbors are added to the end of the queue."
+  - soru: "Why might a pixel whose value is in the range not join the region?"
+    secenekler:
+      - "It cannot be reached through a connected path"
+      - "The queue is full"
+      - "Its value is not exactly the seed's value"
+    dogru: 0
+    aciklama: "The region grows only through neighbors; if the path is cut by pixels outside the range, it is not reached."
+  - soru: "What happens if the tolerance is too large?"
+    secenekler:
+      - "The region spills into neighboring objects"
+      - "The region stays only the seed"
+      - "BFS runs forever"
+    dogru: 0
+    aciklama: "As the range widens, the values of other objects fall into it too."
+  - soru: "How many times can a pixel enter the queue?"
+    secenekler:
+      - "At most once"
+      - "As many times as it has neighbors"
+      - "Without limit"
+    dogru: 0
+    aciklama: "A pixel is marked as part of the region when it enters the queue; a marked pixel is not added again."
+kaynaklar:
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "10.4"
+    baslik: "Segmentation by Region Growing and by Region Splitting and Merging"
+---

@@ -1,0 +1,102 @@
+---
+baslik: "Nokta işlemleri nedir, negatif, gama ve kontrast germe"
+terim: "Point operation"
+karsilik: "Nokta işlemi"
+tanim: "Nokta işlemi her pikseli yalnızca kendi değerine bakarak değiştirir. Değer 0 ile 255 arası 256 tamsayı olabildiği için işlem 256 elemanlı bir tablodur ve aktarım eğrisiyle çizilir. Negatif, gama düzeltmesi ve kontrast germe en yaygın nokta işlemleridir."
+zorluk: kolay
+sure: 6
+adimlar:
+  goruntu:
+    baslik: "Yalnızca kendi değeri"
+    kisa: "Görüntü"
+    metin: "Nokta işlemi her pikseli yalnızca kendi değerine bakarak değiştirir; komşulara bakmaz. Görüntüde en koyu piksel {enKucuk}, en açık piksel {enBuyuk}: görüntü açık tonlarda toplanmış ve 0-255 aralığının bir kısmını kullanıyor."
+  kosegen:
+    baslik: "Aktarım eğrisi"
+    kisa: "Köşegen"
+    metin: "Bir nokta işlemi aktarım eğrisiyle çizilir: yatay eksen girdi değeri, dikey eksen çıktı değeri. Köşegen T(x) = x'tir ve hiçbir şeyi değiştirmez. Değer yalnızca 0 ile 255 arası 256 tamsayı olabildiği için her nokta işlemi 256 elemanlı bir tablodur."
+  egri:
+    baslik: "Seçili işlemin eğrisi"
+    kisa: "Eğri"
+    metin: "Negatif, T(x) = 255 − x, açığı koyu, koyuyu açık yapar. Gama düzeltmesi T(x) = 255 · (x / 255)^γ: γ 1'den büyükse eğri köşegenin altında kalır ve görüntü koyulaşır, küçükse üstüne çıkar ve görüntü açılır. Germe en koyu pikseli 0'a, en açığı 255'e çeken doğrudur. Büyütecin ortasındaki piksel için T({x}) = {tx}."
+  buyutec:
+    baslik: "Özgün değerler"
+    kisa: "Büyüteç"
+    metin: "Büyüteç yeşil topun kenarında, gökyüzüyle topun yan yana durduğu yerde. Bunlar özgün değerler; ortadaki piksel {x}."
+  donustur:
+    baslik: "Tablo her hücreye"
+    kisa: "Dönüştür"
+    metin: "Tablo her hücreye ayrı ayrı uygulandı: ortadaki {x}, {tx} oldu. Aynı değerdeki iki piksel her zaman aynı sonucu alır; nerede durdukları önemli değildir. Hesap yalnızca bir dizi okumasıdır: OpenCV'de cv2.LUT, NumPy'da T[g]."
+  sonuc:
+    baslik: "Sonuç"
+    kisa: "Sonuç"
+    metin: "Özgün görüntü {enKucuk} ile {enBuyuk} arasında, sonuç {a} ile {b} arasında. Gama 1'den büyükken açık gökyüzündeki küçük farklar büyür ve görünür olur. Germe kullanılmayan aralığı da kullanır ve kontrastı artırır. Negatif aralığı ters çevirir."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Nokta işlemleri en ucuz görüntü işlemleridir: 256 elemanlı bir tablo ve piksel başına bir okuma. Ekranların gama düzeltmesi, fotoğraf uygulamalarındaki parlaklık ve kontrast ayarları böyle çalışır. Komşulara bakmadıkları için gürültüyü silemez, kenar bulamazlar; bunun için evrişim gerekir."
+hesap:
+  - "T(0) = {t0}, T(128) = {t128}, T(255) = {t255}"
+  - "gama: T(x) = 255 · (x / 255)^γ, γ = {gama:1}"
+  - "germe: T(x) = 255 · (x − {enKucuk}) / ({enBuyuk} − {enKucuk})"
+  - "seçili piksel: T({x}) = {tx}"
+girdiler:
+  islem:
+    etiket: "İşlem"
+    ipucu: "0 negatif, 1 gama, 2 kontrast germe."
+  gama:
+    etiket: "Gama"
+    ipucu: "0,2 ile 3 arasında. Yalnızca gama işleminde kullanılır; 1'den küçük gama görüntüyü açar, büyük gama koyulaştırır."
+etiketler:
+  ozgun: "özgün"
+  kosegen: "T(x) = x"
+  eksen: "yatay girdi, dikey çıktı"
+  negatif: "negatif: 255 − x"
+  gama: "gama {gama:1}"
+  germe: "germe {enKucuk}-{enBuyuk} → 0-255"
+  ornek: "T({x}) = {tx}"
+  once: "özgün değerler"
+  sonra: "T uygulandı"
+  aralikOnce: "aralık {enKucuk}-{enBuyuk}"
+  aralikSonra: "aralık {a}-{b}"
+dene: "Gamayı 0,2'den 3'e götür ve eğrinin köşegenin üstünden altına geçtiğini izle. Sonra germeyi seç: görüntünün en koyu ve en açık pikseli aralığın iki ucuna gider."
+cozumluSoru:
+  soru: "Bir pikselin değeri 150. Gama 0,5 ile çıktısı kaçtır? En koyu pikseli 100, en açık pikseli 200 olan bir görüntüde germe bu pikseli kaça götürür?"
+  adimlar:
+    - "Gama: 150 / 255 ≈ 0,588 ve karekökü ≈ 0,767."
+    - "255 × 0,767 ≈ 195,6; yuvarlanınca 196."
+    - "Germe: (150 − 100) × 255 / (200 − 100) = 127,5. Yarımlar çifte yuvarlanır, sonuç 128."
+  cevap: "Gamayla 196, germeyle 128."
+sorular:
+  - soru: "Nokta işlemini evrişimden ayıran nedir?"
+    secenekler:
+      - "Çıktı pikseli yalnızca aynı yerdeki girdi pikseline bağlıdır"
+      - "Daha çok bellek kullanır"
+      - "Yalnızca renkli görüntüde çalışır"
+    dogru: 0
+    aciklama: "Evrişim komşuları da kullanır; nokta işlemi yalnızca pikselin kendi değerini."
+  - soru: "γ = 2 olan gama düzeltmesi görüntüyü nasıl değiştirir?"
+    secenekler:
+      - "Koyulaştırır"
+      - "Açar"
+      - "Değiştirmez"
+    dogru: 0
+    aciklama: "0 ile 1 arasındaki bir sayının karesi kendisinden küçüktür; eğri köşegenin altında kalır."
+  - soru: "Negatif işleminde 40 değerindeki piksel kaç olur?"
+    secenekler:
+      - "215"
+      - "40"
+      - "0"
+    dogru: 0
+    aciklama: "255 − 40 = 215."
+  - soru: "Kontrast germe hangi görüntüde en çok işe yarar?"
+    secenekler:
+      - "Değerleri dar bir aralıkta toplanmış görüntüde"
+      - "Değerleri zaten 0'dan 255'e yayılmış görüntüde"
+      - "Yalnızca 0 ve 255 içeren ikili görüntüde"
+    dogru: 0
+    aciklama: "Germe dar aralığı 0-255'e yayar; aralık zaten tamsa hiçbir şey değişmez."
+kaynaklar:
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "3.2"
+    baslik: "Some Basic Intensity Transformation Functions"
+---

@@ -27,7 +27,17 @@ describe.each(pikselKonulari.map((y) => [y.yol, y] as const))('%s piksel sahnesi
           // Çubuk, solundaki rakam ve sağındaki yüzdeyle birlikte.
           ...y.cubuklar.map((c) => ({ id: c.id, parts: [rectPolygon({ x: c.x, y: c.y, width: CUBUK_ETIKET + c.uzunluk + CUBUK_DEGER, height: CUBUK_BOYU })] })),
           ...y.yazilar.map((t) => ({ id: t.id, parts: [rectPolygon(yaziKutusu(t))] })),
+          ...y.resimler.map((r) => ({ id: r.id, parts: [rectPolygon({ x: r.x, y: r.y, width: r.w, height: r.h })] })),
+          // Eşik çizgisi histogramın 4 piksel üstüne taşar.
+          ...y.histogramlar.map((h) => ({ id: h.id, parts: [rectPolygon({ x: h.x, y: h.y - 4, width: h.w, height: h.h + 4 })] })),
+          ...(y.aktarim ? [{ id: 'aktarim', parts: [rectPolygon({ x: y.aktarim.x, y: y.aktarim.y, width: y.aktarim.w, height: y.aktarim.h })] }] : []),
         ];
+        // Büyütecin karesi bilerek görüntünün üstündedir, büyütülmüş hali de izgara-buyutec olarak denetlenir; kare
+        // için yalnızca sahnede kaldığına bakılır.
+        if (y.buyutec) {
+          const b = y.buyutec;
+          expect(b.x >= 0 && b.y >= 0 && b.x + b.s <= SAHNE.genislik && b.y + b.s <= SAHNE.yukseklik, 'büyüteç karesi sahnede').toBe(true);
+        }
         const yer = `girdi ${JSON.stringify(girdi).slice(0, 80)}, adım ${i + 1}`;
         expect(findOverlaps(sekiller), yer).toEqual([]);
         expect(outOfView(sekiller, SAHNE.genislik, SAHNE.yukseklik), yer).toEqual([]);

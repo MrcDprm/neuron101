@@ -1,0 +1,102 @@
+---
+baslik: "What are point operations: negative, gamma and contrast stretching"
+terim: "Point operation"
+karsilik: "Point operation"
+tanim: "A point operation changes each pixel by looking only at its own value. Since the value can only be one of 256 integers between 0 and 255, the operation is a table of 256 entries and is drawn as a transfer curve. Negative, gamma correction and contrast stretching are the most common point operations."
+zorluk: kolay
+sure: 6
+adimlar:
+  goruntu:
+    baslik: "Only its own value"
+    kisa: "Image"
+    metin: "A point operation changes each pixel by looking only at its own value; it does not look at the neighbors. In this image the darkest pixel is {enKucuk} and the lightest is {enBuyuk}: the image is gathered in light tones and uses only part of the range 0-255."
+  kosegen:
+    baslik: "The transfer curve"
+    kisa: "Diagonal"
+    metin: "A point operation is drawn as a transfer curve: the horizontal axis is the input value, the vertical axis the output value. The diagonal is T(x) = x and changes nothing. Since the value can only be one of 256 integers between 0 and 255, every point operation is a table of 256 entries."
+  egri:
+    baslik: "The curve of the chosen operation"
+    kisa: "Curve"
+    metin: "The negative, T(x) = 255 − x, makes light dark and dark light. Gamma correction is T(x) = 255 · (x / 255)^γ: if γ is above 1 the curve stays below the diagonal and the image darkens, if it is below 1 the curve rises above and the image brightens. Stretching is the line that pulls the darkest pixel to 0 and the lightest to 255. For the pixel at the center of the magnifier T({x}) = {tx}."
+  buyutec:
+    baslik: "The original values"
+    kisa: "Magnifier"
+    metin: "The magnifier is on the edge of the green scoop, where the sky and the scoop sit side by side. These are the original values; the center pixel is {x}."
+  donustur:
+    baslik: "The table, cell by cell"
+    kisa: "Transform"
+    metin: "The table was applied to each cell separately: the center {x} became {tx}. Two pixels with the same value always get the same result; where they are does not matter. The computation is just an array lookup: cv2.LUT in OpenCV, T[g] in NumPy."
+  sonuc:
+    baslik: "The result"
+    kisa: "Result"
+    metin: "The original image lies between {enKucuk} and {enBuyuk}, the result between {a} and {b}. With gamma above 1 the small differences in the light sky grow and become visible. Stretching also uses the unused range and raises the contrast. The negative flips the range."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Point operations are the cheapest image operations: a table of 256 entries and one lookup per pixel. The gamma correction of screens and the brightness and contrast controls of photo apps work this way. Since they do not look at neighbors, they cannot remove noise or find edges; that takes convolution."
+hesap:
+  - "T(0) = {t0}, T(128) = {t128}, T(255) = {t255}"
+  - "gamma: T(x) = 255 · (x / 255)^γ, γ = {gama:1}"
+  - "stretch: T(x) = 255 · (x − {enKucuk}) / ({enBuyuk} − {enKucuk})"
+  - "selected pixel: T({x}) = {tx}"
+girdiler:
+  islem:
+    etiket: "Operation"
+    ipucu: "0 negative, 1 gamma, 2 contrast stretching."
+  gama:
+    etiket: "Gamma"
+    ipucu: "Between 0.2 and 3. Used only by the gamma operation; a gamma below 1 brightens the image, above 1 darkens it."
+etiketler:
+  ozgun: "original"
+  kosegen: "T(x) = x"
+  eksen: "across input, up output"
+  negatif: "negative: 255 − x"
+  gama: "gamma {gama:1}"
+  germe: "stretch {enKucuk}-{enBuyuk} → 0-255"
+  ornek: "T({x}) = {tx}"
+  once: "original values"
+  sonra: "T applied"
+  aralikOnce: "range {enKucuk}-{enBuyuk}"
+  aralikSonra: "range {a}-{b}"
+dene: "Move the gamma from 0.2 to 3 and watch the curve pass from above the diagonal to below it. Then choose stretching: the darkest and lightest pixels of the image go to the two ends of the range."
+cozumluSoru:
+  soru: "A pixel has the value 150. What is its output with gamma 0.5? In an image whose darkest pixel is 100 and lightest is 200, where does stretching take this pixel?"
+  adimlar:
+    - "Gamma: 150 / 255 ≈ 0.588 and its square root ≈ 0.767."
+    - "255 × 0.767 ≈ 195.6; rounded, 196."
+    - "Stretching: (150 − 100) × 255 / (200 − 100) = 127.5. Halves round to even, so the result is 128."
+  cevap: "196 with gamma, 128 with stretching."
+sorular:
+  - soru: "What sets a point operation apart from convolution?"
+    secenekler:
+      - "The output pixel depends only on the input pixel at the same place"
+      - "It uses more memory"
+      - "It works only on color images"
+    dogru: 0
+    aciklama: "Convolution also uses the neighbors; a point operation only the pixel's own value."
+  - soru: "How does gamma correction with γ = 2 change the image?"
+    secenekler:
+      - "It darkens it"
+      - "It brightens it"
+      - "It does not change it"
+    dogru: 0
+    aciklama: "The square of a number between 0 and 1 is smaller than the number; the curve stays below the diagonal."
+  - soru: "What does a pixel with value 40 become under the negative?"
+    secenekler:
+      - "215"
+      - "40"
+      - "0"
+    dogru: 0
+    aciklama: "255 − 40 = 215."
+  - soru: "In which image is contrast stretching most useful?"
+    secenekler:
+      - "An image whose values are gathered in a narrow range"
+      - "An image whose values already spread from 0 to 255"
+      - "A binary image with only 0 and 255"
+    dogru: 0
+    aciklama: "Stretching spreads a narrow range over 0-255; if the range is already full, nothing changes."
+kaynaklar:
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "3.2"
+    baslik: "Some Basic Intensity Transformation Functions"
+---

@@ -1,0 +1,141 @@
+---
+baslik: "What is morphology: erosion, dilation, opening and closing"
+terim: "Morphology: erosion, dilation, opening, closing"
+karsilik: "Morphology: erosion, dilation, opening, closing"
+tanim: "Morphology changes a binary image according to shape. A small shape called the structuring element is placed over each pixel; erosion takes the smallest value under the element, dilation the largest. Opening erodes and then dilates, and removes small specks. Closing dilates and then erodes, and fills small holes."
+zorluk: orta
+sure: 8
+adimlar:
+  levha:
+    baslik: "The binary plate"
+    kisa: "Plate"
+    metin: "The silhouette of the ice cream, from the mask of the script that draws the image: the silhouette is 255, the background 0. Real images leave noise like this behind after thresholding too. Outside the silhouette there are white one-pixel specks, inside it black one-pixel holes. Counting with 8-connectivity gives {leke0} specks, counting with 4-connectivity gives {delik0} holes; there are {beyaz0} white pixels."
+  eleman:
+    baslik: "The structuring element"
+    kisa: "Element"
+    metin: "The structuring element is a small shape with a center: here a shape of {elemanPiksel} pixels that fits in a {k} × {k} box. In the magnifier the dashed box is the border of the element; the cells with numbers are the pixels under the element. The element is placed over every pixel of the image in turn, just as the kernel slides in convolution."
+  kural-min:
+    baslik: "Erosion: the smallest value"
+    kisa: "Smallest"
+    metin: "The element is at row {satir}, column {sutun}, over a one-pixel speck. Erosion writes the smallest of the pixels under the element into the center pixel. The speck pixel is 255, but its surroundings are 0: the smallest value is {merkez}, and the speck is removed. A pixel stays 255 only if the whole element lies inside the white."
+  kural-max:
+    baslik: "Dilation: the largest value"
+    kisa: "Largest"
+    metin: "The element is at row {satir}, column {sutun}, over a one-pixel hole inside the silhouette. Dilation writes the largest of the pixels under the element into the center pixel. The hole pixel is 0, but its surroundings are 255: the largest value is {merkez}, and the hole is filled. Wherever the element touches white, the pixel becomes 255."
+  asindirma:
+    baslik: "Erosion"
+    kisa: "Erosion"
+    metin: "Erosion was applied to the whole image. The number of white pixels went from {beyaz0} to {beyaz1}. The specks that do not fit the element were removed; there are {leke1} specks. But the silhouette also got thinner at its border and the holes inside it grew. A large element can also break the thin parts of the silhouette into new pieces."
+  genisletme:
+    baslik: "Dilation"
+    kisa: "Dilation"
+    metin: "Dilation was applied to the whole image. The number of white pixels went from {beyaz0} to {beyaz1}. Holes smaller than the element were filled; there are {delik1} holes. But the specks grew too, and the silhouette spread outward from its border."
+  acma:
+    baslik: "Opening: erode, then dilate"
+    kisa: "Opening"
+    metin: "Opening is erosion followed by dilation with the same element. The specks removed by erosion do not come back, because no pixel is left to dilate. If the element is smaller than the thin parts of the silhouette, the silhouette returns close to its old size; a large element removes the thin parts too. {beyaz2} white pixels, against {beyaz0} in the first plate. The number of specks went from {leke0} to {leke2}."
+  kapama:
+    baslik: "Closing: dilate, then erode"
+    kisa: "Closing"
+    metin: "Closing is dilation followed by erosion with the same element. The holes filled by dilation do not open again, because no black pixel is left inside them. If the element is small, the silhouette returns close to its old size; a large element also fills the notches of the silhouette. {beyaz2} white pixels, against {beyaz0} in the first plate. The number of holes went from {delik0} to {delik2}."
+  fark:
+    baslik: "What changed"
+    kisa: "Difference"
+    metin: "The red pixels are where the operation made changes: {silinen} white pixels turned black, {eklenen} black pixels turned white. Erosion and opening only remove white, dilation and closing only add white."
+  karsi-asindirma:
+    baslik: "The opposite: dilation"
+    kisa: "Opposite"
+    metin: "On the right, dilation with the same element: {beyazK} white pixels, {lekeK} specks, {delikK} holes. Erosion removes specks but enlarges holes; dilation fills holes but enlarges specks. They are not inverses of each other: a speck removed by erosion does not come back with dilation."
+  karsi-genisletme:
+    baslik: "The opposite: erosion"
+    kisa: "Opposite"
+    metin: "On the right, erosion with the same element: {beyazK} white pixels, {lekeK} specks, {delikK} holes. Dilation fills holes but enlarges specks; erosion removes specks but enlarges holes. They are not inverses of each other: a hole filled by dilation does not open again with erosion."
+  karsi-acma:
+    baslik: "The opposite: closing"
+    kisa: "Opposite"
+    metin: "On the right, closing with the same element: {lekeK} specks, {delikK} holes. Opening removes specks but does not fill holes; closing fills holes but does not remove specks. If the image has both kinds of noise, the two are applied one after the other, for example opening first, then closing."
+  karsi-kapama:
+    baslik: "The opposite: opening"
+    kisa: "Opposite"
+    metin: "On the right, opening with the same element: {lekeK} specks, {delikK} holes. Closing fills holes but does not remove specks; opening removes specks but does not fill holes. If the image has both kinds of noise, the two are applied one after the other, for example opening first, then closing."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Morphology cleans a binary image according to shape. Small specks left after thresholding are removed by opening, small gaps inside the object are filled by closing. The size of the element decides what counts as noise: whatever is smaller than the element is removed or filled, whatever is larger stays. The same operations work on grayscale images too; there the smallest and largest values are gray levels."
+hesap:
+  - "erosion: the smallest value under the element"
+  - "dilation: the largest value under the element"
+  - "opening = dilate(erode(x)), closing = erode(dilate(x))"
+  - "element: {elemanPiksel} pixels in a {k} × {k} box"
+girdiler:
+  islem:
+    etiket: "Operation"
+    ipucu: "0 erosion, 1 dilation, 2 opening, 3 closing."
+  bicim:
+    etiket: "Element shape"
+    ipucu: "0 square, 1 cross, 2 ellipse. At size 3 × 3 the ellipse is the same as the cross."
+  k:
+    etiket: "Element size"
+    ipucu: "3, 5 or 7. A larger element removes larger specks but also eats more of the silhouette's corners."
+etiketler:
+  levha: "binary plate"
+  sayim0: "specks {leke0}, holes {delik0}"
+  eleman0: "square {k} × {k}"
+  eleman1: "cross {k} × {k}"
+  eleman2: "ellipse {k} × {k}"
+  enKucuk: "smallest: {merkez}"
+  enBuyuk: "largest: {merkez}"
+  asindirma: "erosion"
+  genisletme: "dilation"
+  acma: "opening"
+  kapama: "closing"
+  fark: "changed pixels"
+  sayim1: "specks {leke1}, holes {delik1}"
+  sayim2: "specks {leke2}, holes {delik2}"
+  sayimK: "specks {lekeK}, holes {delikK}"
+  farkSayim: "{silinen} removed, {eklenen} added"
+dene: "Set the operation to 2 and raise the element size from 3 to 7: the specks are always removed, but the silhouette loses its corners and thin parts. Then set the operation to 3 and see how closing fills the holes. Change the element shape and watch how the corners get rounded."
+cozumluSoru:
+  soru: "The seven pixels of a row are 0, 255, 0, 255, 255, 255, 0. What does the row become after opening with a horizontal element three pixels wide? Pixels outside the image are not counted."
+  adimlar:
+    - "First erosion: each pixel becomes the smallest of itself and its two neighbors. Only the fifth pixel has all three equal to 255: 0, 0, 0, 0, 255, 0, 0."
+    - "Then dilation: each pixel becomes the largest of itself and its two neighbors. The 255 at the fifth pixel spreads to both sides: 0, 0, 0, 255, 255, 255, 0."
+    - "The one-pixel speck at the second pixel did not fit the element and was removed; the three-pixel block stayed as it was."
+  cevap: "0, 0, 0, 255, 255, 255, 0: the one-pixel speck is removed, the three-pixel block stays."
+sorular:
+  - soru: "Which noise does opening clean up?"
+    secenekler:
+      - "White specks smaller than the element"
+      - "Small holes inside the object"
+      - "All edges in the image"
+    dogru: 0
+    aciklama: "Erosion removes white that does not fit the element, and the dilation that follows does not bring it back."
+  - soru: "In erosion, if there is even a single 0 under the element, what happens to the center pixel?"
+    secenekler:
+      - "It becomes 0"
+      - "It becomes 255"
+      - "It does not change"
+    dogru: 0
+    aciklama: "Erosion takes the smallest value; a single 0 under it makes the result 0."
+  - soru: "What is the order of operations in closing?"
+    secenekler:
+      - "Dilation first, then erosion"
+      - "Erosion first, then dilation"
+      - "Both at the same time"
+    dogru: 0
+    aciklama: "Dilation fills the holes, erosion pulls the grown border of the silhouette back to its place."
+  - soru: "What is the cost of a larger element in opening?"
+    secenekler:
+      - "The corners and thin parts of the silhouette are removed too"
+      - "More specks remain"
+      - "The holes grow and stay"
+    dogru: 0
+    aciklama: "Everything that does not fit the element is removed; that includes thin parts of the object as well as noise."
+kaynaklar:
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "9.2"
+    baslik: "Erosion and Dilation"
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "9.3"
+    baslik: "Opening and Closing"
+---

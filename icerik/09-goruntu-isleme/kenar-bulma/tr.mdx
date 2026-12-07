@@ -1,0 +1,125 @@
+---
+baslik: "Kenar bulma nedir, Sobel türevi, gradyanın büyüklüğü ve yönü"
+terim: "Edge detection, Sobel operator"
+karsilik: "Kenar bulma, Sobel işleci"
+tanim: "Kenar, parlaklığın birden değiştiği yerdir. Sobel çekirdekleri her pikselde x ve y yönündeki türevi hesaplar; ikisinden gradyanın büyüklüğü ve yönü çıkar. Büyüklüğü eşikten büyük pikseller kenar sayılır."
+zorluk: orta
+sure: 8
+adimlar:
+  goruntu:
+    baslik: "Kenar nerede"
+    kisa: "Görüntü"
+    metin: "Büyüteç bir kenarın üstünde duruyor. Kenarın iki yanında sayılar birbirine yakın, sınırı geçerken birden değişiyor. Kenar bulmak bu ani değişimi bulmaktır; değişimi ölçmenin matematikteki adı türevdir."
+  fark-x:
+    baslik: "En basit türev: komşu farkı"
+    kisa: "Fark"
+    metin: "Görüntü sürekli bir fonksiyon değil, sayı tablosudur; türev komşu piksellerin farkıyla yaklaşık hesaplanır. Ortadaki pikselin solunda {once}, sağında {sonra} var: fark {fark}. Gökyüzünden dondurmaya geçerken parlaklık düştüğü için fark eksi. Düz bir bölgede bu fark sıfıra yakın olurdu."
+  fark-y:
+    baslik: "En basit türev: komşu farkı"
+    kisa: "Fark"
+    metin: "Görüntü sürekli bir fonksiyon değil, sayı tablosudur; türev komşu piksellerin farkıyla yaklaşık hesaplanır. Bu kez dikey yöne bakıyoruz: ortadaki pikselin üstünde {once}, altında {sonra} var, fark {fark}. Üstteki topun gölgesinden alttaki topa geçerken parlaklık arttığı için fark artı."
+  cekirdek-x:
+    baslik: "Sobel çekirdeği"
+    kisa: "Çekirdek"
+    metin: "Tek satırın farkı gürültüye duyarlıdır. Sobel x çekirdeği üç satırın farkını alır ve ortadaki satıra iki kat ağırlık verir: hem türev alır hem dikey yönde yumuşatır. Çekirdek komşulukla hücre hücre çarpılıp toplanır, evrişimdeki gibi: gx = {gx}. Ağırlıklar 1 + 2 + 1 = 4 ettiği için sonuç aşağı yukarı farkın 4 katıdır."
+  cekirdek-y:
+    baslik: "Sobel çekirdeği"
+    kisa: "Çekirdek"
+    metin: "Tek sütunun farkı gürültüye duyarlıdır. Sobel y çekirdeği, x çekirdeğinin devriğidir: üç sütunun alt ve üst farkını alır, ortadaki sütuna iki kat ağırlık verir. Çekirdek komşulukla hücre hücre çarpılıp toplanır, evrişimdeki gibi: gy = {gy}. Ağırlıklar 1 + 2 + 1 = 4 ettiği için sonuç aşağı yukarı farkın 4 katıdır."
+  turev-x:
+    baslik: "x türevi"
+    kisa: "x türevi"
+    metin: "Sobel x çekirdeği her pikselde uygulanınca x türevi görüntüsü çıkar. Kırmızı artı, mavi eksi, kağıt rengi sıfırdır: parlaklık sağa doğru artıyorsa kırmızı, azalıyorsa mavi. Dikey kenarlar öne çıkıyor; topların sol yanı mavi, sağ yanı kırmızı. Yatay kenarlarda x türevi sıfıra yakındır."
+  turev-y:
+    baslik: "y türevi"
+    kisa: "y türevi"
+    metin: "Sobel y çekirdeği her pikselde uygulanınca y türevi görüntüsü çıkar. Satır aşağı doğru arttığı için kırmızı aşağı inerken parlaklığın arttığı yer, mavi azaldığı yer, kağıt rengi sıfırdır. Yatay kenarlar öne çıkıyor: üstteki topun tepesi, iki topun arası, külahın ızgarasının yatay çizgileri. Dikey kenarlarda y türevi sıfıra yakındır."
+  buyukluk:
+    baslik: "Gradyanın büyüklüğü"
+    kisa: "Büyüklük"
+    metin: "İki türev bir vektörün iki bileşenidir; bu vektöre gradyan denir. Uzunluğu √(gx² + gy²), kenar hangi yönde olursa olsun ne kadar güçlü olduğunu söyler. Seçili pikselde {mag:1}, görüntüdeki en büyük değer {enBuyuk:1}. Topların ve külahın çevresi kalın bir çizgi gibi görünüyor."
+  yon:
+    baslik: "Gradyanın yönü"
+    kisa: "Yön"
+    metin: "Gradyanın yönü θ = atan2(gy, gx), parlaklığın en hızlı arttığı yönü gösterir ve kenara diktir. Kutudaki pikselde gx = {gx}, gy = {gy}, yani θ = {aci:0}°. Satır aşağı doğru arttığı için açı ekranda saat yönünde ölçülür: 0° sağ, 90° aşağıdır."
+  esik:
+    baslik: "Eşikle kenar haritası"
+    kisa: "Eşik"
+    metin: "Büyüklüğü {esik} değerinden büyük pikseller kenar sayılır: {kenarSayisi} piksel, görüntünün yüzde {oran:1} kadarı. Eşik düşükse gökyüzündeki gürültü de kenar olur, yüksekse zayıf kenarlar kopar. Kenarlar iki üç piksel kalındır, çünkü türev sınırın iki yanında da büyüktür."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Kenar bulma türevle başlar. Sobel iki yönde türev alır; büyüklük kenarın gücünü, yön doğrultusunu verir. Tek eşik basittir ama kenarlar kalın çıkar ve eşiğin hemen altında kalan parçalar kopar; Canny bu iki sorunu çözer. Evrişimli ağların ilk katmanları da eğitimden sonra Sobel'e benzeyen kenar süzgeçleri öğrenir."
+hesap:
+  - "gx: Sobel x çekirdeğiyle, gy: Sobel y çekirdeğiyle evrişim"
+  - "büyüklük √(gx² + gy²) = {mag:1}, yön θ = atan2(gy, gx) = {aci:0}°"
+  - "kenar: büyüklük > {esik} → {kenarSayisi} piksel"
+girdiler:
+  turev:
+    etiket: "Büyüteçteki türev"
+    ipucu: "0 x türevi, büyüteç dikey bir kenarda; 1 y türevi, büyüteç yatay bir kenarda. Fark ve çekirdek adımları seçilen türevi izler."
+  esik:
+    etiket: "Eşik"
+    ipucu: "0 ile 400 arasında. Gradyan büyüklüğü bundan büyük olan pikseller kenar sayılır."
+etiketler:
+  gri: "gri görüntü"
+  buyutec: "7 × 7 komşuluk"
+  fark: "{sonra} − {once} = {fark}"
+  komsu: "komşuluk"
+  cekirdek-x: "Sobel x"
+  cekirdek-y: "Sobel y"
+  toplam-x: "gx = {gx}"
+  toplam-y: "gy = {gy}"
+  turev-x: "x türevi, gx"
+  turev-y: "y türevi, gy"
+  buyukluk: "gradyan büyüklüğü"
+  formul: "√(gx² + gy²)"
+  yon: "θ = {aci:0}°"
+  esik: "kenar, eşik {esik}"
+  sayi: "{kenarSayisi} kenar pikseli"
+dene: "Eşiği 0'a indir: gökyüzündeki gürültü bile kenar sayılır. 300'e çıkar: yalnızca en keskin kenarlar kalır ve topların çevresi kopar. Türevi 1 yapınca büyüteç iki topun arasındaki yatay kenara geçer."
+cozumluSoru:
+  soru: "3 × 3 komşulukta üç satır da 10, 10, 50. Sobel ile gx, gy, büyüklük ve yön nedir?"
+  adimlar:
+    - "x çekirdeğinin sol sütunu −1, −2, −1, orta sütunu 0, sağ sütunu 1, 2, 1'dir."
+    - "gx = (50 − 10) · 1 + (50 − 10) · 2 + (50 − 10) · 1 = 160."
+    - "y çekirdeği alt satırdan üst satırı çıkarır; üç satır aynı olduğu için gy = 0."
+    - "Büyüklük √(160² + 0²) = 160, yön θ = atan2(0, 160) = 0°."
+  cevap: "gx = 160, gy = 0, büyüklük 160, yön 0°. Kenar dikeydir; gradyan ona dik olarak sağa, parlak tarafa bakar."
+sorular:
+  - soru: "x türevi hangi kenarlarda büyüktür?"
+    secenekler:
+      - "Dikey kenarlarda"
+      - "Yatay kenarlarda"
+      - "Düz bölgelerde"
+    dogru: 0
+    aciklama: "x türevi soldan sağa değişimi ölçer. Dikey bir kenarı soldan sağa geçerken parlaklık birden değişir."
+  - soru: "Sobel çekirdeği farkı neden üç satırda alır ve ortadakine iki kat ağırlık verir?"
+    secenekler:
+      - "Türevle birlikte dik yönde yumuşatıp gürültüyü azaltmak için"
+      - "Görüntüyü parlatmak için"
+      - "Kenarları inceltmek için"
+    dogru: 0
+    aciklama: "Tek satırın farkı tek tek piksellerdeki gürültüye çok duyarlıdır. 1, 2, 1 ağırlıkları küçük bir Gauss yumuşatmasıdır."
+  - soru: "Eşik çok düşük seçilirse ne olur?"
+    secenekler:
+      - "Gürültü de kenar sayılır"
+      - "Hiç kenar kalmaz"
+      - "Kenarlar tek piksel inceliğine iner"
+    dogru: 0
+    aciklama: "Gürültülü düz bir bölgede de türev tam sıfır değildir. Eşik bu küçük değerlerin altına inerse onlar da kenar olur."
+  - soru: "Gradyanın yönü kenara göre nasıldır?"
+    secenekler:
+      - "Kenara diktir ve parlak tarafa bakar"
+      - "Kenara paraleldir"
+      - "Her zaman sağa bakar"
+    dogru: 0
+    aciklama: "Gradyan parlaklığın en hızlı arttığı yönü gösterir. Kenar boyunca parlaklık değişmez, değişim kenarın dik yönündedir."
+kaynaklar:
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "10.2"
+    baslik: "Point, Line, and Edge Detection"
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "3.6"
+    baslik: "Sharpening (Highpass) Spatial Filters"
+---

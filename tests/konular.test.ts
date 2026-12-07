@@ -56,6 +56,13 @@ describe.each(YAZILMIS.map((y) => [y.yol, y] as const))('%s', (_, { klasor, yol,
       expect(timeline.steps.length).toBeLessThanOrEqual(12);
       if (uyari) expect(metin.uyarilar[uyari], `uyarı metni yok: ${uyari}`).toBeDefined();
       const durumlar = resolveStates(timeline);
+      // Uyarı metni de o adımın sayılarıyla dolar; yer tutucu ekranda olduğu gibi kalmamalı.
+      if (uyari) {
+        timeline.steps.forEach((_, i) => {
+          const d = { ...durumlar[i]?.['deger'], ...durumlar[i]?.['hesap'] };
+          expect(doldur(metin.uyarilar[uyari] ?? '', d, 'tr'), `doldurulmamış uyarı: ${uyari}`).not.toMatch(/\{\w+(:[\de])?\}/);
+        });
+      }
       timeline.steps.forEach((adim, i) => {
         const yazi = metin.adimlar[adimAnahtari(adim.id)];
         expect(yazi, `adım metni yok: ${adim.id}`).toBeDefined();

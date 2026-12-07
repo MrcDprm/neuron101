@@ -1,0 +1,141 @@
+---
+baslik: "What is convolution, and how a 3 × 3 kernel computes a pixel"
+terim: "Convolution"
+karsilik: "Convolution"
+tanim: "In convolution a small table of weights, the kernel, moves over the image pixel by pixel. At each position the neighboring pixels are multiplied by the weights in the kernel and added up; the sum is the pixel of the output image at that position."
+zorluk: orta
+sure: 8
+adimlar:
+  goruntu:
+    baslik: "A pixel computed from its neighbors"
+    kisa: "Image"
+    metin: "In point operations each pixel changed only according to its own value. In convolution the new value of a pixel is computed from its neighbors. A small table of weights, the kernel, moves over the image pixel by pixel. Blurring, sharpening and edge detection are the same computation done with different kernels."
+  komsuluk:
+    baslik: "The 3 × 3 neighborhood"
+    kisa: "Neighborhood"
+    metin: "The yellow square is the 3 × 3 neighborhood of the pixel in row {satir}, column {sutun}; the nine values are enlarged on the right. The center pixel and its eight neighbors all enter the computation."
+  cekirdek-kutu:
+    baslik: "The box kernel"
+    kisa: "Kernel"
+    metin: "All nine weights of the box kernel are 1/9: it takes the plain average of nine pixels, so it blurs the image. The weights add up to 1, so a pixel in a flat region does not change."
+  cekirdek-keskin:
+    baslik: "The sharpening kernel"
+    kisa: "Kernel"
+    metin: "The sharpening kernel multiplies the center pixel by 5 and subtracts each of its four neighbors once; the corners are 0. Red cells are positive weights, blue cells negative. The weights add up to 1: a pixel in a flat region does not change, but if the pixel differs from its neighbors the difference grows."
+  cekirdek-kabartma:
+    baslik: "The emboss kernel"
+    kisa: "Kernel"
+    metin: "The emboss kernel adds the upper left neighbors with negative weights and the lower right ones with positive weights, and keeps the center pixel with a weight of 1. Red cells are positive weights, blue cells negative. The weights add up to 1. An edge that gets brighter from upper left to lower right comes out light, one that gets darker comes out dark; the image looks embossed."
+  carpim:
+    baslik: "Nine products"
+    kisa: "Products"
+    metin: "Each neighbor is multiplied by the weight at the same place in the kernel; the grid shows the nine products. OpenCV's filter2D uses the kernel as it is. Convolution in mathematics flips the kernel by 180 degrees first. For symmetric kernels such as box and sharpening the two are the same; for emboss the results differ."
+  toplam:
+    baslik: "The sum is the output pixel"
+    kisa: "Sum"
+    metin: "The nine products add up to {toplam}: this is the value of the pixel at the same place in the output image. The computation is done in floating point; when written to an 8-bit image the result is rounded and clipped to between 0 and 255: {cikti}."
+  kaydir:
+    baslik: "The kernel slides"
+    kisa: "Slide"
+    metin: "The kernel moved to the next pixel, column {sutun2}. Six neighbors are shared with the previous position and three are new; the sum is {toplam2}, the 8-bit output {cikti2}. The same computation is repeated at every pixel of the image: 4096 pixels, each with nine multiplications and one sum."
+  kenar:
+    baslik: "A pixel on the border and padding"
+    kisa: "Padding"
+    metin: "A pixel in the top row has no neighbor above it; a row has to be added outside the image. OpenCV's default is BORDER_REFLECT_101: the border acts like a mirror but the border pixel itself is not repeated, so the sequence becomes ... c b | a b c. That is why row 1 is read in place of row −1; the three numbers in the dashed frame came from row 1. At a corner the columns are mirrored by the same rule. The sum for this pixel is {kenarToplam}."
+  cikti-kutu:
+    baslik: "The box output"
+    kisa: "Output"
+    metin: "The kernel moved over the whole image and the output on the right appeared: the image is blurred, the noise in the sky is reduced and the edges are softened. Since all weights are positive and add up to 1, the output always stays between the smallest and the largest neighbor. The smallest value is {enKucuk:1}, the largest {enBuyuk:1}; no pixel left the range 0 to 255."
+  cikti-keskin:
+    baslik: "The sharpened image"
+    kisa: "Output"
+    metin: "The kernel moved over the whole image. In the sharpened image the edges of the ice cream stand out more, but the noise in the sky grew as well: the kernel enlarges every difference between a pixel and its neighbors and cannot tell noise from an edge."
+  cikti-kabartma:
+    baslik: "The embossed image"
+    kisa: "Output"
+    metin: "The kernel moved over the whole image. In the embossed image the upper left edges of the ice cream came out dark and the lower right edges light; flat regions stayed as they were, because the weights add up to 1. The waffle pattern of the cone also looks lit from one side."
+  tasma:
+    baslik: "Pixels outside 0 to 255"
+    kisa: "Overflow"
+    metin: "With negative weights in the kernel the sum can fall below 0 and rise above 255. {altta} pixels are below 0 and {ustte} pixels above 255; those are the ones painted red. The smallest value is {enKucuk}, the largest {enBuyuk}. When written to an 8-bit image they are clipped to 0 and 255 and the difference between them is lost. That is why the computation is done in a floating point float64 image and the result is clipped only when drawn; negative derivatives in edge detection are kept the same way."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Convolution is the shared computation of the filters that look at a neighborhood: the kernel changes, the computation stays the same. Blurring, sharpening, Sobel derivatives and the Gaussian filter all work this way. Convolutional neural networks do the same operation; the only difference is that they learn the numbers in the kernel from data instead of having them chosen by hand."
+hesap:
+  - "output(r, c) = Σ kernel(i, j) × input(r + i, c + j), i and j from −1 to 1"
+  - "row {satir}, column {sutun}: Σ = {toplam} → 8-bit {cikti}"
+  - "row 1 is read in place of row −1: BORDER_REFLECT_101"
+girdiler:
+  cekirdek:
+    etiket: "Kernel"
+    ipucu: "0 box, 1 sharpening, 2 emboss."
+  satir:
+    etiket: "Row"
+    ipucu: "Between 0 and 63. The row of the pixel at the center of the kernel; 0 is the top row."
+  sutun:
+    etiket: "Column"
+    ipucu: "Between 0 and 63. The column of the pixel at the center of the kernel; 0 is the leftmost column."
+etiketler:
+  gri: "grayscale image"
+  komsuluk: "neighborhood"
+  cekirdek: "kernel"
+  carpimlar: "products"
+  toplam: "Σ = {toplam}"
+  cikti: "8-bit: {cikti}"
+  kaydir: "column {sutun2}"
+  toplam2: "Σ = {toplam2}"
+  cikti2: "8-bit: {cikti2}"
+  kenar: "row 0"
+  toplamKenar: "Σ = {kenarToplam}"
+  ciktiKenar: "8-bit: {kenarCikti}"
+  cikti-kutu: "box output"
+  cikti-keskin: "sharpened"
+  cikti-kabartma: "embossed"
+  tasma: "out-of-range pixels"
+dene: "Change the kernel and move the magnifier to the edge of the ice cream. With sharpening the pixel on the light side of the edge goes above 255 and the one on the dark side drops below 0. Set the row to 0: the top row of the neighborhood is read from row 1."
+cozumluSoru:
+  soru: "A pixel has the value 200; its upper, left and right neighbors are also 200, its lower neighbor is 120. What does the sharpening kernel, 5 in the center and −1 at the four neighbors, give at this pixel? What is written in the 8-bit output?"
+  adimlar:
+    - "The center product is 5 × 200 = 1000."
+    - "The neighbor products are −200, −200, −200 and −120; they add up to −720. The corner weights are 0."
+    - "The sum is 1000 − 720 = 280."
+    - "280 is greater than 255; in the 8-bit output it is clipped to 255."
+  cevap: "The sum is 280, and 255 in the 8-bit output. The light pixel next to a dark region got even lighter; sharpening enlarges the difference at an edge."
+sorular:
+  - soru: "Why can the output of the box kernel not leave 0 to 255?"
+    secenekler:
+      - "The weights are positive and add up to 1; the result is an average of the neighbors"
+      - "Because the kernel is 3 × 3"
+      - "Because the box kernel only works on grayscale images"
+    dogru: 0
+    aciklama: "An average with positive weights that add up to 1 stays between the smallest and the largest of the averaged numbers."
+  - soru: "With the BORDER_REFLECT_101 rule, which row comes above row 0?"
+    secenekler:
+      - "Row 1"
+      - "A copy of row 0"
+      - "A row full of zeros"
+    dogru: 0
+    aciklama: "The border pixel is not repeated: ... c b | a b c. The rule that repeats the border is BORDER_REPLICATE, the one that fills with zeros is BORDER_CONSTANT."
+  - soru: "What does a kernel whose weights add up to 1 do to a flat region of a single tone?"
+    secenekler:
+      - "Leaves it unchanged"
+      - "Darkens it"
+      - "Lightens it"
+    dogru: 0
+    aciklama: "If all neighbors have the same value, the sum is that value times the sum of the weights, which is the value itself."
+  - soru: "What is the difference between OpenCV's filter2D and convolution in mathematics?"
+    secenekler:
+      - "Convolution flips the kernel by 180 degrees, filter2D does not"
+      - "filter2D only accepts 3 × 3 kernels"
+      - "There is no difference"
+    dogru: 0
+    aciklama: "filter2D actually computes a cross-correlation. For symmetric kernels the two results are the same."
+kaynaklar:
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "3.4"
+    baslik: "Fundamentals of Spatial Filtering"
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "3.6"
+    baslik: "Sharpening (Highpass) Spatial Filters"
+---

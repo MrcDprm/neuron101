@@ -1,0 +1,118 @@
+---
+baslik: "What is the Canny edge detector: four stages and two-threshold hysteresis"
+terim: "Canny edge detector"
+karsilik: "Canny edge detector"
+tanim: "Canny is a four-stage edge detector: it smooths with a Gaussian, computes the gradient with Sobel, suppresses pixels that are not the maximum along the gradient direction and applies hysteresis with two thresholds. The result is thin, connected edges one pixel wide."
+zorluk: zor
+sure: 10
+adimlar:
+  goruntu:
+    baslik: "What Canny produces"
+    kisa: "Result"
+    metin: "On the right is the output of Canny: {kenarSayisi} edge pixels, most of them one pixel thin and connected. In Sobel's single-threshold edge map the edges were thick and broken. Canny reaches this result in four stages; let us look at them in order."
+  yumusatma:
+    baslik: "1. Smoothing with a Gaussian"
+    kisa: "Smoothing"
+    metin: "The derivative amplifies noise, so the image is first smoothed with a 5 × 5 Gaussian kernel; here σ = {sigma:1}. A larger σ removes more noise, but fine details and the waffle pattern of the cone are lost too. The smoothed image is rounded back to 8 bits, whole numbers between 0 and 255."
+  gradyan:
+    baslik: "2. The gradient"
+    kisa: "Gradient"
+    metin: "On the smooth image gx and gy are computed with a 3 × 3 Sobel. By default OpenCV's Canny does not take a square root for the magnitude; it uses the sum |gx| + |gy|, called the L1 magnitude. With L2gradient=True it uses √(gx² + gy²). The largest value is {enBuyuk}; the thresholds are chosen against this magnitude."
+  bastirma:
+    baslik: "3. Non-maximum suppression"
+    kisa: "Suppression"
+    metin: "Around an edge the gradient magnitude forms a ridge a few pixels wide. At each pixel the gradient direction is rounded to one of four groups: horizontal, vertical and the two diagonals. If the pixel is not larger than its two neighbors in that direction, it is suppressed. Only the crest of the ridge remains and the thick line becomes one pixel thin."
+  iki-esik:
+    baslik: "4. Two thresholds: strong and weak"
+    kisa: "Two thresholds"
+    metin: "The thin candidates are split by two thresholds. The {guclu} pixels whose magnitude is above the high threshold {ust} are strong and drawn dark. The {zayif} pixels between the low threshold {alt} and the high threshold are weak and drawn gray. Those below the low threshold are not candidates at all."
+  histerezis:
+    baslik: "Hysteresis: a weak edge stays if it is connected"
+    kisa: "Hysteresis"
+    metin: "Strong pixels are certain edges. A weak pixel stays only if it is connected to a strong pixel: through the eight neighbors, directly or through other weak pixels. The computation is like a search that starts from the strong pixels. In the magnifier dark cells are strong and gray cells weak candidates; the numbers are gradient magnitudes. The cell with the yellow frame is a weak candidate that cannot reach any strong pixel."
+  baglanti:
+    baslik: "After hysteresis"
+    kisa: "Connection"
+    metin: "Weak pixels connected to a strong edge joined the edge; unconnected ones were removed. In the whole image, of {zayif} weak candidates {kalan} stayed and {atilan} were dropped. A connected weak pixel is most likely the faint part of a real edge; a lone weak pixel is often noise."
+  sonuc:
+    baslik: "The edges"
+    kisa: "Edges"
+    metin: "The result is {kenarSayisi} edge pixels: {guclu} strong and {kalan} connected weak pixels. On the left the edges are painted over the image. The low threshold decides how far edges extend, the high threshold how strong an edge must be to start."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "In 1986 Canny asked three things of a good edge detector: not to miss real edges, to find an edge in the right place and to mark each edge once. Smoothing works against noise, suppression against thickness, hysteresis against breaks. It is still the most widely used classic edge detector; the thresholds have to be tried for each image. A ratio between 2 and 3 of the high to the low threshold is often recommended."
+hesap:
+  - "Gaussian 5 × 5, σ = {sigma:1}; magnitude |gx| + |gy|, largest {enBuyuk}"
+  - "strong: magnitude > {ust} → {guclu} pixels; weak: {alt} < magnitude ≤ {ust} → {zayif} pixels"
+  - "hysteresis: {kalan} weak pixels stayed, {atilan} dropped; {kenarSayisi} edge pixels in total"
+girdiler:
+  alt:
+    etiket: "Low threshold"
+    ipucu: "Between 10 and 200. A pixel whose magnitude is below it is never a candidate."
+  ust:
+    etiket: "High threshold"
+    ipucu: "Between 20 and 300. A candidate whose magnitude is above it is a strong edge."
+  sigma:
+    etiket: "Gaussian σ"
+    ipucu: "Between 0.5 and 1.5. The width of the smoothing; the kernel is always 5 × 5, and a larger σ would be cut off at its border."
+uyarilar:
+  ters: "The low threshold is above the high threshold. OpenCV swaps the two in this case, and so does the scene."
+  kenarYok: "The high threshold is above the largest gradient magnitude: there are no strong pixels, hysteresis has nowhere to start and no edges come out. Lower the high threshold or decrease σ."
+  atilanYok: "No weak pixel is dropped with these thresholds: either there are no weak candidates or all of them are connected to a strong edge. The yellow frame does not appear in the magnifier."
+etiketler:
+  gri: "grayscale image"
+  canny: "Canny, {kenarSayisi} pixels"
+  yumusak: "Gaussian 5 × 5, σ = {sigma:1}"
+  gradyan: "|gx| + |gy|"
+  ince: "after suppression"
+  adaylar: "strong and weak"
+  esikSayi: "{guclu} strong, {zayif} weak"
+  oncesi: "strong dark, weak gray"
+  sonrasi: "after hysteresis"
+  kalanAtilan: "{kalan} stayed, {atilan} dropped"
+  ustunde: "edges over the image"
+dene: "Lower the low threshold to 10: more weak pixels connect to strong edges and the edges grow longer, but branches also grow from noise. Raise the high threshold to 300: only the sharpest edges become starting points. Lower σ to 0.5: the waffle pattern of the cone becomes edges too."
+cozumluSoru:
+  soru: "The low threshold is 40, the high threshold 100. Four candidate pixels in a row have magnitudes 120, 70, 60, 50; next to them, not touching them, is another pixel with magnitude 90. Which ones stay as edges?"
+  adimlar:
+    - "120 > 100: the first pixel is strong and certainly stays."
+    - "70, 60 and 50 are between the low and high thresholds, so they are weak. The chain touches the strong pixel, so all three join the edge one after another."
+    - "90 is also weak but is not connected to any strong pixel; it is dropped."
+  cevap: "120, 70, 60 and 50 stay; 90 is dropped. Whether a weak pixel stays depends not on its value but on being connected to a strong edge."
+sorular:
+  - soru: "What does non-maximum suppression do?"
+    secenekler:
+      - "It thins a thick edge line down to one pixel"
+      - "It smooths noise"
+      - "It joins broken edges"
+    dogru: 0
+    aciklama: "A pixel is removed if it is not larger than its two neighbors along the gradient direction. Across the edge only the crest remains."
+  - soru: "After hysteresis, when does a weak pixel stay as an edge?"
+    secenekler:
+      - "If it is connected to a strong pixel directly or through other weak pixels"
+      - "If its magnitude is more than twice the low threshold"
+      - "If it is near the center of the image"
+    dogru: 0
+    aciklama: "Hysteresis starts from the strong pixels and spreads to weak candidates through the eight neighbors. Weak candidates it cannot reach are removed."
+  - soru: "What happens when σ is increased?"
+    secenekler:
+      - "Noise and fine details shrink, fewer edges come out"
+      - "The edges get thicker"
+      - "The thresholds get smaller by themselves"
+    dogru: 0
+    aciklama: "A wider Gaussian smooths more. The gradient gets smaller and small details fall below the threshold; thanks to suppression the edges are still thin."
+  - soru: "How does OpenCV's Canny compute the gradient magnitude by default?"
+    secenekler:
+      - "|gx| + |gy|"
+      - "√(gx² + gy²)"
+      - "max(|gx|, |gy|)"
+    dogru: 0
+    aciklama: "The default is the L1 magnitude, which needs no square root. With L2gradient=True it uses √(gx² + gy²); the same thresholds then give a slightly different result."
+kaynaklar:
+  - eser: "Canny, A Computational Approach to Edge Detection, IEEE Transactions on Pattern Analysis and Machine Intelligence, 1986"
+    baslik: "A Computational Approach to Edge Detection"
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "10.2"
+    baslik: "Point, Line, and Edge Detection"
+---

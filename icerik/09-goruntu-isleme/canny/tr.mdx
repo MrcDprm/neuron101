@@ -1,0 +1,118 @@
+---
+baslik: "Canny kenar bulma nedir, dört aşama ve iki eşikli histerezis"
+terim: "Canny edge detector"
+karsilik: "Canny kenar bulucu"
+tanim: "Canny dört aşamalı bir kenar bulucudur: Gauss ile yumuşatır, Sobel ile gradyanı hesaplar, gradyan yönünde en büyük olmayan pikselleri bastırır ve iki eşikle histerezis uygular. Sonuç tek piksel inceliğinde, bağlı kenarlardır."
+zorluk: zor
+sure: 10
+adimlar:
+  goruntu:
+    baslik: "Canny'nin sonucu"
+    kisa: "Sonuç"
+    metin: "Sağda Canny'nin çıktısı: {kenarSayisi} kenar pikseli, çoğu tek piksel inceliğinde ve birbirine bağlı. Sobel'in tek eşikli kenar haritasında kenarlar kalın ve kopuktu. Canny bu sonuca dört aşamada varır; sırayla bakalım."
+  yumusatma:
+    baslik: "1. Gauss ile yumuşatmak"
+    kisa: "Yumuşatma"
+    metin: "Türev gürültüyü büyütür, bu yüzden önce görüntü 5 × 5 Gauss çekirdeğiyle yumuşatılır; burada σ = {sigma:1}. σ büyüdükçe gürültü daha çok silinir, ama ince ayrıntılar ve külahın ızgarası da kaybolur. Yumuşatılmış görüntü yeniden 8 bite, 0 ile 255 arası tam sayılara yuvarlanır."
+  gradyan:
+    baslik: "2. Gradyan"
+    kisa: "Gradyan"
+    metin: "Yumuşak görüntüde 3 × 3 Sobel ile gx ve gy hesaplanır. OpenCV'nin Canny'si büyüklük için varsayılan olarak karekök almaz, |gx| + |gy| toplamını kullanır; buna L1 büyüklük denir. L2gradient=True verilirse √(gx² + gy²) kullanılır. En büyük değer {enBuyuk}; eşikler bu büyüklüğe göre seçilir."
+  bastirma:
+    baslik: "3. En büyük olmayanları bastırmak"
+    kisa: "Bastırma"
+    metin: "Gradyan büyüklüğü kenarın çevresinde birkaç piksel geniş bir sırt oluşturur. Her pikselde gradyanın yönü dört gruptan birine yuvarlanır: yatay, dikey ve iki çapraz. Piksel bu yöndeki iki komşusundan büyük değilse bastırılır. Geriye sırtın yalnızca tepesi kalır ve kalın çizgi tek piksel inceliğine iner."
+  iki-esik:
+    baslik: "4. İki eşik: güçlü ve zayıf"
+    kisa: "İki eşik"
+    metin: "İnce adaylar iki eşikle ayrılır. Büyüklüğü üst eşik {ust} değerinden büyük olan {guclu} piksel güçlüdür, koyu çizilir. Alt eşik {alt} ile üst eşik arasındaki {zayif} piksel zayıftır, gri çizilir. Alt eşiğin altındakiler hiç aday olmaz."
+  histerezis:
+    baslik: "Histerezis: zayıf kenar bağlıysa kalır"
+    kisa: "Histerezis"
+    metin: "Güçlü pikseller kesin kenardır. Zayıf bir piksel ise ancak bir güçlü piksele bağlıysa kalır: sekiz komşulukla, doğrudan ya da başka zayıf piksellerin üstünden. Hesap güçlü piksellerden başlayan bir arama gibidir. Büyüteçte koyu hücreler güçlü, gri hücreler zayıf adaylardır; sayılar gradyan büyüklüğüdür. Sarı çerçeveli hücre hiçbir güçlü piksele ulaşamayan bir zayıf adaydır."
+  baglanti:
+    baslik: "Histerezisten sonra"
+    kisa: "Bağlantı"
+    metin: "Güçlü bir kenara bağlı zayıf pikseller kenara katıldı, bağlı olmayanlar silindi. Bütün görüntüde {zayif} zayıf adaydan {kalan} tanesi kaldı, {atilan} tanesi atıldı. Bağlı bir zayıf piksel büyük olasılıkla gerçek bir kenarın soluk kısmıdır; yalnız kalan zayıf piksel ise çoğu zaman gürültüdür."
+  sonuc:
+    baslik: "Kenarlar"
+    kisa: "Kenarlar"
+    metin: "Sonuç {kenarSayisi} kenar pikseli: {guclu} güçlü ve {kalan} bağlı zayıf piksel. Solda kenarlar görüntünün üstüne boyandı. Alt eşik kenarların ne kadar uzayacağını, üst eşik bir kenarın hangi güçte başlayacağını belirler."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Canny 1986'da iyi bir kenar bulucudan üç şey istedi: gerçek kenarları kaçırmamak, kenarı doğru yerde bulmak ve her kenarı bir kez işaretlemek. Yumuşatma gürültüye, bastırma kalınlığa, histerezis kopukluklara karşıdır. Bugün de en çok kullanılan klasik kenar bulucudur; eşikleri görüntüye göre denemek gerekir. Üst eşiğin alt eşiğe oranı için 2 ile 3 arası sık önerilir."
+hesap:
+  - "Gauss 5 × 5, σ = {sigma:1}; büyüklük |gx| + |gy|, en büyük {enBuyuk}"
+  - "güçlü: büyüklük > {ust} → {guclu} piksel; zayıf: {alt} < büyüklük ≤ {ust} → {zayif} piksel"
+  - "histerezis: {kalan} zayıf piksel kaldı, {atilan} atıldı; toplam {kenarSayisi} kenar pikseli"
+girdiler:
+  alt:
+    etiket: "Alt eşik"
+    ipucu: "10 ile 200 arasında. Büyüklüğü bunun altında kalan piksel hiç aday olmaz."
+  ust:
+    etiket: "Üst eşik"
+    ipucu: "20 ile 300 arasında. Büyüklüğü bundan büyük olan aday güçlü kenardır."
+  sigma:
+    etiket: "Gauss σ"
+    ipucu: "0,5 ile 1,5 arasında. Yumuşatmanın genişliği; çekirdek her zaman 5 × 5, daha büyük σ çekirdeğin kenarında kesilirdi."
+uyarilar:
+  ters: "Alt eşik üst eşikten büyük. OpenCV bu durumda ikisinin yerini değiştirir; sahne de öyle yapıyor."
+  kenarYok: "Üst eşik en büyük gradyan büyüklüğünün üstünde: hiç güçlü piksel yok, histerezis başlayacak yer bulamıyor ve hiç kenar çıkmıyor. Üst eşiği düşür ya da σ'yı küçült."
+  atilanYok: "Bu eşiklerde atılan zayıf piksel yok: ya hiç zayıf aday yok ya da hepsi bir güçlü kenara bağlı. Büyüteçte sarı çerçeve görünmez."
+etiketler:
+  gri: "gri görüntü"
+  canny: "Canny, {kenarSayisi} piksel"
+  yumusak: "Gauss 5 × 5, σ = {sigma:1}"
+  gradyan: "|gx| + |gy|"
+  ince: "bastırmadan sonra"
+  adaylar: "güçlü ve zayıf"
+  esikSayi: "{guclu} güçlü, {zayif} zayıf"
+  oncesi: "güçlü koyu, zayıf gri"
+  sonrasi: "histerezisten sonra"
+  kalanAtilan: "{kalan} kaldı, {atilan} atıldı"
+  ustunde: "kenarlar görüntünün üstünde"
+dene: "Alt eşiği 10'a indir: daha çok zayıf piksel güçlü kenarlara bağlanır ve kenarlar uzar, ama gürültüden de dallar çıkar. Üst eşiği 300'e çıkar: yalnızca en keskin kenarlar başlangıç olur. σ'yı 0,5'e indir: külahın ızgarası da kenar olur."
+cozumluSoru:
+  soru: "Alt eşik 40, üst eşik 100. Yan yana dört aday pikselin büyüklükleri 120, 70, 60, 50; hemen yanında, onlara değmeyen bir piksel daha var, büyüklüğü 90. Hangileri kenar olarak kalır?"
+  adimlar:
+    - "120 > 100: ilk piksel güçlüdür ve kesin kalır."
+    - "70, 60 ve 50 alt ile üst eşik arasındadır, zayıftır. Zincir güçlü piksele değdiği için üçü de sırayla kenara katılır."
+    - "90 da zayıftır ama hiçbir güçlü piksele bağlı değildir; atılır."
+  cevap: "120, 70, 60 ve 50 kalır; 90 atılır. Zayıf bir pikselin kalması değerine değil, güçlü bir kenara bağlı olmasına bağlıdır."
+sorular:
+  - soru: "En büyük olmayanları bastırma ne işe yarar?"
+    secenekler:
+      - "Kalın kenar çizgisini tek piksel inceliğine indirir"
+      - "Gürültüyü yumuşatır"
+      - "Kopuk kenarları birleştirir"
+    dogru: 0
+    aciklama: "Piksel gradyan yönündeki iki komşusundan büyük değilse silinir. Kenarın dik kesitinde yalnızca tepe kalır."
+  - soru: "Histerezisten sonra bir zayıf piksel hangi durumda kenar olarak kalır?"
+    secenekler:
+      - "Bir güçlü piksele doğrudan ya da başka zayıf piksellerin üstünden bağlıysa"
+      - "Büyüklüğü alt eşiğin iki katından büyükse"
+      - "Görüntünün ortasına yakınsa"
+    dogru: 0
+    aciklama: "Histerezis güçlü piksellerden başlayıp sekiz komşulukla zayıf adaylara yayılır. Ulaşılamayan zayıf aday silinir."
+  - soru: "σ büyütülürse ne olur?"
+    secenekler:
+      - "Gürültü ve ince ayrıntılar azalır, daha az kenar çıkar"
+      - "Kenarlar kalınlaşır"
+      - "Eşikler kendiliğinden küçülür"
+    dogru: 0
+    aciklama: "Daha geniş Gauss daha çok yumuşatır. Gradyan küçülür ve küçük ayrıntılar eşiğin altına düşer; bastırma sayesinde kenarlar yine incedir."
+  - soru: "OpenCV'nin Canny'si gradyan büyüklüğünü varsayılan olarak nasıl hesaplar?"
+    secenekler:
+      - "|gx| + |gy|"
+      - "√(gx² + gy²)"
+      - "max(|gx|, |gy|)"
+    dogru: 0
+    aciklama: "Varsayılan L1 büyüklüktür ve karekök gerektirmez. L2gradient=True verilirse √(gx² + gy²) kullanılır; aynı eşikler o zaman biraz farklı sonuç verir."
+kaynaklar:
+  - eser: "Canny, A Computational Approach to Edge Detection, IEEE Transactions on Pattern Analysis and Machine Intelligence, 1986"
+    baslik: "A Computational Approach to Edge Detection"
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "10.2"
+    baslik: "Point, Line, and Edge Detection"
+---

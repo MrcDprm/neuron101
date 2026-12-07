@@ -1,0 +1,117 @@
+---
+baslik: "What is a geometric transformation: the rotation matrix and inverse mapping"
+terim: "Geometric transformation"
+karsilik: "Geometric transformation"
+tanim: "A geometric transformation changes where pixels are, not their values. Rotation and scaling are written as a matrix. For each output pixel the inverse matrix finds where to look in the input, and the value there is taken from the nearest neighbor or from a bilinear mix of four neighbors."
+zorluk: orta
+sure: 8
+adimlar:
+  goruntu:
+    baslik: "Position, not value"
+    kisa: "Image"
+    metin: "The input image is 64 × 64. Rotating and scaling change where pixels are, not their values. Each pixel sits at a position (x, y): x is the column, y the row. The transformation is done around the center of the image, (31.5, 31.5)."
+  matris:
+    baslik: "The transformation matrix"
+    kisa: "Matrix"
+    metin: "Rotation and scaling are written as one matrix. For θ = {aci}° and scale {olcek}, α = scale × cos θ = {m0:2}, β = scale × sin θ = {m1:2}. The third column is a shift added so the center of rotation stays in place. With a third row of 0, 0, 1 the shift becomes part of a matrix product too: [x′, y′, 1] = M [x, y, 1]. In OpenCV a positive angle rotates the image counterclockwise."
+  ileri:
+    baslik: "Forward mapping leaves holes"
+    kisa: "Forward"
+    metin: "The first idea is to move each input pixel with M and write it to the nearest output pixel. But the moved points do not land exactly on the grid: some output pixels get two inputs, some get none. The red dots are the {delik} pixels that receive no value. The larger the scale, the more holes."
+  ileri-tam:
+    baslik: "Forward mapping, no holes"
+    kisa: "Forward"
+    metin: "The first idea is to move each input pixel with M and write it to the nearest output pixel. At this angle and scale the moved points landed on the grid and no holes are left. That is luck: when the angle is not a multiple of a right angle or the scale grows, some output pixels get no input and holes open."
+  ters:
+    baslik: "Inverse mapping"
+    kisa: "Inverse"
+    metin: "warpAffine does the reverse: for each output pixel it uses the inverse matrix to find where to look in the input. So every output pixel gets a value and no holes are left. The box on the right is the output pixel ({sutun}, {satir}); the box on the left is where the input is read, ({kx:2}, {ky:2}). That point falls between pixels; the interpolation method decides its value. Output pixels that map outside the input become 0."
+  aradeger:
+    baslik: "Interpolation"
+    kisa: "Interpolation"
+    metin: "The magnifier is on the 7 × 7 neighborhood of the output pixel. Nearest neighbor copies the value of the input pixel closest to the point as it is: the numbers are numbers from the input, and edges become stepped. Bilinear weights the four surrounding pixels by distance and adds them up: in-between values appear and edges soften. OpenCV computes the weights in steps of 1/32."
+  yanyana:
+    baslik: "The two methods side by side"
+    kisa: "Comparison"
+    metin: "Nearest neighbor is fast and creates no new values. That is why it is preferred for masks and label images: no meaningless label like 1.5 appears between labels 1 and 2. Bilinear looks smoother, but it blurs sharp edges a little. The difference is clear in the waffle pattern of the cone."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "A geometric transformation places pixels anew. The matrix says what goes where, inverse mapping makes sure every output pixel gets a value, and the interpolation method picks the value between pixels. Rotated and scaled training images in data augmentation are made this way too."
+hesap:
+  - "M = [{m0:2}, {m1:2}, {m2:2}; {m3:2}, {m4:2}, {m5:2}; 0, 0, 1]"
+  - "α = {olcek} × cos {aci}° = {m0:3}, β = {olcek} × sin {aci}° = {m1:3}"
+  - "output ({sutun}, {satir}) ← input ({kx:2}, {ky:2})"
+  - "{delik} holes in forward mapping"
+girdiler:
+  aci:
+    etiket: "Angle"
+    ipucu: "Between −180 and 180 degrees, in steps of 15. A positive angle rotates counterclockwise."
+  olcek:
+    etiket: "Scale"
+    ipucu: "Between 0.5 and 2. A scale above 1 enlarges, below 1 shrinks."
+  yontem:
+    etiket: "Interpolation"
+    ipucu: "0 nearest neighbor, 1 bilinear."
+etiketler:
+  girdi: "input, 64 × 64"
+  matris: "transformation matrix M"
+  satir1: "[ {m0:2}   {m1:2}   {m2:1} ]"
+  satir2: "[ {m3:2}   {m4:2}   {m5:1} ]"
+  satir3: "[ 0   0   1 ]"
+  aciOlcek: "angle {aci}°, scale {olcek}"
+  ileri: "forward mapping"
+  delik: "{delik} holes"
+  tersYakin: "inverse mapping, nearest"
+  tersDogrusal: "inverse mapping, bilinear"
+  kaynak: "input ({kx:1}, {ky:1})"
+  cikti: "output ({sutun}, {satir})"
+  buyutec: "7 × 7 neighborhood"
+  kopya: "values are copied"
+  karisim: "four neighbors mix"
+  yakin: "nearest neighbor"
+  dogrusal: "bilinear"
+dene: "Raise the scale to 2 and look at the holes in forward mapping. Then switch the interpolation method and compare the pattern of the cone."
+cozumluSoru:
+  soru: "For a rotation about (0, 0) by 90° with scale 1, M = [0, 1, 0; −1, 0, 0; 0, 0, 1]. Which point of the input is read for the output pixel (3, 2)?"
+  adimlar:
+    - "M is the forward mapping: x′ = y, y′ = −x."
+    - "For inverse mapping solve for x and y: x = −y′, y = x′. This is the inverse of M."
+    - "For (x′, y′) = (3, 2): x = −2, y = 3."
+  cevap: "(−2, 3). The point is outside the image, so the output pixel becomes 0."
+sorular:
+  - soru: "Why is inverse mapping preferred over forward mapping?"
+    secenekler:
+      - "Every output pixel gets a value, no holes are left"
+      - "It uses less memory"
+      - "It sharpens the image"
+    dogru: 0
+    aciklama: "In forward mapping the moved points do not land on the grid; some output pixels stay empty."
+  - soru: "What is special about nearest neighbor interpolation?"
+    secenekler:
+      - "It creates no new values, it copies values from the input"
+      - "It takes the weighted mean of four neighbors"
+      - "It softens edges"
+    dogru: 0
+    aciklama: "The value of the pixel closest to the point is taken as it is."
+  - soru: "What does a third row of 0, 0, 1 in the matrix allow?"
+    secenekler:
+      - "Writing the shift as a matrix product too"
+      - "Keeping the image in color"
+      - "Keeping the scale at 1"
+    dogru: 0
+    aciklama: "Multiplying by the vector [x, y, 1] adds the third column as a shift."
+  - soru: "Which method is chosen when rotating a segmentation mask?"
+    secenekler:
+      - "Nearest neighbor"
+      - "Bilinear"
+      - "It does not matter"
+    dogru: 0
+    aciklama: "Bilinear creates meaningless in-between values between two labels."
+kaynaklar:
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "2.6"
+    baslik: "Introduction to the Basic Mathematical Tools Used in Digital Image Processing"
+  - eser: "OpenCV documentation"
+    baslik: "Geometric Image Transformations"
+---

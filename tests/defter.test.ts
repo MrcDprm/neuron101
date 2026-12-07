@@ -13,7 +13,7 @@ const TOLERANS = 1e-9;
 // Yerelde kurulu olsalar bile engellenir: kütüphane etiketi unutulmuş bir hücre burada da CI'daki gibi düşer.
 const KUTUPHANESIZ = [
   'import runpy, sys',
-  "for m in ('numpy', 'torch', 'sklearn', 'pandas', 'networkx'): sys.modules[m] = None",
+  "for m in ('numpy', 'torch', 'sklearn', 'pandas', 'networkx', 'cv2'): sys.modules[m] = None",
   'sys.argv = sys.argv[1:]',
   "runpy.run_path(sys.argv[0], run_name='__main__')",
 ].join('\n');

@@ -1,0 +1,101 @@
+---
+baslik: "Histogram nedir, histogram eşitleme kontrastı nasıl açar"
+terim: "Histogram equalization"
+karsilik: "Histogram eşitleme"
+tanim: "Histogram bir görüntüde her gri düzeyden kaç piksel olduğunu sayar. Histogram eşitleme, birikimli dağılımı 0 ile 255 arasına yayan bir tabloyla her pikseli değiştirir; dar bir banda sıkışmış tonlar bütün aralığa açılır."
+zorluk: orta
+sure: 7
+adimlar:
+  histogram:
+    baslik: "Histogram"
+    kisa: "Histogram"
+    metin: "Histogram her gri düzeyde kaç piksel olduğunu sayar: 256 kutu, toplamı 4096 piksel. Yatay eksen 0'dan 255'e düzeydir, çubuğun boyu o düzeydeki piksel sayısıdır. Bu görüntü {ozgunMin} ile {ozgunMax} arasındaki düzeyleri kullanıyor; en kalabalık düzey {tepe}, {tepeSayi} pikselle. Sağdaki büyük tepe açık renkli gökyüzüdür."
+  soldur:
+    baslik: "Kontrastı bilerek düşürmek"
+    kisa: "Soldurma"
+    metin: "Her piksel orta griye yaklaşsın: x yerine 128 + (x − 128) × {oran:1} yazılır. Oran 1 ise görüntü değişmez. Artık bütün pikseller {enKucuk} ile {enBuyuk} arasında ve yalnızca {doluKutu} farklı düzey kullanılıyor. Histogram dar bir banda sıkıştı; görüntü soluk görünüyor."
+  birikimli:
+    baslik: "Birikimli dağılım"
+    kisa: "Birikimli"
+    metin: "Kırmızı çizgi birikimli dağılımdır: her k düzeyi için değeri k ya da daha küçük olan piksellerin oranı. {enKucuk} düzeyinden önce 0'dır, sıkışık bandın içinde hızla yükselir ve {enBuyuk} düzeyinde 1'e varır. Piksellerin yarısı {medyan} ya da altında."
+  tablo:
+    baslik: "Eşitleme tablosu"
+    kisa: "Tablo"
+    metin: "Eşitleme birikimli dağılımı bir tabloya çevirir. C(k), değeri k ya da altında olan piksel sayısıdır; en koyu dolu düzey a = {enKucuk}. Her k düzeyi round(255 × (C(k) − C(a)) / (4096 − C(a))) olur: {enKucuk} → 0, {enBuyuk} → 255, ortadaki {medyan} → {medyanCikti}. Tablo artan bir eğridir, piksellerin sırası değişmez. Çok pikselin toplandığı yerde eğri diktir ve o düzeyleri birbirinden uzaklaştırır."
+  esitle:
+    baslik: "Eşitlenmiş görüntü"
+    kisa: "Eşitleme"
+    metin: "Tablo her piksele uygulandı; değerler artık {esitMin} ile {esitMax} arasına yayılıyor. Alttaki histogramda çubuklar yer değiştirdi, bazıları da birleşti; bir çubuk hiçbir zaman bölünmez: farklı düzey sayısı {doluKutu} iken {doluSonra} oldu ve çubukların arasında boşluklar açıldı. Eşitleme yeni bir gri ton üretemez."
+  duz:
+    baslik: "Düzleşen birikimli eğri"
+    kisa: "Düz eğri"
+    metin: "İki histogramın üstünde birikimli dağılımları var. Eşitlemeden önce eğri dar bir bantta dikleşiyordu, sonra neredeyse düz bir köşegen oldu. Eşitlemenin amacı budur: her düzey aralığına aşağı yukarı aynı sayıda piksel düşer. Piksellerin yarısı artık {medyanSonra} ya da altında. Histogramın kendisi düz değildir, çünkü çubuklar bölünemez; düz olan birikimli eğridir."
+  karsilastir:
+    baslik: "Özgün ve eşitlenmiş"
+    kisa: "Karşılaştır"
+    metin: "Solda özgün görüntü, sağda eşitlenmiş hali. Standart sapma kontrastın bir ölçüsüdür: özgünde {sOzgun:1}, soldurulmuşta {sSoluk:1}, eşitlenmişte {sEsit:1}. Eşitleme özgün görüntüden de güçlü bir kontrast verdi, ama gökyüzündeki gürültü de belirginleşti: tablo yalnızca sıraya bakar ve gürültüyü de görüntüyle birlikte gerer. Oran küçüldükçe düzey sayısı azalır ve eşitlenmiş görüntüde basamaklar görünür."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Histogram görüntünün hangi tonları kullandığını tek bakışta gösterir: dar bir histogram düşük kontrast, iki tepeli bir histogram iki ayrı bölge demektir. Eşitleme hiç parametre istemeden kontrastı açar. Bütün görüntüye tek tablo uygulandığı için bazı bölgeleri aşırı gerebilir; pratikte görüntüyü parçalara bölüp her parçayı ayrı eşitleyen CLAHE de sık kullanılır. Eşiklemede de histogram kullanılır: Otsu eşiği doğrudan histogramdan seçer."
+hesap:
+  - "x' = 128 + (x − 128) × {oran:1}"
+  - "C(k): değeri k ya da altında olan piksel sayısı"
+  - "T(k) = round(255 × (C(k) − C({enKucuk})) / (4096 − C({enKucuk})))"
+  - "{enKucuk} → 0, {medyan} → {medyanCikti}, {enBuyuk} → 255"
+girdiler:
+  oran:
+    etiket: "Kontrast oranı"
+    ipucu: "0,1 ile 1 arasında. Her piksel orta griye bu oranla yaklaşır: 1 görüntüyü değiştirmez, 0,1 bütün tonları 128'in çevresine sıkıştırır."
+etiketler:
+  ozgun: "özgün görüntü"
+  soluk: "kontrast × {oran:1}"
+  histogram: "histogram"
+  tablo: "eşitleme tablosu"
+  uclar: "{enKucuk} → 0, {enBuyuk} → 255"
+  esit: "eşitlenmiş"
+  once: "önce"
+  sonra: "sonra"
+dene: "Oranı 0,1'e indir: histogram birkaç çubuğa sıkışır ve eşitlenmiş görüntüde basamaklar belirir. Oranı 1'e çıkar: eşitleme bu kez doğrudan özgün görüntüye uygulanır."
+cozumluSoru:
+  soru: "8 piksellik bir görüntüde 4 piksel 100, 2 piksel 101, 2 piksel 102 değerinde. Histogram eşitleme bu üç düzeyi nereye götürür?"
+  adimlar:
+    - "Birikimli sayılar: C(100) = 4, C(101) = 6, C(102) = 8. En koyu dolu düzey a = 100 ve C(a) = 4."
+    - "T(k) = round(255 × (C(k) − 4) / (8 − 4)). T(100) = 0."
+    - "T(101) = round(255 × 2 / 4) = round(127,5) = 128; yarımlar çift sayıya yuvarlanır."
+    - "T(102) = round(255 × 4 / 4) = 255."
+  cevap: "100 → 0, 101 → 128, 102 → 255. Yan yana üç düzey bütün aralığa yayıldı."
+sorular:
+  - soru: "Eşitleme farklı düzey sayısını nasıl etkiler?"
+    secenekler:
+      - "Artırmaz; aynı kalır ya da azalır"
+      - "İki katına çıkarır"
+      - "Her zaman 256 yapar"
+    dogru: 0
+    aciklama: "Tablo her düzeyi tek bir düzeye götürür. Çubuklar bölünmez, yalnızca yer değiştirir ya da birleşir."
+  - soru: "Dar ve uzun tek bir tepesi olan histogram neyi gösterir?"
+    secenekler:
+      - "Düşük kontrast: pikseller birkaç yakın tonda toplanmış"
+      - "Görüntüde çok kenar var"
+      - "Görüntü renkli"
+    dogru: 0
+    aciklama: "Bütün pikseller birbirine yakın tonlardaysa görüntü soluk görünür."
+  - soru: "Eşitlemeden sonra hangisi düz bir çizgiye yaklaşır?"
+    secenekler:
+      - "Birikimli dağılım"
+      - "Histogramın çubukları"
+      - "Görüntünün satırları"
+    dogru: 0
+    aciklama: "Çubuklar bölünemediği için histogram tam düz olamaz; birikimli eğri ise köşegene yaklaşır."
+  - soru: "Eşitleme gökyüzündeki küçük gürültüye ne yapar?"
+    secenekler:
+      - "Belirginleştirir"
+      - "Siler"
+      - "Hiç etkilemez"
+    dogru: 0
+    aciklama: "Tablo kalabalık düzeyleri birbirinden uzaklaştırır; birbirine yakın gürültülü tonlar da böylece ayrışır."
+kaynaklar:
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "3.3"
+    baslik: "Histogram Processing"
+---

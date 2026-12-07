@@ -1,0 +1,136 @@
+---
+baslik: "Yumuşatma filtreleri nedir, kutu, Gauss ve medyan gürültüyü nasıl bastırır"
+terim: "Smoothing filters"
+karsilik: "Yumuşatma filtreleri"
+tanim: "Yumuşatma filtresi her pikseli çevresindeki bir pencereden hesaplar. Kutu filtresi düz ortalama, Gauss filtresi merkeze daha çok ağırlık veren ortalama, medyan filtresi ise penceredeki değerlerin ortancasını alır."
+zorluk: orta
+sure: 8
+adimlar:
+  gurultu-gauss:
+    baslik: "Gauss gürültüsü"
+    kisa: "Gürültü"
+    metin: "Görüntüye Gauss gürültüsü eklendi: her piksele ortalaması 0, standart sapması 20 olan rastgele bir sayı eklendi. Bütün pikseller biraz bozuldu; özgün görüntüyle ortalama fark {hataGurultu:1} gri düzey. Kamera algılayıcısındaki elektronik gürültü böyle görünür."
+  gurultu-tuz:
+    baslik: "Tuz biber gürültüsü"
+    kisa: "Gürültü"
+    metin: "Görüntüye tuz biber gürültüsü eklendi: piksellerin yaklaşık yüzde 10'u rastgele 0 ya da 255 oldu, geri kalanı hiç değişmedi. {bozuk} piksel bozuk; özgün görüntüyle ortalama fark {hataGurultu:1} gri düzey. Bozuk bir algılayıcı hücresi ya da iletimde bozulan bitler böyle görünür."
+  pencere:
+    baslik: "Pencere"
+    kisa: "Pencere"
+    metin: "Yumuşatma filtresi her piksel için çevresindeki {k} × {k} pencereye bakar; kesikli kare bu penceredir. Büyüteç dondurmanın sol kenarındaki 9 × 9 komşuluğu gösteriyor: solda gökyüzü, sağda dondurma. Ortadaki pikselin yeni değeri penceredeki {adet} sayıdan hesaplanacak."
+  filtre-kutu:
+    baslik: "Kutu filtresi"
+    kisa: "Kutu"
+    metin: "Kutu filtresi penceredeki {adet} değerin düz ortalamasıdır, her ağırlık 1/{adet}. Ortadaki pikselin çıktısı {merkez}. Evrişimdeki 3 × 3 kutu çekirdeğinin büyüğüdür. Her komşu aynı ağırlıkla sayıldığı için pencerenin köşesindeki piksel de ortadaki kadar etkilidir."
+  filtre-gauss:
+    baslik: "Gauss filtresi"
+    kisa: "Gauss"
+    metin: "Gauss filtresinde ağırlık merkezden uzaklaştıkça azalır. Tek boyutlu ağırlıklar ortada {wMerkez:3}, uçta {wUc:3}; iki boyutlu ağırlık satır ve sütun ağırlıklarının çarpımıdır. Bu yüzden önce satırlar, sonra sütunlar süzülür ve hesap hızlanır. σ verilmezse OpenCV küçük boylarda sabit bir tablo kullanır, 7 boyda ağırlıklar 2, 7, 14, 18, 14, 7, 2 bölü 64'tür. Büyük boylarda σ'yı boydan türetir: σ = 0,3 × ((k − 1)/2 − 1) + 0,8. Ortadaki pikselin çıktısı {merkez}."
+  filtre-medyan:
+    baslik: "Medyan filtresi"
+    kisa: "Medyan"
+    metin: "Medyan filtresi ortalama almaz: penceredeki {adet} değeri sıralar ve tam ortadakini seçer. Ortadaki pikselin çıktısı {merkez}. Çıktı her zaman penceredeki değerlerden biridir; tek bir 0 ya da 255 sıralamanın ucunda kalır ve sonuca karışmaz. Kenarda OpenCV'nin medianBlur'u yansıtmaz, kenar pikselini tekrarlar."
+  sonuc:
+    baslik: "Süzülmüş görüntü"
+    kisa: "Sonuç"
+    metin: "Pencere bütün görüntüde gezdi. Özgün görüntüyle ortalama fark gürültülü görüntüde {hataGurultu:1}, süzülmüş görüntüde {hataSonuc:1} gri düzey. Pencere büyüdükçe gürültü daha çok bastırılır, ama görüntünün kendi ayrıntısı da kaybolur."
+  yakindan-kutu:
+    baslik: "Yakından: kutu"
+    kisa: "Yakından"
+    metin: "Aynı komşuluk süzüldükten sonra. Kutu filtresi her pikseli komşularıyla karıştırır: tuz biberde bir 0 ya da 255 yok olmaz, çevresine yayılıp soluk bir leke olur. Dondurmanın kenarı da yayıldı: kenarın iki yanındaki komşu pikseller arasındaki fark özgünde ortalama {kenarOzgun:1}, burada {kenarSonuc:1}."
+  yakindan-gauss:
+    baslik: "Yakından: Gauss"
+    kisa: "Yakından"
+    metin: "Aynı komşuluk süzüldükten sonra. Gauss filtresi yakın komşulara daha çok ağırlık verir, ama yine de bir ortalamadır: tuz biberde bir 0 ya da 255 yok olmaz, çevresine yayılıp yumuşak bir leke olur. Gauss gürültüsünde bu yayma işe yarar, çünkü küçük hatalar ortalamada birbirini götürür. Kenarın iki yanındaki komşu pikseller arasındaki fark özgünde ortalama {kenarOzgun:1}, burada {kenarSonuc:1}."
+  yakindan-medyan:
+    baslik: "Yakından: medyan"
+    kisa: "Yakından"
+    metin: "Aynı komşuluk süzüldükten sonra. Tuz biber gürültüsünde medyan 0 ve 255 olan pikselleri sıralamanın ucuna iter ve atar; bozuk pikseller neredeyse tümüyle kaybolur. Kenar da korunur: pencerenin yarısından çoğu kenarın bir yanındaysa medyan o yanın değeridir. Kenarın iki yanındaki komşu pikseller arasındaki fark özgünde ortalama {kenarOzgun:1}, burada {kenarSonuc:1}."
+  yakindan-medyan-gauss:
+    baslik: "Yakından: medyan, Gauss gürültüsü"
+    kisa: "Yakından"
+    metin: "Aynı komşuluk süzüldükten sonra. Gauss gürültüsünde her piksel biraz bozuktur; sıralamanın ucuna itilip atılacak aykırı bir değer yoktur. Medyanın hatası burada ortalama alan filtrelerinkine yakındır ve kenarı da korumaz: kenarın iki yanındaki komşu pikseller arasındaki fark özgünde ortalama {kenarOzgun:1}, burada {kenarSonuc:1}. Kenara yakın pencerelerde iki yanın değerleri karışır ve ortanca da ikisinin arasına düşer."
+  karsilastir-gauss:
+    baslik: "Üç filtre, Gauss gürültüsü"
+    kisa: "Karşılaştır"
+    metin: "Üç filtre aynı Gauss gürültüsünde, {k} × {k} pencereyle. Özgün görüntüyle ortalama fark: kutu {hataKutu:1}, Gauss {hataGauss:1}, medyan {hataMedyan:1}. Kenardaki fark özgünde {kenarOzgun:1}; kutuda {kenarKutu:1}, Gauss'ta {kenarGauss:1}, medyanda {kenarMedyan:1}. Her pikselde küçük bir hata olduğunda üç filtre birbirine yakın sonuç verir; ortalama alan filtreler bu tür gürültüye uygundur."
+  karsilastir-tuz:
+    baslik: "Üç filtre, tuz biber"
+    kisa: "Karşılaştır"
+    metin: "Üç filtre aynı tuz biber gürültüsünde, {k} × {k} pencereyle. Özgün görüntüyle ortalama fark: kutu {hataKutu:1}, Gauss {hataGauss:1}, medyan {hataMedyan:1}. Kenardaki fark özgünde {kenarOzgun:1}; kutuda {kenarKutu:1}, Gauss'ta {kenarGauss:1}, medyanda {kenarMedyan:1}. Kutu ve Gauss bozuk pikselleri lekeye çevirip kenarı yaydı; medyan hem gürültüyü sildi hem kenarı korudu."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Yumuşatma gürültüyü bastırmanın en basit yoludur ve birçok yöntemin ilk adımıdır: Canny kenar aramadan önce görüntüyü Gauss ile yumuşatır. Kutu ve Gauss doğrusal filtrelerdir, evrişimle hesaplanır ve her şeyi biraz bulanıklaştırır. Medyan doğrusal değildir, evrişimle yazılamaz; aykırı pikselleri atar ve kenarları korur. Gürültünün türü filtreyi seçer: her pikselde küçük hata Gauss'a, seyrek ama büyük hata medyana uyar."
+hesap:
+  - "kutu: penceredeki {adet} değerin ortalaması"
+  - "Gauss: ağırlık ortada {wMerkez:3}, uçta {wUc:3}, satır ve sütun ayrı"
+  - "medyan: {adet} değer sıralanır, ortadaki seçilir"
+  - "ortalama fark: {hataGurultu:1} → {hataSonuc:1}"
+girdiler:
+  filtre:
+    etiket: "Filtre"
+    ipucu: "0 kutu, 1 Gauss, 2 medyan."
+  k:
+    etiket: "Çekirdek boyu"
+    ipucu: "3, 5 ya da 7. Pencere k × k pikseldir; büyüdükçe gürültü de ayrıntı da daha çok silinir."
+  gurultu:
+    etiket: "Gürültü türü"
+    ipucu: "0 Gauss gürültüsü, standart sapma 20; 1 tuz biber, piksellerin yüzde 10'u."
+etiketler:
+  ozgun: "özgün"
+  gurultulu: "gürültülü"
+  buyutec: "9 × 9 komşuluk"
+  merkez: "çıktı: {merkez}"
+  baslik-kutu: "kutu, {k} × {k}"
+  baslik-gauss: "Gauss, {k} × {k}"
+  baslik-medyan: "medyan, {k} × {k}"
+  suzulmus: "süzülmüş komşuluk"
+  kutu: "kutu"
+  gauss: "Gauss"
+  medyan: "medyan"
+  hataKutu: "fark {hataKutu:1}"
+  hataGauss: "fark {hataGauss:1}"
+  hataMedyan: "fark {hataMedyan:1}"
+dene: "Tuz biber gürültüsünde filtreyi 2 yap: medyan bozuk pikselleri siler ve kenarı korur. Sonra gürültü türünü 0 yap ve üç filtreyi yeniden karşılaştır. Çekirdek boyunu 7'ye çıkar: gürültü azalır, ama kutu ve Gauss kenarı daha çok yayar."
+cozumluSoru:
+  soru: "3 × 3 bir pencerede değerler 100, 102, 98, 101, 255, 99, 103, 100 ve 97. Ortadaki 255 bozuk bir piksel. Kutu filtresi ve medyan filtresi ne verir?"
+  adimlar:
+    - "Dokuz değerin toplamı 1055; kutu filtresi 1055 / 9 ≈ 117,2 verir. Tek bir bozuk piksel ortalamayı 17 düzey yukarı çekti."
+    - "Medyan için değerler sıralanır: 97, 98, 99, 100, 100, 101, 102, 103, 255."
+    - "Dokuz değerin ortadakisi beşinci değerdir: 100. 255 sıralamanın ucunda kaldı."
+  cevap: "Kutu 117,2, medyan 100. Medyan bozuk pikseli tümüyle yok saydı."
+sorular:
+  - soru: "Tuz biber gürültüsünde hangi filtre en iyi sonucu verir?"
+    secenekler:
+      - "Medyan"
+      - "Kutu"
+      - "Gauss"
+    dogru: 0
+    aciklama: "Seyrek ama büyük hatalar sıralamanın ucunda kalır; medyan onları atar, ortalama alan filtreler ise çevreye yayar."
+  - soru: "Gauss filtresinin kutu filtresinden farkı nedir?"
+    secenekler:
+      - "Yakın komşulara daha çok ağırlık verir"
+      - "Ortalama yerine ortanca alır"
+      - "Yalnızca kenar piksellerine uygulanır"
+    dogru: 0
+    aciklama: "Gauss ağırlıkları merkezden uzaklaştıkça azalır; kutu filtresinde bütün ağırlıklar eşittir."
+  - soru: "Pencere büyüdükçe ne olur?"
+    secenekler:
+      - "Gürültü daha çok bastırılır, ayrıntı da kaybolur"
+      - "Görüntü keskinleşir"
+      - "Hiçbir şey değişmez"
+    dogru: 0
+    aciklama: "Daha geniş bir alanın ortalaması gürültüyü azaltır, ama ince ayrıntıları ve kenarları da yayar."
+  - soru: "Medyan filtresinin çıktısı için hangisi doğrudur?"
+    secenekler:
+      - "Her zaman penceredeki değerlerden biridir"
+      - "Her zaman ondalıklı bir sayıdır"
+      - "Ağırlıkların toplamına bağlıdır"
+    dogru: 0
+    aciklama: "Medyan sıralanmış değerlerin ortadakini seçer; yeni bir değer hesaplamaz."
+kaynaklar:
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "3.5"
+    baslik: "Smoothing (Lowpass) Spatial Filters"
+---

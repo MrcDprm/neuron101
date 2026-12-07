@@ -1,0 +1,141 @@
+---
+baslik: "Evrişim nedir, 3 × 3 çekirdek bir pikseli nasıl hesaplar"
+terim: "Convolution"
+karsilik: "Evrişim"
+tanim: "Evrişimde küçük bir ağırlık tablosu, çekirdek, görüntünün üstünde piksel piksel gezer. Her konumda komşu pikseller çekirdekteki ağırlıklarla çarpılır ve toplanır; toplam, çıktı görüntüsünün o konumdaki pikselidir."
+zorluk: orta
+sure: 8
+adimlar:
+  goruntu:
+    baslik: "Komşulardan hesaplanan piksel"
+    kisa: "Görüntü"
+    metin: "Nokta işlemlerinde her piksel yalnızca kendi değerine göre değişiyordu. Evrişimde pikselin yeni değeri çevresindeki komşulardan hesaplanır. Küçük bir ağırlık tablosu, çekirdek, görüntünün üstünde piksel piksel gezer. Bulanıklaştırma, keskinleştirme ve kenar bulma aynı hesabın farklı çekirdeklerle yapılmış halleridir."
+  komsuluk:
+    baslik: "3 × 3 komşuluk"
+    kisa: "Komşuluk"
+    metin: "Sarı kare {satir}. satır, {sutun}. sütundaki pikselin 3 × 3 komşuluğudur; sağda dokuz değer büyütüldü. Ortadaki piksel ve sekiz komşusu birlikte hesaba girer."
+  cekirdek-kutu:
+    baslik: "Kutu çekirdeği"
+    kisa: "Çekirdek"
+    metin: "Kutu çekirdeğinin dokuz ağırlığı da 1/9'dur: dokuz pikselin düz ortalamasını alır, bu yüzden görüntüyü bulanıklaştırır. Ağırlıkların toplamı 1'dir, düz bir bölgede piksel değişmez."
+  cekirdek-keskin:
+    baslik: "Keskinleştirme çekirdeği"
+    kisa: "Çekirdek"
+    metin: "Keskinleştirme çekirdeği ortadaki pikseli 5 ile çarpar, dört komşusunu birer kez çıkarır; köşeler 0'dır. Kırmızı hücreler artı, mavi hücreler eksi ağırlıktır. Ağırlıkların toplamı 1'dir: düz bir bölgede piksel değişmez, ama piksel komşularından farklıysa fark büyür."
+  cekirdek-kabartma:
+    baslik: "Kabartma çekirdeği"
+    kisa: "Çekirdek"
+    metin: "Kabartma çekirdeği sol üstteki komşuları eksi, sağ alttakileri artı ağırlıkla toplar ve ortadaki pikseli 1 ile korur. Kırmızı hücreler artı, mavi hücreler eksi ağırlıktır. Ağırlıkların toplamı 1'dir. Sol üstten sağ alta doğru aydınlanan bir kenar açık, kararan bir kenar koyu çıkar; görüntü kabartılmış gibi görünür."
+  carpim:
+    baslik: "Dokuz çarpım"
+    kisa: "Çarpım"
+    metin: "Her komşu, çekirdekte aynı yerdeki ağırlıkla çarpılır; ızgara dokuz çarpımı gösteriyor. OpenCV'nin filter2D'si çekirdeği bu haliyle kullanır. Matematikteki evrişim ise çekirdeği 180 derece çevirip uygular. Kutu ve keskinleştirme gibi simetrik çekirdeklerde ikisi aynıdır, kabartmada sonuçlar farklı olur."
+  toplam:
+    baslik: "Toplam, çıktı pikseli"
+    kisa: "Toplam"
+    metin: "Dokuz çarpımın toplamı {toplam}: çıktı görüntüsünde aynı yerdeki pikselin değeri budur. Hesap ondalıklı yapılır; 8 bitlik bir görüntüye yazılırken sonuç yuvarlanır ve 0 ile 255 arasına kırpılır: {cikti}."
+  kaydir:
+    baslik: "Çekirdek kayar"
+    kisa: "Kaydır"
+    metin: "Çekirdek yandaki piksele, {sutun2}. sütuna geçti. Altı komşu öncekiyle ortak, üçü yeni; toplam {toplam2}, 8 bitlik çıktı {cikti2}. Aynı hesap görüntünün her pikselinde tekrarlanır: 4096 piksel, her biri için dokuz çarpma ve bir toplama."
+  kenar:
+    baslik: "Kenardaki piksel ve dolgu"
+    kisa: "Dolgu"
+    metin: "En üst satırdaki bir pikselin üstünde komşu yoktur; görüntünün dışına bir satır eklemek gerekir. OpenCV'nin varsayılanı BORDER_REFLECT_101: kenar ayna gibi davranır ama kenar pikselinin kendisi tekrarlanmaz, dizi ... c b | a b c olur. Bu yüzden −1. satır yerine 1. satır okunur; kesikli çerçevedeki üç sayı 1. satırdan geldi. Köşede sütunlar da aynı kuralla yansır. Bu pikselin toplamı {kenarToplam}."
+  cikti-kutu:
+    baslik: "Kutu çıktısı"
+    kisa: "Çıktı"
+    metin: "Çekirdek bütün görüntüde gezdi ve sağdaki çıktı doğdu: görüntü bulanıklaştı, gökyüzündeki gürültü azaldı, kenarlar yumuşadı. Ağırlıkların hepsi artı ve toplamları 1 olduğu için çıktı her zaman komşuların en küçüğüyle en büyüğü arasında kalır. En küçük değer {enKucuk:1}, en büyük {enBuyuk:1}; 0-255 aralığının dışına hiçbir piksel çıkmadı."
+  cikti-keskin:
+    baslik: "Keskinleştirilmiş görüntü"
+    kisa: "Çıktı"
+    metin: "Çekirdek bütün görüntüde gezdi. Keskinleştirilmiş görüntüde dondurmanın kenarları daha belirgin, ama gökyüzündeki gürültü de büyüdü: çekirdek bir pikselle komşuları arasındaki her farkı büyütür ve gürültüyü kenardan ayıramaz."
+  cikti-kabartma:
+    baslik: "Kabartılmış görüntü"
+    kisa: "Çıktı"
+    metin: "Çekirdek bütün görüntüde gezdi. Kabartılmış görüntüde dondurmanın sol üst kenarları koyu, sağ alt kenarları açık çıktı; düz bölgeler olduğu gibi kaldı, çünkü ağırlıkların toplamı 1'dir. Külahın ızgara deseni de bir yönden aydınlatılmış gibi görünüyor."
+  tasma:
+    baslik: "0-255 dışına taşan pikseller"
+    kisa: "Taşma"
+    metin: "Eksi ağırlıklı bir çekirdekte toplam 0'ın altına da, 255'in üstüne de çıkabilir. {altta} piksel 0'ın altında, {ustte} piksel 255'in üstünde kaldı; kırmızıyla boyananlar bunlar. En küçük değer {enKucuk}, en büyük {enBuyuk}. 8 bitlik görüntüye yazarken bunlar 0'a ve 255'e kırpılır ve aradaki fark kaybolur. Bu yüzden hesap ondalıklı, float64 bir görüntüde yapılır ve sonuç ancak çizilirken kırpılır; kenar bulmadaki eksi türevler de böyle saklanır."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Evrişim komşuluğa bakan filtrelerin ortak hesabıdır: çekirdek değişir, hesap aynı kalır. Bulanıklaştırma, keskinleştirme, Sobel türevleri ve Gauss filtresi hep böyle çalışır. Evrişimli sinir ağları da aynı işlemi yapar; tek fark, çekirdeğin sayılarını elle seçmek yerine veriden öğrenmeleridir."
+hesap:
+  - "çıktı(s, c) = Σ çekirdek(i, j) × girdi(s + i, c + j), i ve j −1'den 1'e"
+  - "satır {satir}, sütun {sutun}: Σ = {toplam} → 8 bit {cikti}"
+  - "satır −1 yerine satır 1 okunur: BORDER_REFLECT_101"
+girdiler:
+  cekirdek:
+    etiket: "Çekirdek"
+    ipucu: "0 kutu, 1 keskinleştirme, 2 kabartma."
+  satir:
+    etiket: "Satır"
+    ipucu: "0 ile 63 arasında. Çekirdeğin ortasındaki pikselin satırı; 0 en üst satırdır."
+  sutun:
+    etiket: "Sütun"
+    ipucu: "0 ile 63 arasında. Çekirdeğin ortasındaki pikselin sütunu; 0 en soldaki sütundur."
+etiketler:
+  gri: "gri görüntü"
+  komsuluk: "komşuluk"
+  cekirdek: "çekirdek"
+  carpimlar: "çarpımlar"
+  toplam: "Σ = {toplam}"
+  cikti: "8 bit: {cikti}"
+  kaydir: "sütun {sutun2}"
+  toplam2: "Σ = {toplam2}"
+  cikti2: "8 bit: {cikti2}"
+  kenar: "satır 0"
+  toplamKenar: "Σ = {kenarToplam}"
+  ciktiKenar: "8 bit: {kenarCikti}"
+  cikti-kutu: "kutu çıktısı"
+  cikti-keskin: "keskinleştirilmiş"
+  cikti-kabartma: "kabartılmış"
+  tasma: "taşan pikseller"
+dene: "Çekirdeği değiştir ve büyüteci dondurmanın kenarına götür. Keskinleştirmede kenarın açık tarafındaki piksel 255'i aşar, koyu tarafındaki 0'ın altına iner. Satırı 0 yap: komşuluğun üst sırası 1. satırdan okunur."
+cozumluSoru:
+  soru: "Bir pikselin değeri 200; üst, sol ve sağ komşuları da 200, alt komşusu 120. Ortada 5, dört komşuda −1 olan keskinleştirme çekirdeği bu pikselde ne verir? 8 bitlik çıktıda ne yazar?"
+  adimlar:
+    - "Ortadaki çarpım 5 × 200 = 1000."
+    - "Komşuların çarpımları −200, −200, −200 ve −120; toplamları −720. Köşe ağırlıkları 0'dır."
+    - "Toplam 1000 − 720 = 280."
+    - "280, 255'ten büyüktür; 8 bitlik çıktıda 255'e kırpılır."
+  cevap: "Toplam 280, 8 bitlik çıktıda 255. Koyu bir bölgenin yanındaki açık piksel daha da açıldı; keskinleştirme kenardaki farkı büyütür."
+sorular:
+  - soru: "Kutu çekirdeğinin çıktısı neden 0-255 dışına çıkamaz?"
+    secenekler:
+      - "Ağırlıklar artı ve toplamları 1; sonuç komşuların ortalamasıdır"
+      - "Çekirdek 3 × 3 olduğu için"
+      - "Kutu çekirdeği yalnızca gri görüntüde çalıştığı için"
+    dogru: 0
+    aciklama: "Artı ağırlıklı ve toplamı 1 olan bir ortalama, ortalanan sayıların en küçüğüyle en büyüğü arasında kalır."
+  - soru: "BORDER_REFLECT_101 kuralında 0. satırın üstüne gelen satır hangisidir?"
+    secenekler:
+      - "1. satır"
+      - "0. satırın kopyası"
+      - "Sıfırlarla dolu bir satır"
+    dogru: 0
+    aciklama: "Kenar pikseli tekrarlanmaz: ... c b | a b c. Kenarı tekrarlayan kural BORDER_REPLICATE, sıfırla dolduran BORDER_CONSTANT'tır."
+  - soru: "Ağırlıklarının toplamı 1 olan bir çekirdek düz, tek renkli bir bölgeye ne yapar?"
+    secenekler:
+      - "Değiştirmez"
+      - "Karartır"
+      - "Açar"
+    dogru: 0
+    aciklama: "Bütün komşular aynı değerdeyse toplam, o değer çarpı ağırlıkların toplamıdır, yani değerin kendisidir."
+  - soru: "OpenCV'nin filter2D'si ile matematikteki evrişimin farkı nedir?"
+    secenekler:
+      - "Evrişim çekirdeği 180 derece çevirir, filter2D çevirmez"
+      - "filter2D yalnızca 3 × 3 çekirdek kabul eder"
+      - "Hiçbir fark yoktur"
+    dogru: 0
+    aciklama: "filter2D aslında çapraz ilişki hesaplar. Simetrik çekirdeklerde iki sonuç aynıdır."
+kaynaklar:
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "3.4"
+    baslik: "Fundamentals of Spatial Filtering"
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "3.6"
+    baslik: "Sharpening (Highpass) Spatial Filters"
+---

@@ -1,0 +1,117 @@
+---
+baslik: "Fourier dönüşümü nedir, görüntünün spektrumu ve frekansta süzgeç"
+terim: "Fourier transform"
+karsilik: "Fourier dönüşümü"
+tanim: "Fourier dönüşümü bir görüntüyü farklı yön ve sıklıktaki dalgaların toplamı olarak yazar. Genlik spektrumu her dalganın ne kadar bulunduğunu gösterir; bazı frekansları silip ters dönüşüm yapmak görüntüyü süzer."
+zorluk: zor
+sure: 10
+adimlar:
+  dalga-x:
+    baslik: "Tek bir dalga, iki nokta"
+    kisa: "x dalgası"
+    metin: "Solda x yönünde bir dalga: soldan sağa {kx} tam periyot, kırmızı artı, mavi eksi. Fourier dönüşümü görüntüyü bu tür dalgaların toplamı olarak yazar. Sağdaki spektrumun merkezi sıfır frekanstır; tek dalga olduğu için yalnızca iki nokta yanar: merkezin {kx} solunda ve {kx} sağında, değerleri {tepe}."
+  dalga-y:
+    baslik: "Yön ve sıklık"
+    kisa: "y dalgası"
+    metin: "Şimdi y yönünde {ky} periyot. Noktalar dikeye geçti ve merkezden {ky} uzakta duruyor. Noktanın merkeze göre yönü dalganın yönünü, merkezden uzaklığı dalganın sıklığını verir: sık çizgiler merkezden uzak, seyrek çizgiler merkeze yakın noktalardır."
+  toplam:
+    baslik: "Dalgaların toplamı"
+    kisa: "Toplam"
+    metin: "İki dalga toplanınca spektrumları da toplanır ve dört nokta yanar; Fourier dönüşümü doğrusaldır. Her görüntü, her biri bir nokta çifti olan dalgaların toplamıdır. 64 × 64 görüntüde 4096 frekans vardır ve bilgi kaybolmaz: ters dönüşüm görüntüyü aynen geri verir."
+  goruntu:
+    baslik: "Görüntünün spektrumu"
+    kisa: "Spektrum"
+    metin: "Dondurmanın spektrumu. Değerler çok farklı büyüklükte olduğu için log(1 + |F|) çizildi. Merkeze yakın düşük frekanslar güçlü, çünkü görüntünün büyük kısmı yavaş değişen yüzeylerdir. Dışa doğru değerler zayıflar ama sıfır olmaz; keskin kenarlar ve gürültü yüksek frekanslardadır."
+  merkez:
+    baslik: "Merkez: ortalama parlaklık"
+    kisa: "Merkez"
+    metin: "Ortadaki nokta sıfır frekanstır, hiç değişmeyen dalga. Değeri bütün piksellerin toplamıdır: {toplam}. 4096'ya bölünce ortalama parlaklık çıkar, {ortalama:1}. Görüntüdeki bütün değişim diğer frekanslardadır."
+  maske-alcak:
+    baslik: "Alçak geçiren maske"
+    kisa: "Maske"
+    metin: "Alçak geçiren süzgeç merkeze en çok {yaricap} uzaklıktaki frekansları tutar, gerisini sıfırlar. {frekans} frekans kaldı ve ortalama dışındaki enerjinin yüzde {enerji:1} kadarı bunlarda. Az sayıda düşük frekans enerjinin büyük kısmını taşır; JPEG sıkıştırması da benzer bir fikre dayanır."
+  maske-yuksek:
+    baslik: "Yüksek geçiren maske"
+    kisa: "Maske"
+    metin: "Yüksek geçiren süzgeç merkeze {yaricap} uzaklığa kadar olan frekansları sıfırlar, ortalama da dahil. {frekans} frekans kaldı; ortalama dışındaki enerjinin yüzde {enerji:1} kadarını taşıyorlar."
+  ters-alcak:
+    baslik: "Ters dönüşüm: bulanık görüntü"
+    kisa: "Ters dönüşüm"
+    metin: "Süzülmüş spektrum ters dönüşümle yeniden görüntüye çevrildi. Yüksek frekanslar gidince kenarlar ve gürültü yumuşadı, görüntü bulanıklaştı. Kenarların çevresinde hafif dalgalanmalar görülebilir: maskenin keskin sınırı, uzayda halka halka yayılan bir çekirdeğe karşılık gelir. Yarıçap küçüldükçe bulanıklık artar."
+  ters-yuksek:
+    baslik: "Ters dönüşüm: kenarlar"
+    kisa: "Ters dönüşüm"
+    metin: "Ters dönüşümde yalnızca hızlı değişimler kaldı: kenarlar, külahın ızgarası ve gürültü. Ortalama da silindiği için değerler sıfırın iki yanındadır, bu yüzden kırmızı artı, mavi eksi çizildi. Bu, kenar bulmanın frekanstaki karşılığıdır. Yarıçap büyüdükçe yalnızca en ince ayrıntılar kalır."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Fourier dönüşümü görüntüyü konumlarla değil frekanslarla anlatır. Uzaydaki evrişim frekansta çarpmaya dönüşür; büyük çekirdeklerle süzmek FFT ile çok daha hızlıdır. FFT, 64 × 64 bir dönüşümü doğrudan hesaptaki 4096 × 4096 çarpım yerine yaklaşık 4096 × 12 işlemle yapar. Spektrum dokuyu da ele verir: düzenli bir desen spektrumda belirgin noktalar olarak çıkar."
+hesap:
+  - "F(u, v) = Σ g(x, y) · e^(−2πi (ux + vy) / 64)"
+  - "F(0, 0) = Σ g = {toplam}, ortalama {ortalama:1}"
+  - "maske, r = {yaricap}: {frekans} frekans, ortalama dışındaki enerjinin yüzde {enerji:1}"
+girdiler:
+  filtre:
+    etiket: "Süzgeç"
+    ipucu: "0 alçak geçiren: merkeze yakın frekansları tutar. 1 yüksek geçiren: onları siler, uzaktakileri tutar."
+  yaricap:
+    etiket: "Yarıçap"
+    ipucu: "1 ile 32 arasında. Ortalanmış spektrumda merkezden uzaklık; tam sınırdaki frekans alçak geçirende tutulur."
+etiketler:
+  dalgaX: "x yönünde {kx} periyot"
+  dalgaY: "y yönünde {ky} periyot"
+  toplam: "iki dalganın toplamı"
+  genlik: "genlik spektrumu"
+  gri: "gri görüntü"
+  logGenlik: "log genlik spektrumu"
+  dc: "merkez: {toplam}"
+  maske-alcak: "alçak geçiren, r = {yaricap}"
+  maske-yuksek: "yüksek geçiren, r = {yaricap}"
+  enerjiYazi: "enerjinin yüzde {enerji:1} kaldı"
+  sonuc-alcak: "ters dönüşüm, bulanık"
+  sonuc-yuksek: "ters dönüşüm, kenarlar"
+dene: "Alçak geçirende yarıçapı 2'ye indir: yalnızca kaba şekiller kalır. 20'ye çıkar: görüntü neredeyse aynı kalır, ama 4096 frekansın yaklaşık üçte biri kullanılmıştır. Yüksek geçirene geçip yarıçapı değiştir: küçük yarıçapta bütün kenarlar, büyük yarıçapta yalnızca gürültü ve ızgaranın ince çizgileri kalır."
+cozumluSoru:
+  soru: "64 × 64 bir görüntüde x yönünde 8 periyotluk bir kosinüs dalgası var; genliği 50, ortalaması 100. Ortalanmış genlik spektrumunda hangi noktalar yanar ve değerleri nedir?"
+  adimlar:
+    - "Ortalama, hiç değişmeyen dalgadır ve merkezde durur. Değeri piksellerin toplamıdır: 100 · 4096 = 409 600."
+    - "Kosinüs iki karmaşık üstelin yarısıdır: cos θ = (e^(iθ) + e^(−iθ)) / 2. Bu yüzden merkezin 8 solunda ve 8 sağında iki nokta çıkar."
+    - "Her birinin değeri genlik · 4096 / 2 = 50 · 2048 = 102 400."
+  cevap: "Üç nokta yanar: merkezde 409 600, merkezin 8 solunda ve 8 sağında 102 400."
+sorular:
+  - soru: "Spektrumda merkezden uzaklaşan bir noktanın dalgası nasıl değişir?"
+    secenekler:
+      - "Sıklaşır, çizgileri incelir"
+      - "Seyrekleşir"
+      - "Yönü tersine döner"
+    dogru: 0
+    aciklama: "Merkezden uzaklık sıklıktır; uzak noktalar birkaç pikselde bir tekrarlanan ince çizgilerdir."
+  - soru: "Alçak geçiren süzgeç görüntüye ne yapar?"
+    secenekler:
+      - "Bulanıklaştırır"
+      - "Kenarları belirginleştirir"
+      - "Görüntüyü döndürür"
+    dogru: 0
+    aciklama: "Keskin kenarlar ve gürültü yüksek frekanslardadır. Onlar silinince yalnızca yavaş değişimler kalır."
+  - soru: "Spektrumun merkezindeki değer neyi verir?"
+    secenekler:
+      - "Piksellerin toplamını, yani ortalama parlaklığın 4096 katını"
+      - "En parlak pikseli"
+      - "Görüntüdeki kenar sayısını"
+    dogru: 0
+    aciklama: "Sıfır frekansta dalga hiç değişmez; dönüşüm her pikseli 1 ile çarpıp toplar."
+  - soru: "Uzaydaki evrişim frekansta neye dönüşür?"
+    secenekler:
+      - "Çarpmaya"
+      - "Toplamaya"
+      - "Türeve"
+    dogru: 0
+    aciklama: "Evrişim teoremi böyle söyler. Görüntünün ve çekirdeğin spektrumları çarpılıp ters dönüşüm alınır."
+kaynaklar:
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "4.8"
+    baslik: "Image Smoothing Using Lowpass Frequency Domain Filters"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2. baskı, Springer, 2022"
+    bolum: "3.4"
+    baslik: "Fourier transforms"
+---

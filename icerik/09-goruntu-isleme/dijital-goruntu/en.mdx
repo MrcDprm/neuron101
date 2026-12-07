@@ -1,0 +1,91 @@
+---
+baslik: "What is a digital image: pixels, rows, columns and 8 bits"
+terim: "Digital image"
+karsilik: "Digital image"
+tanim: "A digital image is a table of numbers. Each cell is a pixel; in a grayscale image a pixel is one number between 0 and 255, in a color image it is three numbers for red, green and blue."
+zorluk: kolay
+sure: 5
+adimlar:
+  goruntu:
+    baslik: "The image"
+    kisa: "Image"
+    metin: "An ice cream cone with two scoops against the sky. The image has 64 rows and 64 columns, so 4096 pixels. On screen it looks like a smooth picture, but to the computer it is just 4096 numbers."
+  buyutec:
+    baslik: "Looking through a magnifier"
+    kisa: "Magnifier"
+    metin: "The 7 × 7 pixels inside the yellow square are enlarged on the right, with each pixel's number in its cell. Light tones are large numbers, dark tones small ones. Where the sky meets the ice cream the numbers change suddenly; that change is what edge detection will look for later."
+  konum:
+    baslik: "Row and column"
+    kisa: "Position"
+    metin: "The center pixel is in row {satir}, column {sutun}, and its value is {deger}. Counting starts at 0; the row grows downward and the column grows to the right. Unlike a math axis, going down makes the row larger. In memory the rows are laid end to end, so this pixel is element {sira} of the list: {satir} × 64 + {sutun}."
+  bit:
+    baslik: "8 bits, 256 levels"
+    kisa: "8 bits"
+    metin: "Each pixel is stored in one byte, 8 bits: {deger} is {ikilik} in binary. 8 bits can hold 2⁸ = 256 different values, 0 the darkest tone and 255 the lightest. In this image the darkest pixel is {enKucuk} and the lightest is {enBuyuk}."
+  kanallar:
+    baslik: "A color image, three channels"
+    kisa: "Channels"
+    metin: "In a color image each pixel is three numbers: the amount of red, green and blue light. The selected pixel is red {r}, green {g}, blue {b}. The three images on the right show each channel on its own in gray: the strawberry scoop is light in the red channel, the pistachio scoop is light in the green channel."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Every image processing method computes with these numbers. Blurring is averaging neighboring numbers, finding edges is looking at differences between neighbors. A single pixel says little on its own; meaning comes from neighborhoods."
+hesap:
+  - "Image: 64 × 64 = 4096 pixels, each between 0 and 255"
+  - "row {satir}, column {sutun} → index {satir} × 64 + {sutun} = {sira}"
+  - "{deger} = {ikilik} in binary"
+girdiler:
+  satir:
+    etiket: "Row"
+    ipucu: "Between 0 and 63. The row of the pixel at the center of the magnifier; 0 is the top row."
+  sutun:
+    etiket: "Column"
+    ipucu: "Between 0 and 63. The column of the pixel at the center of the magnifier; 0 is the leftmost column."
+etiketler:
+  gri: "grayscale image, 64 × 64"
+  renkli: "color image"
+  buyutec: "7 × 7 neighborhood"
+  konum: "row {satir}, column {sutun}: {deger}"
+  bit: "{deger} = {ikilik}"
+  kirmizi: "R {r}"
+  yesil: "G {g}"
+  mavi: "B {b}"
+  piksel: "row {satir}, column {sutun}"
+dene: "Change the row and column to move the magnifier over the sky, the ice cream and the waffle pattern of the cone. In a flat region the numbers are close to each other; at the border of two regions they change suddenly."
+cozumluSoru:
+  soru: "A 64 × 64 grayscale image is stored row by row in memory. Which row and column is element 1000 of the list? How many bytes does a color image of the same size take?"
+  adimlar:
+    - "Counting starts at 0 and each row has 64 pixels: 1000 = 15 × 64 + 40."
+    - "The quotient gives the row, the remainder the column: row 15, column 40."
+    - "In a color image each pixel is three bytes: 64 × 64 × 3 = 12,288 bytes."
+  cevap: "Row 15, column 40; the color image takes 12,288 bytes."
+sorular:
+  - soru: "How many different values can an 8-bit grayscale pixel have?"
+    secenekler:
+      - "256"
+      - "8"
+      - "255"
+    dogru: 0
+    aciklama: "8 bits hold 2⁸ = 256 values: from 0 to 255."
+  - soru: "What happens as the row number grows in an image?"
+    secenekler:
+      - "You move down"
+      - "You move up"
+      - "You move right"
+    dogru: 0
+    aciklama: "Row 0 is at the top. This is the opposite of the y axis in plots."
+  - soru: "Why does the strawberry scoop look light in the red channel?"
+    secenekler:
+      - "Its pixels carry a lot of red light, so their numbers in the red channel are large"
+      - "The red channel shows everything light"
+      - "The scoop is at the top of the image"
+    dogru: 0
+    aciklama: "Each channel is the amount of one color; a large number is drawn as a light tone."
+kaynaklar:
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "2.4"
+    baslik: "Image Sampling and Quantization"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2nd edition, Springer, 2022"
+    bolum: "2.3"
+    baslik: "The digital camera"
+---
