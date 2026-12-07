@@ -1,0 +1,108 @@
+---
+baslik: "L1 ve L2 düzenlileştirme nedir, ceza terimi aşırı öğrenmeyi nasıl azaltır"
+terim: "L1 and L2 regularization"
+karsilik: "L1 ve L2 düzenlileştirme"
+tanim: "Kayba katsayıların büyüklüğüne bağlı bir ceza eklemek. L2 cezası katsayıların kareleri toplamıdır ve hepsini küçültür; L1 cezası mutlak değerlerinin toplamıdır ve bazılarını tam sıfıra indirir. Cezanın ağırlığını λ belirler."
+zorluk: orta
+sure: 9
+adimlar:
+  veri:
+    baslik: "Ezberleyen polinom"
+    kisa: "Veri"
+    metin: "3. ünitedeki dondurmacı: siyah noktalar sekiz eğitim günü, mavi noktalar üç doğrulama günü. Siyah eğri 7. dereceden polinom, sekiz katsayısı sekiz günün hepsinden geçecek biçimde seçildi. Eğitim hatası {e0}, doğrulama hatası {v0}. Soldaki tablodaki katsayıların en büyüğünün mutlak değeri {enBuyuk0}; eğri bu büyük katsayılarla kıvrılıyor."
+  ceza-l2:
+    baslik: "L2 cezası"
+    kisa: "L2"
+    metin: "Kayba katsayıların kareleri eklenir: J = hata + λ · (c₁² + … + c₇²). Büyük bir katsayı artık pahalıdır. c₀ kesişimdir ve ceza almaz; eğriyi yukarı aşağı kaydırmak onu karmaşıklaştırmaz. λ = {lambda:3} ile kırmızı eğri: eğitim hatası {egitim}, doğrulama hatası {dogrulama}, mutlak değerce en büyük katsayı {enBuyuk}. Siyah eğri cezasız haliyle soluk duruyor."
+  ceza-l1:
+    baslik: "L1 cezası"
+    kisa: "L1"
+    metin: "Kayba katsayıların mutlak değerleri eklenir: J = hata + λ · (|c₁| + … + |c₇|). Büyük bir katsayı artık pahalıdır. c₀ kesişimdir ve ceza almaz; eğriyi yukarı aşağı kaydırmak onu karmaşıklaştırmaz. λ = {lambda:3} ile kırmızı eğri: eğitim hatası {egitim}, doğrulama hatası {dogrulama}, mutlak değerce en büyük katsayı {enBuyuk}. Siyah eğri cezasız haliyle soluk duruyor."
+  katsayi-l2:
+    baslik: "Hepsi küçüldü, hiçbiri sıfır değil"
+    kisa: "Katsayılar"
+    metin: "L2 cezasının türevi 2λc: katsayı küçüldükçe onu küçülten itiş de zayıflar. Bu yüzden katsayılar sıfıra yaklaşır ama tam sıfır olmaz; tablodaki en küçük mutlak değer {enKucuk:e}. L2'nin kapalı bir çözümü vardır: (XᵀX/n + λD) c = Xᵀy/n. D köşegeninde kesişim için 0, öteki katsayılar için 1 olan matristir."
+  katsayi-l1:
+    baslik: "Bazıları tam sıfır"
+    kisa: "Katsayılar"
+    metin: "L1 cezasının eğimi katsayı ne kadar küçük olursa olsun λ'dır. Bir katsayının hatayı azaltma gücü bu eğimi karşılamıyorsa katsayı tam 0'a iner ve orada kalır. Tabloda vurgulanan {sifir} katsayı sıfır; o terimler modelden çıktı. L1 böylece özellik seçer. Kapalı bir çözümü yoktur, koordinat inişiyle bulunur: katsayılar sırayla, ötekiler sabitken en iyi değerine getirilir."
+  diger-l1:
+    baslik: "Aynı λ ile L1"
+    kisa: "L1"
+    metin: "Sarı eğri aynı λ = {lambda:3} ile L1: doğrulama hatası {digerV}, yedi katsayıdan {digerSifir} tanesi tam sıfır. Kırmızı L2 eğrisinde doğrulama hatası {dogrulama} ve sıfır katsayı yok. İki ceza aynı λ'da aynı sertlikte değildir; λ her biri için ayrı seçilir."
+  diger-l2:
+    baslik: "Aynı λ ile L2"
+    kisa: "L2"
+    metin: "Sarı eğri aynı λ = {lambda:3} ile L2: doğrulama hatası {digerV}, hiçbir katsayı sıfır değil. Kırmızı L1 eğrisinde doğrulama hatası {dogrulama}, {sifir} katsayı sıfır. İki ceza aynı λ'da aynı sertlikte değildir; λ her biri için ayrı seçilir."
+  tarama-l2:
+    baslik: "λ'yı seçmek"
+    kisa: "Seçim"
+    metin: "λ'yı 0,01 ile 10 arasında {sayi} değerde denedik. L2'de doğrulama hatası en küçük olan λ = {enIyiL:3}: eğitim hatası {enIyiE}, doğrulama hatası {enIyiV}. Cezasız eğrinin doğrulama hatası {v0} idi. λ sıfıra indikçe eğri cezasız haline, yani ezbere döner; λ büyüdükçe fazla düzleşir ve eksik öğrenir."
+  tarama-l1:
+    baslik: "λ'yı seçmek"
+    kisa: "Seçim"
+    metin: "λ'yı 0,01 ile 10 arasında {sayi} değerde denedik. L1'de doğrulama hatası en küçük olan λ = {enIyiL:3}: eğitim hatası {enIyiE}, doğrulama hatası {enIyiV}. Yedi katsayıdan {enIyiSifir} tanesi sıfır, yalnızca c₁ kaldı: eğri bir doğru oldu. 3. ünitede de doğrulama hatası en küçük polinom doğruydu."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Düzenlileştirme modeli küçültmeden dizginler: derece yine 7, ama büyük katsayılar pahalıdır. L2 en yaygın olanıdır ve sinir ağlarında ağırlık sönümü diye de geçer. PyTorch'ta optimizer'ın weight_decay ayarı gradyana weight_decay · w ekler; bu, buradaki λ'nın iki katına denk gelir. L1 seyrek modeller verir ve hangi özelliklerin işe yaradığını gösterir. λ, polinomun derecesi gibi doğrulama verisiyle seçilir."
+hesap:
+  - "J = eğitim hatası + ceza: {egitim} + {ceza}"
+  - "λ = {lambda:3}, doğrulama hatası {dogrulama}"
+  - "sıfır katsayı {sifir}, mutlak değerce en büyük katsayı {enBuyuk}"
+  - "en iyi λ = {enIyiL:3}, doğrulama hatası {enIyiV}"
+girdiler:
+  tur:
+    etiket: "Ceza türü"
+    ipucu: "1 L1, 2 L2. L1 mutlak değerleri, L2 kareleri cezalandırır."
+  k:
+    etiket: "λ'nın üssü, λ = 10ᵏ"
+    ipucu: "−2 ile 1 arasında, çeyrek adımlarla; λ 0,01 ile 10 arasında olur. 0,01'in altında L1'in koordinat inişi çok yavaşlar."
+uyarilar:
+  kucuk: "λ en iyi değerinden çok küçük: doğrulama hatası, iki cezanın da inebildiği değerin üç katından büyük. Eğri hala eğitim günlerine fazla uyuyor."
+  buyuk: "λ en iyi değerinden çok büyük: doğrulama hatası, iki cezanın da inebildiği değerin üç katından büyük. Ceza eğriyi fazla düzleştirdi, model eksik öğreniyor."
+etiketler:
+  x: "sıcaklık, derece"
+  y: "satılan dondurma"
+  sutunX: "k"
+  sutunY: "cₖ"
+dene: "Türü değiştirip aynı λ'da L1 ile L2'yi karşılaştır. λ'yı büyüttükçe en büyük katsayının küçüldüğünü, L1'de sıfır katsayıların çoğaldığını gör."
+cozumluSoru:
+  soru: "Bir modelin katsayıları c₁ = 3, c₂ = −2 ve c₃ = 0,5; λ = 0,1. L1 ve L2 cezaları nedir?"
+  adimlar:
+    - "L1: λ · (3 + 2 + 0,5) = 0,1 · 5,5 = 0,55."
+    - "L2: λ · (9 + 4 + 0,25) = 0,1 · 13,25 = 1,325."
+    - "c₁'in payı L1'de 0,3, L2'de 0,9: L2 büyük katsayıyı çok daha ağır cezalandırır."
+  cevap: "L1 cezası 0,55, L2 cezası 1,325."
+sorular:
+  - soru: "Hangi ceza bazı katsayıları tam sıfıra indirir?"
+    secenekler:
+      - "L1"
+      - "L2"
+      - "İkisi de"
+    dogru: 0
+    aciklama: "L1 cezasının eğimi sıfırın yakınında da λ'dır; küçük katsayılar sıfıra iner ve orada kalır. L2'nin eğimi katsayıyla birlikte küçülür, katsayı sıfıra yalnızca yaklaşır."
+  - soru: "λ çok büyük seçilirse ne olur?"
+    secenekler:
+      - "Model eksik öğrenir, eğri neredeyse yatay olur"
+      - "Aşırı öğrenme artar"
+      - "Eğitim hatası sıfıra iner"
+    dogru: 0
+    aciklama: "Ceza hatadan ağır basar; en ucuz model bütün katsayıları sıfıra yakın olan, yani her güne ortalama satışı tahmin eden modeldir."
+  - soru: "Kesişim c₀ neden cezalandırılmaz?"
+    secenekler:
+      - "Kesişimin gradyanı yoktur"
+      - "Eğriyi kaydırmak modeli karmaşıklaştırmaz"
+      - "Kesişim her zaman sıfırdır"
+    dogru: 1
+    aciklama: "Ceza modelin esnekliğini sınırlamak içindir; kesişim cezalandırılsaydı tahminler sıfıra çekilirdi. Kesişim esneklik katmaz, yalnızca tahminlerin ortalamasını ayarlar; scikit-learn ve bu konudaki hesap onu cezanın dışında tutar."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "7.1"
+    baslik: "Parameter Norm Penalties"
+  - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"
+    bolum: "6.2"
+    baslik: "Shrinkage Methods"
+  - eser: "Tibshirani, Regression Shrinkage and Selection via the Lasso, Journal of the Royal Statistical Society Series B 58, 1996"
+    baslik: "Regression Shrinkage and Selection via the Lasso"
+---

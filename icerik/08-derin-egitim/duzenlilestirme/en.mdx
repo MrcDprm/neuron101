@@ -1,0 +1,108 @@
+---
+baslik: "What is L1 and L2 regularization, how a penalty term reduces overfitting"
+terim: "L1 and L2 regularization"
+karsilik: "L1 and L2 regularization"
+tanim: "Adding a penalty that depends on the size of the coefficients to the loss. The L2 penalty is the sum of the squared coefficients and shrinks all of them; the L1 penalty is the sum of their absolute values and sets some of them exactly to zero. λ sets the weight of the penalty."
+zorluk: orta
+sure: 9
+adimlar:
+  veri:
+    baslik: "A polynomial that memorizes"
+    kisa: "Data"
+    metin: "The ice cream seller from unit 3: black dots are eight training days, blue dots three validation days. The black curve is a degree 7 polynomial whose eight coefficients were chosen to pass through all eight days. Training error {e0}, validation error {v0}. The largest coefficient in the table on the left has absolute value {enBuyuk0}; the curve bends with these large coefficients."
+  ceza-l2:
+    baslik: "The L2 penalty"
+    kisa: "L2"
+    metin: "The squares of the coefficients are added to the loss: J = error + λ · (c₁² + … + c₇²). A large coefficient is now expensive. c₀ is the intercept and is not penalized; shifting the curve up or down does not make it more complex. The red curve with λ = {lambda:3}: training error {egitim}, validation error {dogrulama}, largest absolute coefficient {enBuyuk}. The black curve stays faded without the penalty."
+  ceza-l1:
+    baslik: "The L1 penalty"
+    kisa: "L1"
+    metin: "The absolute values of the coefficients are added to the loss: J = error + λ · (|c₁| + … + |c₇|). A large coefficient is now expensive. c₀ is the intercept and is not penalized; shifting the curve up or down does not make it more complex. The red curve with λ = {lambda:3}: training error {egitim}, validation error {dogrulama}, largest absolute coefficient {enBuyuk}. The black curve stays faded without the penalty."
+  katsayi-l2:
+    baslik: "All smaller, none zero"
+    kisa: "Coefficients"
+    metin: "The derivative of the L2 penalty is 2λc: as a coefficient shrinks, the push that shrinks it weakens too. So the coefficients approach zero but never reach it; the smallest absolute value in the table is {enKucuk:e}. L2 has a closed form solution: (XᵀX/n + λD) c = Xᵀy/n. D is the matrix with 0 on the diagonal for the intercept and 1 for the other coefficients."
+  katsayi-l1:
+    baslik: "Some are exactly zero"
+    kisa: "Coefficients"
+    metin: "The slope of the L1 penalty is λ however small the coefficient is. If a coefficient cannot reduce the error enough to pay for that slope, it drops to exactly 0 and stays there. The coefficients highlighted in the table are zero, {sifir} of the seven; those terms left the model. This is how L1 selects features. It has no closed form and is found by coordinate descent: the coefficients are set one at a time to their best value while the others stay fixed."
+  diger-l1:
+    baslik: "L1 with the same λ"
+    kisa: "L1"
+    metin: "The yellow curve is L1 with the same λ = {lambda:3}: validation error {digerV}, {digerSifir} of the seven coefficients exactly zero. The red L2 curve has validation error {dogrulama} and no zero coefficients. The two penalties are not equally strict at the same λ; λ is chosen separately for each."
+  diger-l2:
+    baslik: "L2 with the same λ"
+    kisa: "L2"
+    metin: "The yellow curve is L2 with the same λ = {lambda:3}: validation error {digerV}, no coefficient is zero. The red L1 curve has validation error {dogrulama}, and {sifir} of its seven coefficients are zero. The two penalties are not equally strict at the same λ; λ is chosen separately for each."
+  tarama-l2:
+    baslik: "Choosing λ"
+    kisa: "Choice"
+    metin: "We tried {sayi} values of λ between 0.01 and 10. For L2 the smallest validation error is at λ = {enIyiL:3}: training error {enIyiE}, validation error {enIyiV}. The curve without the penalty had validation error {v0}. As λ goes to zero the curve returns to its unpenalized shape and memorizes; as λ grows it flattens too much and underfits."
+  tarama-l1:
+    baslik: "Choosing λ"
+    kisa: "Choice"
+    metin: "We tried {sayi} values of λ between 0.01 and 10. For L1 the smallest validation error is at λ = {enIyiL:3}: training error {enIyiE}, validation error {enIyiV}. {enIyiSifir} of the seven coefficients are zero and only c₁ is left: the curve became a line. In unit 3 too, the polynomial with the smallest validation error was a line."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Regularization reins the model in without making it smaller: the degree is still 7, but large coefficients are expensive. L2 is the most common and in neural networks is also called weight decay. In PyTorch the optimizer's weight_decay setting adds weight_decay · w to the gradient; that equals twice the λ used here. L1 gives sparse models and shows which features matter. Like the degree of the polynomial, λ is chosen with validation data."
+hesap:
+  - "J = training error + penalty: {egitim} + {ceza}"
+  - "λ = {lambda:3}, validation error {dogrulama}"
+  - "zero coefficients {sifir}, largest absolute coefficient {enBuyuk}"
+  - "best λ = {enIyiL:3}, validation error {enIyiV}"
+girdiler:
+  tur:
+    etiket: "Penalty type"
+    ipucu: "1 L1, 2 L2. L1 penalizes absolute values, L2 squares."
+  k:
+    etiket: "Exponent of λ, λ = 10ᵏ"
+    ipucu: "From −2 to 1 in quarter steps, so λ goes from 0.01 to 10. Below 0.01, coordinate descent for L1 becomes very slow."
+uyarilar:
+  kucuk: "λ is far below its best value: the validation error is more than three times the value both penalties can reach. The curve still fits the training days too closely."
+  buyuk: "λ is far above its best value: the validation error is more than three times the value both penalties can reach. The penalty flattened the curve too much and the model underfits."
+etiketler:
+  x: "temperature, degrees"
+  y: "ice creams sold"
+  sutunX: "k"
+  sutunY: "cₖ"
+dene: "Switch the type and compare L1 and L2 at the same λ. As λ grows, watch the largest coefficient shrink and, with L1, the number of zero coefficients grow."
+cozumluSoru:
+  soru: "A model has coefficients c₁ = 3, c₂ = −2 and c₃ = 0.5; λ = 0.1. What are the L1 and L2 penalties?"
+  adimlar:
+    - "L1: λ · (3 + 2 + 0.5) = 0.1 · 5.5 = 0.55."
+    - "L2: λ · (9 + 4 + 0.25) = 0.1 · 13.25 = 1.325."
+    - "The share of c₁ is 0.3 in L1 and 0.9 in L2: L2 punishes the large coefficient much harder."
+  cevap: "The L1 penalty is 0.55, the L2 penalty 1.325."
+sorular:
+  - soru: "Which penalty sets some coefficients exactly to zero?"
+    secenekler:
+      - "L1"
+      - "L2"
+      - "Both"
+    dogru: 0
+    aciklama: "The slope of the L1 penalty is λ even near zero; small coefficients drop to zero and stay there. The slope of L2 shrinks with the coefficient, so the coefficient only approaches zero."
+  - soru: "What happens if λ is chosen too large?"
+    secenekler:
+      - "The model underfits and the curve is almost flat"
+      - "Overfitting increases"
+      - "The training error drops to zero"
+    dogru: 0
+    aciklama: "The penalty outweighs the error; the cheapest model has all coefficients near zero, which predicts the average sales for every day."
+  - soru: "Why is the intercept c₀ not penalized?"
+    secenekler:
+      - "The intercept has no gradient"
+      - "Shifting the curve does not make the model more complex"
+      - "The intercept is always zero"
+    dogru: 1
+    aciklama: "The penalty is there to limit the flexibility of the model; penalizing the intercept would pull the predictions toward zero. The intercept adds no flexibility, it only sets the average of the predictions; scikit-learn and the computation in this topic leave it out of the penalty."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "7.1"
+    baslik: "Parameter Norm Penalties"
+  - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"
+    bolum: "6.2"
+    baslik: "Shrinkage Methods"
+  - eser: "Tibshirani, Regression Shrinkage and Selection via the Lasso, Journal of the Royal Statistical Society Series B 58, 1996"
+    baslik: "Regression Shrinkage and Selection via the Lasso"
+---

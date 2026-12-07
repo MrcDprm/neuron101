@@ -1,0 +1,95 @@
+---
+baslik: "What is early stopping, how ending training at the right time prevents overfitting"
+terim: "Early stopping"
+karsilik: "Early stopping"
+tanim: "Watching the validation loss during training, stopping once it has not improved for a set number of epochs, and going back to the weights of the epoch with the smallest validation loss."
+zorluk: orta
+sure: 8
+adimlar:
+  ag:
+    baslik: "A small network, eight days"
+    kisa: "Network"
+    metin: "This time a small network learns the ice cream seller's eight training days and three validation days: one input, a hidden layer of 8 tanh neurons, one output. With 25 weights it can memorize eight days. In every epoch Adam sees all eight days and takes one step. After the first epoch the training loss is {e1} and the validation loss {v1}."
+  iniyor:
+    baslik: "Both losses go down"
+    kisa: "Descent"
+    metin: "The black line is the training loss, the blue line the validation loss; both axes are logarithmic, each tick ten times the previous one. In the first epochs both go down; the validation loss may go up and down on the way. At epoch {enIyi} the validation loss is at its lowest so far, {vEnIyi:e}, and the training loss is {eEnIyi:e}."
+  sabir:
+    baslik: "The patience counter"
+    kisa: "Patience"
+    metin: "Every epoch the validation loss is compared with the best so far. If it is smaller, that epoch becomes the best and the counter resets; otherwise the counter goes up by one. After epoch {enIyi} there was no improvement for {sabir} epochs: the counter reached the patience and training stopped at epoch {dur}, the dashed red line. At that point the training loss is {eDur:e} and the validation loss {vDur}."
+  devam:
+    baslik: "If we had not stopped"
+    kisa: "Continue"
+    metin: "The faded lines show training running on to epoch 1000. The training loss becomes {eSon:e}; the network predicts the training days almost exactly. The validation loss, however, is {vSon}, {kat:0} times the best. The network memorized the days; early stopping prevented this."
+  devam-kacti:
+    baslik: "If we had not stopped"
+    kisa: "Continue"
+    metin: "The faded lines show training running on to epoch 1000. The validation loss would have gone down to {gV:e} at epoch {gercek}, the yellow square: the patience was too short and training stopped on a bump. Later it rises again; at epoch 1000 the training loss is {eSon:e} and the validation loss {vSon}."
+  geri:
+    baslik: "Going back to the best weights"
+    kisa: "Restore"
+    metin: "When training stops, the weights used are not the last ones but those of epoch {enIyi}, where the validation loss was smallest. For this, a copy of the weights is kept at the best epoch. The validation loss is {vEnIyi:e} instead of {vDur}. In Keras this is the restore_best_weights setting; in PyTorch the copy is kept by hand."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Early stopping is a cheap form of regularization: the validation loss is measured anyway, and only the best weights need to be kept. As training goes on the weights move away from their starting values; stopping early keeps them close to the start, and the effect resembles an L2 penalty. The patience is chosen by how much the validation loss fluctuates: a short patience can stop on a bump, a long one spends extra epochs but does no harm, because the best weights are kept."
+hesap:
+  - "patience {sabir} epochs, seed {tohum}"
+  - "best epoch {enIyi}: validation loss {vEnIyi:e}"
+  - "stopping epoch {dur}: validation loss {vDur}"
+  - "epoch 1000: training loss {eSon:e}, validation loss {vSon}"
+girdiler:
+  sabir:
+    etiket: "Patience, epochs"
+    ipucu: "From 5 to 300. Training stops if the validation loss does not improve for this many epochs."
+  tohum:
+    etiket: "Seed"
+    ipucu: "From 1 to 99. The start of the random numbers that draw the initial weights."
+uyarilar:
+  erken: "The patience is short: training stopped on a bump of the validation loss and did not reach the real dip. With more patience the best epoch moves later."
+etiketler:
+  x: "epoch"
+  y: "loss"
+  egitim: "training"
+  dogrulama: "validation"
+  enIyi: "best: epoch {enIyi}"
+  dur: "stopped: epoch {dur}"
+  gercek: "dip: epoch {gercek}"
+dene: "With the default seed, lower the patience to 5: training stops on the first bump. Changing the seed changes the initial weights and moves the dip to another epoch, but in the end the validation loss always rises."
+cozumluSoru:
+  soru: "The patience is 3. Starting from epoch 1, the validation losses are 5.0, 4.1, 4.3, 3.8, 3.9, 4.0, 4.2 and 3.7. At which epoch does training stop, and whose weights are used?"
+  adimlar:
+    - "At epoch 3 the loss is 4.3; the best is 4.1, so the counter becomes 1."
+    - "At epoch 4, 3.8 is the new best and the counter resets."
+    - "At epochs 5, 6 and 7 the losses are 3.9, 4.0 and 4.2: no improvement, the counter becomes 1, 2 and 3. The counter reached the patience and training stops; the 3.7 of epoch 8 is never seen."
+  cevap: "Training stops at epoch 7, and the weights of epoch 4 are used."
+sorular:
+  - soru: "Which loss does early stopping watch?"
+    secenekler:
+      - "The training loss"
+      - "The validation loss"
+      - "The test loss"
+    dogru: 1
+    aciklama: "The training loss almost always goes down; memorizing shows in the validation loss. The test data is looked at only at the very end."
+  - soru: "What can happen if the patience is too short?"
+    secenekler:
+      - "Training stops at a temporary rise of the validation loss"
+      - "The network memorizes more"
+      - "The best weights are lost"
+    dogru: 0
+    aciklama: "The validation loss goes up and down, especially in the first epochs. A short patience can mistake a small bump for the end of the dip."
+  - soru: "When training stops, why are the weights of the best epoch used?"
+    secenekler:
+      - "The last weights cannot be saved"
+      - "The validation loss did not improve in the last epochs"
+      - "Adam resets the weights in the last epochs"
+    dogru: 1
+    aciklama: "The weights at the stopping point come a full patience after the best ones, and during that time the network kept memorizing."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "7.8"
+    baslik: "Early Stopping"
+  - eser: "Prechelt, Early Stopping, But When?, Neural Networks: Tricks of the Trade, Springer, 1998"
+    baslik: "Early Stopping, But When?"
+---

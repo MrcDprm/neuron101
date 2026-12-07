@@ -56,13 +56,19 @@ export interface VeriOlcek {
 }
 
 export const olcekOf = (v: VeriTanimi): VeriOlcek => ({ v, alan: alanOf(v) });
-export const vx = (o: VeriOlcek, x: number) => o.alan.x + ((x - o.v.xMin) / (o.v.xMax - o.v.xMin)) * o.alan.genislik;
-export const vy = (o: VeriOlcek, y: number) => o.alan.y + o.alan.yukseklik - ((y - o.v.yMin) / (o.v.yMax - o.v.yMin)) * o.alan.yukseklik;
+// Değerin eksendeki payı: 0 alt sınır, 1 üst sınır. Logaritmik eksende sıfırın ve eksi değerin yeri yoktur; alt
+// sınırda sayılır.
+const pay = (d: number, min: number, max: number, log: boolean | undefined) =>
+  log ? (Math.log10(d > 0 ? d : min) - Math.log10(min)) / (Math.log10(max) - Math.log10(min)) : (d - min) / (max - min);
+const geriPay = (p: number, min: number, max: number, log: boolean | undefined) =>
+  log ? 10 ** (Math.log10(min) + p * (Math.log10(max) - Math.log10(min))) : min + p * (max - min);
+export const vx = (o: VeriOlcek, x: number) => o.alan.x + pay(x, o.v.xMin, o.v.xMax, o.v.xLog) * o.alan.genislik;
+export const vy = (o: VeriOlcek, y: number) => o.alan.y + o.alan.yukseklik - pay(y, o.v.yMin, o.v.yMax, o.v.yLog) * o.alan.yukseklik;
 // Grafiğin dışına düşen değer, örneğin çok büyük bir tahmin, alanın kenarında çizilir; sahneden taşmaz.
 const kx = (o: VeriOlcek, x: number) => Math.min(o.alan.x + o.alan.genislik, Math.max(o.alan.x, vx(o, x)));
 const ky = (o: VeriOlcek, y: number) => Math.min(o.alan.y + o.alan.yukseklik, Math.max(o.alan.y, vy(o, y)));
-export const geriX = (o: VeriOlcek, px: number) => o.v.xMin + ((px - o.alan.x) / o.alan.genislik) * (o.v.xMax - o.v.xMin);
-export const geriY = (o: VeriOlcek, py: number) => o.v.yMin + ((o.alan.y + o.alan.yukseklik - py) / o.alan.yukseklik) * (o.v.yMax - o.v.yMin);
+export const geriX = (o: VeriOlcek, px: number) => geriPay((px - o.alan.x) / o.alan.genislik, o.v.xMin, o.v.xMax, o.v.xLog);
+export const geriY = (o: VeriOlcek, py: number) => geriPay((o.alan.y + o.alan.yukseklik - py) / o.alan.yukseklik, o.v.yMin, o.v.yMax, o.v.yLog);
 
 const sayiOf = (v: Value | undefined, varsayilan = 0): number => (typeof v === 'number' ? v : varsayilan);
 const yaziOf = (v: Value | undefined): string => (typeof v === 'string' ? v : '');
@@ -156,8 +162,8 @@ export function veriYerlesimi(
   // kernel konusunda. O eksenin sayıları soluklaşmaz; sayılarının çoğu soluk bir eksen okunmaz.
   const okunurEksen = <T extends { soluk: boolean }>(sayilar: T[]): T[] =>
     sayilar.filter((s) => s.soluk).length * 2 > sayilar.length ? sayilar.map((s) => ({ ...s, soluk: false })) : sayilar;
-  const xCentikleri = okunurEksen(centikler(v.xMin, v.xMax, v.xAdim).map((k) => ({ k, ...sabitYazi(sayi(k, dil), vx(o, k), tabanY + sy.centikAlti, 'middle', sy.centik) })));
-  const yCentikleri = okunurEksen(centikler(v.yMin, v.yMax, v.yAdim).map((k) => ({ k, ...sabitYazi(sayi(k, dil), o.alan.x - 9, vy(o, k) + 4, 'end', sy.centik) })));
+  const xCentikleri = okunurEksen(eksenCentikleri(v.xMin, v.xMax, v.xAdim, v.xLog).map((k) => ({ k, ...sabitYazi((v.xLog ? logCentikYazisi : sayi)(k, dil), vx(o, k), tabanY + sy.centikAlti, 'middle', sy.centik) })));
+  const yCentikleri = okunurEksen(eksenCentikleri(v.yMin, v.yMax, v.yAdim, v.yLog).map((k) => ({ k, ...sabitYazi((v.yLog ? logCentikYazisi : sayi)(k, dil), o.alan.x - 9, vy(o, k) + 4, 'end', sy.centik) })));
   const eksenAdlari = {
     x: etiketler['x'] ? sabitYazi(doldur(etiketler['x'], degerler, dil), o.alan.x + o.alan.genislik, tabanY + sy.eksenAlti, 'end', sy.eksen) : null,
     y: etiketler['y'] ? sabitYazi(doldur(etiketler['y'], degerler, dil), o.alan.x + 8, o.alan.y - 8, 'start', sy.eksen) : null,
@@ -360,6 +366,22 @@ export function centikler(min: number, max: number, adim: number): number[] {
   const out: number[] = [];
   for (let k = Math.ceil(min / adim) * adim; k <= max + 1e-9; k += adim) out.push(Number(k.toFixed(6)));
   return out;
+}
+
+// Logaritmik eksende çentikler onun kuvvetlerine konur: 1, 10, 100 ya da 0,01, 0,1, 1. Sınırı sıfır ya da eksi olan
+// logaritmik eksenin çentiği bitmez; sessizce sonsuz döngüye girmek yerine hata verilir.
+export function eksenCentikleri(min: number, max: number, adim: number, log: boolean | undefined): number[] {
+  if (!log) return centikler(min, max, adim);
+  if (!(min > 0 && max > min)) throw new Error(`logaritmik eksenin sınırları pozitif ve artan olmalı: ${min}, ${max}`);
+  const out: number[] = [];
+  for (let k = Math.ceil(Math.log10(min) - 1e-9); k <= Math.log10(max) + 1e-9; k++) out.push(Number((10 ** k).toPrecision(12)));
+  return out;
+}
+
+// Logaritmik eksenin çentik yazısı: onun kuvvetleri, sondaki sıfırlar olmadan; 0,10 değil 0,1.
+export function logCentikYazisi(k: number, dil: 'tr' | 'en'): string {
+  if (Number.isInteger(k)) return sayi(k, dil);
+  return k.toLocaleString(dil === 'tr' ? 'tr-TR' : 'en-US', { maximumSignificantDigits: 1 });
 }
 
 interface Props {
