@@ -1,0 +1,95 @@
+---
+baslik: "Erken durdurma nedir, eğitimi doğru anda bitirmek aşırı öğrenmeyi nasıl önler"
+terim: "Early stopping"
+karsilik: "Erken durdurma"
+tanim: "Eğitim boyunca doğrulama kaybını izlemek, belirli sayıda epok iyileşme olmayınca eğitimi durdurmak ve doğrulama kaybının en küçük olduğu epoktaki ağırlıklara dönmek."
+zorluk: orta
+sure: 8
+adimlar:
+  ag:
+    baslik: "Küçük bir ağ, sekiz gün"
+    kisa: "Ağ"
+    metin: "Dondurmacının sekiz eğitim günü ve üç doğrulama günü bu kez küçük bir ağla öğreniliyor: bir girdi, 8 tanh nöronlu bir gizli katman, bir çıktı. 25 ağırlıklı bu ağ sekiz günü ezberleyebilir. Her epokta Adam sekiz günün hepsini görüp bir adım atar. Birinci epoktan sonra eğitim kaybı {e1}, doğrulama kaybı {v1}."
+  iniyor:
+    baslik: "İki kayıp da iniyor"
+    kisa: "İniş"
+    metin: "Siyah çizgi eğitim kaybı, mavi çizgi doğrulama kaybı; iki eksen de logaritmik, her çentik bir öncekinin on katı. İlk epoklarda ikisi de iniyor; doğrulama kaybı inişli çıkışlı olabilir. {enIyi}. epokta doğrulama kaybı {vEnIyi:e} ile o ana kadarki en küçük değerinde, eğitim kaybı {eEnIyi:e}."
+  sabir:
+    baslik: "Sabır sayacı"
+    kisa: "Sabır"
+    metin: "Her epokta doğrulama kaybı en iyisiyle karşılaştırılır. Daha küçükse en iyi epok o olur ve sayaç sıfırlanır; değilse sayaç bir artar. {enIyi}. epoktan sonra {sabir} epok boyunca iyileşme olmadı: sayaç sabra ulaştı ve eğitim {dur}. epokta durdu, kırmızı kesik çizgi. Bu anda eğitim kaybı {eDur:e}, doğrulama kaybı {vDur}."
+  devam:
+    baslik: "Durmasaydık"
+    kisa: "Devam"
+    metin: "Soluk çizgiler eğitimin 1000. epoka kadar sürdüğü hali. Eğitim kaybı {eSon:e} olur; ağ eğitim günlerini neredeyse tam tahmin eder. Doğrulama kaybı ise {vSon}, en iyisinin {kat:0} katı. Ağ günleri ezberledi; erken durdurma bunu önledi."
+  devam-kacti:
+    baslik: "Durmasaydık"
+    kisa: "Devam"
+    metin: "Soluk çizgiler eğitimin 1000. epoka kadar sürdüğü hali. Doğrulama kaybı {gercek}. epokta {gV:e} değerine kadar inecekti, sarı kare: sabır kısaydı ve eğitim bir tümsekte durdu. Sonra yine yükselir; 1000. epokta eğitim kaybı {eSon:e}, doğrulama kaybı {vSon}."
+  geri:
+    baslik: "En iyi ağırlıklara dönmek"
+    kisa: "Geri dön"
+    metin: "Eğitim durunca son ağırlıklar değil, doğrulama kaybının en küçük olduğu {enIyi}. epoktaki ağırlıklar kullanılır. Bunun için en iyi epokta ağırlıkların bir kopyası saklanır. Doğrulama kaybı {vDur} yerine {vEnIyi:e} olur. Keras'ta bu restore_best_weights ayarıdır; PyTorch'ta kopya elle tutulur."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Erken durdurma ucuz bir düzenlileştirmedir: doğrulama kaybı zaten ölçülür, yalnızca en iyi ağırlıkları saklamak gerekir. Ağırlıklar eğitim ilerledikçe başlangıçtaki değerlerinden uzaklaşır; erken durmak onları başlangıca yakın tutar ve etkisi L2 cezasına benzer. Sabır, doğrulama kaybının ne kadar oynadığına göre seçilir: kısa sabır bir tümsekte durabilir, uzun sabır fazladan epok harcar ama en iyi ağırlıklar saklandığı için sonucu bozmaz."
+hesap:
+  - "sabır {sabir} epok, tohum {tohum}"
+  - "en iyi epok {enIyi}: doğrulama kaybı {vEnIyi:e}"
+  - "durma epoku {dur}: doğrulama kaybı {vDur}"
+  - "1000. epok: eğitim kaybı {eSon:e}, doğrulama kaybı {vSon}"
+girdiler:
+  sabir:
+    etiket: "Sabır, epok"
+    ipucu: "5 ile 300 arasında. Doğrulama kaybı bu kadar epok boyunca iyileşmezse eğitim durur."
+  tohum:
+    etiket: "Tohum"
+    ipucu: "1 ile 99 arasında. Başlangıç ağırlıklarını çeken rastgele sayıların başlangıcı."
+uyarilar:
+  erken: "Sabır kısa: eğitim, doğrulama kaybının bir tümseğinde durdu ve gerçek dibe varamadı. Sabrı artırınca en iyi epok ileri kayar."
+etiketler:
+  x: "epok"
+  y: "kayıp"
+  egitim: "eğitim"
+  dogrulama: "doğrulama"
+  enIyi: "en iyi: {enIyi}. epok"
+  dur: "durdu: {dur}. epok"
+  gercek: "dip: {gercek}. epok"
+dene: "Varsayılan tohumda sabrı 5'e indir: eğitim ilk tümsekte durur. Tohumu değiştirince başlangıç ağırlıkları değişir ve dip başka bir epoka kayar, ama doğrulama kaybı sonunda hep yükselir."
+cozumluSoru:
+  soru: "Sabır 3. Doğrulama kayıpları 1. epoktan başlayarak 5,0, 4,1, 4,3, 3,8, 3,9, 4,0, 4,2 ve 3,7. Eğitim hangi epokta durur, hangi epoğun ağırlıkları kullanılır?"
+  adimlar:
+    - "3. epokta kayıp 4,3; en iyisi 4,1 olduğu için sayaç 1 olur."
+    - "4. epokta 3,8 yeni en iyi değer, sayaç sıfırlanır."
+    - "5., 6. ve 7. epokta 3,9, 4,0 ve 4,2: iyileşme yok, sayaç 1, 2 ve 3 olur. Sayaç sabra ulaştı, eğitim durur; 8. epoktaki 3,7 hiç görülmez."
+  cevap: "Eğitim 7. epokta durur, 4. epoğun ağırlıkları kullanılır."
+sorular:
+  - soru: "Erken durdurma hangi kayba bakar?"
+    secenekler:
+      - "Eğitim kaybına"
+      - "Doğrulama kaybına"
+      - "Test kaybına"
+    dogru: 1
+    aciklama: "Eğitim kaybı neredeyse hep iner; ezberi gösteren doğrulama kaybıdır. Test verisine ancak en sonda bakılır."
+  - soru: "Sabır çok kısa seçilirse ne olabilir?"
+    secenekler:
+      - "Eğitim, doğrulama kaybının geçici bir yükselişinde durur"
+      - "Ağ daha çok ezberler"
+      - "En iyi ağırlıklar kaybolur"
+    dogru: 0
+    aciklama: "Doğrulama kaybı özellikle ilk epoklarda inişli çıkışlıdır. Kısa sabır küçük bir tümseği dibin bittiği yer sanabilir."
+  - soru: "Eğitim durunca neden en iyi epoğun ağırlıkları kullanılır?"
+    secenekler:
+      - "Son ağırlıklar kaydedilemez"
+      - "Son epoklarda doğrulama kaybı iyileşmedi"
+      - "Adam son epoklarda ağırlıkları sıfırlar"
+    dogru: 1
+    aciklama: "Durma anındaki ağırlıklar en iyisinden sabır kadar epok sonraki ağırlıklardır ve bu sürede ağ ezberlemeye devam etmiştir."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "7.8"
+    baslik: "Early Stopping"
+  - eser: "Prechelt, Early Stopping, But When?, Neural Networks: Tricks of the Trade, Springer, 1998"
+    baslik: "Early Stopping, But When?"
+---
