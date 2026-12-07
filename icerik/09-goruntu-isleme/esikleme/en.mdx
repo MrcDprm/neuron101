@@ -1,0 +1,113 @@
+---
+baslik: "What is thresholding, and how does Otsu's method pick a threshold from the histogram"
+terim: "Thresholding, Otsu's method"
+karsilik: "Thresholding, Otsu's method"
+tanim: "Thresholding compares every pixel of a grayscale image with a threshold: above the threshold it becomes 255, otherwise 0, and the result is a binary image. Otsu's method tries every threshold and picks the one that separates the means of the two classes the most, that is, the one with the largest between-class variance."
+zorluk: orta
+sure: 8
+adimlar:
+  goruntu:
+    baslik: "The image"
+    kisa: "Image"
+    metin: "The ice cream against the sky, in gray tones. Thresholding asks one question for every pixel: is its value above the threshold? If so the pixel becomes 255, otherwise 0. The result is a binary image with only two values; it is the simplest way to separate an object from the background."
+  histogram:
+    baslik: "The histogram, two hills"
+    kisa: "Histogram"
+    metin: "The histogram counts how many pixels there are at each gray level. The tall hill on the right is the sky, with values between 195 and 235. The ice cream and the cone are darker and spread between 100 and 190. A good threshold falls near the valley between the two groups."
+  esik:
+    baslik: "The threshold line"
+    kisa: "Threshold"
+    metin: "The yellow line is the threshold: {esik}. The {ustte} pixels to the right of the line will become 255, the {altta} pixels to the left will become 0. The threshold is a single number applied the same way everywhere in the image; this is called global thresholding."
+  ikili:
+    baslik: "The binary image"
+    kisa: "Binary"
+    metin: "The image on the left now holds only two values: 255 is drawn in paper color, 0 in ink color. Lower the threshold and the black region shrinks until only the shaded side of the ice cream is left. Raise it and the black region grows until the dark upper part of the sky turns black too."
+  siniflar:
+    baslik: "Two classes"
+    kisa: "Classes"
+    metin: "Threshold {T} splits the pixels into two classes. The dark class has {n1} pixels with mean μ₁ = {mu1:1}. The light class has {n2} pixels with mean μ₂ = {mu2:1}. The farther apart the two means are, the better the classes are separated."
+  varyans:
+    baslik: "Between-class variance"
+    kisa: "Variance"
+    metin: "For every threshold Otsu computes the between-class variance: σ² = q₁ q₂ (μ₁ − μ₂)². q₁ and q₂ are the shares of pixels in the two classes, and they add up to 1. σ² grows as the means move apart and as the classes become balanced. The red curve draws this value for every threshold between 0 and 255. For threshold {T}, σ² = {sb:1}."
+  otsu:
+    baslik: "The threshold Otsu picks"
+    kisa: "Otsu"
+    metin: "The peak of the curve is at threshold {otsu}, where σ² = {sbOtsu:1}. Otsu picks this threshold. The yellow line is there and the image on the left was recomputed with it: {otsuUst} pixels are 255, {otsuAlt} pixels are 0. The computation runs on the histogram, not on the image itself, so trying all 256 thresholds stays fast even for a large image."
+  karsilastir:
+    baslik: "Your threshold and Otsu"
+    kisa: "Compare"
+    metin: "On the left, the binary image from your threshold; on the right, the one from Otsu's threshold. For threshold {esik}, σ² = {sbElle:1}; for Otsu's threshold {otsu}, σ² = {sbOtsu:1}. Your threshold reaches {oran} percent of the best separation."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Thresholding splits a grayscale image into object and background. Later steps such as morphology and counting components work on this binary image. Otsu picks the threshold from the histogram alone, without searching by hand. If the lighting changes across the image, a single threshold is not enough; then adaptive thresholding is used, which computes a separate threshold for each region of the image."
+hesap:
+  - "output = 255 if pixel > {T}; otherwise 0"
+  - "σ² = q₁ q₂ (μ₁ − μ₂)²"
+  - "Otsu: largest σ² → threshold {otsu}, σ² = {sbOtsu:1}"
+girdiler:
+  esik:
+    etiket: "Threshold"
+    ipucu: "Between 0 and 255. Pixels above this value become 255, the rest 0. When the method is Otsu, Otsu picks the threshold and this value is not used."
+  yontem:
+    etiket: "Method"
+    ipucu: "0 manual: your threshold is shown first, then Otsu's, and the two are compared. 1 Otsu: Otsu picks the threshold directly."
+uyarilar:
+  tekSinif: "The darkest pixel in the image is {enKucuk}, the lightest {enBuyuk}. If the threshold is below {enKucuk}, or {enBuyuk} or above, all pixels fall into one class. An empty class has no mean, and the variance counts as 0."
+etiketler:
+  gri: "grayscale image"
+  histogram: "histogram"
+  ikili: "threshold {esik}: binary"
+  ust: "255: {ustte}, 0: {altta}"
+  siniflar: "μ₁ = {mu1:1}, μ₂ = {mu2:1}"
+  varyans: "red curve: σ²"
+  otsuBaslik: "Otsu, threshold {otsu}"
+  otsuUst: "255: {otsuUst}, 0: {otsuAlt}"
+  elleVaryans: "σ² = {sbElle:1}"
+  otsuVaryans: "σ² = {sbOtsu:1}"
+dene: "Move the threshold between 120 and 210 and watch the binary image on the left: first the shaded side of the ice cream turns black, then all of it, then the dark upper part of the sky. Then set the method to 1 and look at the threshold Otsu picks."
+cozumluSoru:
+  soru: "In a 10-pixel image, 4 pixels have value 40 and 6 pixels have value 200. What is the between-class variance at threshold 100? Which threshold does Otsu pick?"
+  adimlar:
+    - "At threshold 100 the pixels with value 40 are in the dark class and those with value 200 in the light class: q₁ = 0.4, q₂ = 0.6."
+    - "The means are μ₁ = 40 and μ₂ = 200, 160 apart."
+    - "σ² = 0.4 × 0.6 × 160² = 0.24 × 25,600 = 6144."
+    - "Every threshold from 40 to 199 forms the same two classes and gives the same σ². Otsu keeps the first maximum, so it picks 40."
+  cevap: "σ² = 6144; Otsu picks 40 as the threshold."
+sorular:
+  - soru: "Which threshold does Otsu pick?"
+    secenekler:
+      - "The one with the largest between-class variance"
+      - "The level at the highest peak of the histogram"
+      - "The mean of all pixels"
+    dogru: 0
+    aciklama: "Otsu looks for the threshold that best separates the means of the two classes; q₁ q₂ (μ₁ − μ₂)² measures this."
+  - soru: "At threshold 150, what happens to a pixel whose value is exactly 150?"
+    secenekler:
+      - "It becomes 0, because it is not above the threshold"
+      - "It becomes 255"
+      - "It stays 150"
+    dogru: 0
+    aciklama: "The rule is 255 if pixel > threshold; a pixel equal to the threshold becomes 0."
+  - soru: "Why is a single threshold not enough if the lighting changes from one side of the image to the other?"
+    secenekler:
+      - "The same object looks light in one place and dark in another; one number cannot separate both"
+      - "The threshold cannot go above 255"
+      - "Otsu only works on square images"
+    dogru: 0
+    aciklama: "In that case adaptive thresholding, which computes a separate threshold for each region, is used."
+  - soru: "If a threshold puts all pixels into one class, what is the between-class variance?"
+    secenekler:
+      - "0, this threshold separates nothing"
+      - "The largest value"
+      - "255"
+    dogru: 0
+    aciklama: "The share of the empty class is q = 0; the product is zero."
+kaynaklar:
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "10.3"
+    baslik: "Thresholding"
+  - eser: "Otsu, IEEE Transactions on Systems, Man, and Cybernetics, 1979"
+    baslik: "A Threshold Selection Method from Gray-Level Histograms"
+---

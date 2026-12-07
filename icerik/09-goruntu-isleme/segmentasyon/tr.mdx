@@ -1,0 +1,103 @@
+---
+baslik: "Bölge tabanlı segmentasyon nedir, bölge büyütme BFS ile nasıl çalışır"
+terim: "Region growing"
+karsilik: "Bölge büyütme"
+tanim: "Bölge büyütme bir tohum pikselden başlar ve değeri tohumunkine yeterince yakın komşuları adım adım bölgeye ekler. Komşular bir kuyrukla sırayla ziyaret edilir; bu, grafta genişlik öncelikli aramanın, BFS'nin görüntü üstündeki halidir."
+zorluk: orta
+sure: 8
+adimlar:
+  goruntu:
+    baslik: "Görüntü"
+    kisa: "Görüntü"
+    metin: "Segmentasyon görüntüyü anlamlı bölgelere ayırmaktır: gökyüzü, dondurma, külah. Eşikleme bunu tek bir sayıyla, her pikseli ayrı ayrı yapar. Bölge büyütme ise komşulukla çalışır: bir pikselden başlar ve kendisine benzeyen, birbirine bitişik pikselleri toplar."
+  tohum:
+    baslik: "Tohum ve tolerans"
+    kisa: "Tohum"
+    metin: "Tohum satır {satir}, sütun {sutun} pikselidir ve değeri {tohum}. Tolerans {tol}: değeri {alt} ile {ust} arasında olan piksel bölgeye girebilir. Ama yalnızca bu aralıkta olmak yetmez, piksel bölgeye bitişik de olmalıdır. Görüntünün öbür ucundaki aynı değerli piksel, aradaki yol kesikse bölgeye girmez."
+  kuyruk:
+    baslik: "Kuyruk, BFS"
+    kisa: "Kuyruk"
+    metin: "Tohum kuyruğa girer. Kuyruktan bir piksel çıkar; dört komşusundan bölgede olmayan ve aralığa uyanlar bölgeye ve kuyruğun sonuna eklenir. Büyüteçteki sayılar piksellerin kuyruğa giriş sırasıdır: 1 tohumdur. Sayılar tohumdan uzaklaştıkça halka halka büyür; bu, labirentte BFS'nin katman katman ilerlemesinin aynısıdır. Bu 7 × 7 bölgede {komsuSayisi} piksel bölgeye girdi."
+  dalga:
+    baslik: "Dalga gibi yayılmak"
+    kisa: "Dalga"
+    metin: "Sağda kuyruğa giren ilk {kDalga} piksel boyandı, yani bölgenin dörtte biri. Bölge tohumun çevresinde bir elmas gibi büyür: dört komşulukta bir adım yalnızca yatay ya da dikeydir, aynı sayıda adımla ulaşılan pikseller elmas çizer. Aralığın dışında kalan piksel dalgayı orada durdurur, dalga onun çevresinden dolaşır."
+  bolge:
+    baslik: "Bölge"
+    kisa: "Bölge"
+    metin: "Kuyruk boşalınca bölge biter: {boyut} piksel, görüntünün yüzde {yuzde} kadarı. Bölgenin çevresinde {sinir} piksel var; her biri bölgeye bitişik, ama değeri aralığın dışında. Her piksel kuyruğa en çok bir kez girer, bu yüzden iş piksel sayısıyla doğru orantılıdır."
+  tolerans:
+    baslik: "Tolerans büyürse"
+    kisa: "Tolerans"
+    metin: "Solda aynı tohumla tolerans {tol2}: bölge {boyut2} piksel, sağdaki bölge {boyut} piksel. Tolerans büyüyünce bölge hiç küçülmez. Geniş tolerans gürültülü ya da yavaşça açılan yerleri de toplar, ama bir yerde komşu nesneye taşar. Dar tolerans gürültüde takılır ve bölgeyi parçalar. Aralık hep tohumun değerine göre ölçülür; yavaşça değişen bir yüzeyde tohumdan uzaklaştıkça değerler aralıktan çıkar."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Bölge büyütme bir graf aramasıdır: pikseller düğüm, komşuluklar kenardır ve benzerlik kuralı hangi kenardan geçilebileceğini söyler. Çizim programlarındaki boya kovası aynı yöntemi kullanır. Sonuç tohuma ve toleransa bağlıdır; aynı nesnenin ışıklı ve gölgeli yanları farklı değerler taşıyorsa tek bölgeye girmez. Bugün nesneleri ayırmak için çoğunlukla eğitilmiş ağlar kullanılır, ama etiketlemeyi hızlandıran araçlar bölge büyütmeye hala başvurur."
+hesap:
+  - "aralık: {tohum} − {tol} ile {tohum} + {tol} arası"
+  - "bölgeye girer: bitişik ve |değer − {tohum}| ≤ {tol}"
+  - "bölge: {boyut} piksel, sınırda {sinir} piksel"
+girdiler:
+  satir:
+    etiket: "Tohum satırı"
+    ipucu: "0 ile 63 arasında. Tohum pikselin satırı; 0 en üst satırdır."
+  sutun:
+    etiket: "Tohum sütunu"
+    ipucu: "0 ile 63 arasında. Tohum pikselin sütunu; 0 en soldaki sütundur."
+  tol:
+    etiket: "Tolerans"
+    ipucu: "0 ile 60 arasında. Değeri tohumunkinden en çok bu kadar farklı olan komşu bölgeye girer."
+etiketler:
+  gri: "gri görüntü"
+  tohum: "tohum: {tohum}"
+  sira: "kuyruğa giriş sırası"
+  aralik: "aralık {alt} - {ust}"
+  dalga: "ilk {kDalga} piksel"
+  bolge: "bölge"
+  sinir: "{boyut} piksel"
+  genis: "tolerans {tol2}"
+  genisBoyut: "{boyut2} piksel"
+  boyut: "tolerans {tol}: {boyut}"
+dene: "Tohumu dondurmanın üstüne taşı, örneğin satır 20, sütun 30. Toleransı 10'dan 40'a çıkarınca bölgenin gölgeli bir şeritten başlayıp iki topun gölgeli yanlarına ve külaha yayıldığını izle. Işıklı yanlar ise bölgeye girmez."
+cozumluSoru:
+  soru: "Tek satırlık bir görüntüde pikseller 50, 52, 60, 51, 49. Tohum ilk piksel, tolerans 5, dört komşuluk. Bölgede hangi pikseller olur?"
+  adimlar:
+    - "Aralık 45 ile 55 arasıdır. Tohum 50 bölgeye girer."
+    - "Komşusu 52 aralıkta, bölgeye girer. Onun komşusu 60 aralığın dışında, girmez."
+    - "51 ve 49 aralıktadır, ama bölgeye yalnızca 60'ın üstünden bitişiktirler. 60 girmediği için onlara hiç ulaşılmaz."
+  cevap: "Yalnızca ilk iki piksel, 50 ve 52."
+sorular:
+  - soru: "Bölge büyütme hangi arama yöntemine dayanır?"
+    secenekler:
+      - "Genişlik öncelikli arama, BFS"
+      - "Gradyan inişi"
+      - "Minimax"
+    dogru: 0
+    aciklama: "Pikseller bir kuyruktan sırayla çıkar ve komşuları kuyruğun sonuna eklenir."
+  - soru: "Değeri aralıkta olan bir piksel neden bölgeye girmeyebilir?"
+    secenekler:
+      - "Bölgeye bitişik bir yoldan ulaşılamıyorsa"
+      - "Kuyruk dolduğu için"
+      - "Değeri tohumla tam aynı olmadığı için"
+    dogru: 0
+    aciklama: "Bölge yalnızca komşuluk üzerinden büyür; aradaki yol aralık dışı piksellerle kesikse ulaşılmaz."
+  - soru: "Tolerans çok büyük seçilirse ne olur?"
+    secenekler:
+      - "Bölge komşu nesnelere taşar"
+      - "Bölge yalnızca tohumdan ibaret kalır"
+      - "BFS sonsuza kadar sürer"
+    dogru: 0
+    aciklama: "Aralık genişleyince farklı nesnelerin değerleri de aralığa girer."
+  - soru: "Her piksel kuyruğa kaç kez girebilir?"
+    secenekler:
+      - "En çok bir kez"
+      - "Komşu sayısı kadar"
+      - "Sınırsız"
+    dogru: 0
+    aciklama: "Piksel kuyruğa girerken bölgeye işaretlenir; işaretli piksel bir daha eklenmez."
+kaynaklar:
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "10.4"
+    baslik: "Segmentation by Region Growing and by Region Splitting and Merging"
+---

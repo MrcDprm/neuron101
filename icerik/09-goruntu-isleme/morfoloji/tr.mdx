@@ -1,0 +1,141 @@
+---
+baslik: "Morfoloji nedir, aşındırma, genişletme, açma ve kapama"
+terim: "Morphology: erosion, dilation, opening, closing"
+karsilik: "Morfoloji: aşındırma, genişletme, açma, kapama"
+tanim: "Morfoloji ikili görüntüyü şekline göre değiştirir. Yapı elemanı denen küçük bir şekil her pikselin üstüne konur; aşındırma elemanın altındaki en küçük değeri, genişletme en büyük değeri alır. Açma önce aşındırıp sonra genişletir ve küçük lekeleri siler. Kapama önce genişletip sonra aşındırır ve küçük delikleri doldurur."
+zorluk: orta
+sure: 8
+adimlar:
+  levha:
+    baslik: "İkili levha"
+    kisa: "Levha"
+    metin: "Dondurmanın silueti, görüntüyü çizen betiğin maskesinden: siluet 255, arka plan 0. Gerçek bir görüntü eşiklenince de geride böyle gürültü kalır. Siluetin dışında tek pikselli beyaz lekeler, içinde tek pikselli siyah delikler var. Sekiz komşulukla sayınca {leke0} leke, dört komşulukla sayınca {delik0} delik çıkıyor; beyaz piksel sayısı {beyaz0}."
+  eleman:
+    baslik: "Yapı elemanı"
+    kisa: "Eleman"
+    metin: "Yapı elemanı, merkezi olan küçük bir şekildir: burada {k} × {k} kutuya sığan, {elemanPiksel} pikselli bir şekil. Büyüteçte kesik çizgili kutu elemanın sınırıdır; sayı yazan hücreler elemanın altına düşen piksellerdir. Eleman görüntünün her pikselinin üstüne sırayla konur, tıpkı evrişimde çekirdeğin gezdiği gibi."
+  kural-min:
+    baslik: "Aşındırma: en küçük değer"
+    kisa: "En küçük"
+    metin: "Eleman satır {satir}, sütun {sutun} pikselinde, tek pikselli bir lekenin üstünde. Aşındırma, elemanın altına düşen piksellerin en küçüğünü ortadaki piksele yazar. Leke pikseli 255, ama çevresi 0: en küçük değer {merkez}, leke silinir. Bir piksel ancak elemanın tamamı beyazın içinde kalırsa 255 kalır."
+  kural-max:
+    baslik: "Genişletme: en büyük değer"
+    kisa: "En büyük"
+    metin: "Eleman satır {satir}, sütun {sutun} pikselinde, siluetin içindeki tek pikselli bir deliğin üstünde. Genişletme, elemanın altına düşen piksellerin en büyüğünü ortadaki piksele yazar. Delik pikseli 0, ama çevresi 255: en büyük değer {merkez}, delik dolar. Eleman beyaza değdiği her yerde piksel 255 olur."
+  asindirma:
+    baslik: "Aşındırma"
+    kisa: "Aşındırma"
+    metin: "Aşındırma bütün görüntüye uygulandı. Beyaz piksel sayısı {beyaz0} iken {beyaz1} oldu. Elemana sığmayan lekeler silindi, leke sayısı {leke1}. Ama siluet de kenarından inceldi ve içindeki delikler büyüdü. Büyük bir eleman siluetin ince yerlerini koparıp yeni parçalar da çıkarabilir."
+  genisletme:
+    baslik: "Genişletme"
+    kisa: "Genişletme"
+    metin: "Genişletme bütün görüntüye uygulandı. Beyaz piksel sayısı {beyaz0} iken {beyaz1} oldu. Elemandan küçük delikler doldu, delik sayısı {delik1}. Ama lekeler de büyüdü ve siluet kenarından dışarı taştı."
+  acma:
+    baslik: "Açma: aşındır, sonra genişlet"
+    kisa: "Açma"
+    metin: "Açma, aşındırmanın ardından aynı elemanla genişletmedir. Aşındırmada silinen lekeler geri gelmez, çünkü genişletilecek bir piksel kalmamıştır. Eleman siluetin ince yerlerinden küçükse siluet eski boyuna yakın döner; büyük eleman ince yerleri de siler. Beyaz piksel sayısı {beyaz2}, ilk levhada {beyaz0}. Leke sayısı {leke0} iken {leke2} oldu."
+  kapama:
+    baslik: "Kapama: genişlet, sonra aşındır"
+    kisa: "Kapama"
+    metin: "Kapama, genişletmenin ardından aynı elemanla aşındırmadır. Genişletmede dolan delikler yeniden açılmaz, çünkü içlerinde siyah piksel kalmamıştır. Eleman küçükse siluet eski boyuna yakın döner; büyük eleman siluetin girintilerini de doldurur. Beyaz piksel sayısı {beyaz2}, ilk levhada {beyaz0}. Delik sayısı {delik0} iken {delik2} oldu."
+  fark:
+    baslik: "Ne değişti"
+    kisa: "Fark"
+    metin: "Kırmızı pikseller işlemin değiştirdiği yerlerdir: {silinen} beyaz piksel siyaha, {eklenen} siyah piksel beyaza döndü. Aşındırma ve açma yalnızca beyaz siler, genişletme ve kapama yalnızca beyaz ekler."
+  karsi-asindirma:
+    baslik: "Karşıtı: genişletme"
+    kisa: "Karşıtı"
+    metin: "Sağda aynı elemanla genişletme: beyaz piksel {beyazK}, leke {lekeK}, delik {delikK}. Aşındırma lekeleri siler ama delikleri büyütür; genişletme delikleri doldurur ama lekeleri büyütür. İkisi birbirinin tersi değildir: aşındırmanın sildiği leke genişletmeyle geri gelmez."
+  karsi-genisletme:
+    baslik: "Karşıtı: aşındırma"
+    kisa: "Karşıtı"
+    metin: "Sağda aynı elemanla aşındırma: beyaz piksel {beyazK}, leke {lekeK}, delik {delikK}. Genişletme delikleri doldurur ama lekeleri büyütür; aşındırma lekeleri siler ama delikleri büyütür. İkisi birbirinin tersi değildir: genişletmenin doldurduğu delik aşındırmayla geri açılmaz."
+  karsi-acma:
+    baslik: "Karşıtı: kapama"
+    kisa: "Karşıtı"
+    metin: "Sağda aynı elemanla kapama: leke {lekeK}, delik {delikK}. Açma lekeleri siler, delikleri doldurmaz; kapama delikleri doldurur, lekeleri silmez. Görüntüde iki tür gürültü de varsa ikisi art arda uygulanır, örneğin önce açma, sonra kapama."
+  karsi-kapama:
+    baslik: "Karşıtı: açma"
+    kisa: "Karşıtı"
+    metin: "Sağda aynı elemanla açma: leke {lekeK}, delik {delikK}. Kapama delikleri doldurur, lekeleri silmez; açma lekeleri siler, delikleri doldurmaz. Görüntüde iki tür gürültü de varsa ikisi art arda uygulanır, örneğin önce açma, sonra kapama."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Morfoloji ikili görüntüyü şekline göre temizler. Eşiklemeden sonra kalan küçük lekeler açmayla, nesnenin içindeki küçük boşluklar kapamayla giderilir. Elemanın boyu neyin gürültü sayılacağını belirler: elemandan küçük olan silinir ya da dolar, büyük olan kalır. Aynı işlemler gri görüntüde de çalışır; orada en küçük ve en büyük değer gri düzeylerdir."
+hesap:
+  - "aşındırma: elemanın altındaki en küçük değer"
+  - "genişletme: elemanın altındaki en büyük değer"
+  - "açma = genişlet(aşındır(x)), kapama = aşındır(genişlet(x))"
+  - "eleman: {k} × {k} kutuda {elemanPiksel} piksel"
+girdiler:
+  islem:
+    etiket: "İşlem"
+    ipucu: "0 aşındırma, 1 genişletme, 2 açma, 3 kapama."
+  bicim:
+    etiket: "Eleman biçimi"
+    ipucu: "0 kare, 1 artı, 2 elips. 3 × 3 boyda elips artı ile aynıdır."
+  k:
+    etiket: "Eleman boyu"
+    ipucu: "3, 5 ya da 7. Büyük eleman daha büyük lekeleri siler ama siluetin köşelerinden de daha çok yer."
+etiketler:
+  levha: "ikili levha"
+  sayim0: "leke {leke0}, delik {delik0}"
+  eleman0: "kare {k} × {k}"
+  eleman1: "artı {k} × {k}"
+  eleman2: "elips {k} × {k}"
+  enKucuk: "en küçük: {merkez}"
+  enBuyuk: "en büyük: {merkez}"
+  asindirma: "aşındırma"
+  genisletme: "genişletme"
+  acma: "açma"
+  kapama: "kapama"
+  fark: "değişen pikseller"
+  sayim1: "leke {leke1}, delik {delik1}"
+  sayim2: "leke {leke2}, delik {delik2}"
+  sayimK: "leke {lekeK}, delik {delikK}"
+  farkSayim: "{silinen} silindi, {eklenen} eklendi"
+dene: "İşlemi 2 yap ve eleman boyunu 3'ten 7'ye çıkar: lekeler hep silinir, ama siluet köşelerini ve ince yerlerini kaybeder. Sonra işlemi 3 yap ve kapamanın delikleri nasıl doldurduğuna bak. Elemanın biçimini değiştirince köşelerin nasıl yuvarlandığını izle."
+cozumluSoru:
+  soru: "Bir satırdaki yedi piksel 0, 255, 0, 255, 255, 255, 0. Üç piksel genişliğinde yatay bir elemanla açma uygulanırsa satır ne olur? Görüntünün dışındaki pikseller hesaba katılmaz."
+  adimlar:
+    - "Önce aşındırma: her piksel kendisi ve iki komşusunun en küçüğü olur. Yalnızca beşinci pikselin üç komşusu da 255'tir: 0, 0, 0, 0, 255, 0, 0."
+    - "Sonra genişletme: her piksel kendisi ve iki komşusunun en büyüğü olur. Beşinci pikseldeki 255 iki yana yayılır: 0, 0, 0, 255, 255, 255, 0."
+    - "İkinci pikseldeki tek pikselli leke elemana sığmadığı için silindi, üç pikselli blok aynen kaldı."
+  cevap: "0, 0, 0, 255, 255, 255, 0: tek pikselli leke silinir, üç pikselli blok kalır."
+sorular:
+  - soru: "Açma hangi gürültüyü temizler?"
+    secenekler:
+      - "Elemandan küçük beyaz lekeleri"
+      - "Nesnenin içindeki küçük delikleri"
+      - "Görüntüdeki bütün kenarları"
+    dogru: 0
+    aciklama: "Aşındırma elemana sığmayan beyazı siler, ardından gelen genişletme silineni geri getirmez."
+  - soru: "Aşındırmada elemanın altında tek bir 0 bile varsa ortadaki piksel ne olur?"
+    secenekler:
+      - "0 olur"
+      - "255 olur"
+      - "Değişmez"
+    dogru: 0
+    aciklama: "Aşındırma en küçük değeri alır; altındaki tek bir 0 sonucu 0 yapar."
+  - soru: "Kapamada işlemlerin sırası nedir?"
+    secenekler:
+      - "Önce genişletme, sonra aşındırma"
+      - "Önce aşındırma, sonra genişletme"
+      - "İkisi aynı anda"
+    dogru: 0
+    aciklama: "Genişletme delikleri doldurur, aşındırma siluetin büyüyen kenarını eski yerine çeker."
+  - soru: "Açmada elemanı büyütmenin bedeli nedir?"
+    secenekler:
+      - "Siluetin köşeleri ve ince yerleri de silinir"
+      - "Lekeler daha çok kalır"
+      - "Delikler büyür ve kalıcı olur"
+    dogru: 0
+    aciklama: "Elemana sığmayan her şey silinir; buna gürültü kadar nesnenin ince parçaları da girer."
+kaynaklar:
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "9.2"
+    baslik: "Erosion and Dilation"
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "9.3"
+    baslik: "Opening and Closing"
+---

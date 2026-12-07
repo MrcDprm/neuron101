@@ -1,0 +1,113 @@
+---
+baslik: "Eşikleme nedir, Otsu eşiği histogramdan nasıl seçer"
+terim: "Thresholding, Otsu's method"
+karsilik: "Eşikleme, Otsu yöntemi"
+tanim: "Eşikleme gri görüntüdeki her pikseli bir eşikle karşılaştırır: eşikten büyükse 255, değilse 0 yapar ve ikili bir görüntü çıkarır. Otsu yöntemi bütün eşikleri dener ve iki sınıfın ortalamalarını birbirinden en çok ayıran, yani sınıflar arası varyansı en büyük yapan eşiği seçer."
+zorluk: orta
+sure: 8
+adimlar:
+  goruntu:
+    baslik: "Görüntü"
+    kisa: "Görüntü"
+    metin: "Gökyüzü önündeki dondurma, gri tonlarda. Eşikleme her piksel için tek bir soru sorar: değeri eşikten büyük mü? Büyükse piksel 255, değilse 0 olur. Sonuç yalnızca iki değer taşıyan ikili bir görüntüdür; nesneyi arka plandan ayırmanın en basit yolu budur."
+  histogram:
+    baslik: "Histogram, iki tepe"
+    kisa: "Histogram"
+    metin: "Histogram her gri düzeyde kaç piksel olduğunu sayar. Sağdaki yüksek tepe gökyüzüdür, değerleri 195 ile 235 arasında. Dondurma ve külah daha koyudur ve 100 ile 190 arasına yayılır. İyi bir eşik iki grubun arasındaki çukura yakın düşer."
+  esik:
+    baslik: "Eşik çizgisi"
+    kisa: "Eşik"
+    metin: "Sarı çizgi eşiktir: {esik}. Çizginin sağında kalan {ustte} piksel 255, solunda kalan {altta} piksel 0 olacak. Eşik tek bir sayıdır ve görüntünün her yerine aynı uygulanır; buna global eşikleme denir."
+  ikili:
+    baslik: "İkili görüntü"
+    kisa: "İkili"
+    metin: "Soldaki görüntü artık yalnızca iki değer taşır: 255 kağıt rengiyle, 0 mürekkep rengiyle çizildi. Eşiği düşürünce siyah bölge küçülür ve yalnızca dondurmanın gölgeli yanı kalır. Eşiği yükseltince siyah bölge büyür ve sonunda gökyüzünün koyu üst kısmı da siyaha geçer."
+  siniflar:
+    baslik: "İki sınıf"
+    kisa: "Sınıflar"
+    metin: "Eşik {T} pikselleri iki sınıfa ayırır. Koyu sınıfta {n1} piksel var ve ortalaması μ₁ = {mu1:1}. Açık sınıfta {n2} piksel var ve ortalaması μ₂ = {mu2:1}. İki ortalama birbirinden ne kadar uzaksa sınıflar o kadar iyi ayrılmış demektir."
+  varyans:
+    baslik: "Sınıflar arası varyans"
+    kisa: "Varyans"
+    metin: "Otsu her eşik için sınıflar arası varyansı hesaplar: σ² = q₁ q₂ (μ₁ − μ₂)². q₁ ve q₂ iki sınıftaki piksellerin payıdır, toplamları 1'dir. Ortalamalar birbirinden uzaklaştıkça ve sınıflar dengelendikçe σ² büyür. Kırmızı eğri bu değeri 0 ile 255 arasındaki her eşik için çizer. Eşik {T} için σ² = {sb:1}."
+  otsu:
+    baslik: "Otsu'nun seçtiği eşik"
+    kisa: "Otsu"
+    metin: "Eğrinin tepesi {otsu} eşiğindedir, orada σ² = {sbOtsu:1}. Otsu bu eşiği seçer. Sarı çizgi orada ve soldaki görüntü bu eşikle yeniden hesaplandı: {otsuUst} piksel 255, {otsuAlt} piksel 0. Hesap görüntünün kendisinde değil histogramda yapılır, bu yüzden 256 eşiği denemek görüntü büyük olsa da hızlıdır."
+  karsilastir:
+    baslik: "Senin eşiğin ve Otsu"
+    kisa: "Karşılaştır"
+    metin: "Solda senin eşiğinle, sağda Otsu'nun eşiğiyle çıkan ikili görüntü. Eşik {esik} için σ² = {sbElle:1}, Otsu'nun {otsu} eşiği için σ² = {sbOtsu:1}. Senin eşiğin en iyi ayrımın yüzde {oran} kadarını yakalıyor."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Eşikleme gri görüntüyü nesne ve arka plan diye ikiye ayırır. Morfoloji ve bileşen sayma gibi sonraki adımlar bu ikili görüntüyle çalışır. Otsu eşiği elle aramadan, yalnızca histogramdan seçer. Işık görüntü boyunca değişiyorsa tek bir eşik yetmez; o zaman görüntünün her bölgesi için ayrı eşik hesaplayan uyarlamalı eşikleme kullanılır."
+hesap:
+  - "çıktı = 255, piksel > {T} ise; değilse 0"
+  - "σ² = q₁ q₂ (μ₁ − μ₂)²"
+  - "Otsu: σ² en büyük → eşik {otsu}, σ² = {sbOtsu:1}"
+girdiler:
+  esik:
+    etiket: "Eşik"
+    ipucu: "0 ile 255 arasında. Bu değerden büyük pikseller 255, diğerleri 0 olur. Yöntem Otsu iken eşiği Otsu seçer, bu değer kullanılmaz."
+  yontem:
+    etiket: "Yöntem"
+    ipucu: "0 elle: önce senin eşiğin, sonra Otsu'nunki gösterilir ve ikisi karşılaştırılır. 1 Otsu: eşiği doğrudan Otsu seçer."
+uyarilar:
+  tekSinif: "Görüntüdeki en koyu piksel {enKucuk}, en açık piksel {enBuyuk}. Eşik {enKucuk} değerinin altında ya da {enBuyuk} ve üstündeyse bütün pikseller tek sınıfa düşer. Boş sınıfın ortalaması yoktur, varyans 0 sayılır."
+etiketler:
+  gri: "gri görüntü"
+  histogram: "histogram"
+  ikili: "eşik {esik}: ikili"
+  ust: "255: {ustte}, 0: {altta}"
+  siniflar: "μ₁ = {mu1:1}, μ₂ = {mu2:1}"
+  varyans: "kırmızı eğri: σ²"
+  otsuBaslik: "Otsu, eşik {otsu}"
+  otsuUst: "255: {otsuUst}, 0: {otsuAlt}"
+  elleVaryans: "σ² = {sbElle:1}"
+  otsuVaryans: "σ² = {sbOtsu:1}"
+dene: "Eşiği 120 ile 210 arasında gezdir ve soldaki ikili görüntüyü izle: önce dondurmanın gölgeli yanı, sonra bütünü, sonra gökyüzünün koyu üst kısmı siyaha geçer. Sonra yöntemi 1 yap ve Otsu'nun seçtiği eşiğe bak."
+cozumluSoru:
+  soru: "10 piksellik bir görüntüde 4 piksel 40, 6 piksel 200 değerinde. Eşik 100 iken sınıflar arası varyans kaçtır? Otsu hangi eşiği seçer?"
+  adimlar:
+    - "Eşik 100 iken 40 değerli pikseller koyu, 200 değerli pikseller açık sınıftadır: q₁ = 0,4, q₂ = 0,6."
+    - "Ortalamalar μ₁ = 40 ve μ₂ = 200, farkları 160."
+    - "σ² = 0,4 × 0,6 × 160² = 0,24 × 25 600 = 6144."
+    - "40 ile 199 arasındaki her eşik aynı iki sınıfı kurar ve aynı σ²'yi verir. Otsu ilk en büyüğü tutar, bu yüzden 40'ı seçer."
+  cevap: "σ² = 6144; Otsu eşik olarak 40'ı seçer."
+sorular:
+  - soru: "Otsu hangi eşiği seçer?"
+    secenekler:
+      - "Sınıflar arası varyansı en büyük yapan eşiği"
+      - "Histogramın en yüksek tepesindeki düzeyi"
+      - "Bütün piksellerin ortalamasını"
+    dogru: 0
+    aciklama: "Otsu iki sınıfın ortalamalarını en iyi ayıran eşiği arar; bunu q₁ q₂ (μ₁ − μ₂)² ölçer."
+  - soru: "Eşik 150 iken değeri tam 150 olan piksel ne olur?"
+    secenekler:
+      - "0 olur, çünkü eşikten büyük değildir"
+      - "255 olur"
+      - "150 olarak kalır"
+    dogru: 0
+    aciklama: "Kural piksel > eşik ise 255'tir; eşiğe eşit olan piksel 0 olur."
+  - soru: "Işık görüntünün bir yanından öbür yanına değişiyorsa tek bir eşik neden yetmez?"
+    secenekler:
+      - "Aynı nesne bir yerde açık, bir yerde koyu görünür; tek sayı ikisini birden ayıramaz"
+      - "Eşik 255'i geçemez"
+      - "Otsu yalnızca kare görüntülerde çalışır"
+    dogru: 0
+    aciklama: "Bu durumda her bölge için ayrı eşik hesaplayan uyarlamalı eşikleme kullanılır."
+  - soru: "Bir eşik bütün pikselleri tek sınıfa koyarsa sınıflar arası varyans kaç olur?"
+    secenekler:
+      - "0, bu eşik hiçbir şeyi ayırmaz"
+      - "En büyük değer"
+      - "255"
+    dogru: 0
+    aciklama: "Boş sınıfın payı q = 0'dır; çarpım sıfır olur."
+kaynaklar:
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "10.3"
+    baslik: "Thresholding"
+  - eser: "Otsu, IEEE Transactions on Systems, Man, and Cybernetics, 1979"
+    baslik: "A Threshold Selection Method from Gray-Level Histograms"
+---
