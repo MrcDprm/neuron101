@@ -60,7 +60,7 @@ describe.each(YAZILMIS.map((y) => [y.yol, y] as const))('%s', (_, { klasor, yol,
       if (uyari) {
         timeline.steps.forEach((_, i) => {
           const d = { ...durumlar[i]?.['deger'], ...durumlar[i]?.['hesap'] };
-          expect(doldur(metin.uyarilar[uyari] ?? '', d, 'tr'), `doldurulmamış uyarı: ${uyari}`).not.toMatch(/\{\w+(:[\de])?\}/);
+          expect(doldur(metin.uyarilar[uyari] ?? '', d, 'tr'), `doldurulmamış uyarı: ${uyari}`).not.toMatch(/\{\w+(:[\deb])?\}/);
         });
       }
       timeline.steps.forEach((adim, i) => {
@@ -69,7 +69,7 @@ describe.each(YAZILMIS.map((y) => [y.yol, y] as const))('%s', (_, { klasor, yol,
         const d = { ...durumlar[i]?.['deger'], ...durumlar[i]?.['hesap'] };
         for (const v of Object.values(d)) if (typeof v === 'number') expect(Number.isNaN(v)).toBe(false);
         for (const s of [yazi?.baslik ?? '', yazi?.metin ?? '', ...metin.hesap]) {
-          expect(doldur(s, d, 'tr'), `doldurulmamış yer: ${s}`).not.toMatch(/\{\w+(:[\de])?\}/);
+          expect(doldur(s, d, 'tr'), `doldurulmamış yer: ${s}`).not.toMatch(/\{\w+(:[\deb])?\}/);
         }
       });
     }
