@@ -1,0 +1,114 @@
+---
+baslik: "Renk uzayları nedir, RGB, HSV ve gri dönüşüm"
+terim: "Color space"
+karsilik: "Renk uzayı"
+tanim: "Renk uzayı bir pikselin üç sayısını okuma biçimidir. RGB kırmızı, yeşil ve mavi ışığın miktarını yazar; HSV rengi ton, doygunluk ve değer olarak ayırır. Gri dönüşüm üç kanalın ağırlıklı toplamıdır: 0,299 R + 0,587 G + 0,114 B."
+zorluk: orta
+sure: 7
+adimlar:
+  renkli:
+    baslik: "Üç sayı, birkaç okuma"
+    kisa: "Renkli"
+    metin: "Renkli görüntüde her piksel üç sayıdır. Bu üç sayıyı okumanın tek yolu yoktur; her okuma biçimine renk uzayı denir. Kutudaki piksel çilekli topun ortasında: R {r}, G {g}, B {b}."
+  kanallar:
+    baslik: "Kanallar"
+    kisa: "Kanallar"
+    metin: "Sağda seçtiğin uzayın üç kanalı ayrı ayrı gri olarak çiziliyor. RGB'de her kanal bir rengin ışık miktarıdır. HSV'de ton rengin renk çarkındaki yeri, doygunluk rengin ne kadar canlı olduğu, değer ise üç kanalın en büyüğüdür. Aynı piksel HSV'de H {h}, S {s}, V {v}."
+  ton:
+    baslik: "Ton 0 ile 180 arasında"
+    kisa: "Ton"
+    metin: "Ton bir açıdır, 0 ile 360 derece arası. 360 bir bayta sığmaz; bu yüzden OpenCV 8 bitlik görüntüde tonu 0 ile 180 arasında, derecenin yarısı olarak yazar. Seçili pikselin tonu {h}, yani {derece}°. Ton kanalı en çok 179 olabildiği için diğer kanallardan koyu görünür. Kırmızı çarkın iki ucundadır: 0'a ve 180'e yakın tonların ikisi de kırmızıdır."
+  gri:
+    baslik: "Gri dönüşüm"
+    kisa: "Gri"
+    metin: "Renkli görüntü griye üç kanalın ağırlıklı toplamıyla çevrilir: 0,299 R + 0,587 G + 0,114 B. Göz yeşile en çok, maviye en az duyarlıdır; ağırlıklar bunu izler. Seçili pikselde sonuç {gri}. OpenCV bu hesabı tamsayı katsayılarla yapar ve sonucu yuvarlar."
+  kaydir:
+    baslik: "Tonu kaydırmak"
+    kisa: "Kaydırma"
+    metin: "Her pikselin tonuna {kayma} ekleniyor; 180'i geçen değer başa döner. Doygunluk ve değer olduğu gibi kalır, sonra görüntü RGB'ye geri çevrilir. Seçili pikselin tonu {h} iken {h2} oldu. Renkler değişti, ama gölgeler ve ışık yerinde kaldı."
+  parlaklik:
+    baslik: "Parlaklık nerede durur"
+    kisa: "Parlaklık"
+    metin: "Değer kanalı değişmedi: iki görüntü arasında V'nin en büyük farkı {vFark}. Gri görüntünün ortalaması {ort1:1} iken {ort2:1} oldu, az değişti. Piksel piksel bakınca fark büyür: gri değer ortalama {fark:1} düzey kaydı, çünkü gri dönüşüm yeşile kırmızıdan ve maviden çok ağırlık verir. HSV'de parlaklık değerde, renk tonda durur."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Renk uzayı aynı rengi başka sayılarla yazmaktır. RGB ekranın ve kameranın dilidir; HSV rengi parlaklıktan ayırır. Bu yüzden belli renkteki bir nesneyi HSV'de bulmak kolaydır: ışık değişse de tonu az değişir. OpenCV'de tonun 0 ile 180 arasında olduğunu unutma; başka kütüphaneler 0-360 ya da 0-1 aralığını kullanır."
+hesap:
+  - "gri = 0,299 × {r} + 0,587 × {g} + 0,114 × {b} ≈ {gri}"
+  - "H {h} → {derece}°, S {s}, V {v}"
+  - "ortalama gri {ort1:1} → {ort2:1}, piksel başına fark {fark:1}"
+girdiler:
+  uzay:
+    etiket: "Renk uzayı"
+    ipucu: "0 RGB, 1 HSV. Kanallar adımında sağda hangi uzayın üç kanalının çizileceğini seçer."
+  kayma:
+    etiket: "Ton kaydırma"
+    ipucu: "0 ile 170 arasında, 10'ar. OpenCV biriminde tona eklenen sayı; 90, renk çarkında 180 derecedir."
+etiketler:
+  renkli: "renkli, RGB"
+  kanalR: "R {r}"
+  kanalG: "G {g}"
+  kanalB: "B {b}"
+  kanalH: "H {h}"
+  kanalS: "S {s}"
+  kanalV: "V {v}"
+  rgbKanal: "RGB: kırmızı, yeşil, mavi"
+  hsvKanal: "HSV: ton, doygunluk, değer"
+  tonKanali: "ton kanalı, 0-179"
+  derece: "H {h} → {derece}°"
+  gri: "gri"
+  pikselGri: "{r}, {g}, {b} → {gri}"
+  formul: "0,299 R + 0,587 G + 0,114 B"
+  kayik: "ton + {kayma}"
+  tonDegisti: "H {h} → {h2}"
+  griOnce: "önce, gri"
+  griSonra: "kaydırınca, gri"
+  ortalama1: "ortalama {ort1:1}"
+  ortalama2: "ortalama {ort2:1}"
+dene: "Ton kaydırmayı 0'dan 170'e götür: çilekli top önce sarıya, sonra yeşile ve maviye döner, gölgeleri yerinde kalır. Renk uzayını değiştirip HSV kanallarına da bak."
+cozumluSoru:
+  soru: "Bir pikselin RGB değeri 200, 100, 50. Gri değeri yaklaşık kaçtır? HSV'de değeri kaçtır ve OpenCV'de tonu derece olarak 20° ise ton kanalına hangi sayı yazılır?"
+  adimlar:
+    - "Gri: 0,299 × 200 + 0,587 × 100 + 0,114 × 50 = 59,8 + 58,7 + 5,7 = 124,2, yani 124."
+    - "Değer üç kanalın en büyüğüdür: V = 200."
+    - "OpenCV tonu derecenin yarısı olarak yazar: 20 / 2 = 10."
+  cevap: "Gri 124, V 200, ton kanalında 10."
+sorular:
+  - soru: "OpenCV'nin 8 bitlik HSV'sinde ton hangi aralıktadır?"
+    secenekler:
+      - "0 ile 180 arası"
+      - "0 ile 360 arası"
+      - "0 ile 255 arası"
+    dogru: 0
+    aciklama: "360 bir bayta sığmaz; OpenCV derecenin yarısını yazar."
+  - soru: "Gri dönüşümde en büyük ağırlık hangi kanaldadır?"
+    secenekler:
+      - "Yeşil"
+      - "Kırmızı"
+      - "Mavi"
+    dogru: 0
+    aciklama: "0,587 ile yeşil; göz yeşile en duyarlıdır."
+  - soru: "Ton kaydırılınca HSV'nin hangi kanalı değişmez?"
+    secenekler:
+      - "Değer, yani en büyük kanal"
+      - "Ton"
+      - "Hiçbiri, üçü de değişir"
+    dogru: 0
+    aciklama: "Kaydırma yalnızca tona dokunur; doygunluk ve değer olduğu gibi kalır."
+  - soru: "Belli renkteki bir topu farklı ışıklarda bulmak için hangi uzay daha uygundur?"
+    secenekler:
+      - "HSV"
+      - "RGB"
+      - "Gri"
+    dogru: 0
+    aciklama: "HSV'de renk tonda, parlaklık değerde durur; ışık değişince ton az değişir."
+kaynaklar:
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "6.2"
+    baslik: "Color Models"
+  - eser: "Smith, Color Gamut Transform Pairs, SIGGRAPH 1978"
+    baslik: "Color Gamut Transform Pairs"
+  - eser: "OpenCV belgeleri"
+    baslik: "Color conversions"
+---

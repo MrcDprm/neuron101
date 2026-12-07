@@ -1,0 +1,91 @@
+---
+baslik: "Dijital görüntü nedir, piksel, satır, sütun ve 8 bit"
+terim: "Digital image"
+karsilik: "Dijital görüntü"
+tanim: "Dijital görüntü bir sayı tablosudur. Her hücre bir pikseldir; gri görüntüde piksel 0 ile 255 arası tek bir sayı, renkli görüntüde kırmızı, yeşil ve mavi için üç sayıdır."
+zorluk: kolay
+sure: 5
+adimlar:
+  goruntu:
+    baslik: "Görüntü"
+    kisa: "Görüntü"
+    metin: "Gökyüzü önünde bir külah ve iki top dondurma. Görüntü 64 satır ve 64 sütundur, yani 4096 piksel. Ekranda düzgün bir resim gibi görünür, ama bilgisayar için yalnızca 4096 sayıdır."
+  buyutec:
+    baslik: "Büyüteçle bakmak"
+    kisa: "Büyüteç"
+    metin: "Sarı karenin içindeki 7 × 7 piksel sağda büyütüldü; her hücrede pikselin sayısı yazıyor. Açık tonlar büyük, koyu tonlar küçük sayılardır. Gökyüzünden dondurmaya geçilen yerde sayılar birden değişir; bu değişim, ileride kenar bulmanın aradığı şeydir."
+  konum:
+    baslik: "Satır ve sütun"
+    kisa: "Konum"
+    metin: "Ortadaki piksel {satir}. satır, {sutun}. sütundadır ve değeri {deger}. Sayım 0'dan başlar; satır yukarıdan aşağı, sütun soldan sağa artar. Matematikteki eksenden farklı olarak aşağı inmek satırı büyütür. Bellekte satırlar art arda dizilir, bu piksel listenin {sira}. elemanıdır: {satir} × 64 + {sutun}."
+  bit:
+    baslik: "8 bit, 256 düzey"
+    kisa: "8 bit"
+    metin: "Her piksel bir bayta, 8 bite yazılır: {deger} ikilik tabanda {ikilik}. 8 bitle 2⁸ = 256 farklı değer yazılabilir, 0 en koyu, 255 en açık ton. Bu görüntüde en koyu piksel {enKucuk}, en açık piksel {enBuyuk}."
+  kanallar:
+    baslik: "Renkli görüntü, üç kanal"
+    kisa: "Kanallar"
+    metin: "Renkli görüntüde her piksel üç sayıdır: kırmızı, yeşil ve mavi ışığın miktarı. Seçili piksel kırmızı {r}, yeşil {g}, mavi {b}. Sağdaki üç görüntü her kanalı ayrı ayrı gri olarak gösterir: çilekli top kırmızı kanalda açık, fıstıklı top yeşil kanalda açık görünür."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Görüntü işlemenin bütün yöntemleri bu sayılarla hesap yapar. Bulanıklaştırmak komşu sayıların ortalamasını almak, kenar bulmak komşular arasındaki farka bakmaktır. Bir piksel tek başına az şey söyler; anlam komşuluklardan çıkar."
+hesap:
+  - "Görüntü: 64 × 64 = 4096 piksel, her biri 0 ile 255 arası"
+  - "satır {satir}, sütun {sutun} → sıra {satir} × 64 + {sutun} = {sira}"
+  - "{deger} = {ikilik}, ikilik tabanda"
+girdiler:
+  satir:
+    etiket: "Satır"
+    ipucu: "0 ile 63 arasında. Büyütecin ortasındaki pikselin satırı; 0 en üst satırdır."
+  sutun:
+    etiket: "Sütun"
+    ipucu: "0 ile 63 arasında. Büyütecin ortasındaki pikselin sütunu; 0 en soldaki sütundur."
+etiketler:
+  gri: "gri görüntü, 64 × 64"
+  renkli: "renkli görüntü"
+  buyutec: "7 × 7 komşuluk"
+  konum: "satır {satir}, sütun {sutun}: {deger}"
+  bit: "{deger} = {ikilik}"
+  kirmizi: "R {r}"
+  yesil: "G {g}"
+  mavi: "B {b}"
+  piksel: "satır {satir}, sütun {sutun}"
+dene: "Satırı ve sütunu değiştirerek büyüteci gökyüzünde, dondurmada ve külahın ızgara deseninde gezdir. Düz bir bölgede sayılar birbirine yakındır, iki bölgenin sınırında birden değişir."
+cozumluSoru:
+  soru: "64 × 64 bir gri görüntü bellekte satır satır dizilmiştir. Listenin 1000. elemanı hangi satır ve sütundadır? Aynı boyda renkli bir görüntü kaç bayt tutar?"
+  adimlar:
+    - "Sayım 0'dan başlar ve her satır 64 pikseldir: 1000 = 15 × 64 + 40."
+    - "Bölüm satırı, kalan sütunu verir: 15. satır, 40. sütun."
+    - "Renkli görüntüde her piksel üç bayttır: 64 × 64 × 3 = 12 288 bayt."
+  cevap: "15. satır, 40. sütun; renkli görüntü 12 288 bayt tutar."
+sorular:
+  - soru: "8 bitlik bir gri pikselde kaç farklı değer olabilir?"
+    secenekler:
+      - "256"
+      - "8"
+      - "255"
+    dogru: 0
+    aciklama: "8 bitle 2⁸ = 256 değer yazılır: 0'dan 255'e."
+  - soru: "Görüntüde satır numarası arttıkça ne olur?"
+    secenekler:
+      - "Aşağı inilir"
+      - "Yukarı çıkılır"
+      - "Sağa gidilir"
+    dogru: 0
+    aciklama: "0. satır en üsttedir. Bu, grafiklerdeki y ekseninin tersidir."
+  - soru: "Çilekli top kırmızı kanalda neden açık görünür?"
+    secenekler:
+      - "Pikselleri çok kırmızı ışık taşır, kırmızı kanaldaki sayıları büyüktür"
+      - "Kırmızı kanal her şeyi açık gösterir"
+      - "Top görüntünün üst tarafındadır"
+    dogru: 0
+    aciklama: "Her kanal bir rengin miktarıdır; büyük sayı açık ton olarak çizilir."
+kaynaklar:
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "2.4"
+    baslik: "Image Sampling and Quantization"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2. baskı, Springer, 2022"
+    bolum: "2.3"
+    baslik: "The digital camera"
+---

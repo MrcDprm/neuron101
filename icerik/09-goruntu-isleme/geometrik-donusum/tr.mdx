@@ -1,0 +1,117 @@
+---
+baslik: "Geometrik dönüşüm nedir, döndürme matrisi ve ters eşleme"
+terim: "Geometric transformation"
+karsilik: "Geometrik dönüşüm"
+tanim: "Geometrik dönüşüm piksellerin değerini değil yerini değiştirir. Döndürme ve ölçekleme bir matrisle yazılır. Çıktıdaki her piksel için girdide nereye bakılacağı ters matrisle bulunur ve oradaki değer en yakın komşudan ya da dört komşunun çift doğrusal karışımından alınır."
+zorluk: orta
+sure: 8
+adimlar:
+  goruntu:
+    baslik: "Değer değil, yer"
+    kisa: "Görüntü"
+    metin: "Girdi görüntüsü 64 × 64. Döndürmek ve ölçeklemek piksellerin değerini değil yerini değiştirir. Her piksel bir (x, y) konumundadır: x sütun, y satır. Dönüşüm görüntünün ortası, (31,5; 31,5) çevresinde yapılır."
+  matris:
+    baslik: "Dönüşüm matrisi"
+    kisa: "Matris"
+    metin: "Döndürme ve ölçekleme tek bir matrisle yazılır. θ = {aci}° ve ölçek {olcek} için α = ölçek × cos θ = {m0:2}, β = ölçek × sin θ = {m1:2}. Üçüncü sütun, dönme merkezi yerinde kalsın diye eklenen kaydırmadır. Üçüncü satır 0, 0, 1 olunca kaydırma da bir matris çarpımı olur: [x′, y′, 1] = M [x, y, 1]. OpenCV'de pozitif açı görüntüyü saat yönünün tersine döndürür."
+  ileri:
+    baslik: "İleri eşleme delik bırakır"
+    kisa: "İleri"
+    metin: "İlk akla gelen yol, her girdi pikselini M ile taşıyıp en yakın çıktı pikseline yazmaktır. Ama taşınan noktalar ızgaraya tam oturmaz: bazı çıktı piksellerine iki girdi düşer, bazılarına hiçbiri. Kırmızı noktalar hiç değer almayan {delik} pikseldir. Ölçek büyüdükçe delik artar."
+  ileri-tam:
+    baslik: "İleri eşleme, delik yok"
+    kisa: "İleri"
+    metin: "İlk akla gelen yol, her girdi pikselini M ile taşıyıp en yakın çıktı pikseline yazmaktır. Bu açı ve ölçekte taşınan noktalar ızgaraya oturdu ve hiç delik kalmadı. Ama bu bir şanstır: açı dik açının katı olmayınca ya da ölçek büyüyünce bazı çıktı piksellerine hiç girdi düşmez ve delik açılır."
+  ters:
+    baslik: "Ters eşleme"
+    kisa: "Ters"
+    metin: "warpAffine tersini yapar: her çıktı pikseli için ters matrisle girdide nereye bakılacağını hesaplar. Böylece her çıktı pikseli bir değer alır, delik kalmaz. Sağdaki kutu çıktı pikseli ({sutun}, {satir}); soldaki kutu girdide bakılan yer, ({kx:2}, {ky:2}). Bu nokta piksellerin arasına düşer; değeri ara değer yöntemi belirler. Girdinin dışına düşen çıktı pikselleri 0 olur."
+  aradeger:
+    baslik: "Ara değer"
+    kisa: "Ara değer"
+    metin: "Büyüteç çıktı pikselinin 7 × 7 komşuluğunda. En yakın komşu, bakılan noktaya en yakın girdi pikselinin değerini olduğu gibi kopyalar: sayılar girdideki sayılardır, kenarlar basamaklı olur. Çift doğrusal, çevredeki dört pikselin değerini uzaklığa göre ağırlıklandırıp toplar: ara değerler doğar, kenarlar yumuşar. OpenCV ağırlıkları 1/32'lik adımlarla hesaplar."
+  yanyana:
+    baslik: "İki yöntem yan yana"
+    kisa: "Karşılaştırma"
+    metin: "En yakın komşu hızlıdır ve yeni değer üretmez. Maske ve etiket görüntülerinde bu yüzden tercih edilir: 1 ile 2 etiketinin arasında 1,5 gibi anlamsız bir etiket doğmaz. Çift doğrusal daha düzgün görünür, ama keskin kenarları biraz bulanıklaştırır. Külahın ızgara deseninde fark açıkça görülür."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Geometrik dönüşüm pikselleri yeniden yerleştirir. Matris neyin nereye gideceğini söyler, ters eşleme her çıktı pikselinin bir değer almasını sağlar, ara değer yöntemi piksellerin arasındaki değeri seçer. Veri artırmada döndürülen ve ölçeklenen eğitim görüntüleri de böyle üretilir."
+hesap:
+  - "M = [{m0:2}, {m1:2}, {m2:2}; {m3:2}, {m4:2}, {m5:2}; 0, 0, 1]"
+  - "α = {olcek} × cos {aci}° = {m0:3}, β = {olcek} × sin {aci}° = {m1:3}"
+  - "çıktı ({sutun}, {satir}) ← girdi ({kx:2}, {ky:2})"
+  - "ileri eşlemede {delik} delik"
+girdiler:
+  aci:
+    etiket: "Açı"
+    ipucu: "−180 ile 180 derece arasında, 15'er. Pozitif açı saat yönünün tersine döndürür."
+  olcek:
+    etiket: "Ölçek"
+    ipucu: "0,5 ile 2 arasında. 1'den büyük ölçek büyütür, küçük ölçek küçültür."
+  yontem:
+    etiket: "Ara değer"
+    ipucu: "0 en yakın komşu, 1 çift doğrusal."
+etiketler:
+  girdi: "girdi, 64 × 64"
+  matris: "dönüşüm matrisi M"
+  satir1: "[ {m0:2}   {m1:2}   {m2:1} ]"
+  satir2: "[ {m3:2}   {m4:2}   {m5:1} ]"
+  satir3: "[ 0   0   1 ]"
+  aciOlcek: "açı {aci}°, ölçek {olcek}"
+  ileri: "ileri eşleme"
+  delik: "{delik} delik"
+  tersYakin: "ters eşleme, en yakın"
+  tersDogrusal: "ters eşleme, çift doğrusal"
+  kaynak: "girdi ({kx:1}, {ky:1})"
+  cikti: "çıktı ({sutun}, {satir})"
+  buyutec: "7 × 7 komşuluk"
+  kopya: "değerler kopyalanır"
+  karisim: "dört komşu karışır"
+  yakin: "en yakın komşu"
+  dogrusal: "çift doğrusal"
+dene: "Ölçeği 2'ye çıkar ve ileri eşlemedeki deliklere bak. Sonra ara değer yöntemini değiştirip külahın desenini karşılaştır."
+cozumluSoru:
+  soru: "Merkezi (0, 0), açısı 90°, ölçeği 1 olan döndürmede M = [0, 1, 0; −1, 0, 0; 0, 0, 1]. Çıktıdaki (3, 2) pikseli için girdide hangi noktaya bakılır?"
+  adimlar:
+    - "M ileri eşlemedir: x′ = y, y′ = −x."
+    - "Ters eşleme için x ve y çözülür: x = −y′, y = x′. Bu M'nin tersidir."
+    - "(x′, y′) = (3, 2) için x = −2, y = 3."
+  cevap: "(−2, 3). Bu nokta görüntünün dışında olduğu için çıktı pikseli 0 olur."
+sorular:
+  - soru: "Ters eşleme neden ileri eşlemeye tercih edilir?"
+    secenekler:
+      - "Her çıktı pikseli bir değer alır, delik kalmaz"
+      - "Daha az bellek kullanır"
+      - "Görüntüyü keskinleştirir"
+    dogru: 0
+    aciklama: "İleri eşlemede taşınan noktalar ızgaraya oturmaz; bazı çıktı pikselleri boş kalır."
+  - soru: "En yakın komşu ara değerinin özelliği nedir?"
+    secenekler:
+      - "Yeni değer üretmez, girdideki değerleri kopyalar"
+      - "Dört komşunun ağırlıklı ortalamasını alır"
+      - "Kenarları yumuşatır"
+    dogru: 0
+    aciklama: "Bakılan noktaya en yakın pikselin değeri olduğu gibi alınır."
+  - soru: "Matrisin üçüncü satırının 0, 0, 1 olması ne sağlar?"
+    secenekler:
+      - "Kaydırmanın da matris çarpımıyla yazılmasını"
+      - "Görüntünün renkli kalmasını"
+      - "Ölçeğin 1 kalmasını"
+    dogru: 0
+    aciklama: "[x, y, 1] vektörüyle çarpınca üçüncü sütun kaydırma olarak eklenir."
+  - soru: "Bir segmentasyon maskesini döndürürken hangi yöntem seçilir?"
+    secenekler:
+      - "En yakın komşu"
+      - "Çift doğrusal"
+      - "Fark etmez"
+    dogru: 0
+    aciklama: "Çift doğrusal iki etiketin arasında anlamsız ara değerler üretir."
+kaynaklar:
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "2.6"
+    baslik: "Introduction to the Basic Mathematical Tools Used in Digital Image Processing"
+  - eser: "OpenCV belgeleri"
+    baslik: "Geometric Image Transformations"
+---

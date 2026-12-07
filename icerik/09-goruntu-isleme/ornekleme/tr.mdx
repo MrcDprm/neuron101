@@ -1,0 +1,122 @@
+---
+baslik: "Örnekleme ve niceleme nedir, bloklar ve yalancı kontur nereden gelir"
+terim: "Sampling, quantization"
+karsilik: "Örnekleme, niceleme"
+tanim: "Örnekleme bir görüntüden kaç piksel alınacağını, niceleme her pikselin kaç parlaklık düzeyiyle yazılacağını belirler. Seyrek örnekleme ayrıntıyı siler ve görüntüyü bloklaştırır; az düzeyle niceleme yumuşak geçişlerde basamak ve yalancı kontur çıkarır."
+zorluk: kolay
+sure: 6
+adimlar:
+  goruntu:
+    baslik: "İki karar"
+    kisa: "Görüntü"
+    metin: "Özgün görüntü 64 × 64 piksel ve 8 bittir: her piksel 0 ile 255 arası 256 düzeyden birini alır. Bir sahneyi sayılara çevirirken iki karar verilir. Kaç piksel alınacağına örnekleme, her pikselin kaç düzeyle yazılacağına niceleme denir."
+  seyrelt:
+    baslik: "Seyrek örnekleme"
+    kisa: "Örnekleme"
+    metin: "Örnekleme adımı {adim}: her satırda ve sütunda {adim} pikselden yalnızca biri tutulur. Görüntü {kenar} × {kenar} = {piksel} piksele iner. Sağda yine 224 piksel boyunda çizildiği için her piksel büyük bir kare olur."
+  blok:
+    baslik: "Bloklar"
+    kisa: "Bloklar"
+    metin: "Büyüteç seyreltilmiş görüntünün 7 × 7 pikseline bakıyor. Aynı sayı {adim} × {adim} bloğun her hücresinde tekrar ediyor: atılan piksellerin yerini en yakın tutulan piksel dolduruyor. Bloğun içindeki ayrıntı, gürültü ve ince kenarlar kayboldu; geri getirilemez."
+  blok-tam:
+    baslik: "Bloklar"
+    kisa: "Bloklar"
+    metin: "Büyüteç seyreltilmiş görüntünün 7 × 7 pikseline bakıyor. Örnekleme adımı 1 olduğu için hiçbir piksel atılmadı: görüntü özgünün aynısıdır, blok ve kayıp yoktur. Adımı büyütünce aynı sayı blok blok tekrar etmeye başlar."
+  nicele:
+    baslik: "Az düzeyle niceleme"
+    kisa: "Niceleme"
+    metin: "Şimdi piksel sayısı aynı, düzey sayısı azalıyor. {bit} bitle {duzey} düzey yazılabilir. 0-255 aralığı {aralik} genişliğinde dilimlere bölünür ve bir dilimdeki bütün değerler tek bir değere iner. Görüntüde artık yalnızca {farkli} farklı değer var."
+  basamak:
+    baslik: "Eğim basamağa döner"
+    kisa: "Basamak"
+    metin: "Büyüteç fıstıklı topun ortasında, ışığın azaldığı yerde. Özgün görüntüde bu 49 pikselde {kOzgun} farklı değer vardı ve değerler soldan sağa yavaşça azalıyordu. Nicelemeden sonra {kNicel} değer kaldı. Yumuşak eğim basamaklara döndü: bir dilimin içindeki değerler aynı sayıya iner, dilim sınırında değer birden atlar."
+  basamak-tam:
+    baslik: "Eğim olduğu gibi kalır"
+    kisa: "Basamak"
+    metin: "Büyüteç fıstıklı topun ortasında, ışığın azaldığı yerde. 8 bitte 256 düzeyin hepsi kullanılır; niceleme hiçbir değeri değiştirmez. Bu 49 pikselde {kOzgun} farklı değer vardı, yine {kNicel} değer var. Bit sayısını azaltınca yumuşak eğim basamaklara döner."
+  kontur:
+    baslik: "Yalancı kontur"
+    kisa: "Kontur"
+    metin: "Basamaklar görüntüde çizgi gibi görünür. Kutunun içinde topların gölgesine bak: gerçekte olmayan sınırlar belirdi. Buna yalancı kontur denir. Az bitle gökyüzündeki yumuşak geçiş de lekelere bölünür. 8 bitte göz komşu düzeyleri ayırt edemez; 4 bitin altında konturlar açıkça görünür."
+  kontur-tam:
+    baslik: "Yalancı kontur yok"
+    kisa: "Kontur"
+    metin: "8 bitte görüntü özgünün aynısıdır ve yalancı kontur yoktur: göz komşu düzeyleri ayırt edemez. Bit sayısını 4'ün altına indirince topların gölgesinde gerçekte olmayan sınırlar belirir; bunlara yalancı kontur denir."
+  ikisi:
+    baslik: "İkisi birlikte"
+    kisa: "Bellek"
+    metin: "Adım {adim} ve {bit} bit birlikte. Özgün görüntü 4096 piksel × 8 bit = 4096 bayt tutar. Bu görüntü {piksel} × {bit} / 8 = {bayt} bayt. Bellek küçülür, ama atılan bilgi geri gelmez."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Örnekleme uzaydaki, niceleme parlaklıktaki çözünürlüğü belirler. Seyrek örnekleme ince ayrıntıyı siler, az bit yumuşak geçişlerde yalancı kontur çıkarır. Kamera bu iki kararı donanımda verir; görüntüyü küçültürken ya da sıkıştırırken aynı kararlar yeniden verilir."
+hesap:
+  - "adım {adim}: 64 / {adim} = {kenar}, {kenar} × {kenar} = {piksel} piksel"
+  - "{bit} bit → {duzey} düzey, dilim genişliği 256 / {duzey} = {aralik}"
+  - "bellek: {piksel} × {bit} / 8 = {bayt} bayt"
+girdiler:
+  us:
+    etiket: "Seyreltme"
+    ipucu: "0 ile 3 arasında. Örnekleme adımı 2 üssü bu sayıdır: 0 her pikseli tutar, 1 iki pikselden birini, 2 dört pikselden birini, 3 sekiz pikselden birini."
+  bit:
+    etiket: "Bit sayısı"
+    ipucu: "1 ile 8 arasında. Her piksel bu kadar bitle yazılır; 8 bit özgün görüntüdür, 1 bit yalnızca iki ton bırakır."
+etiketler:
+  ozgun: "özgün, 64 × 64"
+  seyrek: "adım {adim}: {kenar} × {kenar}"
+  ozgunPiksel: "4096 piksel"
+  piksel: "{piksel} piksel"
+  buyutec: "7 × 7 komşuluk"
+  blok: "{adim} × {adim} blok, tek değer"
+  nicel: "{bit} bit, {duzey} düzey"
+  farkli: "{farkli} farklı değer"
+  basamak: "{kNicel} farklı değer"
+  kontur: "yalancı kontur"
+  ikisi: "adım {adim}, {bit} bit"
+  ozgunBayt: "4096 bayt"
+  bayt: "{bayt} bayt"
+dene: "Bit sayısını 8'den 1'e indir ve toplardaki gölgenin nerede basamaklara bölündüğüne bak. Seyreltmeyi artırınca dondurmanın kenarı tırtıklı bloklara döner."
+cozumluSoru:
+  soru: "256 × 256 boyunda 8 bitlik bir gri görüntü önce her ikinci piksel tutularak örnekleniyor, sonra 4 bite niceleniyor. Görüntü kaç bayt tutar ve kaç düzey kalır?"
+  adimlar:
+    - "Her ikinci piksel: 256 / 2 = 128, yeni boy 128 × 128 = 16 384 piksel."
+    - "4 bit: 2⁴ = 16 düzey; her piksel yarım bayttır."
+    - "16 384 × 4 / 8 = 8192 bayt. Özgün görüntü 65 536 bayttı, sekizde birine indi."
+  cevap: "8192 bayt ve 16 düzey."
+sorular:
+  - soru: "Niceleme neyi azaltır?"
+    secenekler:
+      - "Bir pikselin alabileceği değer sayısını"
+      - "Piksel sayısını"
+      - "Görüntünün genişliğini"
+    dogru: 0
+    aciklama: "Niceleme parlaklık düzeylerini azaltır; piksel sayısını örnekleme belirler."
+  - soru: "Yalancı kontur en çok nerede görülür?"
+    secenekler:
+      - "Yumuşak geçişli bölgelerde, gölgede ve gökyüzünde"
+      - "Keskin kenarlarda"
+      - "Görüntünün köşelerinde"
+    dogru: 0
+    aciklama: "Yavaş değişen değerler aynı dilime düşer ve dilim sınırında birden atlar; bu atlama çizgi gibi görünür."
+  - soru: "3 bitlik bir görüntüde en çok kaç farklı düzey olabilir?"
+    secenekler:
+      - "8"
+      - "3"
+      - "24"
+    dogru: 0
+    aciklama: "2³ = 8 düzey."
+  - soru: "Örnekleme adımı 4 olunca 64 × 64 görüntü kaç piksele iner?"
+    secenekler:
+      - "256"
+      - "1024"
+      - "16"
+    dogru: 0
+    aciklama: "64 / 4 = 16 ve 16 × 16 = 256 piksel."
+kaynaklar:
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    bolum: "2.4"
+    baslik: "Image Sampling and Quantization"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2. baskı, Springer, 2022"
+    bolum: "2.3"
+    baslik: "The digital camera"
+---
