@@ -1,0 +1,101 @@
+---
+baslik: "What is a histogram, and how histogram equalization opens up contrast"
+terim: "Histogram equalization"
+karsilik: "Histogram equalization"
+tanim: "A histogram counts how many pixels an image has at each gray level. Histogram equalization replaces every pixel through a table that spreads the cumulative distribution over 0 to 255; tones squeezed into a narrow band open up over the whole range."
+zorluk: orta
+sure: 7
+adimlar:
+  histogram:
+    baslik: "The histogram"
+    kisa: "Histogram"
+    metin: "A histogram counts how many pixels sit at each gray level: 256 bins that add up to 4096 pixels. The horizontal axis is the level from 0 to 255, and the height of a bar is the number of pixels at that level. This image uses the levels between {ozgunMin} and {ozgunMax}; the most crowded level is {tepe}, with {tepeSayi} pixels. The large peak on the right is the light sky."
+  soldur:
+    baslik: "Lowering the contrast on purpose"
+    kisa: "Fading"
+    metin: "Let every pixel move toward middle gray: x becomes 128 + (x − 128) × {oran:1}. With a ratio of 1 the image does not change. Now all pixels lie between {enKucuk} and {enBuyuk}, and only {doluKutu} different levels are used. The histogram is squeezed into a narrow band; the image looks faded."
+  birikimli:
+    baslik: "The cumulative distribution"
+    kisa: "Cumulative"
+    metin: "The red line is the cumulative distribution: for each level k, the share of pixels whose value is k or less. It is 0 before level {enKucuk}, climbs quickly inside the narrow band and reaches 1 at level {enBuyuk}. Half of the pixels are at {medyan} or below."
+  tablo:
+    baslik: "The equalization table"
+    kisa: "Table"
+    metin: "Equalization turns the cumulative distribution into a table. C(k) is the number of pixels with value k or below; the darkest used level is a = {enKucuk}. Each level k becomes round(255 × (C(k) − C(a)) / (4096 − C(a))): {enKucuk} → 0, {enBuyuk} → 255, the middle level {medyan} → {medyanCikti}. The table is an increasing curve, so the order of the pixels does not change. Where many pixels are crowded the curve is steep and pushes those levels apart."
+  esitle:
+    baslik: "The equalized image"
+    kisa: "Equalize"
+    metin: "The table was applied to every pixel; the values now spread between {esitMin} and {esitMax}. In the lower histogram the bars moved and some of them merged; a bar is never split: the number of different levels was {doluKutu} and is now {doluSonra}, and gaps opened between the bars. Equalization cannot create a new gray tone."
+  duz:
+    baslik: "The cumulative curve straightens"
+    kisa: "Straight line"
+    metin: "Both histograms now carry their cumulative distributions. Before equalization the curve rose steeply in a narrow band; afterwards it is almost a straight diagonal. That is the aim of equalization: every range of levels gets roughly the same number of pixels. Half of the pixels are now at {medyanSonra} or below. The histogram itself is not flat, because bars cannot be split; what becomes flat is the cumulative curve."
+  karsilastir:
+    baslik: "Original and equalized"
+    kisa: "Compare"
+    metin: "On the left the original image, on the right its equalized version. The standard deviation is one measure of contrast: {sOzgun:1} in the original, {sSoluk:1} in the faded image, {sEsit:1} after equalization. Equalization gave even more contrast than the original, but the noise in the sky became visible too: the table only looks at the order and stretches the noise along with the image. As the ratio gets smaller there are fewer levels, and steps appear in the equalized image."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "A histogram shows at a glance which tones an image uses: a narrow histogram means low contrast, a histogram with two peaks means two separate regions. Equalization opens up contrast without any parameter. Because one table is applied to the whole image it can overstretch some regions; in practice CLAHE, which splits the image into tiles and equalizes each tile on its own, is also widely used. Thresholding uses the histogram too: Otsu picks the threshold directly from it."
+hesap:
+  - "x' = 128 + (x − 128) × {oran:1}"
+  - "C(k): number of pixels with value k or below"
+  - "T(k) = round(255 × (C(k) − C({enKucuk})) / (4096 − C({enKucuk})))"
+  - "{enKucuk} → 0, {medyan} → {medyanCikti}, {enBuyuk} → 255"
+girdiler:
+  oran:
+    etiket: "Contrast ratio"
+    ipucu: "Between 0.1 and 1. Every pixel moves toward middle gray by this ratio: 1 leaves the image unchanged, 0.1 squeezes all tones around 128."
+etiketler:
+  ozgun: "original image"
+  soluk: "contrast × {oran:1}"
+  histogram: "histogram"
+  tablo: "equalization table"
+  uclar: "{enKucuk} → 0, {enBuyuk} → 255"
+  esit: "equalized"
+  once: "before"
+  sonra: "after"
+dene: "Lower the ratio to 0.1: the histogram squeezes into a few bars and steps appear in the equalized image. Raise it to 1: equalization is then applied directly to the original image."
+cozumluSoru:
+  soru: "In an 8-pixel image, 4 pixels have the value 100, 2 pixels 101 and 2 pixels 102. Where does histogram equalization send these three levels?"
+  adimlar:
+    - "Cumulative counts: C(100) = 4, C(101) = 6, C(102) = 8. The darkest used level is a = 100 and C(a) = 4."
+    - "T(k) = round(255 × (C(k) − 4) / (8 − 4)). T(100) = 0."
+    - "T(101) = round(255 × 2 / 4) = round(127.5) = 128; halves are rounded to the even number."
+    - "T(102) = round(255 × 4 / 4) = 255."
+  cevap: "100 → 0, 101 → 128, 102 → 255. Three neighboring levels spread over the whole range."
+sorular:
+  - soru: "How does equalization change the number of different levels?"
+    secenekler:
+      - "It does not increase it; it stays the same or drops"
+      - "It doubles it"
+      - "It always makes it 256"
+    dogru: 0
+    aciklama: "The table sends each level to a single level. Bars are not split; they only move or merge."
+  - soru: "What does a histogram with one narrow, tall peak show?"
+    secenekler:
+      - "Low contrast: the pixels are gathered in a few close tones"
+      - "The image has many edges"
+      - "The image is in color"
+    dogru: 0
+    aciklama: "If all pixels have tones close to each other, the image looks faded."
+  - soru: "Which one approaches a straight line after equalization?"
+    secenekler:
+      - "The cumulative distribution"
+      - "The bars of the histogram"
+      - "The rows of the image"
+    dogru: 0
+    aciklama: "Since bars cannot be split, the histogram cannot be fully flat; the cumulative curve approaches the diagonal."
+  - soru: "What does equalization do to the small noise in the sky?"
+    secenekler:
+      - "Makes it more visible"
+      - "Removes it"
+      - "Does not affect it"
+    dogru: 0
+    aciklama: "The table pushes crowded levels apart; noisy tones close to each other are pulled apart as well."
+kaynaklar:
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "3.3"
+    baslik: "Histogram Processing"
+---
