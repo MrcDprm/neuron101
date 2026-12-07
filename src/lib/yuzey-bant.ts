@@ -1,6 +1,7 @@
 import { contours } from 'd3-contour';
-import { ESIKLER, hx, hy, type YuzeyCizimi, type YuzeyVerisi } from '@/components/sahneler/YuzeySahnesi.tsx';
-import { ALAN, tepeNoktasi, yukseklik, type YuzeyAdi } from './yuzey.ts';
+import { CUKUR_ESIKLERI, ESIKLER, hx, hy, type HaritaAdi, type YuzeyCizimi, type YuzeyVerisi } from '@/components/sahneler/YuzeySahnesi.tsx';
+import { VADI, vadiKaybi } from './vadi.ts';
+import { ALAN, tepeNoktasi, yukseklik } from './yuzey.ts';
 
 // Bu dosya yalnızca sayfa derlenirken çalışır: d3-contour tarayıcıya giden pakete girmez.
 
@@ -21,24 +22,32 @@ function halkaYolu(halka: readonly (readonly number[])[]): string {
   );
 }
 
-// Bir yüzeyin eş yükselti bantları: her eşik için eşiğin üstünde kalan bölgenin SVG yolu. Yollar sırayla, alttan
-// üste boyanır; her bant bir öncekinin içinde kalır. Delikler, yani bölgenin içindeki çukurlar, evenodd
+// Bir fonksiyonun eş değer bantları: her eşik için değerin eşiğin üstünde kaldığı bölgenin SVG yolu. Yollar sırayla,
+// alttan üste boyanır; her bant bir öncekinin içinde kalır. Delikler, yani bölgenin içindeki çukurlar, evenodd
 // dolgusuyla boş kalır.
-export function bantlar(ad: YuzeyAdi): string[] {
+function esDegerBantlari(f: (x: number, y: number) => number, esikler: readonly number[]): string[] {
   const degerler: number[] = [];
   for (let j = 0; j < BANT_IZGARASI; j++) {
-    for (let i = 0; i < BANT_IZGARASI; i++) degerler.push(yukseklik(ad, ALAN.min + i * adim, ALAN.min + j * adim));
+    for (let i = 0; i < BANT_IZGARASI; i++) degerler.push(f(ALAN.min + i * adim, ALAN.min + j * adim));
   }
   return contours()
     .size([BANT_IZGARASI, BANT_IZGARASI])
-    .thresholds([...ESIKLER])(degerler)
+    .thresholds([...esikler])(degerler)
     .map((c) => c.coordinates.flatMap((cokgen) => cokgen.map(halkaYolu)).join(''));
 }
 
-export function yuzeyCizimi(ad: YuzeyAdi): YuzeyCizimi {
-  return { bantlar: bantlar(ad), tepe: tepeNoktasi(ad) };
+// Tepe kipinde bantlar yüksekliğin eşiği aştığı bölgelerdir. Çukur kipinde kaybın eşiğin altında kaldığı bölgeler:
+// kaybın eksisi eksi eşiğin üstündedir, böylece aynı bant hesabı dibe doğru iç içe geçen bantlar verir.
+export function bantlar(ad: HaritaAdi): string[] {
+  if (ad === 'vadi') return esDegerBantlari((x, y) => -vadiKaybi(x, y), CUKUR_ESIKLERI.map((e) => -e));
+  return esDegerBantlari((x, y) => yukseklik(ad, x, y), ESIKLER);
 }
 
-export function yuzeyVerisi(adlar: readonly YuzeyAdi[]): YuzeyVerisi {
+export function yuzeyCizimi(ad: HaritaAdi): YuzeyCizimi {
+  if (ad === 'vadi') return { kip: 'cukur', bantlar: bantlar(ad), isaret: VADI.dip };
+  return { kip: 'tepe', bantlar: bantlar(ad), isaret: tepeNoktasi(ad) };
+}
+
+export function yuzeyVerisi(adlar: readonly HaritaAdi[]): YuzeyVerisi {
   return Object.fromEntries(adlar.map((ad) => [ad, yuzeyCizimi(ad)]));
 }

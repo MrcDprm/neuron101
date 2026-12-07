@@ -199,10 +199,10 @@ describe('yüzey sahnesi', () => {
     const veri = yuzeyVerisi(['tek', 'cok']);
     const bos = yuzeyYerlesimi(veri, {}, {}, {}, 'tr');
     expect(bos.cizim).toBe(veri.tek);
-    expect(bos.tepe).toBeNull();
+    expect(bos.isaret).toBeNull();
     const cok = yuzeyYerlesimi(veri, { yuzey: { ad: 'cok' }, tepe: {} }, {}, {}, 'tr');
     expect(cok.cizim).toBe(veri.cok);
-    expect(cok.tepe?.x).toBeCloseTo(hx(2), 3);
+    expect(cok.isaret?.x).toBeCloseTo(hx(2), 3);
   });
 
   it('konunun yüzeyleri arasında olmayan ad başka bir yüzeye düşmez, sahneyi çökertmez', () => {
@@ -210,7 +210,7 @@ describe('yüzey sahnesi', () => {
     for (const ad of ['cok', 'constructor', 'toString']) {
       const y = yuzeyYerlesimi(veri, { yuzey: { ad }, tepe: {} }, {}, {}, 'tr');
       expect(y.cizim, ad).toBeNull();
-      expect(y.tepe, ad).toBeNull();
+      expect(y.isaret, ad).toBeNull();
     }
   });
 
@@ -259,7 +259,7 @@ describe('yüzey sahnesi', () => {
       expect(p.y).toBeGreaterThan(g.y + 20);
       expect(p.y).toBeLessThan(g.y + g.yukseklik);
     }
-    expect(y.yazilar).toEqual([{ id: 'yazi-tur', x: 350, y: 230, metin: 'Tur 4', opak: 1 }]);
+    expect(y.yazilar).toEqual([{ id: 'yazi-tur', x: 350, y: 230, isaret: null, metin: 'Tur 4', opak: 1 }]);
   });
 });
 
