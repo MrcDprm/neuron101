@@ -402,7 +402,7 @@ export default function KonuOynatici(props: Props) {
           </p>
           {uretim.uyari && metin.uyarilar[uretim.uyari] && (
             <p className="uyari" role="status">
-              {metin.uyarilar[uretim.uyari]}
+              {doldur(metin.uyarilar[uretim.uyari], doldurulan, dil)}
             </p>
           )}
           {(secilebilir || kalemler.length > 1) && (
