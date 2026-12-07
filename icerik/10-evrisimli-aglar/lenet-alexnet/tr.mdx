@@ -1,0 +1,123 @@
+---
+baslik: "LeNet ve AlexNet: ilk evrişimli ağlar nasıl kuruldu, parametreler nerede"
+terim: "LeNet-5, AlexNet"
+karsilik: "LeNet-5, AlexNet"
+tanim: "LeNet-5, 1998'de el yazısı rakam okumak için kurulan evrişimli ağdır: evrişim ve alt örnekleme katmanları sırayla, sonunda tam bağlı katmanlar. AlexNet aynı düzeni 2012'de çok daha büyük ölçekte ImageNet fotoğraflarına uyguladı; ReLU, dropout, veri artırma ve GPU ile eğitildi."
+zorluk: orta
+sure: 9
+adimlar:
+  lenet:
+    baslik: "LeNet-5"
+    kisa: "LeNet-5"
+    metin: "LeCun ve arkadaşlarının 1998'de yayımladığı LeNet-5, çeklerdeki el yazısı rakamları okumak için kuruldu. Her blok bir katmanın çıktısı: genişlik kanal sayısıyla, yükseklik harita boyuyla büyür. Kırmızı evrişim, mavi alt örnekleme, sarı tam bağlı katman. 32 × 32 girdi sonunda 16 × 5 × 5 olur. Toplam {lenetToplam:b} parametre."
+  katman:
+    baslik: "Vurgulanan blok"
+    kisa: "Blok"
+    metin: "{kAd} bloğunun çıktısı {kc} × {kh} × {kw}, {kp:b} parametresi var: ağın bütün parametrelerinin yüzde {kOran:1} kadarı. Evrişimin parametresi çekirdek × çekirdek × giriş kanalı × çıkış kanalı artı bias'tır. Pooling'in parametresi yoktur. Tam bağlı katmanda girdi sayısı çarpı çıktı sayısı artı bias."
+  katman-girdi:
+    baslik: "Girdi bloğu"
+    kisa: "Girdi"
+    metin: "Girdi bloğu ağın gördüğü görüntüdür: {kc} × {kh} × {kw}. LeNet 32 × 32 gri bir rakama, AlexNet 224 × 224 renkli bir fotoğrafa bakar. Girdinin parametresi yoktur; Katman girdisini artırıp bir sonraki bloğa geç."
+  kucuk:
+    baslik: "Bizim küçük ağımız"
+    kisa: "Küçük ağ"
+    metin: "Altta bu ünitenin küçük ağı: 3 × 3 evrişim, max pooling, 3 × 3 evrişim ve tam bağlı katman. LeNet'in aynı düzenidir, yalnızca daha küçük: {kucukToplam:b} parametre. Buradaki LeNet'te de alt örnekleme ortalama pooling, aktivasyon ReLU'dur; 1998'deki özgün ağda alt örneklemenin öğrenilen katsayısı vardı ve C3 her girdi kanalına bağlı değildi."
+  karsilastirma:
+    baslik: "Ortalanmamış rakamlarda doğruluk"
+    kisa: "Doğruluk"
+    metin: "5. ünitedeki ağ rakamları ortalayarak tanıyordu. Burada rakamlar ızgaranın herhangi bir yerinde. Küçük evrişimli ağ 2000 deneme rakamının yüzde {anaYuzde:2} kadarını doğru okudu. 5. ünitedeki gibi tam bağlı bir ağ, 256 piksel, 32 gizli nöron ve 10 çıktıyla, {tamParametre:b} parametre taşıyor, evrişimli ağın {parametreKat:2} katı; doğruluğu yüzde {tamYuzde:2}. İkisi de aynı 20 bin rakamla eğitildi. Evrişim kaymış bir kenarı aynı filtreyle bulur; tam bağlı ağ her konumu ayrı öğrenmek zorundadır. Rakamlar şablondan üretildi, gerçek el yazısı daha çeşitlidir."
+  alexnet:
+    baslik: "AlexNet"
+    kisa: "AlexNet"
+    metin: "Krizhevsky, Sutskever ve Hinton'un AlexNet'i 2012'de ImageNet yarışmasını büyük farkla kazandı: 1000 sınıflı fotoğraflarda ilk beş tahminde hata yüzde 15,3, ikinci ekip yüzde 26,2. Düzen LeNet'inkiyle aynı, ölçek çok daha büyük: 224 × 224 renkli girdi, ilk katmanda 11 × 11 çekirdek ve stride 4, beş evrişim, üç tam bağlı katman. Toplam {alexToplam:b} parametre."
+  tam-bagli:
+    baslik: "Parametreler nerede"
+    kisa: "Tam bağlı"
+    metin: "AlexNet'in son üç tam bağlı katmanı {fcParametre:b} parametre taşıyor, ağın yüzde {fcOran:1} kadarı. Evrişim katmanları ağırlıklarını görüntünün her yerinde paylaşır; fc6 ise 256 × 6 × 6 = 9216 sayının her birini 4096 nöronun her birine bağlar. Hesabın çoğu evrişimlerde, belleğin çoğu tam bağlı katmanlarda. Sonraki ağlar bu katmanları küçülttü."
+  fikirler:
+    baslik: "AlexNet'i eğitilebilir yapan üç fikir"
+    kisa: "Fikirler"
+    metin: "ReLU: sigmoid ve tanh büyük değerlerde doyar, gradyan küçülür; ReLU'nun artı taraftaki türevi 1'dir ve ağ birkaç kat hızlı öğrendi. Dropout: fc6 ve fc7'de eğitim sırasında nöronların yarısı rastgele kapatıldı, 60 milyon parametre ezberlemesin diye. Veri artırma: 256 × 256 fotoğraftan rastgele 224 × 224 parçalar ve yatay çevirme, eğitim kümesini çoğalttı. Eğitim iki GPU'da beş altı gün sürdü."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "LeNet evrişim, alt örnekleme ve tam bağlı katmanlardan oluşan düzeni kurdu. AlexNet aynı düzenin büyük veri, GPU, ReLU, dropout ve veri artırmayla fotoğraflarda da çalıştığını gösterdi. Küçük örneğimizde de evrişimli ağ daha az parametreyle ortalanmamış rakamlarda tam bağlı ağdan iyi sonuç aldı. Sonraki konu ağları derinleştiren iki fikir: VGG'nin 3 × 3 yığınları ve Inception'ın 1 × 1 daraltması."
+hesap:
+  - "evrişim: k × k × giriş × çıkış + çıkış; tam bağlı: giriş × çıkış + çıkış"
+  - "{kAd}: {kc} × {kh} × {kw}, {kp:b} parametre"
+  - "LeNet-5 {lenetToplam:b}, AlexNet {alexToplam:b}"
+  - "AlexNet tam bağlı: {fcParametre:b} / {alexToplam:b} = yüzde {fcOran:1}"
+  - "evrişimli {kucukToplam:b} parametre, yüzde {anaYuzde:2}; tam bağlı {tamParametre:b}, yüzde {tamYuzde:2}"
+girdiler:
+  ag:
+    etiket: "Ağ"
+    ipucu: "0 LeNet-5, 1 AlexNet. Katman girdisi bu ağın bloğunu vurgular."
+  katman:
+    etiket: "Katman"
+    ipucu: "0 girdi, sonra şeritteki bloklar soldan sağa. LeNet'te 7, AlexNet'te 11 blok var; fazlası son bloğa iner."
+etiketler:
+  lenet: "LeNet-5, 1998"
+  alexnet: "AlexNet, 2012"
+  lenetToplam: "{lenetToplam:b} parametre"
+  alexToplam: "{alexToplam:b} parametre"
+  kGirdi: "girdi: {kc} × {kh} × {kw}"
+  kSekil: "{kAd}: {kc} × {kh} × {kw}"
+  kFc: "{kAd}: {kc} nöron"
+  kCikis: "çıkış: {kc} sınıf"
+  kParametre: "{kp:b} parametre"
+  kucukToplam: "bizim ağ: {kucukToplam:b} parametre"
+  dogruluk: "ortalanmamış rakamlarda doğruluk"
+  evrisimli: "evrişimli ağ, {kucukToplam:b} parametre"
+  tamBagli: "tam bağlı ağ, {tamParametre:b} parametre"
+  deneme: "2000 deneme rakamı"
+  fcOran: "tam bağlı: yüzde {fcOran:1}"
+  fcParametre: "{fcParametre:b} parametre"
+  relu: "ReLU"
+  dropout: "dropout"
+  artirma: "veri artırma"
+dene: "Katman girdisiyle LeNet'in bloklarını gez ve parametrenin nerede toplandığına bak. Ağı 1 yapıp AlexNet'te conv1 ile fc6'yı karşılaştır: biri 64 filtreyle bütün görüntüyü tarar, öbürü tek başına milyonlarca parametre taşır. Şerit torchvision'daki tek GPU'luk AlexNet'tir; özgün makalede ilk katmanda 96 filtre vardı."
+cozumluSoru:
+  soru: "AlexNet'in fc6 katmanı 256 × 6 × 6 girdiyi 4096 nörona bağlıyor. Kaç parametresi var? Aynı girdiye 3 × 3 çekirdekli, 256 çıkışlı bir evrişim uygulansa kaç parametre olurdu?"
+  adimlar:
+    - "fc6'nın girdisi düzleştirilir: 256 × 6 × 6 = 9216 sayı."
+    - "Her nöron her girdiye bağlı: 9216 × 4096 = 37.748.736 ağırlık, artı 4096 bias = 37.752.832."
+    - "Evrişim: 3 × 3 × 256 × 256 = 589.824 ağırlık, artı 256 bias = 590.080; bu sayı haritanın boyuna bağlı değil."
+  cevap: "fc6 37.752.832 parametre, 3 × 3 evrişim 590.080. Tam bağlı katman 60 kattan fazla parametre ister."
+sorular:
+  - soru: "AlexNet'in parametrelerinin çoğu nerededir?"
+    secenekler:
+      - "Son üç tam bağlı katmanda"
+      - "İlk evrişim katmanında"
+      - "Pooling katmanlarında"
+    dogru: 0
+    aciklama: "Tam bağlı katmanlar yüzde 96 kadarını taşır. Pooling'in hiç parametresi yoktur; evrişimler ağırlıklarını paylaştığı için az parametreyle çalışır."
+  - soru: "Kaymış rakamlarda evrişimli ağ neden daha iyi?"
+    secenekler:
+      - "Aynı filtre her konumda kullanılır"
+      - "Parametresi daha çoktur"
+      - "Daha uzun eğitildi"
+    dogru: 0
+    aciklama: "İki ağ aynı veriyle eğitildi ve evrişimli ağın parametresi daha az. Ağırlık paylaşımı, kaymış bir kenarı ayrı ayrı öğrenme zorunluluğunu kaldırır."
+  - soru: "AlexNet'te hangisi yoktu?"
+    secenekler:
+      - "Artık bağlantılar"
+      - "ReLU"
+      - "Dropout"
+    dogru: 0
+    aciklama: "Artık bağlantılar 2015'te ResNet'le geldi. AlexNet ReLU, fc6 ve fc7'de dropout ve rastgele kırpma ile çevirmeden oluşan veri artırma kullandı."
+  - soru: "LeNet-5'in girdisi nedir?"
+    secenekler:
+      - "32 × 32 gri bir rakam"
+      - "224 × 224 renkli bir fotoğraf"
+      - "16 × 16 ikili bir ızgara"
+    dogru: 0
+    aciklama: "LeNet-5 el yazısı rakamlar için kuruldu. 224 × 224 renkli girdi AlexNet'in girdisidir."
+kaynaklar:
+  - eser: "LeCun, Bottou, Bengio ve Haffner, Gradient-Based Learning Applied to Document Recognition, Proceedings of the IEEE, 1998"
+    baslik: "Gradient-Based Learning Applied to Document Recognition"
+  - eser: "Krizhevsky, Sutskever ve Hinton, ImageNet Classification with Deep Convolutional Neural Networks, NeurIPS, 2012"
+    baslik: "ImageNet Classification with Deep Convolutional Neural Networks"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+---

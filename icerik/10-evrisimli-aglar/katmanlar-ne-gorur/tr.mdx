@@ -1,0 +1,125 @@
+---
+baslik: "Evrişimli ağ katman katman ne görür, alıcı alan nasıl büyür"
+terim: "Feature visualization, receptive field"
+karsilik: "Katmanların gördüğü, alıcı alan"
+tanim: "Evrişimli ağda her katman bir öncekinin haritalarına bakar. İlk katmanın hücreleri girdide küçük bir kareyi, sonraki katmanlarınki daha büyük bir kareyi görür; bu kareye alıcı alan denir. Bir filtrenin ne aradığını anlamanın bir yolu, veri kümesinde ona en çok tepki veren girdi parçalarını yan yana koymaktır."
+zorluk: orta
+sure: 10
+adimlar:
+  girdi:
+    baslik: "Girdi: senin ızgaran"
+    kisa: "Girdi"
+    metin: "Solda deneme kümesinden bir {rakam}. Bu ızgara senin: Çiz kalemiyle hücrelere dokun ya da üstlerinden sürükle, Sil kalemiyle sil. Ağ her dokunuşta yeniden hesaplanır. Rakam girdisini değiştirince ızgara o rakamın örneğine döner."
+  c1:
+    baslik: "İlk evrişim: sekiz harita"
+    kisa: "c1"
+    metin: "İlk katmanın sekiz filtresi rakamın üstünde gezer ve sekiz 14 × 14 harita çıkar; ReLU eksileri sıfırladı. Kırmızı yerler filtrenin aradığı deseni bulduğu yerlerdir. Bu katmanın her hücresi girdide yalnızca 3 × 3 bir kareye bakar: bir kenar parçası, bir köşe ucu, kısa bir çizgi."
+  pool:
+    baslik: "Pooling: sekiz küçük harita"
+    kisa: "Pooling"
+    metin: "2 × 2 max pooling her haritayı yarıya indirir: sekiz 7 × 7 harita. Her hücre dört komşunun en büyüğünü tutar. Haritalar küçüldü ama hangi desenin rakamın neresinde olduğu kabaca duruyor. Bir hücre artık girdide 4 × 4 bir kareyi temsil eder."
+  c2:
+    baslik: "İkinci evrişim: on altı harita"
+    kisa: "c2"
+    metin: "İkinci katmanın her filtresi sekiz haritanın hepsine birden bakar ve on altı 5 × 5 harita çıkar. Bu filtreler kenar değil, kenarların birleşimini arar: iki çizginin buluştuğu yer, bir kavis, bir çizginin ucu. Bir hücre girdide 8 × 8 bir kareyi görür, ızgaranın dörtte biri kadar."
+  tahmin:
+    baslik: "Olasılıklar"
+    kisa: "Tahmin"
+    metin: "On altı haritanın 400 sayısı tam bağlı katmana girer ve softmax on olasılık verir. Ağın tahmini {tahmin}, olasılığı yüzde {guven:1}. Tam bağlı katman pikselleri değil, ikinci katmanın bulduğu parçaları tartar."
+  tahmin-farkli:
+    baslik: "Olasılıklar"
+    kisa: "Tahmin"
+    metin: "On altı haritanın 400 sayısı tam bağlı katmana girer ve softmax on olasılık verir. Seçili rakam {rakam} ama ağın tahmini {tahmin}, olasılığı yüzde {guven:1}. Çizimi değiştirdiysen ağ onu {tahmin} rakamına benzetti; hangi parçaların ağı oraya çektiğini sonraki adımlarda görebilirsin."
+  secim:
+    baslik: "Bir filtre seç"
+    kisa: "Seçim"
+    metin: "Şimdi {katmanAd} katmanının {filtre}. filtresine bakalım; sarı çerçeve onun haritası. Katman girdisiyle 0 c1, 1 pooling, 2 c2'dir. Pooling'in filtresi yoktur, kanalı vardır: c1'in aynı numaralı haritasının küçültülmüşüdür."
+  alan:
+    baslik: "Alıcı alan"
+    kisa: "Alıcı alan"
+    metin: "Haritanın en büyük değeri {enBuyuk:2}, sağda sarı kare. O hücre girdinin {alanSatir}. satır, {alanSutun}. sütunundan başlayan {alan} × {alan} karesine bakar; solda kesikli kare. Alan katman katman büyür: c1'de 3, pooling'den sonra 4, c2'de 8. Her 3 × 3 evrişim alanı iki adım genişletir, pooling'den sonra her adım girdide iki piksel olduğu için c2 alanı 4 piksel büyütür."
+  alan-yok:
+    baslik: "Alıcı alan"
+    kisa: "Alıcı alan"
+    metin: "Bu filtre bu çizimde hiç tepki vermedi: ReLU'dan sonra haritanın {hucre} hücresinin hepsi 0. Aradığı desen rakamda yok. Bir hücrenin girdide gördüğü kare yine de {alan} × {alan}: c1'de 3, pooling'den sonra 4, c2'de 8. Sonraki adımda bu filtreyi harekete geçiren parçalar var."
+  parcalar:
+    baslik: "En çok tepki veren parçalar"
+    kisa: "Parçalar"
+    metin: "Deneme kümesinin 100 rakamının her birinde bu haritanın en büyük hücresi bulundu ve girdide o hücrenin {alan} × {alan} alanı kırpıldı. En güçlü altı tepkinin parçaları sağda, altında geldiği rakam. Altısının {enSikSayi} tanesi {enSik} rakamından. Parçaların ortak biçimi filtrenin aradığı şeydir. c1'de bu kısa bir kenar, c2'de daha büyük bir parça olur. Zeiler ve Fergus büyük ağların filtrelerini 2014'te aynı yolla incelediler."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Evrişimli ağ basit desenleri birleştirerek karmaşık desen bulur: ilk katman kenar, ikinci katman kenarların birleşimini arar. Haritalar küçülür ama her hücrenin gördüğü alan büyür. Burada ağ iki katmanlı ve rakamlar şablondan üretildi; gerçek el yazısı daha çeşitlidir. Büyük ağlarda aynı sıra daha uzundur: kenar, doku, parça, nesne. Sonraki konu bu fikirle kurulan ilk ünlü ağlar, LeNet ve AlexNet."
+hesap:
+  - "alıcı alan: r ← r + (k − 1) × atlama, atlama ← atlama × s"
+  - "c1: 1 + 2 × 1 = 3; pool: 3 + 1 × 1 = 4; c2: 4 + 2 × 2 = 8"
+  - "{katmanAd}, filtre {filtre}: en büyük {enBuyuk:2}, alan {alan} × {alan}"
+  - "tahmin {tahmin}, olasılık yüzde {guven:1}"
+girdiler:
+  rakam:
+    etiket: "Rakam"
+    ipucu: "0 ile 9 arasında. Deneme kümesinden o rakamın bir örneği; değiştirince ızgara bu örneğe döner."
+  katman:
+    etiket: "Katman"
+    ipucu: "0 c1, 1 pooling, 2 c2. Sahnede bu katmanın haritaları ve alıcı alanı gösterilir."
+  filtre:
+    etiket: "Filtre"
+    ipucu: "0 ile 15 arasında. c1 ve pooling'de sekiz kanal var; 7'den büyük sayı 7'ye iner."
+etiketler:
+  girdi: "16 × 16 girdi"
+  c1: "c1: 8 × 14 × 14"
+  pool: "pool: 8 × 7 × 7"
+  c2: "c2: 16 × 5 × 5"
+  olasilik: "olasılıklar"
+  tahmin: "tahmin: {tahmin}"
+  secim: "{katmanAd}, filtre {filtre}"
+  harita: "{katmanAd}, filtre {filtre}"
+  alan: "alan: {alan} × {alan}"
+  parcalar: "en çok tepki"
+dene: "Izgaraya kendi rakamını çiz ve ağın tahminine bak. Katmanı 0 yapıp birkaç filtrenin parçalarına bak: kısa kenarlar. Sonra katmanı 2 yap: parçalar büyür ve bir rakamın belli bir bölümüne benzer. Bir filtre seç, onun aradığı biçimi ızgaraya çiz ve haritanın güçlendiğini gör."
+cozumluSoru:
+  soru: "Bir ağ sırayla 5 × 5 evrişim, 2 × 2 stride 2 max pooling ve 3 × 3 evrişim uyguluyor; evrişimlerde stride 1. Son katmanın bir hücresinin girdideki alıcı alanı kaç × kaç?"
+  adimlar:
+    - "Başta alan 1, atlama 1. 5 × 5 evrişim alanı (5 − 1) × 1 = 4 büyütür: alan 5."
+    - "2 × 2 pooling alanı (2 − 1) × 1 = 1 büyütür: alan 6. Stride 2 olduğu için atlama 2 olur."
+    - "3 × 3 evrişim alanı (3 − 1) × 2 = 4 büyütür: alan 10."
+  cevap: "10 × 10. Pooling'den sonraki her evrişim, girdide iki kat daha geniş bir alanı kapsar."
+sorular:
+  - soru: "Küçük ağımızda c2 haritasının bir hücresi girdide kaç × kaç bir kareye bakar?"
+    secenekler:
+      - "8 × 8"
+      - "3 × 3"
+      - "5 × 5"
+    dogru: 0
+    aciklama: "c1'de 3, pooling'den sonra 4; c2'nin 3 × 3 filtresi pooling haritasında iki adım, girdide dört piksel ekler: 8."
+  - soru: "Bir filtrenin ne aradığını görmek için bu konuda ne yapıldı?"
+    secenekler:
+      - "Veri kümesinde en çok tepki verdiği girdi parçaları yan yana kondu"
+      - "Filtrenin ağırlıkları rakam gibi çizildi"
+      - "Filtre silinip doğruluk ölçüldü"
+    dogru: 0
+    aciklama: "Haritanın en büyük hücresinin alıcı alanı girdiden kırpılır. Parçaların ortak biçimi filtrenin aradığı desendir. İkinci katmanın filtreleri sekiz kanala baktığı için ağırlıkları tek başına okunmaz."
+  - soru: "Haritalar küçüldükçe ne olur?"
+    secenekler:
+      - "Her hücre girdide daha büyük bir alanı görür"
+      - "Ağ rakamın konumunu tamamen unutur"
+      - "Her hücre daha az piksele bakar"
+    dogru: 0
+    aciklama: "c2'nin haritası yalnızca 5 × 5 ama her hücresi girdide 8 × 8 bir kareyi özetler. Konum kabaca kalır."
+  - soru: "İlk katmanın filtreleri genellikle ne arar?"
+    secenekler:
+      - "Kenar ve kısa çizgi gibi küçük desenler"
+      - "Bütün bir rakamı"
+      - "Rakamın rengini"
+    dogru: 0
+    aciklama: "İlk katman girdide yalnızca 3 × 3 bir kare görür; o alanda ancak kenar, köşe ya da çizgi parçası olabilir."
+kaynaklar:
+  - eser: "Zeiler ve Fergus, Visualizing and Understanding Convolutional Networks, ECCV, 2014"
+    baslik: "Visualizing and Understanding Convolutional Networks"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "9.2"
+    baslik: "Motivation"
+---

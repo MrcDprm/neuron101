@@ -1,0 +1,132 @@
+---
+baslik: "Evrişimde kanallar: renkli girdi, çok kanallı filtre ve 1 × 1 evrişim"
+terim: "Channels"
+karsilik: "Kanallar"
+tanim: "Kanal, bir tensörün her pikselde taşıdığı sayılardan biridir: renkli görüntüde kırmızı, yeşil ve mavi, ağın içinde her filtrenin haritası. Bir evrişim filtresinin her girdi kanalı için ayrı bir ağırlık tablosu vardır; kanalların sonuçları toplanır ve filtre tek bir harita üretir. 1 × 1 evrişim komşuluğa bakmadan her pikselde kanalları karıştırır."
+zorluk: orta
+sure: 9
+adimlar:
+  renkli:
+    baslik: "Renkli girdi: üç kanal"
+    kisa: "Renkli"
+    metin: "Girdi, 9. ünitedeki dondurma görüntüsü; 64 × 64'ten 16 × 16'ya küçültüldü, her yeni piksel 4 × 4 bloğun ortalaması. Her pikselde üç sayı var: kırmızı, yeşil ve mavi. Ağ için bu bir 16 × 16 × 3 tensördür. Kesikli kare, filtrenin bakacağı 3 × 3 pencere."
+  kanallar:
+    baslik: "Üç kanal yan yana"
+    kisa: "Kanallar"
+    metin: "Aynı görüntü üç ayrı gri görüntü olarak: kırmızı, yeşil ve mavi kanal; açık renk büyük değer. Pembe top kırmızı kanalda açık, yeşil kanalda daha koyu; gökyüzü mavi kanalda en açık. Evrişim katmanı konusundaki rakamın tek kanalı vardı; burada her pencerede 3 × 3 × 3 = 27 sayı var."
+  filtre-kirmizi:
+    baslik: "Filtre: kırmızı eksi yeşil"
+    kisa: "Filtre"
+    metin: "Seçili çıkış kanalının filtresi 3 × 3 × 3: her kanal için ayrı bir 3 × 3 tablo, her tablo kendi kanalının altında. Bu konudaki filtreler eğitilmedi; ne aradıkları kolay okunsun diye onları elle seçtik. Bu filtre kırmızı kanalın dokuz pikseline +1, yeşil kanalınkine −1, mavi kanala 0 verir. Kırmızının yeşilden fazla olduğu yerde artı verir: pembe topta ve turuncu külahta. Bias −0,5."
+  filtre-yesil:
+    baslik: "Filtre: yeşil"
+    kisa: "Filtre"
+    metin: "Seçili çıkış kanalının filtresi 3 × 3 × 3: her kanal için ayrı bir 3 × 3 tablo, her tablo kendi kanalının altında. Bu konudaki filtreler eğitilmedi; ne aradıkları kolay okunsun diye onları elle seçtik. Bu filtre yeşil kanala +2, kırmızı ve mavi kanallara −1 verir. Yeşilin öbür iki kanaldan belirgin biçimde fazla olduğu yerde artı verir: fıstıklı topta. Gökyüzü açık ama üç kanalı birbirine yakın, bu yüzden sıfıra yakın kalır. Bias −0,5."
+  filtre-mavi:
+    baslik: "Filtre: mavi eksi kırmızı"
+    kisa: "Filtre"
+    metin: "Seçili çıkış kanalının filtresi 3 × 3 × 3: her kanal için ayrı bir 3 × 3 tablo, her tablo kendi kanalının altında. Bu konudaki filtreler eğitilmedi; ne aradıkları kolay okunsun diye onları elle seçtik. Bu filtre mavi kanala +1, kırmızı kanala −1, yeşil kanala 0 verir. Gökyüzünde artı, pembe topta ve külahta eksi verir. Bias −0,5."
+  filtre-kenar:
+    baslik: "Filtre: yatay kenar"
+    kisa: "Filtre"
+    metin: "Seçili çıkış kanalının filtresi 3 × 3 × 3: her kanal için ayrı bir 3 × 3 tablo, her tablo kendi kanalının altında. Bu konudaki filtreler eğitilmedi; ne aradıkları kolay okunsun diye onları elle seçtik. Bu filtre üç kanala da aynı tabloyu verir: üst satır +1, alt satır −1. Renge değil parlaklığa bakar ve üstü açık, altı koyu yatay kenarlarda artı verir, 9. ünitedeki yatay kenar çekirdekleri gibi. Bias 0."
+  carpim:
+    baslik: "Her kanal ayrı çarpılır"
+    kisa: "Çarpım"
+    metin: "Pencerenin her kanalı, filtrenin o kanaldaki tablosuyla çarpılıp toplandı; tabloların altındaki sayılar bu üç toplam: kırmızı {s0:2}, yeşil {s1:2}, mavi {s2:2}. Bu, evrişim katmanı konusundaki hesabın üç kez yapılmasıdır, her kanal için bir kez."
+  toplam:
+    baslik: "Toplam ve bias"
+    kisa: "Toplam"
+    metin: "Üç kanalın toplamına bias eklenir: {s0:2}, {s1:2} ve {s2:2} toplanır, üstüne {bias:1} eklenir ve sonuç {z:2}. Kanallar ayrı ayrı çarpılır ama sonuç tek bir sayıdır: çıkış haritasının {satir}. satır, {sutun}. sütunundaki değer. Filtre kaç girdi kanalına bakarsa baksın tek harita üretir."
+  harita:
+    baslik: "Çıkış haritası"
+    kisa: "Harita"
+    metin: "Filtre 14 × 14 konumun hepsinde aynı hesabı yaptı ve sağdaki harita çıktı; sarı kare seçili konum. Kırmızı artı, mavi eksi; dört filtrenin haritaları ortak ölçekle çizildi. Değerler {enKucuk:2} ile {enBuyuk:2} arasında. Haritayı soldaki görüntüyle karşılaştır: filtrenin aradığı renk ya da kenar neredeyse orası kırmızı."
+  cikis-kanallari:
+    baslik: "Dört çıkış kanalı"
+    kisa: "Çıkışlar"
+    metin: "Katmanda dört filtre var ve her biri kendi haritasını üretir; sarı çerçeve seçili kanal. Sol üstte kırmızı eksi yeşil, sağ üstte yeşil, sol altta mavi eksi kırmızı, sağ altta yatay kenar. Bu dört harita sonraki katmanın dört kanallı girdisidir. Sonraki katmanın her filtresi de dört kanalın hepsine bakar; girdi kanalı kaç olursa olsun kural aynıdır."
+  bir-bir:
+    baslik: "1 × 1 evrişim"
+    kisa: "1 × 1"
+    metin: "1 × 1 evrişimin çekirdeği tek pikseldir; komşuluğa bakmaz, yalnızca aynı pikselin kanallarını karıştırır. Burada üç ağırlığı 0,299, 0,587 ve 0,114: 9. ünitedeki gri dönüşümünün katsayıları. Gri dönüşüm aslında bir 1 × 1 evrişimdir. Seçili pencerenin ortasındaki pikselde sonuç {gri:2}. Ağlarda 1 × 1 evrişim kanal sayısını değiştirmek için kullanılır, örneğin 256 kanalı 64'e indirmek için; orada ağırlıkları da öğrenilir."
+  parametre:
+    baslik: "Parametre sayısı"
+    kisa: "Parametre"
+    metin: "Katmanın her filtresinde 3 × 3 × 3 = 27 ağırlık ve bir bias var; dört filtre: 4 × 28 = {parametre}. Genel kural: k × k × giriş kanalı × çıkış kanalı, artı çıkış kanalı kadar bias. 1 × 1 evrişimde k = 1: üç ağırlık ve bir bias, toplam {griParametre}. 256 kanaldan 64 kanala 3 × 3 evrişim 147.520 parametre ister, 1 × 1 evrişim 16.448."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Bir evrişim filtresi girdinin bütün kanallarına birden bakar: her kanal için ayrı bir tablo, sonuçta tek bir harita. Böylece renk ile şekil ya da önceki katmanın farklı desenleri aynı filtrede birleşir. Çıkış kanalı sayısı filtre sayısıdır. 1 × 1 evrişim komşuluğa bakmadan kanalları karıştırır ve az parametre ister; Inception ve ResNet onu kanal sayısını azaltmak için kullanır."
+hesap:
+  - "z = b + Σ w(k, i, j) × x(k, r + i, c + j); k kanal, i ve j 0'dan 2'ye"
+  - "kanallar: {s0:2} + {s1:2} + {s2:2}, b = {bias:1}, z = {z:2}"
+  - "1 × 1: 0,299 R + 0,587 G + 0,114 B = {gri:2}"
+  - "parametre: 3 × 3 × 3 × 4 + 4 = {parametre}; 1 × 1: 3 + 1 = {griParametre}"
+girdiler:
+  kanal:
+    etiket: "Çıkış kanalı"
+    ipucu: "0 ile 3 arasında. 0 kırmızı eksi yeşil, 1 yeşil, 2 mavi eksi kırmızı, 3 yatay kenar filtresi."
+  konum:
+    etiket: "Konum"
+    ipucu: "0 ile 3 arasında. 0 gökyüzü, 1 pembe top, 2 fıstıklı top, 3 külah."
+etiketler:
+  renkli: "16 × 16 × 3"
+  kanalR: "kırmızı"
+  kanalG: "yeşil"
+  kanalB: "mavi"
+  toplam0: "{s0:2}"
+  toplam1: "{s1:2}"
+  toplam2: "{s2:2}"
+  z: "Σ + b = {z:2}"
+  harita: "çıkış kanalı {kanal}"
+  cikisKanallari: "4 çıkış kanalı"
+  birBir: "1 × 1 evrişim"
+  griFormul: "0,299 R + 0,587 G + 0,114 B"
+  parametre: "3 × 3 × 3 × 4 + 4 = {parametre}"
+  griParametre: "1 × 1 × 3 + 1 = {griParametre}"
+dene: "Çıkış kanalını 1, konumu 2 yap: yeşil filtre fıstıklı topta en büyük değerini verir. Konumu 0 yap ve mavi eksi kırmızı filtreyi seç; gökyüzünde artı çıkar. Kırmızı eksi yeşil filtreyi fıstıklı topa götür ve hangi kanalın toplamının sonucu eksiye çektiğine bak."
+cozumluSoru:
+  soru: "Bir katman 16 kanallı girdiye 3 × 3 boyunda 32 filtre uyguluyor. Kaç parametresi var? Aynı kanallar arasında 1 × 1 evrişim kaç parametre ister?"
+  adimlar:
+    - "Her filtre 16 kanalın her birine ayrı bir 3 × 3 tabloyla bakar: 3 × 3 × 16 = 144 ağırlık."
+    - "32 filtre ve her birine bir bias: 32 × 144 + 32 = 4640."
+    - "1 × 1 evrişimde her filtrenin kanal başına tek ağırlığı var: 16 × 32 + 32 = 544."
+  cevap: "4640 ve 544. 1 × 1 evrişim komşuluğa bakmadığı için dokuz kat az ağırlık ister."
+sorular:
+  - soru: "3 kanallı girdiye uygulanan bir 3 × 3 filtrenin kaç ağırlığı vardır?"
+    secenekler:
+      - "27"
+      - "9"
+      - "3"
+    dogru: 0
+    aciklama: "Her girdi kanalı için ayrı bir 3 × 3 tablo: 3 × 3 × 3 = 27. Bias bunlara ek olarak bir tanedir."
+  - soru: "Bir filtre 3 kanallı girdiden kaç harita üretir?"
+    secenekler:
+      - "Bir"
+      - "Üç"
+      - "Dokuz"
+    dogru: 0
+    aciklama: "Üç kanalın sonuçları toplanır; her filtre tek harita verir. Çıkış kanalı sayısı filtre sayısıdır."
+  - soru: "1 × 1 evrişim ne yapar?"
+    secenekler:
+      - "Her pikselde kanalları karıştırır"
+      - "Görüntüyü bulanıklaştırır"
+      - "Haritayı yarıya indirir"
+    dogru: 0
+    aciklama: "Çekirdeği tek piksel olduğu için komşuluğa bakmaz; aynı pikselin kanallarının ağırlıklı toplamını alır. RGB'den griye dönüşüm böyle bir işlemdir."
+  - soru: "Bu konudaki dört filtrenin ağırlıkları nereden geldi?"
+    secenekler:
+      - "Elle seçildi, eğitilmedi"
+      - "Eğitimde öğrenildi"
+      - "ImageNet'te eğitilmiş bir ağdan alındı"
+    dogru: 0
+    aciklama: "Ne aradıkları kolay okunsun diye elle yazıldı. Gerçek bir ağda bu ağırlıklar da eğitimde öğrenilir."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "9.5"
+    baslik: "Variants of the Basic Convolution Function"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+---
