@@ -101,6 +101,21 @@ async function kutucuklarBinmiyor(page: Page): Promise<string[]> {
   );
 }
 
+// Harita çerçevesinin dışına çıkan konular. Sayfa kaymasa da konu çerçevenin altına taşıp çizgilerin üstüne
+// binebilir; bu yüzden ekranla değil çerçeveyle karşılaştırılır.
+async function cerceveDisi(page: Page): Promise<string[]> {
+  await page.evaluate(() => document.fonts.ready);
+  return page.locator('.pafta-dizin').evaluate((d) => {
+    const c = d.getBoundingClientRect();
+    return [...d.querySelectorAll('.konu-akisi li')]
+      .filter((li) => {
+        const k = li.getBoundingClientRect();
+        return k.top < c.top || k.bottom > c.bottom - 3;
+      })
+      .map((li) => li.textContent?.trim() ?? '');
+  });
+}
+
 for (const adres of ['/', '/en']) {
   test(`${adres} yaygın ekran boyutlarında ana sayfa sığıyor`, async ({ page }, info) => {
     test.skip(info.project.name !== 'masaustu', 'boyutlar elle veriliyor');
@@ -110,6 +125,7 @@ for (const adres of ['/', '/en']) {
       const t = await tasma(page);
       expect(t, `${width}x${height} kayma`).toEqual({ x: 0, y: 0 });
       expect(await ekrandaMi(page, '.konu-akisi li'), `${width}x${height} ekran dışında kalan konular`).toEqual([]);
+      expect(await cerceveDisi(page), `${width}x${height} çerçeveden taşan konular`).toEqual([]);
     }
     for (const [width, height] of KUTUCUK) {
       await page.setViewportSize({ width, height });
@@ -118,6 +134,31 @@ for (const adres of ['/', '/en']) {
       expect(await ekrandaMi(page, '.pafta-kutular li'), `${width}x${height} ekran dışında kalan kutucuklar`).toEqual([]);
       expect(await kutucuklarBinmiyor(page), `${width}x${height} üst üste binen kutucuk yazıları`).toEqual([]);
       expect((await tasma(page)).y, `${width}x${height} kayma`).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+// Tarayıcıda yazı boyutu büyütülmüş olabilir, ör. Chrome'da Büyük. 1920 piksel genişlikte ekranda 20 piksele
+// kadar harita yazısı küçülüp tek ekrana sığar; daha dar ekranda ya da daha büyük yazıda sayfa kayabilir ama
+// konular yine çerçevenin içinde kalır.
+for (const [kok, kaymaz] of [[20, true], [24, false]] as const) {
+  test(`kök yazı ${kok} piksel olunca konular çerçevede kalır`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'masaustu', 'boyutlar elle veriliyor');
+    await page.addInitScript((px) => {
+      new MutationObserver((_, o) => {
+        if (!document.documentElement) return;
+        document.documentElement.style.fontSize = `${px}px`;
+        o.disconnect();
+      }).observe(document, { childList: true });
+    }, kok);
+    for (const adres of ['/', '/en']) {
+      for (const [width, height] of [[1240, 720], [1536, 730], [1920, 870], [1920, 1080]]) {
+        await page.setViewportSize({ width, height });
+        await page.goto(adres);
+        await expect(page.locator('.pafta-dizin')).toBeVisible();
+        expect(await cerceveDisi(page), `${adres} ${width}x${height} çerçeveden taşan konular`).toEqual([]);
+        if (kaymaz && width >= 1920) expect((await tasma(page)).y, `${adres} ${width}x${height} kayma`).toBeLessThanOrEqual(0);
+      }
     }
   });
 }
