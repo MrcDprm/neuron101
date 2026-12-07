@@ -45,7 +45,10 @@ export interface DuzlemTanimi {
 
 // Veri tahtasının eksenleri. İki eksenin ölçeği ayrıdır: sıcaklık ile satış gibi farklı birimler aynı grafikte
 // durur. Çentikler verilen adımın katlarına konur. tablo: solda örneklerin tablosu da çizilir. dendrogram: solda,
-// tablonun yerinde, hiyerarşik kümelemenin ağacı çizilir. İkisi de grafiği sağda daraltır.
+// tablonun yerinde, hiyerarşik kümelemenin ağacı çizilir. İkisi de grafiği sağda daraltır. xLog ve yLog: eksen
+// logaritmiktir, sınırlar pozitif olur, çentikler onun kuvvetlerine konur ve adım kullanılmaz; erken durdurmada
+// epok ile kayıp böyle çizilir. Logaritmik eksende yalnızca nokta ve parca doğru yerde durur: cizgi, egri,
+// elips, hata karesi ve zemin doğrusal eksen varsayar, böyle bir konu onları kullanmaz.
 export interface VeriTanimi {
   readonly xMin: number;
   readonly xMax: number;
@@ -55,6 +58,8 @@ export interface VeriTanimi {
   readonly yAdim: number;
   readonly tablo?: boolean;
   readonly dendrogram?: boolean;
+  readonly xLog?: boolean;
+  readonly yLog?: boolean;
 }
 
 // Labirent hücrelerinde yazan sayı: BFS'te başlangıçtan adım, uniform cost'ta g, sezgiselde h, A*'da f; DFS'te sayı yok.
