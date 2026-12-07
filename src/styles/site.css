@@ -2707,6 +2707,18 @@ a.dugme {
   font-size: 12px;
 }
 
+/* Görüntü işleme sahnesindeki görüntü: 64 × 64 piksel bulanıklaşmadan büyütülür. Satır içi stil sitenin içerik
+   güvenliği politikasınca engellenir, kural bu yüzden burada. */
+.piksel-resmi {
+  image-rendering: pixelated;
+}
+
+/* Büyüteçteki piksel değeri: üç basamak 26 piksellik hücreye sığar. Rengi hücrenin tonuna göre verilir. */
+.piksel-sayisi {
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
 /* Matris tezgahı */
 .tezgah-sayi {
   font-family: var(--font-mono);

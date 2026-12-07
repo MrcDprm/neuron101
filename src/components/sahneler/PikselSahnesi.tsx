@@ -6,6 +6,7 @@ import { doldur, sayi } from '@/lib/bicim.ts';
 // Piksel tahtası: rakam çizilen ızgara, gizli katmanın küçük ızgarası, bir nöronun ağırlık haritası ve on
 // olasılık çubuğu. Izgaralar üç biçimde boyanır: ikili, dolu hücre mürekkep; gri, değer kadar koyu; ısı, artı
 // değer rota kırmızısı, eksi göl mavisi. Dokunulabilen ızgaraya kalemle dokunup sürükleyerek çizilir.
+// Görüntü işleme konuları için ayrıca: veri adresli görüntü, büyüteç, histogram ve aktarım eğrisi.
 export const SAHNE = { genislik: 560, yukseklik: 336 } as const;
 export const YAZI_BOYU = 15;
 
@@ -25,6 +26,37 @@ export interface Izgara {
   readonly dokun: string;
   readonly vurgu: number;
   readonly opak: number;
+  // Hücrelere yazılan sayılar, büyüteçte olduğu gibi; boş bırakılan hücreye yazı yazılmaz.
+  readonly sayi: readonly string[];
+}
+
+export interface ResimVarligi {
+  readonly id: string;
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+  readonly src: string;
+  readonly opak: number;
+}
+
+export interface Histogram {
+  readonly id: string;
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+  readonly v: readonly number[];
+  readonly cizgi: readonly number[];
+  readonly esik: number;
+}
+
+export interface Aktarim {
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+  readonly v: readonly number[];
 }
 
 export interface Cubuk {
@@ -74,6 +106,7 @@ export function pikselYerlesimi(frame: SceneState, etiketler: Readonly<Record<st
         dokun: yaziOf(e['dokun']),
         vurgu: Math.round(sayiOf(e['vurgu'], -1)),
         opak: sayiOf(e['opacity'], 1),
+        sayi: yaziOf(e['sayi']) ? yaziOf(e['sayi']).split(',') : [],
       };
     });
   const cubuklar: Cubuk[] = varliklar
@@ -97,8 +130,33 @@ export function pikselYerlesimi(frame: SceneState, etiketler: Readonly<Record<st
       return { id, x: sayiOf(e['x']), y: sayiOf(e['y']), metin: anahtar && etiketler[anahtar] ? doldur(etiketler[anahtar] ?? '', degerler, dil) : anahtar };
     })
     .filter((y) => y.metin);
-  return { izgaralar, cubuklar, kutular, yazilar };
+  const sayilar = (v: Value | undefined) => yaziOf(v).split(',').filter(Boolean).map(Number);
+  const resimler: ResimVarligi[] = varliklar
+    .filter(([id]) => id.startsWith('resim-'))
+    .map(([id, e]) => ({ id, x: sayiOf(e['x']), y: sayiOf(e['y']), w: sayiOf(e['w']), h: sayiOf(e['h']), src: yaziOf(e['src']), opak: sayiOf(e['opacity'], 1) }))
+    .filter((r) => r.src);
+  const histogramlar: Histogram[] = varliklar
+    .filter(([id]) => id.startsWith('histogram-'))
+    .map(([id, e]) => ({
+      id,
+      x: sayiOf(e['x']),
+      y: sayiOf(e['y']),
+      w: sayiOf(e['w']),
+      h: sayiOf(e['h']),
+      v: sayilar(e['v']),
+      cizgi: sayilar(e['cizgi']),
+      esik: sayiOf(e['esik'], -1),
+    }));
+  const a = frame['aktarim'];
+  const aktarim: Aktarim | null = a ? { x: sayiOf(a['x']), y: sayiOf(a['y']), w: sayiOf(a['w']), h: sayiOf(a['h']), v: sayilar(a['v']) } : null;
+  const b = frame['buyutec'];
+  const buyutec = b ? { x: sayiOf(b['x']), y: sayiOf(b['y']), s: sayiOf(b['s']), ax: sayiOf(b['ax']), ay: sayiOf(b['ay']), as: sayiOf(b['as']) } : null;
+  return { izgaralar, cubuklar, kutular, yazilar, resimler, histogramlar, aktarim, buyutec };
 }
+
+// 0-1 arası değerleri kutunun içinde soldan sağa çizgi olarak çizer.
+const egri = (v: readonly number[], x: number, y: number, w: number, h: number) =>
+  v.map((d, i) => `${i ? 'L' : 'M'}${(x + ((i + 0.5) * w) / v.length).toFixed(1)} ${(y + h - Math.min(1, Math.max(0, d)) * h).toFixed(1)}`).join('');
 
 interface Props {
   readonly frame: SceneState;
@@ -175,6 +233,30 @@ export default function PikselSahnesi({ frame, baslik, etiketler, degerler, dil,
       onPointerCancel={birak}
     >
       <rect width={SAHNE.genislik} height={SAHNE.yukseklik} fill={RENK.levha} />
+      {y.resimler.map((r) => (
+        <g key={r.id} opacity={r.opak}>
+          <image href={r.src} x={r.x} y={r.y} width={r.w} height={r.h} preserveAspectRatio="none" className="piksel-resmi" />
+          <rect x={r.x} y={r.y} width={r.w} height={r.h} fill="none" stroke={RENK.murekkep} strokeWidth={1.5} />
+        </g>
+      ))}
+      {y.histogramlar.map((h) => {
+        const g = h.w / Math.max(1, h.v.length);
+        return (
+          <g key={h.id}>
+            <path d={h.v.map((d, i) => (d > 0 ? `M${(h.x + i * g).toFixed(2)} ${h.y + h.h}v${(-d * h.h).toFixed(2)}h${g.toFixed(2)}v${(d * h.h).toFixed(2)}z` : '')).join('')} fill={RENK.soluk} />
+            {h.cizgi.length > 0 && <path d={egri(h.cizgi, h.x, h.y, h.w, h.h)} fill="none" stroke={RENK.rota} strokeWidth={2} />}
+            {h.esik >= 0 && <line x1={h.x + (h.esik + 0.5) * g} y1={h.y - 4} x2={h.x + (h.esik + 0.5) * g} y2={h.y + h.h} stroke={RENK.pirinc} strokeWidth={2.5} />}
+            <line x1={h.x} y1={h.y + h.h} x2={h.x + h.w} y2={h.y + h.h} stroke={RENK.murekkep} strokeWidth={1.5} />
+          </g>
+        );
+      })}
+      {y.aktarim && (
+        <g>
+          <rect x={y.aktarim.x} y={y.aktarim.y} width={y.aktarim.w} height={y.aktarim.h} fill="none" stroke={RENK.murekkep} strokeWidth={1.5} />
+          <line x1={y.aktarim.x} y1={y.aktarim.y + y.aktarim.h} x2={y.aktarim.x + y.aktarim.w} y2={y.aktarim.y} stroke={RENK.murekkep} strokeOpacity={0.3} strokeDasharray="4 4" />
+          <path d={egri(y.aktarim.v.map((d) => d / 255), y.aktarim.x, y.aktarim.y, y.aktarim.w, y.aktarim.h)} fill="none" stroke={RENK.rota} strokeWidth={2.5} />
+        </g>
+      )}
       {y.izgaralar.map((z) => (
         <g key={z.id} opacity={z.opak}>
           {z.v.map((v, i) => {
@@ -192,6 +274,20 @@ export default function PikselSahnesi({ frame, baslik, etiketler, degerler, dil,
             Array.from({ length: z.m - 1 }, (_, k) => (
               <line key={`y${k}`} x1={z.x} y1={z.y + (k + 1) * z.h} x2={z.x + z.n * z.h} y2={z.y + (k + 1) * z.h} stroke={RENK.murekkep} strokeOpacity={0.12} />
             ))}
+          {z.sayi.map((t, i) =>
+            t && i < z.n * z.m ? (
+              <text
+                key={`s${i}`}
+                x={z.x + (i % z.n) * z.h + z.h / 2}
+                y={z.y + Math.floor(i / z.n) * z.h + z.h / 2 + 3.5}
+                textAnchor="middle"
+                className="piksel-sayisi"
+                fill={Math.abs(z.v[i] ?? 0) > 0.55 ? RENK.levha : RENK.murekkep}
+              >
+                {t.replace('-', '−')}
+              </text>
+            ) : null,
+          )}
           <rect x={z.x} y={z.y} width={z.n * z.h} height={z.m * z.h} fill="none" stroke={RENK.murekkep} strokeWidth={1.5} />
           {z.vurgu >= 0 && z.vurgu < z.n * z.m && (
             <rect
@@ -206,6 +302,14 @@ export default function PikselSahnesi({ frame, baslik, etiketler, degerler, dil,
           )}
         </g>
       ))}
+      {y.buyutec && (
+        <g fill="none" stroke={RENK.pirinc} strokeWidth={2}>
+          <line x1={y.buyutec.x + y.buyutec.s} y1={y.buyutec.y} x2={y.buyutec.ax} y2={y.buyutec.ay} strokeOpacity={0.6} />
+          <line x1={y.buyutec.x + y.buyutec.s} y1={y.buyutec.y + y.buyutec.s} x2={y.buyutec.ax} y2={y.buyutec.ay + y.buyutec.as} strokeOpacity={0.6} />
+          <rect x={y.buyutec.x} y={y.buyutec.y} width={y.buyutec.s} height={y.buyutec.s} strokeWidth={2.5} />
+          <rect x={y.buyutec.ax} y={y.buyutec.ay} width={y.buyutec.as} height={y.buyutec.as} />
+        </g>
+      )}
       {y.kutular.map((k) => (
         <rect key={k.id} x={k.x} y={k.y} width={k.w} height={k.h} fill="none" stroke={RENK.pirinc} strokeWidth={2.5} strokeDasharray="6 4" />
       ))}
