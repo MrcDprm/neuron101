@@ -1,0 +1,137 @@
+---
+baslik: "Pooling nedir, max ve ortalama pooling haritayı nasıl küçültür"
+terim: "Pooling"
+karsilik: "Havuzlama"
+tanim: "Pooling, haritayı küçük pencerelere bölüp her pencereden tek sayı alan katmandır. Max pooling pencerenin en büyük sayısını, ortalama pooling ortalamasını alır. Öğrenilen parametresi yoktur; haritayı küçültür ve küçük kaymalara karşı dayanıklılık kazandırır."
+zorluk: kolay
+sure: 8
+adimlar:
+  rakam:
+    baslik: "Girdi: 16 × 16 bir rakam"
+    kisa: "Rakam"
+    metin: "Girdi, kalemle çizilmiş bir 1. Ağın ilk katmanı bu rakama evrişim uygular, ReLU eksileri sıfırlar ve sekiz harita çıkar. Bu konuda 1. filtrenin haritasına bakıyoruz. Rakam ızgaranın ortasına yakın, sağında boş yer var; birazdan onu sağa kaydıracağız."
+  harita:
+    baslik: "Evrişim haritası"
+    kisa: "Harita"
+    metin: "14 × 14 harita, ReLU'dan sonra: kırmızı yerler filtrenin güçlü tepki verdiği yerler, kağıt rengi sıfır. Haritada 196 sayı var ve komşu sayılar çoğu zaman birbirine yakın; bir çizgi tek bir pikselde değil, yan yana birkaç pikselde tepki bırakır."
+  pencere-max:
+    baslik: "2 × 2 max pooling"
+    kisa: "Max"
+    metin: "Pooling haritayı üst üste binmeyen 2 × 2 pencerelere böler. Max pooling her pencerenin en büyük sayısını alır: sağdaki dört sayıdan {pencere:2} kaldı. Bu pencere pooling'li haritanın {satir}. satır, {sutun}. sütununa düşer ve tepkinin en güçlü olduğu penceredir. Pencere 2, stride 2 olduğu için önceki konudaki formül burada da geçerli: ⌊(14 − 2) / 2⌋ + 1 = 7."
+  pencere-ort:
+    baslik: "2 × 2 ortalama pooling"
+    kisa: "Ortalama"
+    metin: "Pooling haritayı üst üste binmeyen 2 × 2 pencerelere böler. Ortalama pooling her pencerenin dört sayısının ortalamasını alır: sağdaki pencereden {pencere:2} kaldı. Bu pencere pooling'li haritanın {satir}. satır, {sutun}. sütununa düşer. Pencere 2, stride 2 olduğu için önceki konudaki formül burada da geçerli: ⌊(14 − 2) / 2⌋ + 1 = 7."
+  havuz:
+    baslik: "7 × 7 harita"
+    kisa: "Pooling"
+    metin: "Aynı işlem 49 pencerenin hepsinde yapıldı ve harita 7 × 7'ye indi; sarı kare az önceki pencerenin sonucu. Kenar yarıya, sayı adedi dörtte birine indi. Pooling'in öğrenilen ağırlığı yoktur, yalnızca sabit bir kuraldır."
+  kaydir:
+    baslik: "Rakamı {kayma} piksel kaydır"
+    kisa: "Kaydır"
+    metin: "Aynı rakam {kayma} piksel sağa kaydırıldı. Filtre görüntünün her yerinde aynı olduğu için harita da onunla birlikte {kayma} piksel sağa kaydı: tepki aynı, yeri farklı. Ama sonraki katman haritaya konum konum bakar ve onun için aynı yerdeki hücreler değişti."
+  harita-fark:
+    baslik: "Harita ne kadar değişti"
+    kisa: "Harita farkı"
+    metin: "Solda önceki, sağda kayan harita. Yalnızca iki haritadan en az birinde sıfırdan büyük olan hücrelere bakalım ve farkı en büyük değerin onda birinden küçük kalan hücreyi aynı sayalım. Bu ölçüyle hücrelerin yüzde {haritaAyni:0} kadarı aynı kaldı; geri kalanı ya yeni yandı ya söndü."
+  havuz-fark:
+    baslik: "Pooling'den sonra"
+    kisa: "Pooling farkı"
+    metin: "Aynı ölçü pooling'li haritalarda: hücrelerin yüzde {havuzAyni:0} kadarı aynı. Küçük bir kayma çoğu zaman pencerenin içinde kalır; tepki pencerenin bir hücresinden ötekine geçse de pencerenin sonucu az değişir. Bu dayanıklılık yaklaşıktır, tam değil: bazı pencerelerde tepki komşu pencereye taşar."
+  havuz-fark-kayar:
+    baslik: "Pooling'den sonra"
+    kisa: "Pooling farkı"
+    metin: "Pooling'li haritalarda aynı kalan hücreler yüzde {havuzAyni:0}. Bu kez pooling pek yardım etmedi: {kayma} piksellik kayma 2 × 2 pencereye göre büyük. 2 piksel kayınca pooling'li harita da tam bir hücre kayar. Pooling yalnızca pencereden küçük kaymaları yutar; daha büyük kaymalara dayanıklılık, evrişim ve pooling katmanlarının üst üste tekrarlanmasından gelir."
+  fark:
+    baslik: "Farklar yan yana"
+    kisa: "Farklar"
+    metin: "Solda haritanın farkı, sağda pooling'li haritanın farkı; ikisi aynı ölçekle çizildi. Kırmızı artan, mavi azalan yerler. Kayan haritada her çizginin bir yanında artı, öbür yanında eksi bir şerit oluşur. Pooling'li haritada tepki aynı pencerenin içinde kaldığı yerde fark sıfırdır."
+  boyut:
+    baslik: "Daha az sayı"
+    kisa: "Boyut"
+    metin: "Pooling sekiz kanalın her birini ayrı ayrı küçültür; kanal sayısı değişmez. 8 × 14 × 14 = {once} sayı, 8 × 7 × 7 = {sonra} sayıya indi. Sonraki evrişim dört kat az konumda çalışır ve her 3 × 3 filtresi girdide iki kat geniş bir alanı görür. Bunların hiçbiri için yeni parametre gerekmedi."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Max pooling pencerenin en güçlü tepkisini, ortalama pooling ortalamasını tutar. İkisi de haritayı küçültür ve küçük kaymalara dayanıklılık kazandırır. Max pooling, bir desenin tam yerini değil pencerede var olup olmadığını taşır; bedeli konum bilgisinin bir kısmının kaybolmasıdır. Bu yüzden tam yer gereken işlerde dikkatli kullanılır ve bazı yeni ağlar pooling yerine stride 2 evrişim kullanır."
+hesap:
+  - "max: y = max(x₁, x₂, x₃, x₄)"
+  - "ortalama: y = (x₁ + x₂ + x₃ + x₄) / 4"
+  - "seçili pencere: {pencere:2}; çıktı ⌊(14 − 2) / 2⌋ + 1 = 7"
+  - "aynı kalan: harita yüzde {haritaAyni:0}, pooling yüzde {havuzAyni:0}"
+girdiler:
+  tur:
+    etiket: "Pooling türü"
+    ipucu: "0 max pooling, 1 ortalama pooling."
+  kayma:
+    etiket: "Kaydırma"
+    ipucu: "1 ile 3 arasında. Rakamın kaç piksel sağa kaydırıldığı."
+etiketler:
+  rakam: "16 × 16 girdi"
+  harita: "14 × 14 harita"
+  pencere: "2 × 2 pencere"
+  sonucMax: "max = {pencere:2}"
+  sonucOrt: "ortalama = {pencere:2}"
+  havuzMax: "7 × 7, max"
+  havuzOrt: "7 × 7, ortalama"
+  kayikRakam: "{kayma} piksel sağa"
+  kayikHarita: "kayan harita"
+  onceHarita: "önceki harita"
+  haritaAyni: "aynı kalan hücre: yüzde {haritaAyni:0}"
+  onceHavuz: "önceki pooling"
+  kayikHavuz: "kayan pooling"
+  havuzAyni: "aynı kalan hücre: yüzde {havuzAyni:0}"
+  haritaFark: "harita farkı"
+  havuzFark: "pooling farkı"
+  haritaAyniKisa: "yüzde {haritaAyni:0} aynı"
+  havuzAyniKisa: "yüzde {havuzAyni:0} aynı"
+  boyutOnce: "8 × 14 × 14"
+  boyutSonra: "8 × 7 × 7"
+  sayiOnce: "{once} sayı"
+  sayiSonra: "{sonra} sayı"
+dene: "Kaydırmayı 2 yap: pooling'li harita da tam bir hücre kayar ve aynı kalan hücreler azalır. Pooling türünü ortalama yap ve pencerenin sonucunu max ile karşılaştır; ortalama zayıf tepkileri de hesaba katar."
+cozumluSoru:
+  soru: "Bir 2 × 2 pencerede değerler 0, 2, 1 ve 3. Max ve ortalama pooling ne verir? Tepki bir hücre kayıp pencere 0, 3, 0 ve 2 olursa sonuçlar ne olur?"
+  adimlar:
+    - "Max: 0, 2, 1 ve 3'ün en büyüğü 3."
+    - "Ortalama: (0 + 2 + 1 + 3) / 4 = 1,5."
+    - "Kaymadan sonra max yine 3: en güçlü tepki pencerenin içinde kaldı."
+    - "Kaymadan sonra ortalama: (0 + 3 + 0 + 2) / 4 = 1,25; biraz değişti."
+  cevap: "Max 3 ve 3, ortalama 1,5 ve 1,25. En güçlü tepki pencerede kaldıkça max pooling'in sonucu değişmez."
+sorular:
+  - soru: "14 × 14 haritaya 2 × 2 pooling stride 2 ile uygulanırsa çıktı kaç × kaç olur?"
+    secenekler:
+      - "7 × 7"
+      - "13 × 13"
+      - "14 × 14"
+    dogru: 0
+    aciklama: "⌊(14 − 2) / 2⌋ + 1 = 7. Her kenar yarıya iner."
+  - soru: "Bir max pooling katmanının kaç öğrenilen parametresi vardır?"
+    secenekler:
+      - "Hiç yok"
+      - "Pencere başına bir"
+      - "Kanal başına dört"
+    dogru: 0
+    aciklama: "Max ve ortalama sabit kurallardır; eğitimde değişen bir sayıları yoktur."
+  - soru: "Pooling kanal sayısını nasıl değiştirir?"
+    secenekler:
+      - "Değiştirmez"
+      - "Yarıya indirir"
+      - "Dörtte birine indirir"
+    dogru: 0
+    aciklama: "Her kanal ayrı ayrı küçültülür; yalnızca yükseklik ve genişlik değişir."
+  - soru: "Max pooling neden küçük kaymalara dayanıklıdır?"
+    secenekler:
+      - "En güçlü tepki aynı pencerede kaldıkça sonuç değişmez"
+      - "Kaymayı hesaplayıp geri alır"
+      - "Haritayı bulanıklaştırır"
+    dogru: 0
+    aciklama: "Tepki pencerenin bir hücresinden ötekine geçince en büyük değer yine aynıdır. Kayma pencereden büyükse tepki komşu pencereye geçer ve sonuç değişir."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "9.3"
+    baslik: "Pooling"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+---
