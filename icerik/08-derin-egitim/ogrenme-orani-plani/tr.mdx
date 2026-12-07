@@ -1,0 +1,129 @@
+---
+baslik: "Öğrenme oranı planı nedir, oranı eğitim boyunca neden küçültürüz"
+terim: "Learning rate schedule"
+karsilik: "Öğrenme oranı planı"
+tanim: "Öğrenme oranı planı, oranı eğitim boyunca belirli bir kurala göre değiştirir. Başta büyük oran uzak mesafeyi çabuk kat eder; sonda küçük oran gürültülü gradyanın topu dibin çevresinde savurmasını önler."
+zorluk: orta
+sure: 9
+adimlar:
+  vadi:
+    baslik: "Gürültülü gradyan"
+    kisa: "Vadi"
+    metin: "Aynı kayıp vadisi, ama bu kez gradyan gürültülü. Gerçek eğitimde gradyan her adımda bütün veriden değil, seçilen küçük bir örnek grubundan, yani mini-batch'ten hesaplanır ve biraz şaşar. Sahnede bu, gradyanın her bileşenine standart sapması {sigma} olan rastgele bir sayı eklenerek taklit ediliyor. Top başlangıç noktasında, kayıp {L0:2}."
+  gurultu:
+    baslik: "İlk adım"
+    kisa: "Gürültü"
+    metin: "İlk adımda gerçek gradyan ∂L/∂w₁ = {gx:2}, ∂L/∂w₂ = {gy:2}; eklenen gürültü {nx:2} ve {ny:2}. Top bu gürültülü gradyanla, sabit oranla, η = {oran0}, bir adım indi."
+  sabit:
+    baslik: "Sabit oranla 60 adım"
+    kisa: "Sabit oran"
+    metin: "Top dibe yaklaşıyor, ama gürültü onu her adımda itip dibin çevresinde dolaştırıyor. 60. adımda kayıp {Ls:e}. Grafikte kayıp önce iniyor, sonra bir düzeyde inip çıkıyor."
+  titreme:
+    baslik: "Dibin çevresinde titreme"
+    kisa: "Titreme"
+    metin: "Son 10 adımın ortalama kaybı {oS:e}; top dibe {uS:2} birim uzakta. Oran sabit kaldıkça gürültünün her adımdaki itişi de aynı kalır: gürültü bir bileşende 1 ise ağırlık {sonAdim:2} kadar itilir. Dibe yaklaştıkça gerçek gradyan küçülür, gürültü küçülmez."
+  plan-sabit:
+    baslik: "Plan yok"
+    kisa: "Plan"
+    metin: "Plan olarak sabit oran seçildi: oran 60 adım boyunca {oran0}. İkinci bir iniş birincinin aynısı olurdu. Basamaklı ya da kosinüs planını seçip farkı izle."
+  plan-basamakli:
+    baslik: "Basamaklı plan"
+    kisa: "Basamaklı"
+    metin: "Basamaklı planda oran her 20 adımda yarıya iner: ilk 20 adımda {r0:2}, 21. adımdan 40. adıma kadar {r20:2}, son 20 adımda {r40:2}. Aynı gürültüyle, aynı noktadan ikinci bir iniş başlıyor."
+  plan-kosinus:
+    baslik: "Kosinüs planı"
+    kisa: "Kosinüs"
+    metin: "Kosinüs planında oran yarım bir kosinüs eğrisiyle başlangıç değerinden sıfıra iner: 1. adımda {r0:2}, 21. adımda {r20:2}, 41. adımda {r40:2}, 60. adımda {r59:e}. Aynı gürültüyle, aynı noktadan ikinci bir iniş başlıyor."
+  planli:
+    baslik: "Planla {t}. adım"
+    kisa: "Plan, {t}"
+    metin: "{t}. adımda oran {oranT:e}. Planlı inişin kaybı {Lp:e}, sabit oranlı inişin aynı adımdaki kaybı {Lsn:e}. Oran küçüldükçe gürültünün itişi de küçülüyor ve iz sakinleşiyor; ama gerçek gradyanın çekişi de zayıflıyor."
+  sonuc-plan:
+    baslik: "Plan dibe oturdu"
+    kisa: "Sonuç"
+    metin: "Son 10 adımın ortalama kaybı sabit oranla {oS:e}, planla {oP:e}; planlınınki {kat:e} kat küçük. Top dibe sabit oranla {uS:2}, planla {uP:2} birim uzakta. Başta büyük oran topu dibe taşıdı, sonda küçük oran gürültünün itişini söndürdü."
+  sonuc-sabit:
+    baslik: "Sabit oran önde"
+    kisa: "Sonuç"
+    metin: "Son 10 adımın ortalama kaybı sabit oranla {oS:e}, planla {oP:e}. Bu ayarda plan oranı küçülttüğünde top dibe henüz varmamıştı; adımlar kısaldı ve gerisi yavaş geldi. Daha büyük bir başlangıç oranı planlı inişe dibe varmak için zaman kazandırır."
+  sonuc-ayni:
+    baslik: "İkisi aynı yerde"
+    kisa: "Sonuç"
+    metin: "Son 10 adımın ortalama kaybı sabit oranla {oS:e}, planla {oP:e}; fark küçük. Bu ayarda iki etki birbirini kabaca dengeledi: plan gürültünün itişini küçülttü, ama oranı küçültürken topun dibe ilerleyişini de yavaşlattı."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Büyük oran uzak mesafeyi çabuk kat eder, küçük oran dibe yakın yerde gürültüyü söndürür; öğrenme oranı planı ikisini sırayla kullanır. PyTorch'ta StepLR ve CosineAnnealingLR gibi zamanlayıcılar oranı her adımda ya da her epokta değiştirir. Büyük ağlar çoğu zaman oranı ilk adımlarda sıfırdan yükselten bir ısınmayla başlar, sonra kosinüs eğrisiyle indirir."
+hesap:
+  - "w ← w − ηₜ (∇L + ε), ε normal dağılımlı, standart sapması {sigma}"
+  - "Basamaklı: ηₜ = η₀ · 0,5^⌊t / 20⌋"
+  - "Kosinüs: ηₜ = ½ η₀ (1 + cos(π t / 60))"
+  - "t sıfırdan sayılır: 1. adım η₀ ile, 60. adım η₅₉ ile atılır"
+  - "η₀ = {oran0}; son 10 adımın ortalama kaybı: sabit {oS:e}, plan {oP:e}"
+girdiler:
+  plan:
+    etiket: "Plan"
+    ipucu: "1 sabit, 2 basamaklı, 3 kosinüs."
+  oran:
+    etiket: "Başlangıç oranı η₀"
+    ipucu: "0,05 ile 0,5 arasında; iki inişin de başlangıç oranı."
+  tohum:
+    etiket: "Tohum"
+    ipucu: "1 ile 99 arasında. Gürültüyü değiştirir; iki iniş aynı gürültüyü kullanır. Koddaki random.seed başka sayılar verir; sahnedeki sayıları defterin son hücresi üretir."
+uyarilar:
+  savrulma: "Oran çok büyük: iz vadiden çıktı. Haritanın dışına düşen noktalar kenarda çizildi."
+  sinir: "Başlangıç oranı 0,5: sabit oranla w₂ yönündeki salınım hiç sönmüyor ve kayıp yüksek kalıyor."
+etiketler:
+  kayip: "Kayıp"
+  grafik: "Kayıp, logaritmik"
+  sabit: "Sabit oran"
+  basamakli: "Basamaklı plan"
+  kosinus: "Kosinüs planı"
+  oran: "Oran {oranT:e}"
+dene: "Planı basamaklıya çevirip kosinüsle karşılaştır. Başlangıç oranını 0,2'ye indir: sabit oranın titremesi azalır, ama planlı iniş dibe varmakta zorlanır. Tohumu değiştirip sonucun başka gürültülerle de aynı çıkıp çıkmadığına bak."
+cozumluSoru:
+  soru: "Başlangıç oranı 0,4 olan 60 adımlık bir eğitimde kosinüs planıyla η₃₀ kaçtır? Oranın her 20 adımda yarıya indiği basamaklı planda η₄₅ kaçtır?"
+  adimlar:
+    - "Kosinüs: η₃₀ = ½ · 0,4 · (1 + cos(π · 30 / 60)) = 0,2 · (1 + cos(π / 2))."
+    - "cos(π / 2) = 0, yani η₃₀ = 0,2."
+    - "Basamaklı: ⌊45 / 20⌋ = 2; oran iki kez yarıya inmiş."
+    - "η₄₅ = 0,4 · 0,5² = 0,1."
+  cevap: "Kosinüs planında η₃₀ = 0,2, yani başlangıcın yarısı; basamaklı planda η₄₅ = 0,1."
+sorular:
+  - soru: "Sabit oranlı gürültülü inişte top neden dibe oturmaz?"
+    secenekler:
+      - "Dibe yaklaştıkça gerçek gradyan küçülür, ama gürültünün itişi oranla birlikte aynı kalır"
+      - "Oran her adımda büyüdüğü için"
+      - "Gürültü dibe yaklaştıkça büyüdüğü için"
+    dogru: 0
+    aciklama: "Adım η · (∇L + ε)'dur. Dipte ∇L sıfıra yaklaşır ama η · ε küçülmez; top dibin çevresinde rastgele dolaşır."
+  - soru: "Oranı en baştan küçük seçmenin sakıncası nedir?"
+    secenekler:
+      - "Top dibe çok yavaş ilerler"
+      - "Kayıp patlar"
+      - "Gürültü büyür"
+    dogru: 0
+    aciklama: "Küçük oranla gürültünün etkisi küçüktür, ama gerçek gradyanın çekişi de küçüktür. Plan başta büyük oranla mesafeyi kat eder, sonra oranı küçülterek ikisinden de yararlanır."
+  - soru: "Kosinüs planında oran nasıl değişir?"
+    secenekler:
+      - "Yarım bir kosinüs eğrisiyle başlangıç değerinden sıfıra iner"
+      - "Her adımda yarıya iner"
+      - "Sıfırdan başlayıp başlangıç değerine çıkar"
+    dogru: 0
+    aciklama: "ηₜ = ½ η₀ (1 + cos(π t / T)). Oran başta ve sonda yavaş, ortada hızlı değişir."
+  - soru: "PyTorch'ta zamanlayıcının step metodu ne zaman çağrılır?"
+    secenekler:
+      - "Optimizasyon adımından sonra"
+      - "Eğitime başlamadan önce bir kez"
+      - "Kayıp hesaplanmadan önce"
+    dogru: 0
+    aciklama: "opt.step() ağırlıkları günceller, ardından plan.step() oranı bir sonraki adım için değiştirir. Sıra ters olursa ilk oran atlanır ve PyTorch bir uyarı verir."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "8.3.1"
+    baslik: "Stochastic Gradient Descent"
+  - eser: "Loshchilov ve Hutter, SGDR: Stochastic gradient descent with warm restarts, ICLR, 2017"
+    baslik: "SGDR: Stochastic gradient descent with warm restarts"
+  - eser: "Goyal ve başkaları, Accurate, large minibatch SGD: Training ImageNet in 1 hour, 2017"
+    baslik: "Accurate, large minibatch SGD: Training ImageNet in 1 hour"
+---

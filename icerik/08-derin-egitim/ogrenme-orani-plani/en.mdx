@@ -1,0 +1,129 @@
+---
+baslik: "What is a learning rate schedule, and why do we lower the rate during training"
+terim: "Learning rate schedule"
+karsilik: "Learning rate schedule"
+tanim: "A learning rate schedule changes the rate during training by a fixed rule. A large rate at the start covers long distances quickly; a small rate at the end keeps a noisy gradient from throwing the ball around the bottom."
+zorluk: orta
+sure: 9
+adimlar:
+  vadi:
+    baslik: "A noisy gradient"
+    kisa: "Valley"
+    metin: "The same loss valley, but this time the gradient is noisy. In real training the gradient is computed at every step from a small group of examples, a mini-batch, instead of the whole data set, so it is slightly off. The scene imitates this by adding a random number with a standard deviation of {sigma} to each component of the gradient. The ball sits at the starting point with a loss of {L0:2}."
+  gurultu:
+    baslik: "The first step"
+    kisa: "Noise"
+    metin: "At the first step the true gradient is ∂L/∂w₁ = {gx:2} and ∂L/∂w₂ = {gy:2}; the added noise is {nx:2} and {ny:2}. The ball took one step with this noisy gradient and a constant rate, η = {oran0}."
+  sabit:
+    baslik: "60 steps with a constant rate"
+    kisa: "Constant rate"
+    metin: "The ball approaches the bottom, but the noise pushes it at every step and keeps it wandering around the bottom. At step 60 the loss is {Ls:e}. On the graph the loss first falls, then goes up and down around one level."
+  titreme:
+    baslik: "Jitter around the bottom"
+    kisa: "Jitter"
+    metin: "The average loss of the last 10 steps is {oS:e}; the ball is {uS:2} units from the bottom. As long as the rate is constant, the push of the noise stays the same: noise of 1 in one component moves the weight by {sonAdim:2}. Near the bottom the true gradient shrinks, the noise does not."
+  plan-sabit:
+    baslik: "No schedule"
+    kisa: "Schedule"
+    metin: "A constant rate was chosen as the schedule: the rate stays {oran0} for all 60 steps. A second descent would be identical to the first. Choose the step or cosine schedule to see the difference."
+  plan-basamakli:
+    baslik: "Step schedule"
+    kisa: "Step"
+    metin: "In the step schedule the rate is halved every 20 steps: {r0:2} for the first 20 steps, {r20:2} from step 21 to step 40, {r40:2} for the last 20 steps. A second descent starts from the same point with the same noise."
+  plan-kosinus:
+    baslik: "Cosine schedule"
+    kisa: "Cosine"
+    metin: "In the cosine schedule the rate falls from its starting value to zero along half a cosine curve: {r0:2} at step 1, {r20:2} at step 21, {r40:2} at step 41, {r59:e} at step 60. A second descent starts from the same point with the same noise."
+  planli:
+    baslik: "Step {t} with the schedule"
+    kisa: "Schedule, {t}"
+    metin: "At step {t} the rate is {oranT:e}. The scheduled descent has a loss of {Lp:e}, the constant-rate descent {Lsn:e} at the same step. As the rate shrinks, so does the push of the noise and the path calms down; but the pull of the true gradient weakens too."
+  sonuc-plan:
+    baslik: "The schedule settled at the bottom"
+    kisa: "Result"
+    metin: "The average loss of the last 10 steps is {oS:e} with the constant rate and {oP:e} with the schedule, {kat:e} times smaller. The ball is {uS:2} units from the bottom with the constant rate and {uP:2} with the schedule. The large rate at the start carried the ball to the bottom; the small rate at the end damped the push of the noise."
+  sonuc-sabit:
+    baslik: "The constant rate is ahead"
+    kisa: "Result"
+    metin: "The average loss of the last 10 steps is {oS:e} with the constant rate and {oP:e} with the schedule. With this setting the ball had not reached the bottom yet when the schedule lowered the rate; the steps got short and the rest came slowly. A larger starting rate gives the scheduled descent time to get there."
+  sonuc-ayni:
+    baslik: "Both end up in the same place"
+    kisa: "Result"
+    metin: "The average loss of the last 10 steps is {oS:e} with the constant rate and {oP:e} with the schedule; the difference is small. With this setting the two effects roughly balanced out: the schedule reduced the push of the noise, but by lowering the rate it also slowed the ball on its way to the bottom."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "A large rate covers long distances quickly, a small rate damps the noise near the bottom; a learning rate schedule uses them one after the other. In PyTorch, schedulers such as StepLR and CosineAnnealingLR change the rate after every step or every epoch. Large networks often start with a warm-up that raises the rate from zero over the first steps, then lower it along a cosine curve."
+hesap:
+  - "w ← w − ηₜ (∇L + ε), ε normally distributed with a standard deviation of {sigma}"
+  - "Step: ηₜ = η₀ · 0.5^⌊t / 20⌋"
+  - "Cosine: ηₜ = ½ η₀ (1 + cos(π t / 60))"
+  - "t counts from 0: step 1 uses η₀, step 60 uses η₅₉"
+  - "η₀ = {oran0}; average loss of the last 10 steps: constant {oS:e}, schedule {oP:e}"
+girdiler:
+  plan:
+    etiket: "Schedule"
+    ipucu: "1 constant, 2 step, 3 cosine."
+  oran:
+    etiket: "Starting rate η₀"
+    ipucu: "Between 0.05 and 0.5; the starting rate of both descents."
+  tohum:
+    etiket: "Seed"
+    ipucu: "Between 1 and 99. Changes the noise; both descents use the same noise. random.seed in the code gives other numbers; the last cell of the notebook produces the numbers in the scene."
+uyarilar:
+  savrulma: "The rate is too large: the path left the valley. Points that fall outside the map are drawn at its edge."
+  sinir: "The starting rate is 0.5: with the constant rate the oscillation along w₂ never dies down and the loss stays high."
+etiketler:
+  kayip: "Loss"
+  grafik: "Loss, log scale"
+  sabit: "Constant rate"
+  basamakli: "Step schedule"
+  kosinus: "Cosine schedule"
+  oran: "Rate {oranT:e}"
+dene: "Switch the schedule to step and compare it with cosine. Lower the starting rate to 0.2: the constant rate jitters less, but the scheduled descent struggles to reach the bottom. Change the seed and check whether the result holds with other noise."
+cozumluSoru:
+  soru: "In a 60-step training run with a starting rate of 0.4, what is η₃₀ with the cosine schedule? With a step schedule that halves the rate every 20 steps, what is η₄₅?"
+  adimlar:
+    - "Cosine: η₃₀ = ½ · 0.4 · (1 + cos(π · 30 / 60)) = 0.2 · (1 + cos(π / 2))."
+    - "cos(π / 2) = 0, so η₃₀ = 0.2."
+    - "Step: ⌊45 / 20⌋ = 2; the rate has been halved twice."
+    - "η₄₅ = 0.4 · 0.5² = 0.1."
+  cevap: "With the cosine schedule η₃₀ = 0.2, half the starting value; with the step schedule η₄₅ = 0.1."
+sorular:
+  - soru: "Why does the ball not settle at the bottom in a noisy descent with a constant rate?"
+    secenekler:
+      - "Near the bottom the true gradient shrinks, but the push of the noise stays the same with the rate"
+      - "Because the rate grows at every step"
+      - "Because the noise grows near the bottom"
+    dogru: 0
+    aciklama: "The step is η · (∇L + ε). At the bottom ∇L goes to zero, but η · ε does not shrink; the ball wanders randomly around the bottom."
+  - soru: "What is the drawback of choosing a small rate from the start?"
+    secenekler:
+      - "The ball moves toward the bottom very slowly"
+      - "The loss explodes"
+      - "The noise grows"
+    dogru: 0
+    aciklama: "With a small rate the effect of the noise is small, but so is the pull of the true gradient. A schedule covers the distance with a large rate first and then lowers it, getting the best of both."
+  - soru: "How does the rate change in the cosine schedule?"
+    secenekler:
+      - "It falls from its starting value to zero along half a cosine curve"
+      - "It is halved at every step"
+      - "It starts at zero and rises to its starting value"
+    dogru: 0
+    aciklama: "ηₜ = ½ η₀ (1 + cos(π t / T)). The rate changes slowly at the start and the end, quickly in the middle."
+  - soru: "When is the step method of a PyTorch scheduler called?"
+    secenekler:
+      - "After the optimizer step"
+      - "Once, before training starts"
+      - "Before the loss is computed"
+    dogru: 0
+    aciklama: "opt.step() updates the weights, then plan.step() changes the rate for the next step. In the reverse order the first rate is skipped and PyTorch prints a warning."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "8.3.1"
+    baslik: "Stochastic Gradient Descent"
+  - eser: "Loshchilov and Hutter, SGDR: Stochastic gradient descent with warm restarts, ICLR, 2017"
+    baslik: "SGDR: Stochastic gradient descent with warm restarts"
+  - eser: "Goyal et al., Accurate, large minibatch SGD: Training ImageNet in 1 hour, 2017"
+    baslik: "Accurate, large minibatch SGD: Training ImageNet in 1 hour"
+---
