@@ -43,6 +43,15 @@ Momentum, Adam ve öğrenme oranı planı iki ağırlıklı bir kayıp yüzeyind
 
 **Bedeli:** yüzey sahnesi ve bant dosyası iki kipi taşır, yeni yüzey çakışma testine girer. Büyük öğrenme oranında iz vadiden çıkabilir; iz haritanın kenarında kalır ve uyarı bunu söyler.
 
+**Uygulamada:** vadi L = 0,1 (w₁ − 3,5)² + 2 (w₂ + 1)², başlangıç noktası (−4, 2,5), harita her eksende −5 ile 5 arası. Varsayılanlar simülasyonla seçildi:
+- Momentum: η = 0,4, β = 0,5, 30 adım. Gradyan inişi belirgin zikzak çizer, momentum tabanda kayar. Bu ayarda momentum dik yönde gradyan inişinden biraz daha uzun salınır; kazanç yatık yöndendir ve metin bunu öyle söyler. İlk denenen 0,45 ve 0,7'de iz düğümlendiği için bu değerler bırakıldı.
+- RMSProp ve Adam: η = 0,25, 40 adım. RMSProp ve Adam öndedir; saf karesel vadide Adam'ın momentumu dibi geçirebilir, metin bunu saklamaz.
+- Öğrenme oranı planı: η₀ = 0,4, gürültünün standart sapması 1, 60 adım, tohum 8. Denenen 30 tohumun hepsinde plan sabit orandan iyidir; 8, farkın açık göründüğü tohumdur.
+
+Formüller PyTorch'la aynıdır: momentumda v = β v + g, RMSProp'ta `alpha` 0,9, Adam'da `betas` 0,9 ve 0,999, ikisinde de ε = 1e−8. RMSProp'un PyTorch varsayılanı 0,99'dur; 0,9 seçildi ki ortalama 40 adımda ısınsın, kütüphane paneli bu değeri açıkça yazar. Oran 0,5 olunca gradyan inişinin w₂ salınımı sönmez; üç konuda da oran 0,05 ile 0,5 arasındadır ve 0,5'i ayrı bir uyarı söyler. Momentumda bu durum kendi adımlarıyla anlatılır: sönmeyen zikzak, iki yamaç arasında kalan gradyan inişi ve momentumun salınımı küçülttüğü sonuç. İlk taslakta oran 0,6'ya kadar gidiyordu; 0,5'in üstünde gradyan inişi vadiden çıktığı için sonuç metni üç ayrı duruma bölünmek zorunda kalıyordu ve aralık 0,5'te bırakıldı.
+
+Logaritmik kayıp grafiğinin tabanı sabit değildir: izlerdeki en küçük kaybın altındaki onun kuvvetidir, en az 1e−18. Sabit bir taban küçük kayıpları tabana yapıştırıp eğriyi düz gösteriyordu.
+
 ## 3. Veri
 
 **Seçilen yol:** üç konu 3. ünitenin dondurma verisini kullanır; öğrenci veriyi tanıyor, PCA da aynı veriyi kullanmıştı.
@@ -78,7 +87,7 @@ Mevcut düzen bozulmaz: hesap `src/lib/` altında, içerik `icerik/08-derin-egit
 | `src/components/sahneler/TezgahSahnesi.tsx`, `src/lib/alet-turleri.ts` | matris başına hücre genişliği |
 | `src/lib/konu.ts` | `yamaBirlestir`: aynı varlığa dokunan yama parçalarını alan alan birleştirir |
 
-Yeni alanlar: yüzey verisinde `kip`, değeri `tepe` ya da `cukur`; ağ tahtasında düğüme `dusuk` alanı; ağ düğümünde ve grafik çubuğunda `bicim`, değeri `kisa`; tezgah matrisinde `hucreGenislik`. Kütüphane panellerinde 5. ünitedeki gibi PyTorch kullanılır: `nn.init.xavier_normal_` ve `kaiming_normal_`, `momentum` değeriyle `torch.optim.SGD`, `RMSprop`, `Adam`, `lr_scheduler.StepLR` ve `CosineAnnealingLR`, `nn.Dropout`, `nn.BatchNorm1d`; erken durdurmada PyTorch'un hazır bir aracı olmadığı için sabır döngüsü elle yazılır. L1 ve L2'nin kütüphane paneli scikit-learn'ün `Ridge` ve `Lasso` sınıflarını kullanır, metin PyTorch'taki `weight_decay` ayarını da anlatır.
+Yeni alanlar: yüzey çiziminde `kip`, değeri `tepe` ya da `cukur`, ve eski `tepe` alanının yerine en yüksek ya da en alçak noktayı tutan `isaret`; çukur kipinde işaret varlığı `dip`; izde `renk`; grafikte `alt`, `ust` ve logaritmik eksen için `log`; grafik noktasında `seri`, `renk` ve `opacity`, her seri ayrı bir çizgi olur; yazıda `renk`, yanına aynı renkte bir işaret çizilir; ağ tahtasında düğüme `dusuk` alanı; ağ düğümünde ve grafik çubuğunda `bicim`, değeri `kisa`; tezgah matrisinde `hucreGenislik`. Kütüphane panellerinde 5. ünitedeki gibi PyTorch kullanılır: `nn.init.xavier_normal_` ve `kaiming_normal_`, `momentum` değeriyle `torch.optim.SGD`, `RMSprop`, `Adam`, `lr_scheduler.StepLR` ve `CosineAnnealingLR`, `nn.Dropout`, `nn.BatchNorm1d`; erken durdurmada PyTorch'un hazır bir aracı olmadığı için sabır döngüsü elle yazılır. L1 ve L2'nin kütüphane paneli scikit-learn'ün `Ridge` ve `Lasso` sınıflarını kullanır, metin PyTorch'taki `weight_decay` ayarını da anlatır.
 
 ## Ünitenin bölümleri
 
