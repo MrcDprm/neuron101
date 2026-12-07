@@ -1,0 +1,125 @@
+---
+baslik: "What is edge detection: the Sobel derivative, gradient magnitude and direction"
+terim: "Edge detection, Sobel operator"
+karsilik: "Edge detection, Sobel operator"
+tanim: "An edge is where brightness changes suddenly. Sobel kernels compute the derivative in the x and y directions at each pixel; together they give the magnitude and direction of the gradient. Pixels whose magnitude is above a threshold count as edges."
+zorluk: orta
+sure: 8
+adimlar:
+  goruntu:
+    baslik: "Where is the edge"
+    kisa: "Image"
+    metin: "The magnifier sits on an edge. On either side of the edge the numbers are close to each other, and they change suddenly at the border. Finding edges means finding this sudden change; in mathematics, measuring change is called the derivative."
+  fark-x:
+    baslik: "The simplest derivative: a neighbor difference"
+    kisa: "Difference"
+    metin: "An image is not a continuous function but a table of numbers; the derivative is approximated by the difference of neighboring pixels. Left of the center pixel is {once}, right of it is {sonra}: the difference is {fark}. Brightness drops from the sky to the ice cream, so the difference is negative. In a flat region it would be close to zero."
+  fark-y:
+    baslik: "The simplest derivative: a neighbor difference"
+    kisa: "Difference"
+    metin: "An image is not a continuous function but a table of numbers; the derivative is approximated by the difference of neighboring pixels. This time we look vertically: above the center pixel is {once}, below it is {sonra}, the difference is {fark}. Brightness rises from the shadow of the upper scoop to the lower scoop, so the difference is positive."
+  cekirdek-x:
+    baslik: "The Sobel kernel"
+    kisa: "Kernel"
+    metin: "The difference along a single row is sensitive to noise. The Sobel x kernel takes the difference over three rows and gives the middle row twice the weight: it differentiates and also smooths vertically. The kernel is multiplied cell by cell with the neighborhood and summed, as in convolution: gx = {gx}. The weights add up to 1 + 2 + 1 = 4, so the result is roughly 4 times the difference."
+  cekirdek-y:
+    baslik: "The Sobel kernel"
+    kisa: "Kernel"
+    metin: "The difference along a single column is sensitive to noise. The Sobel y kernel is the transpose of the x kernel: it takes the bottom minus top difference over three columns and gives the middle column twice the weight. The kernel is multiplied cell by cell with the neighborhood and summed, as in convolution: gy = {gy}. The weights add up to 1 + 2 + 1 = 4, so the result is roughly 4 times the difference."
+  turev-x:
+    baslik: "The x derivative"
+    kisa: "x derivative"
+    metin: "Applying the Sobel x kernel at every pixel gives the x derivative image. Red is positive, blue is negative, paper color is zero: red where brightness rises to the right, blue where it falls. Vertical edges stand out; the left sides of the scoops are blue, the right sides red. On horizontal edges the x derivative is close to zero."
+  turev-y:
+    baslik: "The y derivative"
+    kisa: "y derivative"
+    metin: "Applying the Sobel y kernel at every pixel gives the y derivative image. The row grows downward, so red is where brightness rises going down, blue where it falls, and paper color is zero. Horizontal edges stand out: the top of the upper scoop, the gap between the scoops, the horizontal lines of the cone's waffle pattern. On vertical edges the y derivative is close to zero."
+  buyukluk:
+    baslik: "Gradient magnitude"
+    kisa: "Magnitude"
+    metin: "The two derivatives are the two components of a vector, called the gradient. Its length √(gx² + gy²) says how strong the edge is, whatever its direction. At the selected pixel it is {mag:1}; the largest value in the image is {enBuyuk:1}. The outline of the scoops and the cone looks like a thick line."
+  yon:
+    baslik: "Gradient direction"
+    kisa: "Direction"
+    metin: "The gradient direction θ = atan2(gy, gx) points where brightness rises fastest and is perpendicular to the edge. At the pixel in the box gx = {gx}, gy = {gy}, so θ = {aci:0}°. Because the row grows downward, the angle is measured clockwise on screen: 0° is right, 90° is down."
+  esik:
+    baslik: "An edge map with a threshold"
+    kisa: "Threshold"
+    metin: "Pixels whose magnitude is above {esik} count as edges: {kenarSayisi} pixels, about {oran:1} percent of the image. With a low threshold the noise in the sky becomes edges too; with a high one weak edges break apart. The edges are two or three pixels thick, because the derivative is large on both sides of the border."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Edge detection starts with the derivative. Sobel differentiates in two directions; the magnitude gives the strength of an edge and the direction its orientation. A single threshold is simple, but the edges come out thick and parts just below the threshold break off; Canny solves both problems. After training, the first layers of convolutional networks also learn edge filters that look like Sobel."
+hesap:
+  - "gx: convolution with the Sobel x kernel, gy: with the Sobel y kernel"
+  - "magnitude √(gx² + gy²) = {mag:1}, direction θ = atan2(gy, gx) = {aci:0}°"
+  - "edge: magnitude > {esik} → {kenarSayisi} pixels"
+girdiler:
+  turev:
+    etiket: "Derivative in the magnifier"
+    ipucu: "0 the x derivative, magnifier on a vertical edge; 1 the y derivative, magnifier on a horizontal edge. The difference and kernel steps follow the chosen derivative."
+  esik:
+    etiket: "Threshold"
+    ipucu: "Between 0 and 400. Pixels whose gradient magnitude is above it count as edges."
+etiketler:
+  gri: "grayscale image"
+  buyutec: "7 × 7 neighborhood"
+  fark: "{sonra} − {once} = {fark}"
+  komsu: "neighbors"
+  cekirdek-x: "Sobel x"
+  cekirdek-y: "Sobel y"
+  toplam-x: "gx = {gx}"
+  toplam-y: "gy = {gy}"
+  turev-x: "x derivative, gx"
+  turev-y: "y derivative, gy"
+  buyukluk: "gradient magnitude"
+  formul: "√(gx² + gy²)"
+  yon: "θ = {aci:0}°"
+  esik: "edges, threshold {esik}"
+  sayi: "{kenarSayisi} edge pixels"
+dene: "Lower the threshold to 0: even the noise in the sky counts as edges. Raise it to 300: only the sharpest edges remain and the outline of the scoops breaks. Set the derivative to 1 and the magnifier moves to the horizontal edge between the two scoops."
+cozumluSoru:
+  soru: "In a 3 × 3 neighborhood all three rows are 10, 10, 50. What are gx, gy, the magnitude and the direction with Sobel?"
+  adimlar:
+    - "The left column of the x kernel is −1, −2, −1, the middle column 0, the right column 1, 2, 1."
+    - "gx = (50 − 10) · 1 + (50 − 10) · 2 + (50 − 10) · 1 = 160."
+    - "The y kernel subtracts the top row from the bottom row; all three rows are the same, so gy = 0."
+    - "Magnitude √(160² + 0²) = 160, direction θ = atan2(0, 160) = 0°."
+  cevap: "gx = 160, gy = 0, magnitude 160, direction 0°. The edge is vertical; the gradient is perpendicular to it and points right, toward the bright side."
+sorular:
+  - soru: "On which edges is the x derivative large?"
+    secenekler:
+      - "On vertical edges"
+      - "On horizontal edges"
+      - "In flat regions"
+    dogru: 0
+    aciklama: "The x derivative measures change from left to right. Crossing a vertical edge from left to right, brightness changes suddenly."
+  - soru: "Why does the Sobel kernel take the difference over three rows and give the middle one twice the weight?"
+    secenekler:
+      - "To smooth in the perpendicular direction while differentiating, reducing noise"
+      - "To brighten the image"
+      - "To make the edges thinner"
+    dogru: 0
+    aciklama: "The difference along a single row is very sensitive to noise in individual pixels. The weights 1, 2, 1 are a small Gaussian smoothing."
+  - soru: "What happens if the threshold is too low?"
+    secenekler:
+      - "Noise also counts as edges"
+      - "No edges remain"
+      - "Edges become one pixel thin"
+    dogru: 0
+    aciklama: "Even in a noisy flat region the derivative is not exactly zero. If the threshold drops below these small values, they become edges too."
+  - soru: "How is the gradient direction related to the edge?"
+    secenekler:
+      - "It is perpendicular to the edge and points to the bright side"
+      - "It is parallel to the edge"
+      - "It always points right"
+    dogru: 0
+    aciklama: "The gradient points where brightness rises fastest. Along the edge brightness does not change; the change is across the edge."
+kaynaklar:
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "10.2"
+    baslik: "Point, Line, and Edge Detection"
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    bolum: "3.6"
+    baslik: "Sharpening (Highpass) Spatial Filters"
+---
