@@ -68,6 +68,24 @@ describe.each(YAZILMIS.map((y) => [y.yol, y] as const))('%s', (_, { klasor, yol,
     }
   });
 
+  // Metin { ...deger, ...hesap } ile doldurulur: aynı adlı bir hesap alanı adımın değerini sessizce ezer.
+  // Momentum konusunda ilk adımın kaybı bu yüzden 30 adımın son kaybı olarak görünmüştü. Hesapta yazıya
+  // çevrilmiş bir değer, örneğin minimaxta '?' ya da tavlamada '–', sayıyı bilerek ezer; denetim yalnızca
+  // bir sayının başka bir sayıyla ezilmesine bakar.
+  it('adımın sayısı aynı adlı hesap sayısınca ezilmez', () => {
+    for (const girdi of ucGirdiler(konu)) {
+      const { timeline } = konu.uret(girdi);
+      resolveStates(timeline).forEach((durum, i) => {
+        const deger = (durum['deger'] ?? {}) as Record<string, unknown>;
+        const hesap = (durum['hesap'] ?? {}) as Record<string, unknown>;
+        for (const [ad, v] of Object.entries(deger)) {
+          const h = hesap[ad];
+          if (typeof v === 'number' && typeof h === 'number') expect(h, `${timeline.steps[i]?.id ?? i}: ${ad}`).toBe(v);
+        }
+      });
+    }
+  });
+
   it(`kod satırları ${KOD_SATIRI} karakteri geçmez, işaretli satırlar var`, () => {
     for (const sekme of [konu.kod.sifirdan, konu.kod.kutuphane]) {
       for (const girdi of ucGirdiler(konu)) {

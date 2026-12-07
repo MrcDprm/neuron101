@@ -1,4 +1,5 @@
 import type { SceneState, StatePatch, Timeline, Value } from '@root101/cekirdek';
+import type { VadiAdi } from './vadi.ts';
 import type { YuzeyAdi } from './yuzey.ts';
 
 // Kendin dene bölümündeki bir sayı girdisi. Sınırlar kaydırıcıyı da, doğrulamayı da belirler.
@@ -71,8 +72,9 @@ export type SahneTanimi =
   | { readonly tur: 'labirent'; readonly sayi: LabirentSayisi }
   | { readonly tur: 'agac' }
   | { readonly tur: 'harita' }
-  // Sürü algoritmalarının iki boyutlu yüzeyi; konuda kullanılabilecek hazır yüzeyler.
-  | { readonly tur: 'yuzey'; readonly yuzeyler: readonly YuzeyAdi[] };
+  // İki boyutlu harita; konuda kullanılabilecek hazır yüzeyler: sürü algoritmalarının tepeli yüzeyleri ya da
+  // 8. ünitenin kayıp vadisi.
+  | { readonly tur: 'yuzey'; readonly yuzeyler: readonly (YuzeyAdi | VadiAdi)[] };
 
 // Hesaplanan bir konunun ürettiği her şey. Adım kimlikleri "anahtar" ya da "anahtar@n" biçimindedir;
 // metin dosyasındaki adımlar anahtara göre aranır.

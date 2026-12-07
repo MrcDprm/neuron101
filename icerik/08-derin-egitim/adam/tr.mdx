@@ -1,0 +1,131 @@
+---
+baslik: "RMSProp ve Adam nedir, her ağırlığa kendi adımını nasıl verir"
+terim: "RMSProp, Adam"
+karsilik: "Uyarlanan öğrenme oranlı iniş"
+tanim: "RMSProp her ağırlığın adımını o ağırlığın son gradyanlarının büyüklüğüne böler: büyük gradyanlı ağırlık küçük, küçük gradyanlı ağırlık büyük adım atar. Adam buna momentumu ve ilk adımlar için bir başlangıç düzeltmesini ekler."
+zorluk: zor
+sure: 10
+adimlar:
+  vadi:
+    baslik: "Aynı vadi, dört yöntem"
+    kisa: "Vadi"
+    metin: "Momentum konusundaki kayıp vadisi; top yine aynı noktada, kayıp {L0:2}. Bu kez dört yöntem aynı öğrenme oranıyla, η = {oran}, 40 adım iniyor. Başlangıçta ∂L/∂w₁ = {g1:2}, ∂L/∂w₂ = {g2:2}: iki ağırlığın gradyanı arasında 9 kattan fazla fark var."
+  gd:
+    baslik: "Gradyan inişi"
+    kisa: "GD"
+    metin: "Gradyan inişi her ağırlığı aynı oranla, gradyanı kadar iter. Dik yönde büyük, yatık yönde küçük adımlar atar: w₂ çabuk yerine oturur, w₁ yavaş ilerler. 40 adımda kayıp {Lgd:e}; w₁ dibe {kalan:2} birim uzakta."
+  momentum:
+    baslik: "Momentum"
+    kisa: "Momentum"
+    metin: "Momentum, β = 0,9: hız yatık yönde birikiyor ve top taban boyunca hızlanıyor. Hız yavaş söndüğü için top dibi geçip geri dönüyor. 40 adımda kayıp {Lm:e}."
+  rmsprop-olcek:
+    baslik: "RMSProp: gradyanı kendi büyüklüğüne bölmek"
+    kisa: "Ölçek"
+    metin: "RMSProp her ağırlık için gradyan karelerinin hareketli ortalamasını tutar: s = ρ s + (1 − ρ) g², burada ρ = 0,9. Adım gradyanın √s'ye bölünmüşüdür: w = w − η g / √s. İlk adımda s₁ = {s1:3}, s₂ = {s2:2}; gradyanları 9 kattan fazla farklı iki ağırlık {r1:2} ve {r2:2} kadar ilerledi. Dik yönde adım küçüldü, yatık yönde büyüdü."
+  rmsprop:
+    baslik: "RMSProp'un izi"
+    kisa: "RMSProp"
+    metin: "İki yönde benzer boyda adımlar attığı için RMSProp vadiye çapraz, dibe doğru iniyor. Dibe yaklaştıkça gradyan küçülür; s geçmiş gradyanları hatırladığı için adım da birkaç adım gecikmeyle küçülür. 40 adımda kayıp {Lr:e}."
+  adam-duzeltme:
+    baslik: "Adam: momentum, ölçek ve başlangıç düzeltmesi"
+    kisa: "Düzeltme"
+    metin: "Adam iki ortalama tutar: m gradyanın, v gradyan karesinin ortalaması; β₁ = 0,9 ve β₂ = 0,999. İkisi de sıfırdan başladığı için ilk adımlarda küçüktür: ilk adımda w₁ için m = {m1:3}, v = {v1:e}. Adam bunları 1 − βᵗ ile böler; buna başlangıç düzeltmesi denir. Düzeltmeyle ilk adım iki ağırlıkta da η kadar: {ad1:3} ve {ad2:3}. Düzeltme olmasaydı w₁'in adımı {duzsuz:2} olurdu."
+  adam:
+    baslik: "Adam'ın izi"
+    kisa: "Adam"
+    metin: "Adam'ın ilk adımı iki yönde de η boyunda. Gradyanın işareti değişmedikçe m̂ / √v̂ 1'e yakın kalır ve adım η'yı geçmez: Adam momentum gibi hız biriktirmez, yatık yönde de aşağı yukarı sabit adımlarla ilerler. Gradyanın işareti değişirse m küçülür ve adım kısalır. 40 adımda kayıp {La:e}."
+  secilen-gd:
+    baslik: "Odakta gradyan inişi"
+    kisa: "Sonuç"
+    metin: "40 adımda kayıplar: gradyan inişi {Lgd:e}, momentum {Lm:e}, RMSProp {Lr:e}, Adam {La:e}. Gradyan inişinin tek oranı iki yöne birden uymaz: dik yönde salınmayacak kadar küçük bir oran yatık yönde yavaş kalır."
+  secilen-momentum:
+    baslik: "Odakta momentum"
+    kisa: "Sonuç"
+    metin: "40 adımda kayıplar: gradyan inişi {Lgd:e}, momentum {Lm:e}, RMSProp {Lr:e}, Adam {La:e}. Momentum yatık yönde hız kazandırır, ama bütün ağırlıklara yine aynı oranı uygular; β = 0,9 ile hız geç söner ve top dibin çevresinde salınır."
+  secilen-rmsprop:
+    baslik: "Odakta RMSProp"
+    kisa: "Sonuç"
+    metin: "40 adımda kayıplar: gradyan inişi {Lgd:e}, momentum {Lm:e}, RMSProp {Lr:e}, Adam {La:e}. RMSProp her ağırlığa kendi oranını verir: büyük gradyanlı ağırlık küçük, küçük gradyanlı ağırlık büyük adım atar."
+  secilen-adam:
+    baslik: "Odakta Adam"
+    kisa: "Sonuç"
+    metin: "40 adımda kayıplar: gradyan inişi {Lgd:e}, momentum {Lm:e}, RMSProp {Lr:e}, Adam {La:e}. Adam RMSProp'un ağırlık başına ölçeğine momentumu ekler. Bu düzgün vadide momentum onu dibin ötesine taşıyabilir; gerçek ağlarda gradyanlar gürültülüdür ve momentum gürültüyü yumuşatır."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Gradyan inişi ve momentum bütün ağırlıklara aynı oranı uygular ve bu oranı en dik yön sınırlar. RMSProp ve Adam her ağırlığın adımını kendi gradyan büyüklüğüyle ölçekler; ağırlıkların ölçekleri çok farklı olan derin ağlarda bu, oran seçimini kolaylaştırır. Adam, η = 0,001 gibi küçük bir oranla, çoğu zaman ilk denenen yöntemdir. Yine de hiçbir yöntem her yüzeyde en iyisi değildir; oranı değiştirip sıralamaya bak."
+hesap:
+  - "RMSProp: s ← ρ s + (1 − ρ) g², w ← w − η g / (√s + ε)"
+  - "Adam: m ← β₁ m + (1 − β₁) g, v ← β₂ v + (1 − β₂) g²"
+  - "m̂ = m / (1 − β₁ᵗ), v̂ = v / (1 − β₂ᵗ), w ← w − η m̂ / (√v̂ + ε)"
+  - "η = {oran}; 40 adımda kayıp: GD {Lgd:e}, momentum {Lm:e}, RMSProp {Lr:e}, Adam {La:e}"
+girdiler:
+  oran:
+    etiket: "Öğrenme oranı η"
+    ipucu: "0,05 ile 0,5 arasında; dört yöntemde aynı."
+  yontem:
+    etiket: "Öne çıkan yöntem"
+    ipucu: "1 gradyan inişi, 2 momentum, 3 RMSProp, 4 Adam. Son adımda bu yöntem öne çıkar, öbürleri soluklaşır."
+uyarilar:
+  savrulma: "Oran çok büyük: yöntemlerden birinin izi vadiden çıktı. Haritanın dışına düşen noktalar kenarda çizildi."
+  sinir: "Oran 0,5: gradyan inişinin w₂ yönündeki salınımı hiç sönmüyor ve kaybı yüksek kalıyor. RMSProp ve Adam'ın adımı gradyanın büyüklüğüne bağlı olmadığı için onlar etkilenmiyor."
+etiketler:
+  kayip: "Kayıp"
+  grafik: "Kayıp, logaritmik"
+  gd: "Gradyan inişi"
+  momentum: "Momentum"
+  rmsprop: "RMSProp"
+  adam: "Adam"
+dene: "Oranı 0,1'e indir: RMSProp ve Adam'ın adımları oranla birlikte kısalır ve 40 adımda dibe varamazlar, momentum ise biriken hızla öne geçer. Oranı 0,4'e çıkar: RMSProp dibe iyice yaklaşır, gradyan inişi de bu kez momentumun ve Adam'ın önüne geçer."
+cozumluSoru:
+  soru: "Adam'ın ilk adımı: bir ağırlığın gradyanı g = 4; β₁ = 0,9, β₂ = 0,999, η = 0,01. m ve v sıfırdan başlıyor, ε yok sayılıyor. Başlangıç düzeltmesiyle ve düzeltme olmadan ilk adım ne kadardır?"
+  adimlar:
+    - "m = 0,1 · 4 = 0,4; v = 0,001 · 16 = 0,016."
+    - "Düzeltme: m̂ = 0,4 / (1 − 0,9) = 4; v̂ = 0,016 / (1 − 0,999) = 16."
+    - "Düzeltmeli adım: 0,01 · 4 / √16 = 0,01."
+    - "Düzeltmesiz adım: 0,01 · 0,4 / √0,016 ≈ 0,01 · 3,16 ≈ 0,032."
+  cevap: "Düzeltmeyle ilk adım tam η = 0,01 ve gradyanın büyüklüğüne bağlı değil. Düzeltme olmasaydı ilk adım yaklaşık 3,2 kat büyük olurdu."
+sorular:
+  - soru: "RMSProp'ta gradyanı büyük olan bir ağırlığın adımına ne olur?"
+    secenekler:
+      - "Büyük gradyan √s'yi de büyütür, adım küçülür"
+      - "Adım gradyanla orantılı olarak büyür"
+      - "Ağırlık güncellenmez"
+    dogru: 0
+    aciklama: "Adım g / √s'dir. s gradyan karelerinin ortalaması olduğu için büyük gradyanlı ağırlıkta payda da büyür; bütün ağırlıklar benzer boyda adımlar atar."
+  - soru: "Adam'daki başlangıç düzeltmesi neden gerekir?"
+    secenekler:
+      - "m ve v sıfırdan başladığı için ilk adımlarda gerçek ortalamalardan küçüktür"
+      - "Gradyanın işaretini düzeltmek için"
+      - "Öğrenme oranını her adımda yarıya indirmek için"
+    dogru: 0
+    aciklama: "β₁ = 0,9 ile ilk adımda m gradyanın yalnızca onda biridir. 1 − βᵗ ile bölmek bu küçülmeyi geri alır; t büyüdükçe bölen 1'e yaklaşır ve düzeltmenin etkisi kalmaz."
+  - soru: "Adam hangi iki fikri birleştirir?"
+    secenekler:
+      - "Momentum ve RMSProp"
+      - "Dropout ve batch normalization"
+      - "Gradyan inişi ve genetik algoritma"
+    dogru: 0
+    aciklama: "m momentumdaki hızın karşılığıdır, v RMSProp'taki s'nin. Adam adımı m̂ / √v̂ ile atar."
+  - soru: "PyTorch'ta RMSProp'un ρ değeri hangi adla verilir?"
+    secenekler:
+      - "alpha"
+      - "momentum"
+      - "betas"
+    dogru: 0
+    aciklama: "torch.optim.RMSprop'ta gradyan karelerinin ortalamasının katsayısı alpha'dır ve varsayılanı 0,99. Adam'ın iki katsayısı betas adıyla birlikte verilir."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "8.5.2"
+    baslik: "RMSProp"
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "8.5.3"
+    baslik: "Adam"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "6.4"
+    baslik: "Adam"
+  - eser: "Kingma ve Ba, Adam: A method for stochastic optimization, ICLR, 2015"
+    baslik: "Adam: A method for stochastic optimization"
+  - eser: "Tieleman ve Hinton, Neural Networks for Machine Learning, Coursera, 2012, ders 6.5"
+    baslik: "RMSProp: Divide the gradient by a running average of its recent magnitude"
+---

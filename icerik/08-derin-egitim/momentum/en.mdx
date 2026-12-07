@@ -1,0 +1,139 @@
+---
+baslik: "What is momentum, and how does it speed up gradient descent"
+terim: "Momentum"
+karsilik: "Momentum, descending with built-up velocity"
+tanim: "Momentum keeps a velocity at every step: the old velocity is shrunk by a factor β and added to the new gradient, and the weights move by that velocity. Gradients that keep pointing the same way add up and lengthen the step; gradients that flip direction cancel out."
+zorluk: orta
+sure: 8
+adimlar:
+  vadi:
+    baslik: "A loss valley"
+    kisa: "Valley"
+    metin: "The map shows the loss of a model with two weights from above: the horizontal axis is w₁, the vertical axis w₂, and darker tones mean lower loss. L = {a:1} (w₁ − 3.5)² + {b} (w₂ + 1)²; the upside-down triangle marks the lowest point, where the loss is 0. The slopes along w₂ are 20 times steeper than along w₁. The ball sits at the starting point with a loss of {L0:2}."
+  egim:
+    baslik: "The gradient and the first step"
+    kisa: "Gradient"
+    metin: "At the start ∂L/∂w₁ = {g1:2} and ∂L/∂w₂ = {g2:2}. On the steep slope the gradient points almost entirely along w₂, while the way to the bottom runs along w₁. Gradient descent moves by the rate times the gradient: the first step changed w₁ by only {a1:2} and w₂ by {a2:2}. The loss is now {L1:e}."
+  zikzak:
+    baslik: "Zigzag"
+    kisa: "Zigzag"
+    metin: "This rate is large for the w₂ direction: every step jumps to the opposite slope of the valley, and the path zigzags. Each turn shrinks the offset in w₂ a little, but progress along w₁ is limited by the small gradient. At step {t} the loss is {L8:e}."
+  dik-inis:
+    baslik: "Down the steep slope first"
+    kisa: "Descent"
+    metin: "The rate is small, so the path does not zigzag. Because the gradient points down the steep slope, the ball first moves along w₂ toward the floor of the valley; progress along w₁ is limited by the small gradient. At step {t} the loss is {L8:e}."
+  zikzak-sonmez:
+    baslik: "A zigzag that never dies down"
+    kisa: "Zigzag"
+    metin: "At a rate of 0.5 the factor along w₂, 1 − 2bη, is exactly −1: every step jumps to the same height on the opposite slope, and the offset in w₂ never shrinks. Progress along w₁ is limited by the small gradient. At step {t} the loss is {L8:e}."
+  gd-son:
+    baslik: "Slow progress on the flat floor"
+    kisa: "GD, 30 steps"
+    metin: "After {t} steps the loss of gradient descent is {Lgd:e}; w₁ is still {kalan:2} units from the bottom. On the floor the w₁ component of the gradient is small, and so are the steps. A larger rate would help along w₁, but the oscillation along w₂ grows: at a rate of 0.5 it never dies down, and at a larger rate the path leaves the valley."
+  gd-son-sinir:
+    baslik: "Between two slopes"
+    kisa: "GD, 30 steps"
+    metin: "After {t} steps the loss of gradient descent is {Lgd:e}. w₁ is {kalan:2} units from the bottom, but the ball still bounces between the two slopes at the same height, and almost all of the loss comes from this oscillation along w₂. This rate suits the flat direction and is at the limit for the steep one."
+  hiz:
+    baslik: "Building up velocity"
+    kisa: "Velocity"
+    metin: "Momentum keeps a velocity at every step: v = β v + ∇L, then w = w − η v. The old velocity is multiplied by β = {beta} and added to the new gradient. Along w₁ the gradient always has the same sign, so the velocity builds up: v₁ = {v1a:2}, {v1b:2}, {v1c:2}. Along w₂, if the gradient changes sign, the old velocity partly cancels the new one: v₂ = {v2a:2}, {v2b:2}, {v2c:2}."
+  mom-ilk:
+    baslik: "The first steps of momentum"
+    kisa: "Momentum, 8"
+    metin: "At step {t} the loss of momentum is {Lm8:e}, while gradient descent is at {Lg8:e} after the same number of steps. Along w₁ the gradient always has the same sign; since the old velocity is added to the new gradient at every step, momentum takes longer steps in this direction than gradient descent."
+  mom-son:
+    baslik: "Momentum, 30 steps"
+    kisa: "Momentum, 30"
+    metin: "After {t} steps the loss of momentum is {Lm:e}; w₁ is {kalanM:2} units from the bottom. A negative distance means the ball has passed the bottom. The larger β is, the longer the velocity lasts: the ball approaches the bottom faster, but it may overshoot and come back."
+  sonuc-momentum:
+    baslik: "Momentum is ahead"
+    kisa: "Result"
+    metin: "With the same rate, after 30 steps gradient descent has a loss of {Lgd:e} and momentum {Lm:e}: momentum's is {kat:e} times smaller. The remaining loss of gradient descent was in the flat direction; there momentum added up the small gradients that always point the same way and got closer to the bottom."
+  sonuc-sinir:
+    baslik: "Momentum shrinks the oscillation"
+    kisa: "Result"
+    metin: "With the same rate, after 30 steps gradient descent has a loss of {Lgd:e} and momentum {Lm:e}. At a rate of 0.5 the oscillation of gradient descent along w₂ never dies down, and almost all of its loss comes from it. In momentum, gradients that change sign partly cancel each other, and the oscillation along w₂ shrinks a little with every swing; the larger β is, the slower it shrinks."
+  sonuc-gd:
+    baslik: "Gradient descent is ahead"
+    kisa: "Result"
+    metin: "With the same rate, after 30 steps gradient descent has a loss of {Lgd:e} and momentum {Lm:e}. With this setting momentum overshot the bottom with its built-up velocity and oscillated on the way back. A smaller β reduces the oscillation."
+  sonuc-ayni:
+    baslik: "Both end up in the same place"
+    kisa: "Result"
+    metin: "With the same rate, after 30 steps gradient descent has a loss of {Lgd:e} and momentum {Lm:e}; the difference is small. With a small β the old velocity is forgotten quickly and momentum behaves like gradient descent; with a large β the built-up velocity carries the ball past the bottom and gives back part of the gain."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "The steepest direction limits the rate of gradient descent: a larger rate makes it oscillate in that direction. Momentum lengthens the step in consistent directions; gradients that change sign cancel each other and do not build up velocity. The loss surfaces of deep networks are full of regions that are steep one way and flat the other, which is why momentum, with a setting like momentum=0.9 in PyTorch, is one of the most common tools in training."
+hesap:
+  - "L = {a:1} (w₁ − 3.5)² + {b} (w₂ + 1)²"
+  - "v ← β v + ∇L, w ← w − η v"
+  - "η = {oran}, β = {beta}"
+  - "Loss after 30 steps: gradient descent {Lgd:e}, momentum {Lm:e}"
+girdiler:
+  oran:
+    etiket: "Learning rate η"
+    ipucu: "Between 0.05 and 0.5; the same for both methods. At 0.5 the oscillation of gradient descent in the steep direction never dies down."
+  beta:
+    etiket: "Momentum β"
+    ipucu: "Between 0.1 and 0.95. The share of the old velocity kept at each step."
+uyarilar:
+  sinir: "The rate is 0.5: the oscillation of gradient descent along w₂ never dies down. At a larger rate the path would leave the valley."
+  salinim: "β is 0.9 or larger. The velocity dies down very slowly; the ball overshoots the bottom and oscillates for a long time."
+etiketler:
+  kayip: "Loss"
+  grafik: "Loss, log scale"
+  gd: "Gradient descent"
+  momentum: "Momentum"
+  adim: "Step {t}"
+dene: "Set β to 0.9 and watch momentum overshoot the bottom and oscillate; at 0.3 it comes close to gradient descent. Lower the rate to 0.2 and gradient descent stops zigzagging, but it becomes even slower on the floor."
+cozumluSoru:
+  soru: "Descent with momentum, β = 0.9 and η = 0.1. The gradient of a weight is 2 for three steps in a row. If the velocity starts at zero, what is the velocity after the third step, and how much does the weight change in total over the three steps?"
+  adimlar:
+    - "Step 1: v = 0.9 · 0 + 2 = 2; the weight decreases by 0.1 · 2 = 0.2."
+    - "Step 2: v = 0.9 · 2 + 2 = 3.8; the weight decreases by 0.38."
+    - "Step 3: v = 0.9 · 3.8 + 2 = 5.42; the weight decreases by 0.542."
+    - "The total change is 0.2 + 0.38 + 0.542 = 1.122."
+  cevap: "The velocity is 5.42 and the weight decreases by 1.122 in total. Gradient descent would have decreased it by 0.6 in the same three steps. As long as the gradient keeps its direction, the momentum step grows toward 1 / (1 − β) = 10 times the plain step."
+sorular:
+  - soru: "Which problem of gradient descent does momentum ease?"
+    secenekler:
+      - "Oscillating in the steep direction while crawling in the flat one"
+      - "Gradients that cannot be computed"
+      - "Weights that start at zero"
+    dogru: 0
+    aciklama: "In an oscillating direction consecutive gradients have opposite signs and cancel in the velocity; in a consistent direction they add up. So the oscillation shrinks in the steep direction and the step grows in the flat one."
+  - soru: "How does momentum behave when β = 0?"
+    secenekler:
+      - "It takes the same steps as gradient descent"
+      - "It does not move at all"
+      - "It doubles its step every time"
+    dogru: 0
+    aciklama: "Then v = 0 · v + ∇L = ∇L; the old velocity is forgotten and the step is the same as in gradient descent."
+  - soru: "If the gradient stays constant, what does the momentum step approach over time?"
+    secenekler:
+      - "η · g"
+      - "η · g / (1 − β)"
+      - "η · g · β"
+    dogru: 1
+    aciklama: "The velocity v = β v + g settles at a fixed value: v = g / (1 − β). With β = 0.9 the step is 10 times that of gradient descent."
+  - soru: "What can happen if β is too large?"
+    secenekler:
+      - "The ball overshoots the bottom and oscillates for a long time"
+      - "The loss never changes"
+      - "The gradient becomes zero"
+    dogru: 0
+    aciklama: "The velocity dies down slowly; the ball keeps its speed when it reaches the bottom and crosses to the other side. In this scene it shows up with β = 0.9."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "8.3.2"
+    baslik: "Momentum"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "6.3"
+    baslik: "Momentum"
+  - eser: "Polyak, Some methods of speeding up the convergence of iteration methods, USSR Computational Mathematics and Mathematical Physics 4(5), 1964"
+    baslik: "Some methods of speeding up the convergence of iteration methods"
+  - eser: "Sutskever, Martens, Dahl and Hinton, On the importance of initialization and momentum in deep learning, ICML, 2013"
+    baslik: "On the importance of initialization and momentum in deep learning"
+---

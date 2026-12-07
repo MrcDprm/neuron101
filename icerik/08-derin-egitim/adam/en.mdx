@@ -1,0 +1,131 @@
+---
+baslik: "What are RMSProp and Adam, and how do they give each weight its own step"
+terim: "RMSProp, Adam"
+karsilik: "Descent with adaptive learning rates"
+tanim: "RMSProp divides the step of each weight by the size of that weight's recent gradients: a weight with large gradients takes a small step, a weight with small gradients a large one. Adam adds momentum and a bias correction for the first steps."
+zorluk: zor
+sure: 10
+adimlar:
+  vadi:
+    baslik: "Same valley, four methods"
+    kisa: "Valley"
+    metin: "The loss valley from the momentum lesson; the ball is at the same point again, with a loss of {L0:2}. This time four methods descend with the same learning rate, η = {oran}, for 40 steps. At the start ∂L/∂w₁ = {g1:2} and ∂L/∂w₂ = {g2:2}: the gradients of the two weights differ by more than a factor of 9."
+  gd:
+    baslik: "Gradient descent"
+    kisa: "GD"
+    metin: "Gradient descent pushes every weight with the same rate, in proportion to its gradient. It takes large steps in the steep direction and small ones in the flat direction: w₂ settles quickly, w₁ moves slowly. After 40 steps the loss is {Lgd:e}; w₁ is still {kalan:2} units from the bottom."
+  momentum:
+    baslik: "Momentum"
+    kisa: "Momentum"
+    metin: "Momentum with β = 0.9: the velocity builds up in the flat direction and the ball speeds up along the floor. Because the velocity dies down slowly, the ball overshoots the bottom and comes back. After 40 steps the loss is {Lm:e}."
+  rmsprop-olcek:
+    baslik: "RMSProp: dividing the gradient by its own size"
+    kisa: "Scale"
+    metin: "RMSProp keeps a moving average of the squared gradients for each weight: s = ρ s + (1 − ρ) g², with ρ = 0.9. The step is the gradient divided by √s: w = w − η g / √s. After the first step s₁ = {s1:3} and s₂ = {s2:2}; the two weights, whose gradients differ by more than a factor of 9, moved by {r1:2} and {r2:2}. The step shrank in the steep direction and grew in the flat one."
+  rmsprop:
+    baslik: "The path of RMSProp"
+    kisa: "RMSProp"
+    metin: "Because it takes steps of similar size in both directions, RMSProp cuts across the valley toward the bottom. Near the bottom the gradient shrinks; since s remembers past gradients, the step shrinks too, a few steps later. After 40 steps the loss is {Lr:e}."
+  adam-duzeltme:
+    baslik: "Adam: momentum, scaling and bias correction"
+    kisa: "Correction"
+    metin: "Adam keeps two averages: m of the gradient and v of the squared gradient, with β₁ = 0.9 and β₂ = 0.999. Both start at zero, so they are small in the first steps: after the first step m = {m1:3} and v = {v1:e} for w₁. Adam divides them by 1 − βᵗ; this is called bias correction. With the correction the first step is exactly η for both weights: {ad1:3} and {ad2:3}. Without it, the step of w₁ would have been {duzsuz:2}."
+  adam:
+    baslik: "The path of Adam"
+    kisa: "Adam"
+    metin: "The first step of Adam is η long in both directions. As long as the gradient keeps its sign, m̂ / √v̂ stays close to 1 and the step does not exceed η: Adam does not build up velocity like momentum, and it moves along the flat direction with steps of roughly the same size. If the gradient changes sign, m shrinks and the step gets shorter. After 40 steps the loss is {La:e}."
+  secilen-gd:
+    baslik: "Gradient descent in focus"
+    kisa: "Result"
+    metin: "Losses after 40 steps: gradient descent {Lgd:e}, momentum {Lm:e}, RMSProp {Lr:e}, Adam {La:e}. A single rate cannot suit both directions: a rate small enough not to oscillate in the steep direction is slow in the flat one."
+  secilen-momentum:
+    baslik: "Momentum in focus"
+    kisa: "Result"
+    metin: "Losses after 40 steps: gradient descent {Lgd:e}, momentum {Lm:e}, RMSProp {Lr:e}, Adam {La:e}. Momentum gains speed in the flat direction, but it still applies one rate to every weight; with β = 0.9 the velocity dies down late and the ball oscillates around the bottom."
+  secilen-rmsprop:
+    baslik: "RMSProp in focus"
+    kisa: "Result"
+    metin: "Losses after 40 steps: gradient descent {Lgd:e}, momentum {Lm:e}, RMSProp {Lr:e}, Adam {La:e}. RMSProp gives each weight its own rate: a weight with large gradients takes small steps, a weight with small gradients large ones."
+  secilen-adam:
+    baslik: "Adam in focus"
+    kisa: "Result"
+    metin: "Losses after 40 steps: gradient descent {Lgd:e}, momentum {Lm:e}, RMSProp {Lr:e}, Adam {La:e}. Adam adds momentum to the per-weight scaling of RMSProp. In this smooth valley momentum can carry it past the bottom; in real networks gradients are noisy, and momentum smooths out the noise."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Gradient descent and momentum apply the same rate to every weight, and the steepest direction limits that rate. RMSProp and Adam scale the step of each weight by the size of its own gradient; in deep networks, where weights live on very different scales, this makes the rate easier to choose. Adam, with a small rate such as η = 0.001, is often the first method people try. Still, no method is the best on every surface; change the rate and watch the ranking."
+hesap:
+  - "RMSProp: s ← ρ s + (1 − ρ) g², w ← w − η g / (√s + ε)"
+  - "Adam: m ← β₁ m + (1 − β₁) g, v ← β₂ v + (1 − β₂) g²"
+  - "m̂ = m / (1 − β₁ᵗ), v̂ = v / (1 − β₂ᵗ), w ← w − η m̂ / (√v̂ + ε)"
+  - "η = {oran}; loss after 40 steps: GD {Lgd:e}, momentum {Lm:e}, RMSProp {Lr:e}, Adam {La:e}"
+girdiler:
+  oran:
+    etiket: "Learning rate η"
+    ipucu: "Between 0.05 and 0.5; the same for all four methods."
+  yontem:
+    etiket: "Method in focus"
+    ipucu: "1 gradient descent, 2 momentum, 3 RMSProp, 4 Adam. In the last step this method stands out and the others fade."
+uyarilar:
+  savrulma: "The rate is too large: the path of one of the methods left the valley. Points that fall outside the map are drawn at its edge."
+  sinir: "The rate is 0.5: the oscillation of gradient descent along w₂ never dies down and its loss stays high. The steps of RMSProp and Adam do not depend on the size of the gradient, so they are not affected."
+etiketler:
+  kayip: "Loss"
+  grafik: "Loss, log scale"
+  gd: "Gradient descent"
+  momentum: "Momentum"
+  rmsprop: "RMSProp"
+  adam: "Adam"
+dene: "Lower the rate to 0.1: the steps of RMSProp and Adam shrink with the rate and they do not reach the bottom in 40 steps, while momentum takes the lead with its built-up velocity. Raise it to 0.4: RMSProp gets very close to the bottom, and this time gradient descent gets ahead of momentum and Adam."
+cozumluSoru:
+  soru: "The first step of Adam: the gradient of a weight is g = 4; β₁ = 0.9, β₂ = 0.999, η = 0.01. m and v start at zero and ε is ignored. How large is the first step with and without bias correction?"
+  adimlar:
+    - "m = 0.1 · 4 = 0.4; v = 0.001 · 16 = 0.016."
+    - "Correction: m̂ = 0.4 / (1 − 0.9) = 4; v̂ = 0.016 / (1 − 0.999) = 16."
+    - "Corrected step: 0.01 · 4 / √16 = 0.01."
+    - "Uncorrected step: 0.01 · 0.4 / √0.016 ≈ 0.01 · 3.16 ≈ 0.032."
+  cevap: "With the correction the first step is exactly η = 0.01 and does not depend on the size of the gradient. Without it the first step would be about 3.2 times larger."
+sorular:
+  - soru: "In RMSProp, what happens to the step of a weight with a large gradient?"
+    secenekler:
+      - "The large gradient also makes √s large, so the step shrinks"
+      - "The step grows in proportion to the gradient"
+      - "The weight is not updated"
+    dogru: 0
+    aciklama: "The step is g / √s. Since s is the average of the squared gradients, the denominator is large for a weight with large gradients; all weights take steps of similar size."
+  - soru: "Why does Adam need bias correction?"
+    secenekler:
+      - "m and v start at zero, so in the first steps they are smaller than the true averages"
+      - "To fix the sign of the gradient"
+      - "To halve the learning rate at every step"
+    dogru: 0
+    aciklama: "With β₁ = 0.9, after the first step m is only a tenth of the gradient. Dividing by 1 − βᵗ undoes this shrinking; as t grows, the divisor approaches 1 and the correction fades away."
+  - soru: "Which two ideas does Adam combine?"
+    secenekler:
+      - "Momentum and RMSProp"
+      - "Dropout and batch normalization"
+      - "Gradient descent and the genetic algorithm"
+    dogru: 0
+    aciklama: "m plays the role of the velocity in momentum, v the role of s in RMSProp. Adam takes its step with m̂ / √v̂."
+  - soru: "Under which name does PyTorch take the ρ of RMSProp?"
+    secenekler:
+      - "alpha"
+      - "momentum"
+      - "betas"
+    dogru: 0
+    aciklama: "In torch.optim.RMSprop the coefficient of the squared-gradient average is alpha, with a default of 0.99. Adam takes its two coefficients together as betas."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "8.5.2"
+    baslik: "RMSProp"
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "8.5.3"
+    baslik: "Adam"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "6.4"
+    baslik: "Adam"
+  - eser: "Kingma and Ba, Adam: A method for stochastic optimization, ICLR, 2015"
+    baslik: "Adam: A method for stochastic optimization"
+  - eser: "Tieleman and Hinton, Neural Networks for Machine Learning, Coursera, 2012, lecture 6.5"
+    baslik: "RMSProp: Divide the gradient by a running average of its recent magnitude"
+---
