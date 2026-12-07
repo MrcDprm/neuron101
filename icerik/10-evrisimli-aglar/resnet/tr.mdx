@@ -1,0 +1,123 @@
+---
+baslik: "ResNet nedir, artık bağlantı derin ağı nasıl eğitilebilir yapar"
+terim: "Residual network"
+karsilik: "Artık ağ"
+tanim: "ResNet, katmanları artık bloklar halinde dizen bir evrişimli ağdır. Her blok girdisine bir düzeltme hesaplar ve çıktısı düzeltme artı girdinin kendisidir. Girdinin katmanların çevresinden geçtiği bu kısayol sayesinde çok derin ağlar da eğitilebilir."
+zorluk: zor
+sure: 10
+adimlar:
+  blok:
+    baslik: "Artık blok"
+    kisa: "Artık blok"
+    metin: "Artık blokta iki 3 × 3 evrişim girdiye bir düzeltme hesaplar: F(x). Bloğun çıktısı bu düzeltme artı girdinin kendisidir, ReLU'dan sonra: relu(x + F(x)). Üstteki kesikli yol kısayoldur; girdi hiçbir katmandan geçmeden toplamaya ulaşır. F(x) sıfırsa blok girdisini olduğu gibi geçirir. Bu yüzden blok eklemek ağı en kötü ihtimalle değiştirmez."
+  ag-duz:
+    baslik: "Deneydeki düz ağ"
+    kisa: "Düz ağ"
+    metin: "Deneydeki düz ağ: giriş evrişimi, {derinlik} tane 3 × 3 evrişim, her biri 8 kanallı ve dolgulu, sonra ortalama pooling ve 10 sınıflı tam bağlı katman. Toplam {parametre:b} parametre. Katmanlar art arda dizili, kısayol yok. Betik bu ağı 4000 rakamda 600 adım eğitti: Adam, öğrenme oranı 0,001, 32'lik yığın, batch norm yok."
+  ag-artik:
+    baslik: "Deneydeki artık ağ"
+    kisa: "Artık ağ"
+    metin: "Deneydeki artık bağlantılı ağ: giriş evrişimi, {derinlik} tane 3 × 3 evrişim, yani {blokSayisi} artık blok, sonra ortalama pooling ve 10 sınıflı tam bağlı katman. Toplam {parametre:b} parametre. Kısayolun parametresi yok; sayı düz ağınkiyle aynı. Betik bu ağı 4000 rakamda 600 adım eğitti: Adam, öğrenme oranı 0,001, 32'lik yığın, batch norm yok. Her bloğun ikinci evrişimi 0,1 ile küçültülerek başlar, böylece bloklar başta girdilerini neredeyse olduğu gibi geçirir."
+  kayip:
+    baslik: "Eğitim kaybı"
+    kisa: "Kayıp"
+    metin: "Seçili ağın eğitim kaybı, 10 adımlık ortalamalarla. Başta kayıp 2,30 civarında: bu ln 10'dur, ağ on rakama eşit olasılık veriyor. 600 adımın sonunda kayıp {sonKayip:2}, eğrinin en düşük noktası {enKucuk:2}. Kayıp yığından yığına oynar, eğri bu yüzden pürüzlü."
+  kayip-durgun:
+    baslik: "Kayıp hiç düşmüyor"
+    kisa: "Kayıp"
+    metin: "Seçili ağın eğitim kaybı, 10 adımlık ortalamalarla. Kayıp 600 adım boyunca 2,30 civarında kalıyor, sonda {sonKayip:2}. Bu ln 10'dur: ağ her görüntüde on rakama eşit olasılık veriyor, yani hiçbir şey öğrenmiyor. Kapasitesi daha fazla olan, daha derin bir ağ, daha sığ ağların öğrendiğini öğrenemiyor."
+  karsilastirma:
+    baslik: "Düz ve artık ağ yan yana"
+    kisa: "Karşılaştır"
+    metin: "Kesikli eğri aynı derinlikteki öteki ağ. {derinlik} katmanda düz ağın son kaybı {duzSon:2}, artık bağlantılı ağınki {artikSon:2}. Dört derinliğin hepsinde artık ağ 600 adımın sonunda daha düşük kayıpta. Her eğri tek bir eğitimin sonucudur ve gürültülüdür; küçük farklara değil, genel gidişe bak. İki ağ arasında kısayoldan başka bir fark daha var: artık ağda bloğun ikinci evrişimi 0,1 ile küçültülerek başlar. Bu başlatma, batch norm kullanmayan artık ağların bilinen bir parçasıdır."
+  derinlik:
+    baslik: "Derinlik ne kazandırıyor"
+    kisa: "Derinlik"
+    metin: "Dört derinlikte son kayıp; dikey çizgi seçili derinlik. Düz ağın son kaybı 6 katmanda {duz6:2}, 12 katmanda {duz12:2}: buraya kadar derinlik işe yarıyor. 20 katmanda {duz20:2} ile geriliyor, 40 katmanda {duz40:2} ile hiç öğrenmiyor. Artık ağın son kaybı 6 katmanda {artik6:2}; 12, 20 ve 40 katmanda {artik12:2}, {artik20:2} ve {artik40:2}: her derinlikte öğreniyor. 6 katmanda iki ağ da 600 adımda henüz bitmedi. He ve arkadaşlarının ResNet makalesinde gösterdiği bozulma budur: daha derin düz ağın eğitim kaybı daha sığ olanınkinden yüksek kalır, yani sorun ezber değil, eğitimin kendisidir."
+  gradyan:
+    baslik: "Gradyan katmanlara nasıl ulaşıyor"
+    kisa: "Gradyan"
+    metin: "İlk eğitim adımında her katmanın ağırlık gradyanının boyu, logaritmik eksende; solda girişe yakın katman. {derinlik} katmanda ilk katmanın gradyanı düz ağda {duzIlk:e}, artık ağda {artikIlk:e}. 40 katmanlı düz ağda bütün katmanların gradyanı 0,002'nin altında: sinyal 40 katmandan geçerken sönüyor ve öğrenme başlamıyor. Aynı derinlikte artık ağın ilk katman gradyanı {artikIlk40:e}, yaklaşık {oran40:0} kat büyük. 8. ünitedeki kaybolan gradyanın bir çaresi budur: kısayol sinyale ve gradyana katmanların çevresinden bir yol açar. Artık ağın eğrisi zikzak çiziyor, çünkü blokların ilk evrişimine gelen gradyan 0,1 ile küçültülmüş ikinci evrişimden geçiyor. Gradyanın boyu her şeyi açıklamaz: 20 katmanda iki ağın ilk katman gradyanı yakın, {duzIlk20:e} ve {artikIlk20:e}, yine de düz ağ geride kalıyor."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "ResNet 2015'te ImageNet yarışmasını 152 katmanlı ağlarla kazandı; artık bağlantı o zamandan beri derin ağların standart parçasıdır. ResNet-18 sekiz artık bloktan oluşur, her blokta iki 3 × 3 evrişim ve batch norm var. Kanal sayısının ya da boyun değiştiği blokta kısayol 1 × 1 evrişimle şekle uydurulur. Aynı fikir başka mimarilerde de var: Transformer'ın her katmanı da girdisini kısayolla çıktısına ekler."
+hesap:
+  - "artık blok: y = relu(x + F(x)), F(x) = conv2(relu(conv1(x)))"
+  - "düz blok: y = relu(F(x))"
+  - "parametre: 80 + {derinlik} × 584 + 90 = {parametre:b}"
+  - "{derinlik} katman, son kayıp: düz {duzSon:2}, artık {artikSon:2}"
+girdiler:
+  derinlik:
+    etiket: "Derinlik"
+    ipucu: "0 ile 3 arasında: 0 altı, 1 on iki, 2 yirmi, 3 kırk evrişim katmanı."
+  artik:
+    etiket: "Artık bağlantı"
+    ipucu: "0 kapalı, düz ağ; 1 açık, her iki evrişim bir artık blok."
+etiketler:
+  blok: "artık blok"
+  kisayol: "kısayol"
+  x: "x"
+  fx: "F(x)"
+  xfx: "x + F(x)"
+  agDuz: "düz ağ, {derinlik} katman"
+  agArtik: "artık ağ, {blokSayisi} blok"
+  parametre: "{parametre:b} parametre"
+  kayip: "eğitim kaybı"
+  yUstKayip: "2,4"
+  adim: "adım"
+  sonKayip: "son kayıp {sonKayip:2}"
+  lejantDuz: "kırmızı düz, kesikli artık"
+  lejantArtik: "kırmızı artık, kesikli düz"
+  sonlar: "düz {duzSon:2}, artık {artikSon:2}"
+  derinlik: "derinliğe göre son kayıp"
+  gradyan: "ilk adımda katman gradyanı"
+  yAltGradyan: "10⁻⁴"
+  ilkKatman: "ilk katman"
+  sonKatman: "son katman"
+  ilkler: "ilk katman: düz {duzIlk:e}, artık {artikIlk:e}"
+dene: "Artık bağlantı kapalıyken derinliği 1'den 3'e çıkar: düz ağın kaybı 12 katmanda en düşük, 40 katmanda düz bir çizgi. Sonra bağlantıyı aç ve aynı derinliklere bak; gradyan grafiğinde 40 katmanlı iki ağın eğrileri arasındaki farkı gör."
+cozumluSoru:
+  soru: "Bir artık blokta girdi x = 3 ve bloğun iki evrişimi F(x) = −1 hesaplıyor; her şeyi tek bir sayı gibi düşün. Bloğun çıktısı nedir? Eğitim F'nin ağırlıklarını sıfıra götürürse ne olur? Aynı durumda düz bir blok ne verirdi?"
+  adimlar:
+    - "Artık blok: y = relu(x + F(x)) = relu(3 − 1) = 2."
+    - "F sıfıra giderse y = relu(3 + 0) = 3: blok girdisini olduğu gibi geçirir. x bir ReLU'dan geldiği için zaten sıfırdan büyüktür."
+    - "Düz blok: y = relu(F(x)). F sıfıra giderse y = 0 olur ve girdi kaybolur. Düz bloğun x'i geçirmesi için ağırlıklarının tam birim dönüşümü öğrenmesi gerekir."
+    - "Geri yayılımda artık bloğun türevi 1 + F'nin türevidir: F'nin türevi küçükken çarpan 1'e yakın kalır ve gradyan önceki katmana sönmeden geçer."
+  cevap: "Çıktı 2. F sıfırlanırsa artık blok girdiyi aynen geçirir, düz blok ise sıfır verir. Artık blok için hiçbir şey yapmamak kolaydır, düz blok için zordur."
+sorular:
+  - soru: "Artık blokta çıktı nasıl hesaplanır?"
+    secenekler:
+      - "relu(x + F(x)): hesap artı girdi"
+      - "relu(F(x)): yalnızca hesap"
+      - "x × F(x): girdi ile hesabın çarpımı"
+    dogru: 0
+    aciklama: "Kısayol girdiyi hiçbir katmandan geçirmeden toplamaya taşır. Blok yalnızca girdiye eklenecek düzeltmeyi öğrenir."
+  - soru: "Deneyde 40 katmanlı düz ağın kaybı neden 2,30 civarında kaldı?"
+    secenekler:
+      - "Ağ hiçbir şey öğrenemedi; ln 10, on sınıfa eşit olasılığın kaybıdır"
+      - "Ağ eğitim rakamlarını ezberledi"
+      - "Öğrenme oranı sıfırdı"
+    dogru: 0
+    aciklama: "Sinyal 40 katmandan geçerken söndü, gradyanlar çok küçük kaldı. Aynı derinlikteki artık ağ 0,1 civarına indi."
+  - soru: "Girdi ve çıktı aynı şekildeyse kısayol ağa kaç parametre ekler?"
+    secenekler:
+      - "Hiç"
+      - "Bir evrişim katmanı kadar"
+      - "Kanal başına bir"
+    dogru: 0
+    aciklama: "Girdi olduğu gibi toplanır. Kanal sayısı ya da boy değişirse kısayol 1 × 1 evrişimle şekle uydurulur, o zaman parametresi olur."
+  - soru: "Derin düz ağın eğitim kaybının sığ ağınkinden yüksek kalması neyi gösterir?"
+    secenekler:
+      - "Sorun ezber değil, derin ağı eğitmenin kendisidir"
+      - "Derin ağ ezber yapıyor"
+      - "Veri kümesi çok büyük"
+    dogru: 0
+    aciklama: "Ezber eğitim kaybını düşürür, deneme kaybını yükseltir. Burada eğitim kaybının kendisi yüksek: optimizasyon zorlaşmış."
+kaynaklar:
+  - eser: "He, Zhang, Ren ve Sun, Deep Residual Learning for Image Recognition, CVPR, 2016"
+    baslik: "Deep Residual Learning for Image Recognition"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "11"
+    baslik: "Residual networks"
+---

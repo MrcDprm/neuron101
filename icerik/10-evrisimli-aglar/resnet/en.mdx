@@ -1,0 +1,123 @@
+---
+baslik: "What is ResNet, and how does a residual connection make a deep network trainable"
+terim: "Residual network"
+karsilik: "Artık ağ"
+tanim: "ResNet is a convolutional network that arranges its layers in residual blocks. Each block computes a correction to its input, and its output is the correction plus the input itself. Thanks to this shortcut, which lets the input go around the layers, very deep networks can be trained too."
+zorluk: zor
+sure: 10
+adimlar:
+  blok:
+    baslik: "The residual block"
+    kisa: "Residual block"
+    metin: "In a residual block two 3 × 3 convolutions compute a correction to the input: F(x). The block's output is this correction plus the input itself, after a ReLU: relu(x + F(x)). The dashed path on top is the shortcut; the input reaches the addition without passing through any layer. If F(x) is zero, the block passes its input through unchanged. So adding a block at worst leaves the network as it was."
+  ag-duz:
+    baslik: "The plain network in the experiment"
+    kisa: "Plain net"
+    metin: "The plain network in the experiment: an input convolution, {derinlik} 3 × 3 convolutions, each with 8 channels and padding, then average pooling and a fully connected layer for 10 classes. {parametre:b} parameters in total. The layers are stacked one after another, with no shortcut. The script trained this network on 4000 digits for 600 steps: Adam, learning rate 0.001, batches of 32, no batch norm."
+  ag-artik:
+    baslik: "The residual network in the experiment"
+    kisa: "Residual net"
+    metin: "The residual network in the experiment: an input convolution, {derinlik} 3 × 3 convolutions, that is {blokSayisi} residual blocks, then average pooling and a fully connected layer for 10 classes. {parametre:b} parameters in total. The shortcut has no parameters; the count is the same as the plain network's. The script trained this network on 4000 digits for 600 steps: Adam, learning rate 0.001, batches of 32, no batch norm. The second convolution of every block starts scaled down by 0.1, so at first the blocks pass their input through almost unchanged."
+  kayip:
+    baslik: "Training loss"
+    kisa: "Loss"
+    metin: "The training loss of the selected network, as averages over 10 steps. At first the loss is around 2.30: that is ln 10, the network gives the ten digits equal probability. After 600 steps the loss is {sonKayip:2}, and the lowest point of the curve is {enKucuk:2}. The loss varies from batch to batch, which is why the curve is rough."
+  kayip-durgun:
+    baslik: "The loss does not drop at all"
+    kisa: "Loss"
+    metin: "The training loss of the selected network, as averages over 10 steps. The loss stays around 2.30 for all 600 steps and ends at {sonKayip:2}. That is ln 10: for every image the network gives the ten digits equal probability, so it learns nothing. A deeper network, with more capacity, cannot learn what shallower networks learn."
+  karsilastirma:
+    baslik: "Plain and residual side by side"
+    kisa: "Compare"
+    metin: "The dashed curve is the other network at the same depth. At {derinlik} layers the plain network ends with a loss of {duzSon:2} and the residual network with {artikSon:2}. At all four depths the residual network ends the 600 steps with the lower loss. Each curve comes from a single training run and is noisy; look at the overall trend, not at small differences. The two networks differ in one more way besides the shortcut: in the residual network the block's second convolution starts scaled down by 0.1. This initialization is a known part of residual networks without batch norm."
+  derinlik:
+    baslik: "What depth buys"
+    kisa: "Depth"
+    metin: "The final loss at four depths; the vertical line is the selected depth. The plain network ends at {duz6:2} with 6 layers and {duz12:2} with 12: up to here depth helps. With 20 layers it falls back to {duz20:2}, and with 40 layers it learns nothing, {duz40:2}. The residual network ends at {artik6:2} with 6 layers and at {artik12:2}, {artik20:2} and {artik40:2} with 12, 20 and 40 layers: it learns at every depth. At 6 layers neither network has finished in 600 steps. This is the degradation He and colleagues showed in the ResNet paper: the deeper plain network keeps a higher training loss than the shallower one, so the problem is not memorizing but training itself."
+  gradyan:
+    baslik: "How the gradient reaches the layers"
+    kisa: "Gradient"
+    metin: "The size of each layer's weight gradient at the first training step, on a logarithmic axis; the layer next to the input is on the left. At {derinlik} layers the first layer's gradient is {duzIlk:e} in the plain network and {artikIlk:e} in the residual network. In the 40-layer plain network every layer's gradient is below 0.002: the signal fades as it passes through 40 layers and learning never starts. At the same depth the residual network's first-layer gradient is {artikIlk40:e}, about {oran40:0} times larger. This is one cure for the vanishing gradients of unit 8: the shortcut gives the signal and the gradient a path around the layers. The residual curve zigzags because the gradient reaching the first convolution of each block passes through the second convolution, which was scaled down by 0.1. Gradient size does not explain everything: at 20 layers the two first-layer gradients are close, {duzIlk20:e} and {artikIlk20:e}, yet the plain network still falls behind."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "ResNet won the ImageNet competition in 2015 with networks of 152 layers; since then the residual connection has been a standard part of deep networks. ResNet-18 is made of eight residual blocks, each with two 3 × 3 convolutions and batch norm. In a block where the channel count or the size changes, the shortcut is matched to the shape with a 1 × 1 convolution. The same idea appears in other architectures: every layer of a Transformer also adds its input to its output through a shortcut."
+hesap:
+  - "residual block: y = relu(x + F(x)), F(x) = conv2(relu(conv1(x)))"
+  - "plain block: y = relu(F(x))"
+  - "parameters: 80 + {derinlik} × 584 + 90 = {parametre:b}"
+  - "{derinlik} layers, final loss: plain {duzSon:2}, residual {artikSon:2}"
+girdiler:
+  derinlik:
+    etiket: "Depth"
+    ipucu: "Between 0 and 3: 0 six, 1 twelve, 2 twenty, 3 forty convolutional layers."
+  artik:
+    etiket: "Residual connection"
+    ipucu: "0 off, a plain network; 1 on, every two convolutions form a residual block."
+etiketler:
+  blok: "residual block"
+  kisayol: "shortcut"
+  x: "x"
+  fx: "F(x)"
+  xfx: "x + F(x)"
+  agDuz: "plain, {derinlik} layers"
+  agArtik: "residual, {blokSayisi} blocks"
+  parametre: "{parametre:b} parameters"
+  kayip: "training loss"
+  yUstKayip: "2.4"
+  adim: "step"
+  sonKayip: "final loss {sonKayip:2}"
+  lejantDuz: "red plain, dashed residual"
+  lejantArtik: "red residual, dashed plain"
+  sonlar: "plain {duzSon:2}, residual {artikSon:2}"
+  derinlik: "final loss by depth"
+  gradyan: "layer gradient at step one"
+  yAltGradyan: "10⁻⁴"
+  ilkKatman: "first layer"
+  sonKatman: "last layer"
+  ilkler: "first layer: plain {duzIlk:e}, residual {artikIlk:e}"
+dene: "With the residual connection off, raise the depth from 1 to 3: the plain network's loss is lowest at 12 layers and a flat line at 40. Then switch the connection on and look at the same depths; on the gradient plot, see the gap between the curves of the two 40-layer networks."
+cozumluSoru:
+  soru: "In a residual block the input is x = 3 and the block's two convolutions compute F(x) = −1; think of everything as a single number. What is the block's output? What happens if training drives F's weights to zero? What would a plain block give in the same case?"
+  adimlar:
+    - "Residual block: y = relu(x + F(x)) = relu(3 − 1) = 2."
+    - "If F goes to zero, y = relu(3 + 0) = 3: the block passes its input through unchanged. Since x comes from a ReLU, it is already non-negative."
+    - "Plain block: y = relu(F(x)). If F goes to zero, y = 0 and the input is lost. For a plain block to pass x through, its weights have to learn the exact identity."
+    - "In backpropagation the derivative of the residual block is 1 plus the derivative of F: while F's derivative is small the factor stays close to 1 and the gradient reaches the previous layer without fading."
+  cevap: "The output is 2. If F is zeroed, the residual block passes the input through unchanged while the plain block outputs zero. Doing nothing is easy for a residual block and hard for a plain one."
+sorular:
+  - soru: "How is the output of a residual block computed?"
+    secenekler:
+      - "relu(x + F(x)): computation plus input"
+      - "relu(F(x)): only the computation"
+      - "x × F(x): input times computation"
+    dogru: 0
+    aciklama: "The shortcut carries the input to the addition without passing it through any layer. The block only learns the correction to add to the input."
+  - soru: "Why did the loss of the 40-layer plain network stay around 2.30 in the experiment?"
+    secenekler:
+      - "The network learned nothing; ln 10 is the loss of equal probability over ten classes"
+      - "The network memorized the training digits"
+      - "The learning rate was zero"
+    dogru: 0
+    aciklama: "The signal faded through 40 layers and the gradients stayed tiny. The residual network of the same depth went down to about 0.1."
+  - soru: "If the input and output have the same shape, how many parameters does the shortcut add?"
+    secenekler:
+      - "None"
+      - "As many as a convolutional layer"
+      - "One per channel"
+    dogru: 0
+    aciklama: "The input is added as it is. If the channel count or size changes, the shortcut is matched to the shape with a 1 × 1 convolution, and then it has parameters."
+  - soru: "What does it show when a deep plain network keeps a higher training loss than a shallow one?"
+    secenekler:
+      - "The problem is not memorizing but training the deep network itself"
+      - "The deep network is memorizing"
+      - "The dataset is too large"
+    dogru: 0
+    aciklama: "Memorizing lowers the training loss and raises the test loss. Here the training loss itself is high: optimization has become harder."
+kaynaklar:
+  - eser: "He, Zhang, Ren and Sun, Deep Residual Learning for Image Recognition, CVPR, 2016"
+    baslik: "Deep Residual Learning for Image Recognition"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "11"
+    baslik: "Residual networks"
+---

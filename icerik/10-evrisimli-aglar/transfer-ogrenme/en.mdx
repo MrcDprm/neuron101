@@ -1,0 +1,114 @@
+---
+baslik: "What is transfer learning, and how do frozen layers help with little data"
+terim: "Transfer learning"
+karsilik: "Transfer öğrenme"
+tanim: "Transfer learning carries the layers of a network trained on one task over to another task. The convolutional layers are frozen, meaning their weights no longer change; only the last layer of the new task is trained. With few labeled examples it gives better results than training from scratch."
+zorluk: orta
+sure: 9
+adimlar:
+  kaynak:
+    baslik: "A network trained on digits"
+    kisa: "Source network"
+    metin: "The small network from the earlier topics was trained on 20 thousand digits and reads {anaDogruluk:1} percent of the test digits correctly. The digits are generated, which is why this number is high. Its two convolutional layers learned to find strokes, edges and corners; the last layer maps these patterns to ten digits. Now we ask the same network for a different job: reading letters."
+  harfler:
+    baslik: "New task: six letters, few examples"
+    kisa: "Letters"
+    metin: "The new task is six capital letters: A, E, H, L, T and X. They were drawn the same way as the digits; we have only {n} examples of each letter, {toplamOrnek} images in total. On the left each row is one letter; with more than five examples only the first five are shown. Training a network with more than 3 thousand parameters from scratch on so little data is hard: it memorizes the examples and fails on a new letter."
+  dondur:
+    baslik: "Freeze the convolutional layers"
+    kisa: "Freeze"
+    metin: "We take the two convolutional layers of the digit network as they are and freeze them: {donmus} weights and biases no longer change. Only the last layer is new: from 400 features to 6 letters, 6 × 400 + 6 = {egitilen} numbers. The idea is that letters, like digits, are made of strokes and corners, so the detectors learned on digits are useful for letters too."
+  ozellik:
+    baslik: "The 400 features of a letter"
+    kisa: "Features"
+    metin: "A test letter passes through the frozen layers. On the right are the 16 maps of the second convolution, each 5 × 5, 400 numbers in total. The last layer will recognize the letter from these 400 numbers alone. The filters were learned for digits; still, the vertical stroke and the bottom corner of an L leave a trace in these maps."
+  egitim:
+    baslik: "Train only the last layer"
+    kisa: "Training"
+    metin: "The last layer was trained in the browser: 150 steps of full-batch gradient descent on the features of {toplamOrnek} letters, learning rate 0.05, weights starting at zero. On top of frozen features this is a multiclass logistic regression, and it finishes instantly. The loss starts at {ilkKayip:2}, which is ln 6: equal probability for six classes. After 150 steps it is {sonKayip:3}. On the training letters the loss is almost zero; the real question is what happens on new letters."
+  tahmin:
+    baslik: "A new letter"
+    kisa: "Prediction"
+    metin: "Six probabilities for a test letter that was not seen in training. The network says {tahminHarf} with probability {guvenYuzde:0} percent, and the answer is indeed {gercekHarf}. A last layer trained with 1 or 2 examples per class confuses this letter with another one."
+  tahmin-yanlis:
+    baslik: "A new letter"
+    kisa: "Prediction"
+    metin: "Six probabilities for a test letter that was not seen in training. The network says {tahminHarf} with probability {guvenYuzde:0} percent, but the letter is {gercekHarf}. {n} examples per class were not enough for the last layer to tell this letter apart. Raise the example count: from 5 examples per class on, this letter is read correctly."
+  dogruluk:
+    baslik: "Transfer and training from scratch"
+    kisa: "Accuracy"
+    metin: "{dogru} of the 120 test letters were read correctly: {transferYuzde:1} percent. The same architecture trained from scratch on the same {toplamOrnek} letters reaches {sifirdanYuzde:1} percent. The red curve is transfer, the dashed blue curve is training from scratch; the vertical line is the selected example count. Transfer is ahead at all five example counts, by 7 to 22 points. As the example count grows, training from scratch catches up."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Transfer learning carries layers learned on a large dataset over to a small task. In practice the source is usually a network trained on ImageNet: the last layer of ResNet-18 is removed, a new layer with one output per class is put in its place, and at first only that layer is trained. With a bit more data the last convolutional layers can be unfrozen with a small learning rate; this is called fine-tuning. In our example the gain is limited because both the network and the data are small; in large networks the edge and texture patterns found by the first layers are much more general."
+hesap:
+  - "feature = ReLU(conv2(pool(ReLU(conv1(x))))), 400 numbers"
+  - "z = W · feature + b, W 6 × 400, p = softmax(z)"
+  - "trained: 6 × 400 + 6 = {egitilen}, frozen: {donmus}"
+  - "n = {n}: transfer {transferYuzde:1} percent, scratch {sifirdanYuzde:1} percent"
+girdiler:
+  ornek:
+    etiket: "Examples per class"
+    ipucu: "Between 0 and 4: 0 one example, 1 two, 2 five, 3 ten, 4 twenty examples. The last layer is retrained on this many letters."
+etiketler:
+  rakam: "digit"
+  kaynak: "trained on digits"
+  harfler: "6 letters × {n}"
+  yeniKafa: "last layer: 6 letters"
+  donmus: "frozen"
+  egitilen: "trained"
+  deneme: "test letter"
+  ozellik: "16 × 5 × 5 = 400"
+  kayip: "last layer loss"
+  kayipDeger: "{ilkKayip:2} → {sonKayip:3}"
+  olasilik: "probability"
+  tahminEt: "guess {tahminHarf}, answer {gercekHarf}"
+  dogruluk: "test accuracy"
+  eksen: "examples per class"
+  karsilastirma: "transfer {transferYuzde:0}, scratch {sifirdanYuzde:0}"
+dene: "Set the example count to 0: with a single example of each letter transfer reaches 35 percent while training from scratch stays at 25; chance is one in six. Then raise it to 4 and watch the gap between the two curves narrow."
+cozumluSoru:
+  soru: "The last convolutional block of a ResNet-18 trained on ImageNet outputs 512 features, and with the last layer removed the network has 11,176,512 parameters. If you train only a new last layer for a 10-class task, how many parameters are trained, and what fraction of the whole network is that?"
+  adimlar:
+    - "The new last layer connects 512 features to 10 classes: 512 × 10 = 5120 weights."
+    - "Each class has a bias: 5120 + 10 = 5130 parameters."
+    - "The whole network: 11,176,512 + 5130 = 11,181,642 parameters."
+    - "Ratio: 5130 / 11,181,642, about 0.00046, that is about 0.05 percent."
+  cevap: "5130 parameters are trained, about 0.05 percent of the network. The remaining more than 11 million numbers stay as they were learned on ImageNet."
+sorular:
+  - soru: "What does freezing a layer mean?"
+    secenekler:
+      - "Its weights do not change in training"
+      - "It is removed from the network"
+      - "Its output is set to zero"
+    dogru: 0
+    aciklama: "A frozen layer still runs in the forward pass; gradient descent just does not change its weights."
+  - soru: "Why are convolutional layers learned on digits useful for letters too?"
+    secenekler:
+      - "Both are made of strokes, edges and corners"
+      - "Letters are rotated digits"
+      - "Convolutional layers are random weights independent of the task"
+    dogru: 0
+    aciklama: "The first layers find general patterns. The more similar the tasks, the more useful the transferred layers are."
+  - soru: "You have 10 labeled photos of each class. Which is the most sensible start?"
+    secenekler:
+      - "Replace the last layer of a network trained on ImageNet and train only that"
+      - "Train a large network from scratch"
+      - "Compare the photos pixel by pixel"
+    dogru: 0
+    aciklama: "A large network trained from scratch on so little data memorizes the examples. A small classifier on top of ready-made features needs far less data."
+  - soru: "What is fine-tuning?"
+    secenekler:
+      - "Retraining some of the frozen layers with a small learning rate"
+      - "Setting the biases of the last layer by hand"
+      - "Testing the network on smaller images"
+    dogru: 0
+    aciklama: "First the new last layer is trained, then the last convolutional layers are unfrozen. A small learning rate keeps the learned features from being destroyed."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "15.2"
+    baslik: "Transfer Learning and Domain Adaptation"
+  - eser: "Yosinski, Clune, Bengio and Lipson, How Transferable Are Features in Deep Neural Networks?, NeurIPS, 2014"
+    baslik: "How Transferable Are Features in Deep Neural Networks?"
+---
