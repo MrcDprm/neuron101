@@ -1,0 +1,139 @@
+---
+baslik: "Momentum nedir, gradyan inişini nasıl hızlandırır"
+terim: "Momentum"
+karsilik: "Momentum, hız biriktirerek iniş"
+tanim: "Momentum her adımda bir hız tutar: eski hız bir β katsayısıyla küçültülüp yeni gradyana eklenir ve ağırlık bu hız kadar ilerler. Hep aynı yönü gösteren gradyanlar birikip adımı uzatır, yön değiştirenler birbirini götürür."
+zorluk: orta
+sure: 8
+adimlar:
+  vadi:
+    baslik: "Kayıp vadisi"
+    kisa: "Vadi"
+    metin: "Harita iki ağırlıklı bir modelin kaybını yukarıdan gösteriyor: yatay eksen w₁, dikey eksen w₂, koyu tonlar daha düşük kayıp. L = {a:1} (w₁ − 3,5)² + {b} (w₂ + 1)²; ters üçgen en alçak nokta, orada kayıp 0. w₂ yönünde yamaçlar w₁ yönündekinden 20 kat dik. Top başlangıç noktasında, kayıp {L0:2}."
+  egim:
+    baslik: "Gradyan ve ilk adım"
+    kisa: "Gradyan"
+    metin: "Başlangıçta ∂L/∂w₁ = {g1:2}, ∂L/∂w₂ = {g2:2}. Dik yamaçta gradyan neredeyse bütünüyle w₂ yönünü gösteriyor; dibe giden yol ise w₁ yönünde. Gradyan inişi oran çarpı gradyan kadar iner: ilk adımda w₁ yalnızca {a1:2}, w₂ ise {a2:2} değişti. Kayıp şimdi {L1:e}."
+  zikzak:
+    baslik: "Zikzak"
+    kisa: "Zikzak"
+    metin: "Bu oran w₂ yönü için büyük: her adım vadinin öbür yamacına atlıyor ve iz zikzak çiziyor. Her dönüş w₂'deki sapmayı biraz küçültüyor, ama w₁ yönündeki ilerleme küçük gradyanla sınırlı. {t}. adımda kayıp {L8:e}."
+  dik-inis:
+    baslik: "Önce dik yamaçtan"
+    kisa: "İniş"
+    metin: "Oran küçük olduğu için iz zikzak çizmiyor. Gradyan dik yamacı gösterdiği için top önce w₂ yönünde, vadinin tabanına doğru iniyor; w₁ yönündeki ilerleme küçük gradyanla sınırlı. {t}. adımda kayıp {L8:e}."
+  zikzak-sonmez:
+    baslik: "Sönmeyen zikzak"
+    kisa: "Zikzak"
+    metin: "Oran 0,5'te w₂ yönündeki çarpan 1 − 2bη tam −1: her adım vadinin öbür yamacına aynı yükseklikte atlıyor ve w₂'deki sapma hiç küçülmüyor. w₁ yönündeki ilerleme ise küçük gradyanla sınırlı. {t}. adımda kayıp {L8:e}."
+  gd-son:
+    baslik: "Yatık tabanda yavaş ilerleme"
+    kisa: "GD, 30 adım"
+    metin: "{t} adım sonunda gradyan inişinin kaybı {Lgd:e}; w₁ dibe {kalan:2} birim uzakta. Tabanda gradyanın w₁ bileşeni küçük, adımlar da küçük. Oranı büyütmek w₁ yönünde işe yarardı, ama w₂ yönündeki salınım büyür: oran 0,5'e varınca salınım hiç sönmez, daha büyük oranda iz vadiden çıkar."
+  gd-son-sinir:
+    baslik: "İki yamaç arasında"
+    kisa: "GD, 30 adım"
+    metin: "{t} adım sonunda gradyan inişinin kaybı {Lgd:e}. w₁ dibe {kalan:2} birim kaldı, ama top hala iki yamaç arasında aynı yükseklikte gidip geliyor ve kaybın neredeyse hepsi bu w₂ salınımından geliyor. Bu oran yatık yön için iyi, dik yön için sınırda."
+  hiz:
+    baslik: "Hız biriktirmek"
+    kisa: "Hız"
+    metin: "Momentum her adımda bir hız tutar: v = β v + ∇L, sonra w = w − η v. Eski hız β = {beta} ile çarpılıp yeni gradyana eklenir. w₁ yönünde gradyan hep aynı işaretli ve hız birikiyor: v₁ = {v1a:2}, {v1b:2}, {v1c:2}. w₂ yönünde gradyanın işareti değişirse eski hız yenisini kısmen götürür: v₂ = {v2a:2}, {v2b:2}, {v2c:2}."
+  mom-ilk:
+    baslik: "Momentumun ilk adımları"
+    kisa: "Momentum, 8"
+    metin: "{t}. adımda momentumun kaybı {Lm8:e}, gradyan inişinin aynı adımdaki kaybı {Lg8:e}. w₁ yönünde gradyan hep aynı işaretli; eski hız her adımda yeni gradyana eklendiği için momentumun bu yöndeki adımları gradyan inişininkinden uzun."
+  mom-son:
+    baslik: "Momentum, 30 adım"
+    kisa: "Momentum, 30"
+    metin: "{t} adım sonunda momentumun kaybı {Lm:e}; w₁ dibe {kalanM:2} birim uzakta. Eksi bir uzaklık topun dibi geçtiğini gösterir. β büyüdükçe hız daha uzun süre korunur: top dibe daha hızlı yaklaşır, ama dibi geçip geri dönebilir."
+  sonuc-momentum:
+    baslik: "Momentum önde"
+    kisa: "Sonuç"
+    metin: "Aynı oranla 30 adımda gradyan inişinin kaybı {Lgd:e}, momentumun kaybı {Lm:e}: momentumunki {kat:e} kat küçük. Gradyan inişinin kalan kaybı yatık yöndeydi; momentum orada küçük ama hep aynı yönü gösteren gradyanları biriktirip dibe daha çok yaklaştı."
+  sonuc-sinir:
+    baslik: "Momentum salınımı küçülttü"
+    kisa: "Sonuç"
+    metin: "Aynı oranla 30 adımda gradyan inişinin kaybı {Lgd:e}, momentumun kaybı {Lm:e}. Oran 0,5'te gradyan inişinin w₂ salınımı hiç sönmüyor ve kaybının neredeyse hepsi bu salınımdan geliyor. Momentumda işareti değişen gradyanlar birbirini kısmen götürür ve w₂ salınımı her turda biraz küçülür; β büyüdükçe daha yavaş küçülür."
+  sonuc-gd:
+    baslik: "Gradyan inişi önde"
+    kisa: "Sonuç"
+    metin: "Aynı oranla 30 adımda gradyan inişinin kaybı {Lgd:e}, momentumun kaybı {Lm:e}. Bu ayarda momentum biriken hızla dibi geçti ve geri dönerken salındı. β'yı küçültmek salınımı azaltır."
+  sonuc-ayni:
+    baslik: "İkisi aynı yerde"
+    kisa: "Sonuç"
+    metin: "Aynı oranla 30 adımda gradyan inişinin kaybı {Lgd:e}, momentumun kaybı {Lm:e}; fark küçük. β küçükse eski hız çabuk unutulur ve momentum gradyan inişine benzer; β büyükse biriken hız topu dibin ötesine taşır ve kazancın bir kısmını geri verir."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Gradyan inişinin oranını en dik yön sınırlar: daha büyük oran o yönde salınıma yol açar. Momentum tutarlı yönlerde adımı uzatır; işareti değişen gradyanlar ise birbirini götürür ve hızı büyütmez. Derin ağların kayıp yüzeylerinde bir yönde dik, öbür yönde yatık bölgeler çoktur; bu yüzden momentum, PyTorch'ta momentum=0.9 gibi bir ayarla, eğitimde en sık kullanılan araçlardan biridir."
+hesap:
+  - "L = {a:1} (w₁ − 3,5)² + {b} (w₂ + 1)²"
+  - "v ← β v + ∇L, w ← w − η v"
+  - "η = {oran}, β = {beta}"
+  - "30 adımda kayıp: gradyan inişi {Lgd:e}, momentum {Lm:e}"
+girdiler:
+  oran:
+    etiket: "Öğrenme oranı η"
+    ipucu: "0,05 ile 0,5 arasında; iki yöntemde aynı. 0,5'te gradyan inişinin dik yöndeki salınımı hiç sönmez."
+  beta:
+    etiket: "Momentum β"
+    ipucu: "0,1 ile 0,95 arasında. Eski hızın her adımda korunan payı."
+uyarilar:
+  sinir: "Oran 0,5: gradyan inişinin w₂ yönündeki salınımı hiç sönmüyor. Daha büyük bir oranda iz vadiden çıkardı."
+  salinim: "β 0,9 ya da daha büyük. Hız çok yavaş sönüyor; top dibi geçip uzun süre salınır."
+etiketler:
+  kayip: "Kayıp"
+  grafik: "Kayıp, logaritmik"
+  gd: "Gradyan inişi"
+  momentum: "Momentum"
+  adim: "Adım {t}"
+dene: "β'yı 0,9 yapıp momentumun dibi geçip salındığını izle; 0,3 yapınca gradyan inişine yaklaşır. Oranı 0,2'ye indirince gradyan inişi zikzak çizmez, ama tabanda daha da yavaşlar."
+cozumluSoru:
+  soru: "Momentumla iniş, β = 0,9 ve η = 0,1. Bir ağırlığın gradyanı üç adım boyunca hep 2. Hız sıfırdan başlıyorsa üçüncü adımdan sonra hız kaçtır ve ağırlık üç adımda toplam ne kadar değişir?"
+  adimlar:
+    - "1. adım: v = 0,9 · 0 + 2 = 2; ağırlık 0,1 · 2 = 0,2 azalır."
+    - "2. adım: v = 0,9 · 2 + 2 = 3,8; ağırlık 0,38 azalır."
+    - "3. adım: v = 0,9 · 3,8 + 2 = 5,42; ağırlık 0,542 azalır."
+    - "Toplam değişim 0,2 + 0,38 + 0,542 = 1,122."
+  cevap: "Hız 5,42; ağırlık toplam 1,122 azalır. Gradyan inişi aynı üç adımda 0,6 azaltırdı. Gradyan aynı yönde kaldıkça momentumun adımı uzar ve 1 / (1 − β) = 10 katına yaklaşır."
+sorular:
+  - soru: "Momentum gradyan inişinin hangi sorununu hafifletir?"
+    secenekler:
+      - "Dik yönde salınıp yatık yönde yavaş ilerlemesini"
+      - "Gradyanın hesaplanamamasını"
+      - "Ağırlıkların başlangıçta sıfır olmasını"
+    dogru: 0
+    aciklama: "Salınan yönde ardışık gradyanların işaretleri zıttır ve hızda birbirini götürür; tutarlı yönde ise toplanır. Böylece dik yönde salınım azalır, yatık yönde adım uzar."
+  - soru: "β = 0 olursa momentum nasıl davranır?"
+    secenekler:
+      - "Gradyan inişiyle aynı adımları atar"
+      - "Hiç hareket etmez"
+      - "Adımları her seferinde iki katına çıkar"
+    dogru: 0
+    aciklama: "v = 0 · v + ∇L = ∇L olur; eski hız unutulur ve adım gradyan inişininkiyle aynıdır."
+  - soru: "Gradyan hep aynı kalırsa momentumun adımı zamanla neye yaklaşır?"
+    secenekler:
+      - "η · g"
+      - "η · g / (1 − β)"
+      - "η · g · β"
+    dogru: 1
+    aciklama: "Hız v = β v + g sabit bir değere oturur: v = g / (1 − β). β = 0,9 ile adım gradyan inişininkinin 10 katıdır."
+  - soru: "β çok büyük seçilirse ne olabilir?"
+    secenekler:
+      - "Top dibi geçip uzun süre salınır"
+      - "Kayıp hiç değişmez"
+      - "Gradyan sıfır olur"
+    dogru: 0
+    aciklama: "Hız yavaş söner; top dibe vardığında da hızını korur ve öbür tarafa geçer. Bu sahnede β = 0,9 ile görülebilir."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "8.3.2"
+    baslik: "Momentum"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "6.3"
+    baslik: "Momentum"
+  - eser: "Polyak, Some methods of speeding up the convergence of iteration methods, USSR Computational Mathematics and Mathematical Physics 4(5), 1964"
+    baslik: "Some methods of speeding up the convergence of iteration methods"
+  - eser: "Sutskever, Martens, Dahl ve Hinton, On the importance of initialization and momentum in deep learning, ICML, 2013"
+    baslik: "On the importance of initialization and momentum in deep learning"
+---
