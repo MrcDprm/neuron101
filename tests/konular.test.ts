@@ -12,6 +12,9 @@ import { konuBul, YOL } from '@/lib/yol';
 // Martian Mono geniş bir yazı tipi: 375 piksel telefonda 38 karakter sığıyor, önizlemede ölçüldü.
 const KOD_SATIRI = 38;
 
+// Türkçede de İngilizcedeki gibi kullanılan adlar ve kısaltmalar: iki dilde aynı karşılık olabilirler.
+const ORTAK_AD = ['BFS', 'DFS', 'A*', 'Naive Bayes'];
+
 function metniOku(klasor: string, dil: string) {
   const ham = readFileSync(new URL(`../icerik/${klasor}/${dil}.mdx`, import.meta.url), 'utf8');
   const on = /^---\r?\n([\s\S]*?)\r?\n---/.exec(ham);
@@ -31,6 +34,14 @@ describe.each(YAZILMIS.map((y) => [y.yol, y] as const))('%s', (_, { klasor, yol,
 
   it('İngilizce metin Türkçeyle aynı yapıda ve eksiksiz', () => {
     expect(translationDiff(metin, metniOku(klasor, 'en'))).toEqual([]);
+  });
+
+  // Karşılık sayfa başlığı, sahne başlığı ve sayfa yolunda görünür. 10. ünitede İngilizce dosyalara Türkçe
+  // karşılık kopyalanmıştı ve İngilizce sayfalar Türkçe başlıkla canlıya çıktı. İki dilde aynı olabilen
+  // karşılık yalnızca bir ad ya da kısaltmadır: ya İngilizce terimin kendisi ya da aşağıdaki listede.
+  it('İngilizce karşılık Türkçeden kopyalanmamış', () => {
+    const en = metniOku(klasor, 'en');
+    if (en.karsilik === metin.karsilik && en.karsilik !== en.terim) expect(ORTAK_AD).toContain(en.karsilik);
   });
 
   it('yolda kayıtlı, ünite sırası tutuyor; ön koşul ve ilgili konular yolda var', () => {
