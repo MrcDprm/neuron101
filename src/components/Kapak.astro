@@ -221,3 +221,27 @@ const esyukselti = [...tepe(260, 300, 300, 200, 7, 0.3), ...tepe(980, 160, 330, 
     <a class="pafta-perdesi" href="#" tabindex="-1" aria-hidden="true"></a>
   </main>
 </Temel>
+
+<script>
+  // Düzen 16 piksellik varsayılan yazı boyutuna göre ölçüldü. Tarayıcıda yazı boyutu büyütülmüşse, ör. Chrome'da
+  // Büyük ya da Windows'ta metin boyutu, konular tek ekrana sığmayabilir. O zaman harita yazısı yüzde 2'lik
+  // adımlarla en fazla yüzde 20 küçültülür. Yine sığmazsa sayfa kayar; çerçeve yazıyla birlikte büyür.
+  const dizin = document.querySelector<HTMLElement>('.pafta-dizin');
+  const kutular = document.querySelector<HTMLElement>('.pafta-kutular');
+  const tasiyor = () => document.documentElement.scrollHeight > window.innerHeight;
+
+  function sigdir() {
+    if (!dizin || !kutular) return;
+    dizin.style.removeProperty('--olcek');
+    // Kutucuk düzeninde konular alttan açılan panelde, ölçek gerekmez.
+    if (getComputedStyle(kutular).display !== 'none') return;
+    for (let adim = 1; adim <= 10 && tasiyor(); adim++) dizin.style.setProperty('--olcek', (1 - adim * 0.02).toFixed(2));
+  }
+
+  void document.fonts.ready.then(sigdir);
+  let bekleyen = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(bekleyen);
+    bekleyen = requestAnimationFrame(sigdir);
+  });
+</script>
