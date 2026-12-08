@@ -1,0 +1,128 @@
+---
+baslik: "Veri artırma nedir, hangi dönüşüm etiketi korur ve ağı nasıl dayanıklı yapar"
+terim: "Data augmentation"
+karsilik: "Veri artırma"
+tanim: "Veri artırma, eğitim görüntülerini etiketi değişmeyecek biçimde rastgele dönüştürüp ağa yeni örnek gibi göstermektir: kaydırma, döndürme, ölçekleme, gürültü. Ağ aynı görüntüyü iki kez görmez, ezberlemesi zorlaşır ve eğitimde gördüğü değişimlere dayanıklı olur."
+zorluk: orta
+sure: 8
+adimlar:
+  rakam:
+    baslik: "Eğitim kümesinden bir 2"
+    kisa: "Rakam"
+    metin: "Eğitim kümesinden bir 2: 16 × 16 piksel, etiketi 2. Veri artırma bu görüntüyü etiketi değişmeyecek biçimde bozar ve ağa yeni bir örnek gibi gösterir. Yeni fotoğraf çekmeden, yeni rakam yazdırmadan veri çoğalır."
+  kaydirma:
+    baslik: "Kaydırma"
+    kisa: "Kaydırma"
+    metin: "Rakam {siddet} piksel sola kaydırıldı; sağda boşalan sütunlar sıfır oldu. Etiket yine 2. Evrişim ve pooling küçük kaymalara zaten dayanıklıdır, ama ağ rakamı ızgaranın her yerinde görürse kenara yakın rakamları da tanımayı öğrenir."
+  dondurme:
+    baslik: "Döndürme"
+    kisa: "Döndürme"
+    metin: "Rakam, kutusunun ortası çevresinde {aci} derece döndürüldü: 9. ünitedeki warpAffine hesabı, çift doğrusal ara değerle. Etiket yine 2. İnsanlar rakamları biraz eğik yazar; döndürülmüş kopyalar ağa bunu öğretir. Döndürmenin de sınırı var: 6'yı 180 derece döndürmek 9 yapar."
+  olcekleme:
+    baslik: "Ölçekleme"
+    kisa: "Ölçekleme"
+    metin: "Rakam, kutusunun ortası çevresinde {olcek:1} katına küçültüldü. Etiket yine 2. Aynı rakam büyük ya da küçük yazılabilir; ölçeklenmiş kopyalar ağı boyut farkına karşı dayanıklı yapar."
+  gurultu:
+    baslik: "Gürültü"
+    kisa: "Gürültü"
+    metin: "Her piksele ortalaması 0, standart sapması {sigma} olan Gauss gürültüsü eklendi ve sonuç 0 ile 255 arasına kırpıldı. Etiket yine 2. Kötü bir tarayıcı ya da karanlık bir fotoğraf böyle görünür. Kırpma yüzünden boş kağıt da mürekkep kazanır: toplam mürekkep özgün rakamda {ozgun:1}, gürültülü rakamda {murekkep:1}."
+  cevirme:
+    baslik: "Yatay çevirme"
+    kisa: "Çevirme"
+    metin: "Rakam yatay çevrildi, sol sağa geçti. Bu artık bir 2 değil: ters bir 2 hiçbir rakama benzemiyor, bazı yazılarda S'ye ya da 5'e benziyor. Veri artırmanın tek kuralı etiketin değişmemesidir. Kedi fotoğrafında yatay çevirme doğrudur, aynadaki kedi yine kedidir; rakamda ve yazıda yanlıştır. Hangi dönüşümün güvenli olduğu veriye bağlıdır."
+  yan-yana:
+    baslik: "Aynı rakam, beş dönüşüm"
+    kisa: "Yan yana"
+    metin: "Aynı 2'nin beş hali yan yana, şiddet {siddet}. Kaydırma, döndürme, ölçekleme ve gürültüde etiket korunuyor, çevirmede korunmuyor. Sarı çerçeve seçili dönüşüm. Şiddeti artırınca dönüşümler belirginleşir; çok artırınca kaydırılan rakam ızgaradan taşar, döndürülen rakam başka bir rakama benzemeye başlar."
+  kopya:
+    baslik: "Her epokta başka bir kopya"
+    kisa: "Kopyalar"
+    metin: "Eğitimde dönüşüm sabit değil, rastgeledir: her epokta her görüntünün başka bir kopyası üretilir. Sağda seçili dönüşümün dört rastgele kopyası, şiddeti en çok {siddet}. Ağ aynı görüntüyü iki kez görmez, ezberlemek zorlaşır; bu yüzden veri artırma dropout gibi bir düzenlileştirme yöntemidir. Kopyalar diske yazılmaz, her yığın için o anda üretilir."
+  egri:
+    baslik: "Döndürülmüş rakamlarda doğruluk"
+    kisa: "Eğri"
+    metin: "Betikte aynı küçük ağ iki kez eğitildi. Eğitim rakamları en çok 5 derece eğikti. Artırmasız ağ onları olduğu gibi gördü; artırmalı ağ her yığında rakamları rastgele, en çok 35 derece döndürülmüş gördü. Grafik, tam belli bir açıyla döndürülmüş 500'er deneme rakamındaki doğruluktur. Artırmasız ağ 0 derecede yüzde {sifirdakiYuzde:0} doğru, ama açı büyüdükçe hızla düşüyor: 40 derecede yüzde {kirkArtirmasiz:0}. Artırmalı ağ 40 derecede yüzde {kirkArtirmali:0} doğru. Bedeli küçük: dönmemiş rakamlarda yüzde {sifirdakiArtirmali:0}."
+  fark:
+    baslik: "Seçili açıda fark"
+    kisa: "Fark"
+    metin: "{aci} derece döndürülmüş rakamlarda artırmasız ağ yüzde {artirmasizYuzde:1}, artırmalı ağ yüzde {artirmaliYuzde:1} doğru; dikey çizgi bu açı. Şiddetin her basamağı döndürmede 10 derecedir. Rakamlar betikte üretildi ve gerçek el yazısı kadar çeşitli değil; yine de ders açık: ağ, eğitimde görmediği bir değişime dayanıklı olmaz."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Veri artırma, etiketi koruyan dönüşümlerle eğitim verisini çoğaltır: kaydırma, döndürme, ölçekleme, gürültü, parlaklık ve renk değişimi, fotoğraflarda yatay çevirme. AlexNet 2012'de rastgele kırpma ve yatay çevirmeyle eğitildi; bugün görüntü ağlarının neredeyse hepsi artırmayla eğitilir. Dönüşüm göreve göre seçilir: rakamda çevirme, tıbbi görüntüde renk değişimi etiketi bozabilir. Artırma yalnızca eğitimde yapılır; deneme görüntüleri olduğu gibi kalır."
+hesap:
+  - "kaydırma: x'(r, c) = x(r, c + {siddet})"
+  - "döndürme {aci}°, ölçek {olcek:1}, gürültü σ = {sigma}"
+  - "mürekkep: özgün {ozgun:1}, dönüşmüş {murekkep:1}"
+  - "{aci}°: artırmasız yüzde {artirmasizYuzde:1}, artırmalı yüzde {artirmaliYuzde:1}"
+girdiler:
+  donusum:
+    etiket: "Dönüşüm"
+    ipucu: "0 ile 4 arasında: 0 kaydırma, 1 döndürme, 2 ölçekleme, 3 gürültü, 4 yatay çevirme."
+  siddet:
+    etiket: "Şiddet"
+    ipucu: "1 ile 4 arasında. Kaydırmada piksel, döndürmede 10 derecelik basamak, ölçeklemede onda birlik küçülme, gürültüde 15'lik standart sapma. Çevirmede etkisi yok."
+etiketler:
+  ozgun: "özgün"
+  etiket: "etiket: 2"
+  etiketSoru: "hala 2 mi?"
+  kaydirmaEt: "{siddet} piksel sola"
+  dondurmeEt: "{aci}° döndürüldü"
+  olceklemeEt: "ölçek {olcek:1}"
+  gurultuEt: "gürültü σ = {sigma}"
+  cevirmeEt: "yatay çevrildi"
+  tOzgun: "özgün"
+  tKaydirma: "kaydırma"
+  tDondurme: "döndürme"
+  tOlcekleme: "ölçekleme"
+  tGurultu: "gürültü"
+  tCevirme: "çevirme"
+  yanYana: "aynı rakam, şiddet {siddet}"
+  kopya: "4 rastgele kopya"
+  egri: "döndürülmüş rakamlarda doğruluk"
+  lejant: "kırmızı artırmalı, kesikli artırmasız"
+  fark: "{aci}°: artırmasız {artirmasizYuzde:0}, artırmalı {artirmaliYuzde:0}"
+dene: "Dönüşümü 4 yap ve çevrilmiş 2'ye bak: etiket korunmuyor. Sonra döndürmeyi seç ve şiddeti 1'den 4'e çıkar; grafikteki dikey çizgi 10 dereceden 40 dereceye gider ve iki ağın arası açılır."
+cozumluSoru:
+  soru: "Bir ağı 60 bin rakamla 10 epok eğitiyorsun ve her epokta her rakamın rastgele açıyla döndürülmüş bir kopyasını kullanıyorsun. Ağ eğitim boyunca kaç görüntü görür, diskte kaç görüntü durur?"
+  adimlar:
+    - "Her epokta 60 bin rakamın her biri için yeni bir rastgele açı seçilir: 60 bin kopya."
+    - "10 epokta 10 × 60 bin = 600 bin görüntü. Açılar rastgele olduğu için bunların neredeyse hepsi birbirinden farklıdır."
+    - "Kopyalar her yığın için eğitim sırasında üretilir ve kullanıldıktan sonra atılır; diske yazılmaz."
+  cevap: "Ağ yaklaşık 600 bin farklı görüntü görür, diskte yine 60 bin özgün rakam durur."
+sorular:
+  - soru: "Bir dönüşümün veri artırmada kullanılabilmesi için hangi şart gerekir?"
+    secenekler:
+      - "Dönüşümden sonra etiket aynı kalmalı"
+      - "Dönüşüm görüntünün boyunu değiştirmemeli"
+      - "Dönüşüm geri alınabilir olmalı"
+    dogru: 0
+    aciklama: "Ağa dönüşmüş görüntü aynı etiketle verilir. Etiketi değiştiren dönüşüm ağa yanlış bilgi öğretir."
+  - soru: "Rakam tanıyan bir ağda yatay çevirme neden kullanılmaz?"
+    secenekler:
+      - "Çevrilmiş rakam başka bir şekle döner ve etiketi bozulur"
+      - "Çevirme hesap olarak çok pahalıdır"
+      - "Evrişim katmanları çevrilmiş görüntüyü işleyemez"
+    dogru: 0
+    aciklama: "Ters 2 bir 2 değildir. Kedi fotoğrafında ise aynalanmış kedi yine kedidir, orada çevirme güvenlidir."
+  - soru: "Veri artırma ne zaman uygulanır?"
+    secenekler:
+      - "Eğitimde, her yığında rastgele"
+      - "Yalnızca deneme görüntülerinde"
+      - "Eğitimden önce bir kez, kopyalar diske yazılarak"
+    dogru: 0
+    aciklama: "Her epokta yeni rastgele kopyalar üretilir. Deneme görüntüleri olduğu gibi kalır ki ölçüm gerçek veriyi yansıtsın."
+  - soru: "Artırmalı ağ 40 derece döndürülmüş rakamlarda neden çok daha iyi?"
+    secenekler:
+      - "Eğitimde döndürülmüş rakamlar gördü"
+      - "Daha fazla parametresi var"
+      - "Deneme rakamları onun için düzeltildi"
+    dogru: 0
+    aciklama: "İki ağın mimarisi ve eğitim rakamları aynı; tek fark artırmalı ağın her yığında rastgele döndürülmüş kopyalar görmesi."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "7.4"
+    baslik: "Dataset Augmentation"
+  - eser: "Krizhevsky, Sutskever ve Hinton, ImageNet Classification with Deep Convolutional Neural Networks, NeurIPS, 2012"
+    baslik: "ImageNet Classification with Deep Convolutional Neural Networks"
+---

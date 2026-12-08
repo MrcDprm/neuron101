@@ -2,14 +2,16 @@ import type { Value } from '@root101/cekirdek';
 
 // Metindeki {ad} yerlerini doldurur. Sayılar dile göre biçimlenir: Türkçede ondalık virgül. {ad:3} gibi bir yer
 // sayıyı tam o kadar ondalık basamakla yazar; gradyan gibi küçük sayılar iki basamakta sıfır görünmesin diye.
-// {ad:e} kısa yazımdır: 0,01'den küçük sayılar iki anlamlı basamakla, 6,1e−5 gibi; büyükler ondalıksız.
+// {ad:e} kısa yazımdır: 0,01'den küçük sayılar iki anlamlı basamakla, 6,1e−5 gibi; büyükler ondalıksız. {ad:b} tam sayıyı
+// binlik ayraçla yazar: parametre sayıları gibi milyonu geçen sayılar üslü değil 61.100.840 gibi okunsun.
 // Bilinmeyen bir ad olduğu gibi bırakılır; bunu metin testleri yakalar.
 export function doldur(metin: string, degerler: Readonly<Record<string, Value | undefined>>, dil: 'tr' | 'en' = 'tr'): string {
-  return metin.replace(/\{(\w+)(?::([\de]))?\}/g, (tam, ad: string, basamak?: string) => {
+  return metin.replace(/\{(\w+)(?::([\deb]))?\}/g, (tam, ad: string, basamak?: string) => {
     const v = degerler[ad];
     if (v === undefined) return tam;
     if (typeof v !== 'number') return String(v);
     if (basamak === 'e') return kisaSayi(v, dil, 2);
+    if (basamak === 'b') return Math.round(v).toLocaleString(dil === 'tr' ? 'tr-TR' : 'en-US').replace('-', '−');
     return basamak === undefined ? sayi(v, dil) : sabitSayi(v, Number(basamak), dil);
   });
 }

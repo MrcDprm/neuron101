@@ -1,0 +1,137 @@
+---
+baslik: "What is pooling, and how do max and average pooling shrink a feature map"
+terim: "Pooling"
+karsilik: "Havuzlama"
+tanim: "Pooling is a layer that splits a feature map into small windows and keeps one number from each window. Max pooling keeps the largest number, average pooling the mean. It has no learned parameters; it shrinks the map and makes it robust to small shifts."
+zorluk: kolay
+sure: 8
+adimlar:
+  rakam:
+    baslik: "Input: a 16 × 16 digit"
+    kisa: "Digit"
+    metin: "The input is a hand-drawn 1. The first layer of the network applies a convolution to it, ReLU zeroes the negatives, and eight maps come out. In this topic we look at the map of filter 1. The digit is near the middle of the grid with empty room on its right; in a moment we will shift it to the right."
+  harita:
+    baslik: "Convolution map"
+    kisa: "Map"
+    metin: "The 14 × 14 map after ReLU: red places are where the filter responds strongly, paper color is zero. The map holds 196 numbers, and neighboring numbers are often close to each other; a stroke leaves a response not in a single pixel but in several pixels side by side."
+  pencere-max:
+    baslik: "2 × 2 max pooling"
+    kisa: "Max"
+    metin: "Pooling splits the map into non-overlapping 2 × 2 windows. Max pooling keeps the largest number of each window: of the four numbers on the right, {pencere:2} remains. This window lands in row {satir}, column {sutun} of the pooled map, and it is the window with the strongest response. The window is 2 and the stride is 2, so the formula from the previous topic holds here too: ⌊(14 − 2) / 2⌋ + 1 = 7."
+  pencere-ort:
+    baslik: "2 × 2 average pooling"
+    kisa: "Average"
+    metin: "Pooling splits the map into non-overlapping 2 × 2 windows. Average pooling keeps the mean of the four numbers in each window: {pencere:2} remains from the window on the right. This window lands in row {satir}, column {sutun} of the pooled map. The window is 2 and the stride is 2, so the formula from the previous topic holds here too: ⌊(14 − 2) / 2⌋ + 1 = 7."
+  havuz:
+    baslik: "A 7 × 7 map"
+    kisa: "Pooling"
+    metin: "The same operation was done in all 49 windows and the map dropped to 7 × 7; the yellow square is the result of the window just shown. The side was halved and the count of numbers dropped to a quarter. Pooling has no learned weights; it is just a fixed rule."
+  kaydir:
+    baslik: "Shift the digit by {kayma} pixels"
+    kisa: "Shift"
+    metin: "The same digit was shifted {kayma} pixels to the right. The filter is the same everywhere in the image, so the map moved {kayma} pixels to the right with it: the same response, in a different place. But the next layer looks at the map position by position, and for it the cells at the same place have changed."
+  harita-fark:
+    baslik: "How much the map changed"
+    kisa: "Map change"
+    metin: "On the left the earlier map, on the right the shifted map. Let us look only at cells that are above zero in at least one of the two maps, and count a cell as the same if the difference stays below a tenth of the largest value. By this measure only {haritaAyni:0} percent of the cells stayed the same; the rest either lit up or went dark."
+  havuz-fark:
+    baslik: "After pooling"
+    kisa: "Pooled change"
+    metin: "The same measure on the pooled maps: {havuzAyni:0} percent of the cells are the same. A small shift often stays inside the window; even if the response moves from one cell of the window to another, the window's result changes little. This robustness is approximate, not exact: in some windows the response spills into the neighboring window."
+  havuz-fark-kayar:
+    baslik: "After pooling"
+    kisa: "Pooled change"
+    metin: "In the pooled maps {havuzAyni:0} percent of the cells stayed the same. This time pooling did not help much: a shift of {kayma} pixels is large compared with the 2 × 2 window. With a 2 pixel shift the pooled map itself moves by exactly one cell. Pooling absorbs only shifts smaller than its window; robustness to larger shifts comes from stacking convolution and pooling layers again and again."
+  fark:
+    baslik: "The differences side by side"
+    kisa: "Differences"
+    metin: "On the left the difference of the map, on the right the difference of the pooled map; both are drawn on the same scale. Red is where values rose, blue where they fell. In the shifted map every stroke leaves a positive strip on one side and a negative strip on the other. In the pooled map the difference is zero wherever the response stayed inside the same window."
+  boyut:
+    baslik: "Fewer numbers"
+    kisa: "Size"
+    metin: "Pooling shrinks each of the eight channels separately; the number of channels does not change. 8 × 14 × 14 = {once} numbers dropped to 8 × 7 × 7 = {sonra}. The next convolution runs at four times fewer positions, and each of its 3 × 3 filters sees an area twice as wide in the input. None of this needed a new parameter."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Max pooling keeps the strongest response in a window, average pooling the mean. Both shrink the map and give robustness to small shifts. Max pooling carries whether a pattern is in the window, not exactly where; the cost is that part of the position information is lost. That is why it is used with care in tasks that need exact positions, and some newer networks use a stride 2 convolution instead of pooling."
+hesap:
+  - "max: y = max(x₁, x₂, x₃, x₄)"
+  - "average: y = (x₁ + x₂ + x₃ + x₄) / 4"
+  - "selected window: {pencere:2}; output ⌊(14 − 2) / 2⌋ + 1 = 7"
+  - "unchanged: map {haritaAyni:0} percent, pooled {havuzAyni:0} percent"
+girdiler:
+  tur:
+    etiket: "Pooling type"
+    ipucu: "0 max pooling, 1 average pooling."
+  kayma:
+    etiket: "Shift"
+    ipucu: "Between 1 and 3. How many pixels the digit is shifted to the right."
+etiketler:
+  rakam: "16 × 16 input"
+  harita: "14 × 14 map"
+  pencere: "2 × 2 window"
+  sonucMax: "max = {pencere:2}"
+  sonucOrt: "mean = {pencere:2}"
+  havuzMax: "7 × 7, max"
+  havuzOrt: "7 × 7, average"
+  kayikRakam: "{kayma} pixels right"
+  kayikHarita: "shifted map"
+  onceHarita: "earlier map"
+  haritaAyni: "unchanged cells: {haritaAyni:0} percent"
+  onceHavuz: "earlier pooled"
+  kayikHavuz: "shifted pooled"
+  havuzAyni: "unchanged cells: {havuzAyni:0} percent"
+  haritaFark: "map difference"
+  havuzFark: "pooled difference"
+  haritaAyniKisa: "{haritaAyni:0} percent same"
+  havuzAyniKisa: "{havuzAyni:0} percent same"
+  boyutOnce: "8 × 14 × 14"
+  boyutSonra: "8 × 7 × 7"
+  sayiOnce: "{once} numbers"
+  sayiSonra: "{sonra} numbers"
+dene: "Set the shift to 2: the pooled map also moves by one cell, and fewer cells stay the same. Switch the pooling type to average and compare the window's result with max; the average also takes weak responses into account."
+cozumluSoru:
+  soru: "A 2 × 2 window holds 0, 2, 1 and 3. What do max and average pooling give? If the response moves by one cell and the window becomes 0, 3, 0 and 2, what are the results?"
+  adimlar:
+    - "Max: the largest of 0, 2, 1 and 3 is 3."
+    - "Average: (0 + 2 + 1 + 3) / 4 = 1.5."
+    - "After the shift, max is still 3: the strongest response stayed inside the window."
+    - "After the shift, average: (0 + 3 + 0 + 2) / 4 = 1.25; it changed a little."
+  cevap: "Max 3 and 3, average 1.5 and 1.25. As long as the strongest response stays in the window, the result of max pooling does not change."
+sorular:
+  - soru: "If 2 × 2 pooling with stride 2 is applied to a 14 × 14 map, how big is the output?"
+    secenekler:
+      - "7 × 7"
+      - "13 × 13"
+      - "14 × 14"
+    dogru: 0
+    aciklama: "⌊(14 − 2) / 2⌋ + 1 = 7. Each side is halved."
+  - soru: "How many learned parameters does a max pooling layer have?"
+    secenekler:
+      - "None"
+      - "One per window"
+      - "Four per channel"
+    dogru: 0
+    aciklama: "Max and average are fixed rules; they have no numbers that change in training."
+  - soru: "How does pooling change the number of channels?"
+    secenekler:
+      - "It does not change it"
+      - "It halves it"
+      - "It cuts it to a quarter"
+    dogru: 0
+    aciklama: "Each channel is shrunk separately; only the height and width change."
+  - soru: "Why is max pooling robust to small shifts?"
+    secenekler:
+      - "As long as the strongest response stays in the same window, the result does not change"
+      - "It computes the shift and undoes it"
+      - "It blurs the map"
+    dogru: 0
+    aciklama: "When the response moves from one cell of the window to another, the largest value is still the same. If the shift is larger than the window, the response moves to the neighboring window and the result changes."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "9.3"
+    baslik: "Pooling"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+---

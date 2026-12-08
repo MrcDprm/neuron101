@@ -1,0 +1,132 @@
+---
+baslik: "Stride ve padding nedir, evrişimin çıktı boyu nasıl hesaplanır"
+terim: "Stride and padding"
+karsilik: "Stride ve padding"
+tanim: "Stride, evrişim çekirdeğinin bir konumdan sonrakine kaç piksel kaydığıdır; padding, girdinin çevresine eklenen sıfırlardan bir çerçevedir. İkisi birlikte çıktının boyunu belirler: dolgulu boydan çekirdek çıkarılır, stride'a bölünüp aşağı yuvarlanır ve bir eklenir."
+zorluk: kolay
+sure: 7
+adimlar:
+  girdi:
+    baslik: "Girdi: {boy} × {boy} ızgara"
+    kisa: "Girdi"
+    metin: "Bu konuda ağ yok, yalnızca bir ızgara var: {boy} × {boy} hücrelik bir girdi. Her hücre bir piksel ya da önceki katmanın haritasında bir sayı olabilir. Soru şu: {cekirdek} × {cekirdek} bir çekirdek bu ızgarada kaç konuma uğrar ve çıktı kaç × kaç olur?"
+  dolgu:
+    baslik: "Padding: sıfırlardan çerçeve"
+    kisa: "Padding"
+    metin: "Padding, girdinin çevresine {dolgu} hücre kalınlığında sıfırlardan bir çerçeve ekler; mavi hücreler bu dolgu. Izgara {dolguluBoy} × {dolguluBoy} oldu. Dolgu olmasaydı kenardaki pikseller çekirdeğin ortasına hiç gelemezdi ve her katmanda harita biraz daha küçülürdü. Dolgu genelde çekirdeğin yarısı kadar seçilir: 3 × 3 için 1, 5 × 5 için 2."
+  dolgu-yok:
+    baslik: "Padding yok"
+    kisa: "Padding"
+    metin: "Padding 0: girdinin çevresine çerçeve eklenmedi, çekirdek yalnızca girdinin kendi hücrelerinde gezer. Evrişim katmanı konusundaki 16 × 16 rakam böyleydi ve harita 14 × 14'e küçülmüştü. Kenardaki pikseller çekirdeğin ortasına hiç gelemez."
+  ilk:
+    baslik: "İlk konum"
+    kisa: "İlk konum"
+    metin: "Çekirdek sol üst köşeden başlar; kesikli kare onun kapladığı {cekirdek} × {cekirdek} hücre. Bu konumdaki toplam, sağdaki çıktının ilk hücresini verir. Dolgu varsa çekirdek onun üstüne de biner; oradaki sıfırlar toplama bir şey katmaz."
+  kayma:
+    baslik: "Stride: {stride} hücre kay"
+    kisa: "Stride"
+    metin: "Stride, çekirdeğin bir konumdan sonrakine kaç hücre kaydığıdır. Stride {stride} olduğu için çekirdek {stride} hücre sağa geçti ve çıktının ikinci hücresini üretti. Stride 1'de çekirdek her hücreye uğrar; stride 2'de birini atlar ve çıktı yaklaşık yarıya iner. Satırın sonuna gelince çekirdek {stride} hücre aşağı iner ve yeniden soldan başlar."
+  kayma-yok:
+    baslik: "Tek konum"
+    kisa: "Tek konum"
+    metin: "Çekirdek dolgulu girdiye ancak bir kez sığıyor, kayacak yer yok. Çıktı 1 × 1, yani tek bir sayı. Çekirdeği küçült ya da padding ekle, konum sayısı artar."
+  konumlar:
+    baslik: "Bütün konumlar"
+    kisa: "Konumlar"
+    metin: "Çekirdek {konum} konuma uğradı: {cikis} satır, {cikis} sütun. Kırmızı hücreler çekirdeğin üstünden geçtiği girdi hücreleri; koyu olanların üstünden birden çok pencere geçti, çünkü stride çekirdekten küçükse pencereler üst üste biner. Girdinin her hücresi en az bir kez hesaba girdi."
+  konumlar-atlanan:
+    baslik: "Bütün konumlar"
+    kisa: "Konumlar"
+    metin: "Çekirdek {konum} konuma uğradı: {cikis} satır, {cikis} sütun. Kırmızı hücreler çekirdeğin üstünden geçtiği girdi hücreleri. Kağıt renginde kalan {kapsanmayan} hücre hiç hesaba girmedi: stride çekirdekten büyükse ya da son pencereden sonra yer kalırsa çekirdek bazı hücrelerin üstünden atlar. O piksellerdeki bilgi bu katmanda kaybolur."
+  kalan:
+    baslik: "Sığmayan şerit"
+    kisa: "Kalan"
+    metin: "Son pencereden sonra sağda ve altta {kalan} hücrelik bir şerit kaldı, ama çekirdek oraya sığmıyor. Evrişim yarım pencere hesaplamaz; bu şerit atılır. Formüldeki aşağı yuvarlama tam olarak budur."
+  kalan-yok:
+    baslik: "Son konum"
+    kisa: "Son konum"
+    metin: "Son pencere ızgaranın sağ alt köşesine tam oturdu ve çıktının son hücresini üretti. Hiçbir hücre artmadı: dolgulu boy eksi çekirdek, stride'a tam bölünüyor. Bölünmeseydi sağda ve altta kalan şerit atılırdı."
+  formul:
+    baslik: "Çıktı boyu formülü"
+    kisa: "Formül"
+    metin: "Çekirdeğin bir satırda kaç konuma sığdığı: dolgulu boydan çekirdeği çıkar, stride'a böl, aşağı yuvarla, bir ekle. ⌊({boy} + 2 × {dolgu} − {cekirdek}) / {stride}⌋ + 1 = {cikis}. Bir, ilk konumdur; bölüm ondan sonra kaç adım atılabildiğini sayar. Aynı formül pooling için de geçerlidir."
+  rakam:
+    baslik: "Küçük ağda: 16 × 16 rakam"
+    kisa: "Rakam"
+    metin: "Küçük ağın ilk katmanının çekirdeği 3 × 3. Aynı stride ve padding ile 16 × 16 rakama uygulanınca harita {agBoy} × {agBoy} çıkar: ⌊(16 + 2 × {dolgu} − 3) / {stride}⌋ + 1. Harita girdiyle aynı piksel ölçeğinde çizildi, kesikli kare dolgunun içindeki asıl rakam. Ağımız stride 1 ve padding 0 ile eğitildi ve 14 × 14 harita üretir; burada ağırlıklar aynı, yalnızca gezinme kuralı değişti. Haritanın değerleri {enKucuk:1} ile {enBuyuk:1} arasında."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Stride ve padding bir katmanın çıktı boyunu belirler. Padding kenarları korur; 3 × 3 çekirdekte 1 seçilirse boy değişmez. Stride 2 boyu yarıya indirir ve konum sayısını dörtte birine düşürür. Ağ tasarlarken her katmanın çıktı boyu bu formülle hesaplanır; PyTorch'ta bir katmanın beklediği şekil tutmazsa hatanın kaynağı çoğu zaman buradadır. Sonraki konu, boyu küçültmenin diğer yolu olan pooling."
+hesap:
+  - "çıktı = ⌊(n + 2p − k) / s⌋ + 1"
+  - "⌊({boy} + 2 × {dolgu} − {cekirdek}) / {stride}⌋ + 1 = {cikis}"
+  - "konum sayısı: {cikis} × {cikis} = {konum}"
+  - "rakam: ⌊(16 + 2 × {dolgu} − 3) / {stride}⌋ + 1 = {agBoy}"
+girdiler:
+  boy:
+    etiket: "Girdi boyu"
+    ipucu: "5 ile 9 arasında. Kare girdinin bir kenarındaki hücre sayısı."
+  cekirdek:
+    etiket: "Çekirdek"
+    ipucu: "1 ile 5 arasında. Kare çekirdeğin bir kenarı. Küçük ağdaki rakam örneği her zaman 3 × 3 kullanır."
+  stride:
+    etiket: "Stride"
+    ipucu: "1 ile 3 arasında. Çekirdeğin her adımda kaç hücre kaydığı. Rakam örneği de bunu kullanır."
+  dolgu:
+    etiket: "Padding"
+    ipucu: "0 ile 2 arasında. Girdinin çevresine eklenen sıfır çerçevesinin kalınlığı. Rakam örneği de bunu kullanır."
+etiketler:
+  girdi: "girdi {boy} × {boy}"
+  dolgulu: "dolgulu {dolguluBoy} × {dolguluBoy}"
+  cikti: "çıktı {cikis} × {cikis}"
+  formul: "⌊({boy} + 2 × {dolgu} − {cekirdek}) / {stride}⌋ + 1 = {cikis}"
+  rakamGirdi: "rakam, dolgu {dolgu}"
+  rakamHarita: "harita {agBoy} × {agBoy}"
+  rakamFormul: "⌊(16 + 2 × {dolgu} − 3) / {stride}⌋ + 1 = {agBoy}"
+dene: "Çekirdeği 2, stride'ı 3 yap: kağıt renginde kalan hücreler çekirdeğin hiç uğramadığı pikseller. Çekirdeği 3, padding'i 1, stride'ı 1 yap; çıktı girdiyle aynı boyda olur. Girdi boyunu 8 yap ve stride 2 ile sağda kalan şeridi bul."
+cozumluSoru:
+  soru: "Girdi 32 × 32, çekirdek 5 × 5, stride 2, padding 2. Çıktı kaç × kaç olur? Boyu korumak için stride 1'de padding kaç olmalı?"
+  adimlar:
+    - "Dolgulu boy: 32 + 2 × 2 = 36."
+    - "Çekirdeği çıkar ve stride'a böl: (36 − 5) / 2 = 15,5; aşağı yuvarla: 15."
+    - "Bir ekle: 15 + 1 = 16. Çıktı 16 × 16."
+    - "Stride 1'de boyun korunması için 32 + 2p − 5 + 1 = 32 olmalı: 2p = 4, p = 2."
+  cevap: "16 × 16. Stride 1 ile padding 2 boyu 32 × 32'de tutar."
+sorular:
+  - soru: "7 × 7 girdiye 3 × 3 çekirdek stride 2 ve padding 0 ile uygulanırsa çıktı kaç × kaç olur?"
+    secenekler:
+      - "3 × 3"
+      - "4 × 4"
+      - "2 × 2"
+    dogru: 0
+    aciklama: "⌊(7 − 3) / 2⌋ + 1 = 3. Çekirdek bir satırda 0, 2 ve 4. sütunlardan başlayan üç konuma sığar."
+  - soru: "3 × 3 çekirdekte stride 1 ile çıktının girdiyle aynı boyda kalması için padding kaç olmalı?"
+    secenekler:
+      - "1"
+      - "0"
+      - "3"
+    dogru: 0
+    aciklama: "n + 2 − 3 + 1 = n. Tek boylu k × k çekirdekte genel kural: padding, k eksi birin yarısı."
+  - soru: "PyTorch'un Conv2d'si varsayılan olarak dolgu çerçevesine hangi değeri yazar?"
+    secenekler:
+      - "Sıfır"
+      - "Kenar pikselinin kopyası"
+      - "Girdinin ortalaması"
+    dogru: 0
+    aciklama: "Varsayılan sıfır dolgudur. padding_mode ile yansıtma, kopyalama ya da dairesel dolgu da seçilebilir."
+  - soru: "Stride 1'den 2'ye çıkınca bir katmanın konum sayısı yaklaşık nasıl değişir?"
+    secenekler:
+      - "Dörtte birine iner"
+      - "Yarıya iner"
+      - "Değişmez"
+    dogru: 0
+    aciklama: "Çıktı hem satırda hem sütunda yaklaşık yarıya iner, konum sayısı dörtte birine düşer. Her konumdaki hesap aynıdır, bu yüzden toplam hesap da dörtte birine iner."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "9.5"
+    baslik: "Variants of the Basic Convolution Function"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+---

@@ -1,0 +1,132 @@
+---
+baslik: "What are stride and padding, and how is the output size of a convolution computed"
+terim: "Stride and padding"
+karsilik: "Stride ve padding"
+tanim: "Stride is how many pixels the convolution kernel moves from one position to the next; padding is a frame of zeros added around the input. Together they set the output size: subtract the kernel from the padded size, divide by the stride, round down and add one."
+zorluk: kolay
+sure: 7
+adimlar:
+  girdi:
+    baslik: "Input: a {boy} × {boy} grid"
+    kisa: "Input"
+    metin: "There is no network in this topic, only a grid: an input of {boy} × {boy} cells. Each cell could be a pixel or a number in the previous layer's map. The question is: at how many positions does a {cekirdek} × {cekirdek} kernel land on this grid, and how big is the output?"
+  dolgu:
+    baslik: "Padding: a frame of zeros"
+    kisa: "Padding"
+    metin: "Padding adds a frame of zeros {dolgu} cells thick around the input; the blue cells are the padding. The grid is now {dolguluBoy} × {dolguluBoy}. Without padding the edge pixels could never sit under the center of the kernel, and the map would shrink a little in every layer. Padding is usually half the kernel: 1 for 3 × 3, 2 for 5 × 5."
+  dolgu-yok:
+    baslik: "No padding"
+    kisa: "Padding"
+    metin: "Padding 0: no frame is added around the input, and the kernel moves only over the input's own cells. The 16 × 16 digit in the convolutional layer topic was like this, and its map shrank to 14 × 14. The edge pixels never sit under the center of the kernel."
+  ilk:
+    baslik: "First position"
+    kisa: "First"
+    metin: "The kernel starts at the top left corner; the dashed square is the {cekirdek} × {cekirdek} cells it covers. The sum at this position gives the first cell of the output on the right. If there is padding, the kernel lies over it as well; the zeros there add nothing to the sum."
+  kayma:
+    baslik: "Stride: move {stride} cells"
+    kisa: "Stride"
+    metin: "Stride is how many cells the kernel moves from one position to the next. The stride is {stride}, so the kernel moved {stride} cells to the right and produced the second cell of the output. With stride 1 the kernel lands on every cell; with stride 2 it skips one, and the output shrinks to about half. At the end of a row the kernel moves {stride} cells down and starts again from the left."
+  kayma-yok:
+    baslik: "One position"
+    kisa: "One position"
+    metin: "The kernel fits the padded input only once, so there is no room to move. The output is 1 × 1, a single number. Make the kernel smaller or add padding, and the number of positions grows."
+  konumlar:
+    baslik: "All positions"
+    kisa: "Positions"
+    metin: "The kernel landed at {konum} positions: {cikis} rows, {cikis} columns. The red cells are the input cells the kernel passed over; darker ones were covered by more than one window, because windows overlap when the stride is smaller than the kernel. Every cell of the input entered the computation at least once."
+  konumlar-atlanan:
+    baslik: "All positions"
+    kisa: "Positions"
+    metin: "The kernel landed at {konum} positions: {cikis} rows, {cikis} columns. The red cells are the input cells the kernel passed over. The {kapsanmayan} cells left in paper color never entered the computation: when the stride is larger than the kernel, or room is left after the last window, the kernel jumps over some cells. The information in those pixels is lost in this layer."
+  kalan:
+    baslik: "The strip that does not fit"
+    kisa: "Leftover"
+    metin: "After the last window a strip {kalan} cells wide is left on the right and at the bottom, but the kernel does not fit there. A convolution does not compute half windows; this strip is dropped. That is exactly the rounding down in the formula."
+  kalan-yok:
+    baslik: "Last position"
+    kisa: "Last"
+    metin: "The last window fit exactly into the bottom right corner of the grid and produced the last cell of the output. No cell is left over: the padded size minus the kernel divides evenly by the stride. If it did not, the strip left on the right and at the bottom would be dropped."
+  formul:
+    baslik: "The output size formula"
+    kisa: "Formula"
+    metin: "How many positions the kernel fits in a row: subtract the kernel from the padded size, divide by the stride, round down, add one. ⌊({boy} + 2 × {dolgu} − {cekirdek}) / {stride}⌋ + 1 = {cikis}. The one is the first position; the quotient counts how many steps can be taken after it. The same formula holds for pooling."
+  rakam:
+    baslik: "In the small network: a 16 × 16 digit"
+    kisa: "Digit"
+    metin: "The first layer of the small network has a 3 × 3 kernel. Applied to the 16 × 16 digit with the same stride and padding, it gives a {agBoy} × {agBoy} map: ⌊(16 + 2 × {dolgu} − 3) / {stride}⌋ + 1. The map is drawn at the same pixel scale as the input, and the dashed square is the actual digit inside the padding. Our network was trained with stride 1 and padding 0 and produces a 14 × 14 map; here the weights are the same, only the rule of movement changed. The map's values lie between {enKucuk:1} and {enBuyuk:1}."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Stride and padding set the output size of a layer. Padding keeps the edges; with a 3 × 3 kernel and padding 1 the size does not change. Stride 2 halves the size and cuts the number of positions to a quarter. When designing a network, the output size of every layer is computed with this formula; when a layer in PyTorch gets a shape it does not expect, the cause is often here. The next topic is pooling, the other way to shrink the size."
+hesap:
+  - "output = ⌊(n + 2p − k) / s⌋ + 1"
+  - "⌊({boy} + 2 × {dolgu} − {cekirdek}) / {stride}⌋ + 1 = {cikis}"
+  - "positions: {cikis} × {cikis} = {konum}"
+  - "digit: ⌊(16 + 2 × {dolgu} − 3) / {stride}⌋ + 1 = {agBoy}"
+girdiler:
+  boy:
+    etiket: "Input size"
+    ipucu: "Between 5 and 9. The number of cells along one side of the square input."
+  cekirdek:
+    etiket: "Kernel"
+    ipucu: "Between 1 and 5. One side of the square kernel. The digit example in the small network always uses 3 × 3."
+  stride:
+    etiket: "Stride"
+    ipucu: "Between 1 and 3. How many cells the kernel moves at each step. The digit example uses it too."
+  dolgu:
+    etiket: "Padding"
+    ipucu: "Between 0 and 2. The thickness of the zero frame added around the input. The digit example uses it too."
+etiketler:
+  girdi: "input {boy} × {boy}"
+  dolgulu: "padded {dolguluBoy} × {dolguluBoy}"
+  cikti: "output {cikis} × {cikis}"
+  formul: "⌊({boy} + 2 × {dolgu} − {cekirdek}) / {stride}⌋ + 1 = {cikis}"
+  rakamGirdi: "digit, padding {dolgu}"
+  rakamHarita: "map {agBoy} × {agBoy}"
+  rakamFormul: "⌊(16 + 2 × {dolgu} − 3) / {stride}⌋ + 1 = {agBoy}"
+dene: "Set the kernel to 2 and the stride to 3: the cells left in paper color are pixels the kernel never landed on. Set the kernel to 3, padding to 1 and stride to 1; the output has the same size as the input. Set the input size to 8 and find the strip left on the right with stride 2."
+cozumluSoru:
+  soru: "The input is 32 × 32, the kernel 5 × 5, stride 2, padding 2. How big is the output? What padding keeps the size with stride 1?"
+  adimlar:
+    - "Padded size: 32 + 2 × 2 = 36."
+    - "Subtract the kernel and divide by the stride: (36 − 5) / 2 = 15.5; round down: 15."
+    - "Add one: 15 + 1 = 16. The output is 16 × 16."
+    - "To keep the size with stride 1, 32 + 2p − 5 + 1 = 32 must hold: 2p = 4, p = 2."
+  cevap: "16 × 16. With stride 1, padding 2 keeps the size at 32 × 32."
+sorular:
+  - soru: "If a 3 × 3 kernel is applied to a 7 × 7 input with stride 2 and padding 0, how big is the output?"
+    secenekler:
+      - "3 × 3"
+      - "4 × 4"
+      - "2 × 2"
+    dogru: 0
+    aciklama: "⌊(7 − 3) / 2⌋ + 1 = 3. In a row the kernel fits at three positions starting at columns 0, 2 and 4."
+  - soru: "With a 3 × 3 kernel and stride 1, what padding keeps the output the same size as the input?"
+    secenekler:
+      - "1"
+      - "0"
+      - "3"
+    dogru: 0
+    aciklama: "n + 2 − 3 + 1 = n. The general rule for an odd k × k kernel: padding is half of k minus one."
+  - soru: "By default, what value does PyTorch's Conv2d write into the padding frame?"
+    secenekler:
+      - "Zero"
+      - "A copy of the edge pixel"
+      - "The mean of the input"
+    dogru: 0
+    aciklama: "The default is zero padding. padding_mode can also choose reflect, replicate or circular padding."
+  - soru: "When the stride goes from 1 to 2, roughly how does the number of positions in a layer change?"
+    secenekler:
+      - "It drops to a quarter"
+      - "It halves"
+      - "It does not change"
+    dogru: 0
+    aciklama: "The output roughly halves both along rows and along columns, so the number of positions drops to a quarter. The work at each position is the same, so the total work drops to a quarter too."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "9.5"
+    baslik: "Variants of the Basic Convolution Function"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+---

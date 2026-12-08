@@ -36,4 +36,10 @@ describe('kisaSayi', () => {
     expect(doldur('oran {r:e}', { r: 3.3e-8 })).toBe('oran 3,3e−8');
     expect(doldur('oran {r:e}', { r: 0.273 }, 'en')).toBe('oran 0.27');
   });
+
+  it('metinde {ad:b} binlik ayraçlı tam sayıdır', () => {
+    expect(doldur('{n:b} parametre', { n: 138357544 })).toBe('138.357.544 parametre');
+    expect(doldur('{n:b} parameters', { n: 138357544 }, 'en')).toBe('138,357,544 parameters');
+    expect(doldur('{n:b}', { n: 80 })).toBe('80');
+  });
 });

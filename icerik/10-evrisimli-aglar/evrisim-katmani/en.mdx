@@ -1,0 +1,136 @@
+---
+baslik: "What is a convolutional layer, how is a filter learned and how does a feature map come out"
+terim: "Convolutional layer"
+karsilik: "Evrişim katmanı"
+tanim: "A convolutional layer slides a few small filters over the image. At every position each filter multiplies the neighborhood by its own weights, sums them, adds a bias and produces a feature map. The weights are not chosen by hand but learned in training, and the same filter is used everywhere in the image."
+zorluk: orta
+sure: 9
+adimlar:
+  rakam:
+    baslik: "Input: a 16 × 16 digit"
+    kisa: "Digit"
+    metin: "The input is a hand-drawn {rakam}. 16 × 16 pixels, each between 0 and 255. The network sees it divided by 255: 0 is blank paper, 1 is right on the pen stroke. The digit is not centered in the grid; the training digits were also drawn anywhere in the grid."
+  filtre:
+    baslik: "A learned filter"
+    kisa: "Filter"
+    metin: "The layer has eight filters; this is filter {filtre}. 3 × 3 weights: red is positive, blue is negative. In unit 9 we chose the kernel numbers ourselves; these numbers were found by the network with gradient descent while it learned to read digits. A filter gives its largest value where the pen lies under the positive weights and blank paper under the negative ones. The default filter 6 has a positive top row and a negative bottom row: it finds a horizontal edge with pen above and paper below. It looks like unit 9's Sobel y with the sign flipped."
+  komsuluk:
+    baslik: "3 × 3 neighborhood"
+    kisa: "Neighborhood"
+    metin: "The filter looks at the 3 × 3 neighborhood of the input pixel in row {girdiSatir}, column {girdiSutun}; the nine values are enlarged on the right. There is no padding, so the filter never goes past the edge: the neighborhood always lies inside the grid."
+  carpim:
+    baslik: "Nine products"
+    kisa: "Products"
+    metin: "Each pixel is multiplied by the weight in the same place in the filter. PyTorch's Conv2d, like OpenCV's filter2D, does not flip the filter; mathematically this is cross-correlation, but everyone in the field calls it convolution. Blank paper is 0, so the product there is 0 too."
+  toplam:
+    baslik: "Sum and bias"
+    kisa: "Sum"
+    metin: "The nine products add up to {toplam:2}. The filter also has a bias, {bias:2}, learned in training as well. Sum plus bias is {z:2}: this is the value of the map at row {satir}, column {sutun}. It is exactly a neuron's computation, a weighted sum plus a bias. The difference is that this neuron looks at only nine pixels."
+  relu:
+    baslik: "ReLU"
+    kisa: "ReLU"
+    metin: "ReLU sets negative values to zero and leaves positive ones as they are. {z:2} is positive, so the output is {relu:2} too. This neighborhood looks like the pattern the filter is searching for: the pen lies under the positive weights."
+  relu-sifir:
+    baslik: "ReLU"
+    kisa: "ReLU"
+    metin: "ReLU sets negative values to zero and leaves positive ones as they are. The sum is {z:2}, so the output is 0: the pattern the filter searches for is not in this neighborhood. Move the filter to an edge of the digit and the value turns positive."
+  harita:
+    baslik: "The whole map"
+    kisa: "Map"
+    metin: "The same filter did the same computation at all 14 × 14 positions, and the map on the right came out; the yellow square is the selected pixel. A 16 × 16 input gives a 14 × 14 map, because a 3 × 3 filter fits in only 14 positions. Red is positive, blue is negative. The values lie between {enKucuk:1} and {enBuyuk:1}. The red places are where the digit contains the pattern the filter is searching for."
+  relu-harita:
+    baslik: "After ReLU"
+    kisa: "ReLU map"
+    metin: "After ReLU the blue regions are zeroed; only the places the filter found remain. The next layer looks at this map and learns from it which pattern is where in the digit."
+  kanallar:
+    baslik: "Eight filters, eight maps"
+    kisa: "Channels"
+    metin: "Each of the eight filters in the layer produces its own map; the yellow frame is the selected filter's map. One filter searches for horizontal edges, another for vertical edges, another for the stroke itself. Across all eight maps, {aktifOran:1} percent of the pixels are above zero. These eight maps are the eight-channel input of the next layer."
+  parametre:
+    baslik: "Weight sharing"
+    kisa: "Parameters"
+    metin: "All the learned numbers of the layer: 8 filters × 9 weights + 8 biases = {parametre}. The same filter is used everywhere in the image, so the count does not depend on the input size. Connecting 256 inputs to 8 × 14 × 14 outputs with a fully connected layer would take {tamBagli:b} parameters. Weight sharing is also an assumption: an edge is an edge wherever it is in the image."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "A convolutional layer is the learned version of the filters in unit 9: it looks at a neighborhood, shares its weights and produces one map per filter. It works with few parameters, and when a pattern shifts, its response in the map shifts with it. Convolutional networks stack these layers; the next topics cover the size of the map, pooling and multi-channel input."
+hesap:
+  - "z = Σ w(i, j) × x(r + i, c + j) + b, i and j from 0 to 2"
+  - "row {satir}, column {sutun}: Σ = {toplam:2}, b = {bias:2}, z = {z:2}"
+  - "ReLU(z) = max(0, z) = {relu:2}"
+  - "parameters: 8 × 3 × 3 + 8 = {parametre}"
+girdiler:
+  rakam:
+    etiket: "Digit"
+    ipucu: "Between 0 and 9. One example of that digit from the test set."
+  filtre:
+    etiket: "Filter"
+    ipucu: "Between 0 and 7. Which of the eight filters in the layer."
+  satir:
+    etiket: "Row"
+    ipucu: "Between 0 and 13. Row of the map pixel; the input is read in the three rows starting here."
+  sutun:
+    etiket: "Column"
+    ipucu: "Between 0 and 13. Column of the map pixel; the input is read in the three columns starting here."
+etiketler:
+  rakam: "16 × 16 input"
+  filtre: "filter"
+  komsuluk: "neighborhood"
+  carpimlar: "products"
+  toplam: "Σ = {toplam:2}"
+  z: "z = {z:2}"
+  relu: "ReLU: {relu:2}"
+  harita: "14 × 14 map"
+  reluHarita: "after ReLU"
+  kanallar: "8 maps"
+  parametre: "{parametre} parameters"
+  tamBagli: "dense: {tamBagli:b}"
+dene: "Change the filter and look at the eight maps: which one finds vertical edges, which one horizontal edges? Set the digit to 1; a 1 has few horizontal strokes, so filter 6's map is nearly empty. See which filter's map gets stronger. Move the row and column to a red spot in the map and see that the neighborhood in the magnifier looks like the filter."
+cozumluSoru:
+  soru: "A convolutional layer applies 16 filters of size 5 × 5 to a 3-channel input. How many learned parameters does the layer have? Does the count change if the input grows from 32 × 32 to 64 × 64?"
+  adimlar:
+    - "Each filter looks at each input channel with its own 5 × 5 weight table: 5 × 5 × 3 = 75 weights."
+    - "16 filters: 16 × 75 = 1200 weights."
+    - "Each filter has one bias: 1200 + 16 = 1216."
+    - "The same filters are used everywhere in the image; the input size does not change the count, only the size of the maps."
+  cevap: "1216 parameters, the same even if the input grows. What changes is the amount of computation and the size of the maps."
+sorular:
+  - soru: "If a 3 × 3 convolution without padding is applied to a 16 × 16 input, how big is the map?"
+    secenekler:
+      - "14 × 14"
+      - "16 × 16"
+      - "13 × 13"
+    dogru: 0
+    aciklama: "A 3 × 3 filter fits in only 16 − 3 + 1 = 14 positions in a row."
+  - soru: "Where do the weights of the filters in a convolutional layer come from?"
+    secenekler:
+      - "They are learned with gradient descent in training"
+      - "They are chosen by hand, like Sobel and Gauss"
+      - "They are chosen at random at start-up and never change"
+    dogru: 0
+    aciklama: "Filters are updated to reduce the loss like the network's other weights. Learned filters often look like hand-written edge filters."
+  - soru: "What does weight sharing mean?"
+    secenekler:
+      - "The same filter is used at every position in the image"
+      - "All filters have the same weights"
+      - "Layers copy their weights to each other"
+    dogru: 0
+    aciklama: "That is why the parameter count does not depend on the input size, and a pattern is found by the same filter wherever it is."
+  - soru: "What does ReLU do to a map?"
+    secenekler:
+      - "It zeroes negative values and leaves positive ones unchanged"
+      - "It halves the map's size"
+      - "It squeezes values between 0 and 1"
+    dogru: 0
+    aciklama: "Shrinking the size is pooling; squeezing between 0 and 1 is the sigmoid."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "9.1"
+    baslik: "The Convolution Operation"
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "9.2"
+    baslik: "Motivation"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10.3"
+    baslik: "Convolutional networks for 2D inputs"
+---

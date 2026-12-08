@@ -1,0 +1,136 @@
+---
+baslik: "Evrişim katmanı nedir, filtre nasıl öğrenilir ve harita nasıl çıkar"
+terim: "Convolutional layer"
+karsilik: "Evrişim katmanı"
+tanim: "Evrişim katmanı birkaç küçük filtreyi görüntünün üstünde gezdirir. Her filtre her konumda komşuluğu kendi ağırlıklarıyla çarpıp toplar, bias ekler ve bir harita üretir. Ağırlıklar elle seçilmez, eğitimde öğrenilir; aynı filtre görüntünün her yerinde kullanılır."
+zorluk: orta
+sure: 9
+adimlar:
+  rakam:
+    baslik: "Girdi: 16 × 16 bir rakam"
+    kisa: "Rakam"
+    metin: "Girdi, kalemle çizilmiş bir {rakam}. 16 × 16 piksel, her piksel 0 ile 255 arası. Ağ bunu 255'e bölünmüş haliyle görür: 0 boş kağıt, 1 kalemin tam üstü. Rakam ızgaranın ortasında değil; eğitimdeki rakamlar da ızgaranın herhangi bir yerine çizildi."
+  filtre:
+    baslik: "Öğrenilmiş bir filtre"
+    kisa: "Filtre"
+    metin: "Katmanda sekiz filtre var, bu {filtre}. filtre. 3 × 3 ağırlık: kırmızı artı, mavi eksi. 9. ünitedeki çekirdeklerin sayılarını biz seçmiştik; bu sayıları ağ, rakamları tanımayı öğrenirken gradyan inişiyle buldu. Filtre, artı ağırlıkların altında kalem, eksi ağırlıkların altında boşluk olan yerde en büyük değeri verir. Varsayılan 6. filtrenin üst sırası artı, alt sırası eksi: üstü kalem, altı boşluk olan yatay kenarı bulur. 9. ünitedeki Sobel y'nin ters işaretlisine benzer."
+  komsuluk:
+    baslik: "3 × 3 komşuluk"
+    kisa: "Komşuluk"
+    metin: "Filtre girdinin {girdiSatir}. satır, {girdiSutun}. sütundaki pikselinin 3 × 3 komşuluğuna bakıyor; sağda dokuz değer büyütüldü. Dolgu olmadığı için filtre görüntünün dışına taşmaz: komşuluk her zaman ızgaranın içindedir."
+  carpim:
+    baslik: "Dokuz çarpım"
+    kisa: "Çarpım"
+    metin: "Her piksel, filtrede aynı yerdeki ağırlıkla çarpılır. PyTorch'un Conv2d'si de OpenCV'nin filter2D'si gibi filtreyi çevirmez; matematikteki adıyla bu çapraz ilişkidir, ama alanda herkes evrişim der. Boş kağıt 0 olduğu için orada çarpım da 0'dır."
+  toplam:
+    baslik: "Toplam ve bias"
+    kisa: "Toplam"
+    metin: "Dokuz çarpımın toplamı {toplam:2}. Filtrenin bir de bias'ı var, {bias:2}; o da eğitimde öğrenildi. Toplam artı bias {z:2}: haritanın {satir}. satır, {sutun}. sütunundaki değer budur. Bir nöronun hesabının aynısı: ağırlıklı toplam artı bias. Fark, bu nöronun yalnızca dokuz piksele bakmasıdır."
+  relu:
+    baslik: "ReLU"
+    kisa: "ReLU"
+    metin: "ReLU eksi değerleri sıfırlar, artıları olduğu gibi bırakır. {z:2} artı olduğu için çıktı da {relu:2}. Bu komşuluk filtrenin aradığı desene benziyor: kalem artı ağırlıkların altında."
+  relu-sifir:
+    baslik: "ReLU"
+    kisa: "ReLU"
+    metin: "ReLU eksi değerleri sıfırlar, artıları olduğu gibi bırakır. Toplam {z:2} olduğu için çıktı 0: bu komşulukta filtrenin aradığı desen yok. Filtreyi rakamın bir kenarına götür, değer artıya döner."
+  harita:
+    baslik: "Bütün harita"
+    kisa: "Harita"
+    metin: "Aynı filtre 14 × 14 konumun hepsinde aynı hesabı yaptı ve sağdaki harita çıktı; sarı kare seçili piksel. 16 × 16 girdiden 14 × 14 harita çıkar, çünkü 3 × 3 filtre ancak 14 konuma sığar. Kırmızı artı, mavi eksi. Değerler {enKucuk:1} ile {enBuyuk:1} arasında. Kırmızı yerler, rakamda filtrenin aradığı desenin bulunduğu yerlerdir."
+  relu-harita:
+    baslik: "ReLU'dan sonra"
+    kisa: "ReLU harita"
+    metin: "ReLU'dan sonra mavi bölgeler sıfırlandı; geriye yalnızca filtrenin bulduğu yerler kaldı. Sonraki katman bu haritaya bakar ve hangi desenin rakamın neresinde olduğunu buradan bilir."
+  kanallar:
+    baslik: "Sekiz filtre, sekiz harita"
+    kisa: "Kanallar"
+    metin: "Katmandaki sekiz filtrenin her biri kendi haritasını üretir; sarı çerçeve seçili filtrenin haritası. Bir filtre yatay kenarı, bir başkası dikey kenarı, bir başkası çizginin kendisini arar. Sekiz haritanın hepsinde piksellerin yüzde {aktifOran:1} kadarı sıfırdan büyük. Bu sekiz harita, sonraki katmanın sekiz kanallı girdisidir."
+  parametre:
+    baslik: "Ağırlık paylaşımı"
+    kisa: "Parametre"
+    metin: "Katmanın bütün öğrenilen sayıları: 8 filtre × 9 ağırlık + 8 bias = {parametre}. Aynı filtre görüntünün her yerinde kullanıldığı için sayı girdinin boyuna bağlı değildir. 256 girdiyi 8 × 14 × 14 çıktıya tam bağlı bir katmanla bağlamak {tamBagli:b} parametre isterdi. Ağırlık paylaşımı aynı zamanda bir varsayımdır: kenar, görüntünün neresinde olursa olsun kenardır."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Evrişim katmanı, 9. ünitedeki filtrelerin öğrenilen halidir: komşuluğa bakar, ağırlıkları paylaşır ve her filtre için bir harita üretir. Az parametreyle çalışır ve bir desen kaydığında haritadaki tepki de onunla birlikte kayar. Evrişimli ağlar bu katmanları üst üste dizer; sonraki konular katmanın boyunu, pooling'i ve çok kanallı girdiyi anlatır."
+hesap:
+  - "z = Σ w(i, j) × x(r + i, c + j) + b, i ve j 0'dan 2'ye"
+  - "satır {satir}, sütun {sutun}: Σ = {toplam:2}, b = {bias:2}, z = {z:2}"
+  - "ReLU(z) = max(0, z) = {relu:2}"
+  - "parametre: 8 × 3 × 3 + 8 = {parametre}"
+girdiler:
+  rakam:
+    etiket: "Rakam"
+    ipucu: "0 ile 9 arasında. Deneme kümesinden o rakamın bir örneği."
+  filtre:
+    etiket: "Filtre"
+    ipucu: "0 ile 7 arasında. Katmandaki sekiz filtreden hangisi."
+  satir:
+    etiket: "Satır"
+    ipucu: "0 ile 13 arasında. Haritadaki pikselin satırı; girdide bu satırdan başlayan üç satıra bakılır."
+  sutun:
+    etiket: "Sütun"
+    ipucu: "0 ile 13 arasında. Haritadaki pikselin sütunu; girdide bu sütundan başlayan üç sütuna bakılır."
+etiketler:
+  rakam: "16 × 16 girdi"
+  filtre: "filtre"
+  komsuluk: "komşuluk"
+  carpimlar: "çarpımlar"
+  toplam: "Σ = {toplam:2}"
+  z: "z = {z:2}"
+  relu: "ReLU: {relu:2}"
+  harita: "14 × 14 harita"
+  reluHarita: "ReLU'dan sonra"
+  kanallar: "8 harita"
+  parametre: "{parametre} parametre"
+  tamBagli: "tam bağlı: {tamBagli:b}"
+dene: "Filtreyi değiştir ve sekiz haritaya bak: hangisi dikey kenarı, hangisi yatay kenarı buluyor? Rakamı 1 yap; 1'de yatay çizgi az olduğu için 6. filtrenin haritası neredeyse boşalır. Hangi filtrenin haritasının güçlendiğine bak. Satır ve sütunu haritada kırmızı bir yere götür ve büyüteçteki komşuluğun filtreye benzediğini gör."
+cozumluSoru:
+  soru: "Bir evrişim katmanı 3 kanallı girdiye 5 × 5 boyunda 16 filtre uyguluyor. Katmanın kaç öğrenilen parametresi vardır? Girdi 32 × 32'den 64 × 64'e büyürse sayı değişir mi?"
+  adimlar:
+    - "Her filtre her girdi kanalına ayrı bir 5 × 5 ağırlık tablosuyla bakar: 5 × 5 × 3 = 75 ağırlık."
+    - "16 filtre: 16 × 75 = 1200 ağırlık."
+    - "Her filtrenin bir bias'ı var: 1200 + 16 = 1216."
+    - "Aynı filtreler görüntünün her yerinde kullanılır; girdinin boyu sayıyı değiştirmez, yalnızca haritaların boyunu değiştirir."
+  cevap: "1216 parametre, girdi büyüse de aynı kalır. Değişen, hesap sayısı ve haritaların boyudur."
+sorular:
+  - soru: "16 × 16 bir girdiye dolgusuz 3 × 3 evrişim uygulanırsa harita kaç × kaç olur?"
+    secenekler:
+      - "14 × 14"
+      - "16 × 16"
+      - "13 × 13"
+    dogru: 0
+    aciklama: "3 × 3 filtre bir satırda ancak 16 − 3 + 1 = 14 konuma sığar."
+  - soru: "Evrişim katmanındaki filtrelerin ağırlıkları nereden gelir?"
+    secenekler:
+      - "Eğitimde gradyan inişiyle öğrenilir"
+      - "Sobel ve Gauss gibi elle seçilir"
+      - "Her açılışta rastgele seçilir ve değişmez"
+    dogru: 0
+    aciklama: "Filtreler de ağın diğer ağırlıkları gibi kaybı azaltacak yönde güncellenir. Öğrenilen filtreler çoğu zaman elle yazılan kenar filtrelerine benzer."
+  - soru: "Ağırlık paylaşımı ne demektir?"
+    secenekler:
+      - "Aynı filtre görüntünün her konumunda kullanılır"
+      - "Bütün filtreler aynı ağırlıklara sahiptir"
+      - "Katmanlar ağırlıklarını birbirine kopyalar"
+    dogru: 0
+    aciklama: "Bu yüzden parametre sayısı girdinin boyuna bağlı değildir ve bir desen nerede olursa olsun aynı filtreyle bulunur."
+  - soru: "ReLU bir haritada ne yapar?"
+    secenekler:
+      - "Eksi değerleri sıfırlar, artıları değiştirmez"
+      - "Haritayı yarı boyuna indirir"
+      - "Değerleri 0 ile 1 arasına sıkıştırır"
+    dogru: 0
+    aciklama: "Boyu küçülten pooling'dir; 0 ile 1 arasına sıkıştıran sigmoid'dir."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "9.1"
+    baslik: "The Convolution Operation"
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "9.2"
+    baslik: "Motivation"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10.3"
+    baslik: "Convolutional networks for 2D inputs"
+---

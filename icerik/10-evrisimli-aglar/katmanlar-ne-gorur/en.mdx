@@ -1,0 +1,125 @@
+---
+baslik: "What a convolutional network sees layer by layer, and how the receptive field grows"
+terim: "Feature visualization, receptive field"
+karsilik: "Katmanların gördüğü, alıcı alan"
+tanim: "In a convolutional network each layer looks at the maps of the layer before it. A cell in the first layer sees a small square of the input, cells in later layers see a larger one; this square is called the receptive field. One way to understand what a filter looks for is to put side by side the input patches that excite it most across the dataset."
+zorluk: orta
+sure: 10
+adimlar:
+  girdi:
+    baslik: "Input: your grid"
+    kisa: "Input"
+    metin: "On the left is a {rakam} from the test set. This grid is yours: tap cells or drag across them with the Draw pen, erase with the Erase pen. The network is recomputed on every touch. Changing the digit input brings the grid back to that digit's example."
+  c1:
+    baslik: "First convolution: eight maps"
+    kisa: "c1"
+    metin: "The eight filters of the first layer slide over the digit and give eight 14 × 14 maps; ReLU has zeroed the negatives. Red places are where a filter found its pattern. Each cell of this layer looks at only a 3 × 3 square of the input: a piece of an edge, the tip of a corner, a short stroke."
+  pool:
+    baslik: "Pooling: eight small maps"
+    kisa: "Pooling"
+    metin: "2 × 2 max pooling halves every map: eight 7 × 7 maps. Each cell keeps the largest of four neighbors. The maps shrank, but roughly where each pattern sits in the digit is still there. A cell now stands for a 4 × 4 square of the input."
+  c2:
+    baslik: "Second convolution: sixteen maps"
+    kisa: "c2"
+    metin: "Each filter of the second layer looks at all eight maps at once and gives sixteen 5 × 5 maps. These filters look for combinations of edges rather than edges: where two strokes meet, a curve, the end of a stroke. A cell sees an 8 × 8 square of the input, a quarter of the grid."
+  tahmin:
+    baslik: "Probabilities"
+    kisa: "Prediction"
+    metin: "The 400 numbers of the sixteen maps go into the fully connected layer, and softmax gives ten probabilities. The network predicts {tahmin} with probability {guven:1} percent. The fully connected layer weighs the parts found by the second layer, not pixels."
+  tahmin-farkli:
+    baslik: "Probabilities"
+    kisa: "Prediction"
+    metin: "The 400 numbers of the sixteen maps go into the fully connected layer, and softmax gives ten probabilities. The selected digit is {rakam} but the network predicts {tahmin} with probability {guven:1} percent. If you changed the drawing, the network found it closer to a {tahmin}; the next steps show which parts pulled it there."
+  secim:
+    baslik: "Pick a filter"
+    kisa: "Selection"
+    metin: "Now look at filter {filtre} of layer {katmanAd}; the yellow frame is its map. With the layer input, 0 is c1, 1 is pooling and 2 is c2. Pooling has no filters, only channels: each is the shrunk version of the c1 map with the same number."
+  alan:
+    baslik: "Receptive field"
+    kisa: "Receptive field"
+    metin: "The largest value of the map is {enBuyuk:2}, the yellow square on the right. That cell looks at the {alan} × {alan} square of the input starting at row {alanSatir}, column {alanSutun}; the dashed square on the left. The field grows layer by layer: 3 in c1, 4 after pooling, 8 in c2. Each 3 × 3 convolution widens it by two steps, and after pooling each step is two input pixels, so c2 adds 4 pixels."
+  alan-yok:
+    baslik: "Receptive field"
+    kisa: "Receptive field"
+    metin: "This filter does not respond to this drawing at all: after ReLU all {hucre} cells of the map are 0. The pattern it looks for is not in the digit. The square a cell sees in the input is still {alan} × {alan}: 3 in c1, 4 after pooling, 8 in c2. The next step shows the patches that do excite this filter."
+  parcalar:
+    baslik: "The strongest patches"
+    kisa: "Patches"
+    metin: "In each of the 100 test digits the largest cell of this map was found, and its {alan} × {alan} field was cropped from the input. The patches of the six strongest responses are on the right, with the digit each came from below it. {enSikSayi} of the six come from the digit {enSik}. The shape the patches share is what the filter looks for. In c1 it is a short edge, in c2 a larger part. Zeiler and Fergus studied the filters of large networks the same way in 2014."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "A convolutional network finds complex patterns by combining simple ones: the first layer looks for edges, the second for combinations of edges. The maps shrink but the field each cell sees grows. Here the network has two layers and the digits were generated from templates; real handwriting varies more. In large networks the same sequence is longer: edge, texture, part, object. The next topic is the first well-known networks built on this idea, LeNet and AlexNet."
+hesap:
+  - "receptive field: r ← r + (k − 1) × jump, jump ← jump × s"
+  - "c1: 1 + 2 × 1 = 3; pool: 3 + 1 × 1 = 4; c2: 4 + 2 × 2 = 8"
+  - "{katmanAd}, filter {filtre}: largest {enBuyuk:2}, field {alan} × {alan}"
+  - "prediction {tahmin}, probability {guven:1} percent"
+girdiler:
+  rakam:
+    etiket: "Digit"
+    ipucu: "Between 0 and 9. One example of that digit from the test set; changing it brings the grid back to this example."
+  katman:
+    etiket: "Layer"
+    ipucu: "0 is c1, 1 is pooling, 2 is c2. The scene shows this layer's maps and receptive field."
+  filtre:
+    etiket: "Filter"
+    ipucu: "Between 0 and 15. c1 and pooling have eight channels; a number above 7 becomes 7."
+etiketler:
+  girdi: "16 × 16 input"
+  c1: "c1: 8 × 14 × 14"
+  pool: "pool: 8 × 7 × 7"
+  c2: "c2: 16 × 5 × 5"
+  olasilik: "probabilities"
+  tahmin: "prediction: {tahmin}"
+  secim: "{katmanAd}, filter {filtre}"
+  harita: "{katmanAd}, filter {filtre}"
+  alan: "field: {alan} × {alan}"
+  parcalar: "strongest patches"
+dene: "Draw your own digit on the grid and watch the prediction. Set the layer to 0 and look at the patches of a few filters: short edges. Then set the layer to 2: the patches grow and look like a certain part of a digit. Pick a filter, draw the shape it looks for on the grid and watch its map get stronger."
+cozumluSoru:
+  soru: "A network applies a 5 × 5 convolution, a 2 × 2 max pooling with stride 2 and a 3 × 3 convolution, in that order; the convolutions have stride 1. How large is the receptive field of a cell in the last layer?"
+  adimlar:
+    - "Start with field 1, jump 1. The 5 × 5 convolution widens the field by (5 − 1) × 1 = 4: field 5."
+    - "The 2 × 2 pooling widens it by (2 − 1) × 1 = 1: field 6. Its stride is 2, so the jump becomes 2."
+    - "The 3 × 3 convolution widens it by (3 − 1) × 2 = 4: field 10."
+  cevap: "10 × 10. Every convolution after pooling covers a field twice as wide in the input."
+sorular:
+  - soru: "In our small network, how large a square of the input does one cell of a c2 map look at?"
+    secenekler:
+      - "8 × 8"
+      - "3 × 3"
+      - "5 × 5"
+    dogru: 0
+    aciklama: "3 in c1, 4 after pooling; c2's 3 × 3 filter adds two steps on the pooled map, four pixels in the input: 8."
+  - soru: "What did this topic do to see what a filter looks for?"
+    secenekler:
+      - "Put side by side the input patches that excite it most in the dataset"
+      - "Drew the filter's weights like a digit"
+      - "Deleted the filter and measured the accuracy"
+    dogru: 0
+    aciklama: "The receptive field of the map's largest cell is cropped from the input. The shape the patches share is the pattern the filter looks for. The second layer's filters look at eight channels, so their weights cannot be read on their own."
+  - soru: "What happens as the maps get smaller?"
+    secenekler:
+      - "Each cell sees a larger area of the input"
+      - "The network forgets where the digit is entirely"
+      - "Each cell looks at fewer pixels"
+    dogru: 0
+    aciklama: "The c2 map is only 5 × 5, but each of its cells summarizes an 8 × 8 square of the input. Position is kept roughly."
+  - soru: "What do first-layer filters usually look for?"
+    secenekler:
+      - "Small patterns such as edges and short strokes"
+      - "A whole digit"
+      - "The color of the digit"
+    dogru: 0
+    aciklama: "The first layer sees only a 3 × 3 square of the input; that area can hold only an edge, a corner or a piece of a stroke."
+kaynaklar:
+  - eser: "Zeiler and Fergus, Visualizing and Understanding Convolutional Networks, ECCV, 2014"
+    baslik: "Visualizing and Understanding Convolutional Networks"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "9.2"
+    baslik: "Motivation"
+---

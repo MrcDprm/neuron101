@@ -1,0 +1,123 @@
+---
+baslik: "LeNet and AlexNet: how the first convolutional networks were built, and where the parameters are"
+terim: "LeNet-5, AlexNet"
+karsilik: "LeNet-5, AlexNet"
+tanim: "LeNet-5 is the convolutional network built in 1998 to read handwritten digits: convolution and subsampling layers in turn, fully connected layers at the end. In 2012 AlexNet applied the same layout at a much larger scale to ImageNet photos; it was trained with ReLU, dropout, data augmentation and GPUs."
+zorluk: orta
+sure: 9
+adimlar:
+  lenet:
+    baslik: "LeNet-5"
+    kisa: "LeNet-5"
+    metin: "LeNet-5, published by LeCun and colleagues in 1998, was built to read handwritten digits on bank checks. Each block is a layer's output: width grows with the channel count, height with the map size. Red is convolution, blue is subsampling, yellow is a fully connected layer. The 32 × 32 input ends up as 16 × 5 × 5. {lenetToplam:b} parameters in total."
+  katman:
+    baslik: "The highlighted block"
+    kisa: "Block"
+    metin: "Block {kAd} outputs {kc} × {kh} × {kw} and has {kp:b} parameters: {kOran:1} percent of all the parameters of the network. A convolution's parameters are kernel × kernel × input channels × output channels plus biases. Pooling has no parameters. A fully connected layer has inputs times outputs plus biases."
+  katman-girdi:
+    baslik: "The input block"
+    kisa: "Input"
+    metin: "The input block is the image the network sees: {kc} × {kh} × {kw}. LeNet looks at a 32 × 32 gray digit, AlexNet at a 224 × 224 color photo. The input has no parameters; raise the Layer input to move to the next block."
+  kucuk:
+    baslik: "Our small network"
+    kisa: "Small net"
+    metin: "Below is this unit's small network: a 3 × 3 convolution, max pooling, a 3 × 3 convolution and a fully connected layer. It is LeNet's layout, only smaller: {kucukToplam:b} parameters. The LeNet here also uses average pooling for subsampling and ReLU as activation; in the original 1998 network subsampling had a learned coefficient and C3 was not connected to every input channel."
+  karsilastirma:
+    baslik: "Accuracy on off-center digits"
+    kisa: "Accuracy"
+    metin: "The network in unit 5 read digits after centering them. Here the digits can be anywhere in the grid. The small convolutional network read {anaYuzde:2} percent of 2000 test digits correctly. A fully connected network like the one in unit 5, with 256 pixels, 32 hidden neurons and 10 outputs, carries {tamParametre:b} parameters, {parametreKat:2} times as many as the convolutional network; its accuracy is {tamYuzde:2} percent. Both were trained on the same 20 thousand digits. A convolution finds a shifted edge with the same filter; a fully connected network has to learn every position separately. The digits were generated from templates; real handwriting varies more."
+  alexnet:
+    baslik: "AlexNet"
+    kisa: "AlexNet"
+    metin: "AlexNet by Krizhevsky, Sutskever and Hinton won the ImageNet competition in 2012 by a wide margin: on photos of 1000 classes its top-5 error was 15.3 percent, the second team's 26.2 percent. The layout is LeNet's, the scale much larger: a 224 × 224 color input, an 11 × 11 kernel with stride 4 in the first layer, five convolutions and three fully connected layers. {alexToplam:b} parameters in total."
+  tam-bagli:
+    baslik: "Where the parameters are"
+    kisa: "Fully connected"
+    metin: "AlexNet's last three fully connected layers carry {fcParametre:b} parameters, {fcOran:1} percent of the network. Convolution layers share their weights across the image; fc6 instead connects each of the 256 × 6 × 6 = 9216 numbers to each of 4096 neurons. Most of the computation is in the convolutions, most of the memory in the fully connected layers. Later networks shrank these layers."
+  fikirler:
+    baslik: "Three ideas that made AlexNet trainable"
+    kisa: "Ideas"
+    metin: "ReLU: sigmoid and tanh saturate at large values and the gradient shrinks; ReLU's derivative on the positive side is 1, and the network learned several times faster. Dropout: in fc6 and fc7 half of the neurons were switched off at random during training, so that 60 million parameters would not memorize. Data augmentation: random 224 × 224 crops from 256 × 256 photos and horizontal flips multiplied the training set. Training took five to six days on two GPUs."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "LeNet set up the layout of convolution, subsampling and fully connected layers. AlexNet showed that the same layout works on photos too, with large data, GPUs, ReLU, dropout and data augmentation. In our small example the convolutional network also beat the fully connected one on off-center digits with fewer parameters. The next topic covers two ideas that made networks deeper: VGG's 3 × 3 stacks and Inception's 1 × 1 reduction."
+hesap:
+  - "convolution: k × k × in × out + out; fully connected: in × out + out"
+  - "{kAd}: {kc} × {kh} × {kw}, {kp:b} parameters"
+  - "LeNet-5 {lenetToplam:b}, AlexNet {alexToplam:b}"
+  - "AlexNet fully connected: {fcParametre:b} / {alexToplam:b} = {fcOran:1} percent"
+  - "convolutional {kucukToplam:b} parameters, {anaYuzde:2} percent; fully connected {tamParametre:b}, {tamYuzde:2} percent"
+girdiler:
+  ag:
+    etiket: "Network"
+    ipucu: "0 is LeNet-5, 1 is AlexNet. The Layer input highlights a block of this network."
+  katman:
+    etiket: "Layer"
+    ipucu: "0 is the input, then the blocks in the strip from left to right. LeNet has 7 blocks, AlexNet 11; a larger number becomes the last block."
+etiketler:
+  lenet: "LeNet-5, 1998"
+  alexnet: "AlexNet, 2012"
+  lenetToplam: "{lenetToplam:b} parameters"
+  alexToplam: "{alexToplam:b} parameters"
+  kGirdi: "input: {kc} × {kh} × {kw}"
+  kSekil: "{kAd}: {kc} × {kh} × {kw}"
+  kFc: "{kAd}: {kc} neurons"
+  kCikis: "output: {kc} classes"
+  kParametre: "{kp:b} parameters"
+  kucukToplam: "our net: {kucukToplam:b} parameters"
+  dogruluk: "accuracy on off-center digits"
+  evrisimli: "convolutional net, {kucukToplam:b} parameters"
+  tamBagli: "fully connected net, {tamParametre:b} parameters"
+  deneme: "2000 test digits"
+  fcOran: "fully connected: {fcOran:1} percent"
+  fcParametre: "{fcParametre:b} parameters"
+  relu: "ReLU"
+  dropout: "dropout"
+  artirma: "data augmentation"
+dene: "Walk through LeNet's blocks with the Layer input and see where the parameters pile up. Set the network to 1 and compare conv1 and fc6 in AlexNet: one scans the whole image with 64 filters, the other alone carries millions of parameters. The strip is torchvision's single-GPU AlexNet; the original paper had 96 filters in the first layer."
+cozumluSoru:
+  soru: "AlexNet's fc6 layer connects a 256 × 6 × 6 input to 4096 neurons. How many parameters does it have? How many would a 3 × 3 convolution with 256 outputs on the same input have?"
+  adimlar:
+    - "fc6's input is flattened: 256 × 6 × 6 = 9216 numbers."
+    - "Every neuron connects to every input: 9216 × 4096 = 37,748,736 weights, plus 4096 biases = 37,752,832."
+    - "Convolution: 3 × 3 × 256 × 256 = 589,824 weights, plus 256 biases = 590,080; this does not depend on the map size."
+  cevap: "fc6 has 37,752,832 parameters, the 3 × 3 convolution 590,080. The fully connected layer needs more than 60 times as many."
+sorular:
+  - soru: "Where are most of AlexNet's parameters?"
+    secenekler:
+      - "In the last three fully connected layers"
+      - "In the first convolution layer"
+      - "In the pooling layers"
+    dogru: 0
+    aciklama: "The fully connected layers carry about 96 percent. Pooling has no parameters at all; convolutions share their weights, so they work with few parameters."
+  - soru: "Why is the convolutional network better on shifted digits?"
+    secenekler:
+      - "The same filter is used at every position"
+      - "It has more parameters"
+      - "It was trained longer"
+    dogru: 0
+    aciklama: "Both networks were trained on the same data, and the convolutional one has fewer parameters. Weight sharing removes the need to learn a shifted edge separately at every position."
+  - soru: "Which of these did AlexNet not have?"
+    secenekler:
+      - "Residual connections"
+      - "ReLU"
+      - "Dropout"
+    dogru: 0
+    aciklama: "Residual connections came with ResNet in 2015. AlexNet used ReLU, dropout in fc6 and fc7, and data augmentation made of random crops and flips."
+  - soru: "What is LeNet-5's input?"
+    secenekler:
+      - "A 32 × 32 gray digit"
+      - "A 224 × 224 color photo"
+      - "A 16 × 16 binary grid"
+    dogru: 0
+    aciklama: "LeNet-5 was built for handwritten digits. The 224 × 224 color input is AlexNet's."
+kaynaklar:
+  - eser: "LeCun, Bottou, Bengio and Haffner, Gradient-Based Learning Applied to Document Recognition, Proceedings of the IEEE, 1998"
+    baslik: "Gradient-Based Learning Applied to Document Recognition"
+  - eser: "Krizhevsky, Sutskever and Hinton, ImageNet Classification with Deep Convolutional Neural Networks, NeurIPS, 2012"
+    baslik: "ImageNet Classification with Deep Convolutional Neural Networks"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+---

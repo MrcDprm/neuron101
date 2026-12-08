@@ -1,0 +1,144 @@
+---
+baslik: "VGG ve Inception: 3 × 3 yığınları ve 1 × 1 daraltma ağı nasıl derinleştirir"
+terim: "VGG, Inception module, 1 × 1 convolution"
+karsilik: "VGG, Inception modülü, 1 × 1 evrişim"
+tanim: "VGG yalnızca 3 × 3 evrişimleri üst üste koyarak derin bir ağ kurar; iki ya da üç küçük evrişim büyük bir çekirdekle aynı alanı daha az parametreyle görür. Inception modülü aynı girdiye farklı boyda çekirdekleri yan yana uygular ve pahalı evrişimlerden önce 1 × 1 evrişimle kanal sayısını düşürür."
+zorluk: orta
+sure: 9
+adimlar:
+  vgg:
+    baslik: "VGG-16"
+    kisa: "VGG-16"
+    metin: "Simonyan ve Zisserman'ın VGG ağı 2014 ImageNet yarışmasında sınıflandırmada ikinci oldu. Düzeni çok sade: bütün evrişimler 3 × 3, stride 1 ve dolgu 1; her bloğun sonunda 2 × 2 max pooling haritayı yarıya indirir. Beş blokta 13 evrişim, sonra üç tam bağlı katman: ağırlıklı 16 katman. Toplam {vggToplam:b} parametre."
+  blok:
+    baslik: "Bir blok"
+    kisa: "Blok"
+    metin: "Vurgulanan üçüncü blokta üç 3 × 3 evrişim üst üste duruyor, her birinden sonra ReLU; çıktısı {bc} × {bh} × {bw}. Bloğun {blokP:b} parametresi var. VGG büyük çekirdek kullanmaz: 5 × 5 ya da 7 × 7 gereken yerde 3 × 3'leri yığar. Neden böyle olduğunu sonraki iki adım gösterir."
+  alan:
+    baslik: "Yığının gördüğü alan"
+    kisa: "Alan"
+    metin: "Solda bir çıktı pikselinin girdide gördüğü alan, {n} tane 3 × 3 evrişimden sonra: {alan} × {alan}. Her evrişim alanı iki piksel genişletir. Koyu hücreler çıktıya daha çok yoldan ulaşır: ortadaki piksel her katmanda hesaba girer, köşedeki tek bir yoldan."
+  yigin:
+    baslik: "Aynı alan, daha az parametre"
+    kisa: "Parametre"
+    metin: "Kanal sayısı {kanal} iken {n} tane 3 × 3 evrişimin ağırlığı n × 9 × c × c = {yiginP:b}. Aynı alanı tek bir {alan} × {alan} evrişim {tekP:b} ağırlıkla görür, {oran:2} kat fazla; bias'lar sayılmadı. Yığının bir kazancı daha var: her evrişimden sonra bir ReLU girer ve {n} ReLU, tek evrişimin bir ReLU'sundan daha karmaşık bir fonksiyon kurabilir."
+  yigin-bir:
+    baslik: "Tek 3 × 3"
+    kisa: "Parametre"
+    metin: "Tek bir 3 × 3 evrişim zaten 3 × 3 alan görür: iki çubuk eşit, ikisi de {yiginP:b} ağırlık. Fark yığınla başlar: Yığın girdisini 2 yap, iki 3 × 3 bir 5 × 5'le aynı alanı görür. İki 3 × 3 c × c'nin 18 katı, 5 × 5 ise 25 katı ağırlık ister."
+  tam-bagli:
+    baslik: "VGG'nin parametreleri nerede"
+    kisa: "Tam bağlı"
+    metin: "VGG-16'nın {vggToplam:b} parametresinin {fc6P:b} tanesi tek bir katmanda, fc6'da: ağın yüzde {fc6Oran:1} kadarı. 512 × 7 × 7 = 25.088 sayı 4096 nörona bağlanır. Evrişimler 3 × 3 sayesinde ucuz kaldı, maliyet AlexNet'teki gibi tam bağlı katmanlara yığıldı. Ağırlıklar float32'de 500 megabayttan büyüktür."
+  inception:
+    baslik: "Inception modülü"
+    kisa: "Inception"
+    metin: "Szegedy ve arkadaşlarının GoogLeNet'i 2014 ImageNet yarışmasında sınıflandırmada birinci oldu. Ağ 22 katman derinliğinde ve dokuz Inception modülünden oluşur. Burada ilk modül, 3a. Girdisi 28 × 28 boyunda 192 kanal."
+  kollar:
+    baslik: "Dört kol"
+    kisa: "Kollar"
+    metin: "Dört kol aynı girdiye bakar: tek bir 1 × 1 evrişim; 1 × 1 daraltma ve 3 × 3; 1 × 1 daraltma ve 5 × 5; 3 × 3 max pooling ve 1 × 1. Hangi çekirdek boyunun işe yarayacağını seçmek yerine modül hepsini birden kullanır ve eğitim hangisine ne kadar güveneceğini belirler. Dolgu her kolda haritayı 28 × 28 tutar."
+  birlestir:
+    baslik: "Kolların birleşmesi"
+    kisa: "Birleştir"
+    metin: "Kolların çıktıları kanal ekseninde art arda eklenir: 64 + 128 + 32 + 32 = {cikis} kanal, yine 28 × 28. Sonraki modül bu {cikis} kanallı haritaya bakar. Daraltma kanalının sayısı çıktıyı değiştirmez; yalnızca kolun içinde kalır."
+  daraltma:
+    baslik: "1 × 1 daraltma"
+    kisa: "Daraltma"
+    metin: "Sarı çerçeveli bloklar 1 × 1 daraltma. 3 × 3 kolunda 192 kanal önce {daralt} kanala indirilir, sonra 3 × 3 evrişim uygulanır: kol {k1:b} parametre. Daraltmasız 3 × 3, 192 kanala doğrudan bakarak {ucSiz:b} isterdi. 5 × 5 kolunda da daraltma kazandırır: 16 kanala daraltmayla {k2:b}, daraltmasız {besSiz:b}. 1 × 1 evrişim her pikselde kanalları karıştıran küçük bir tam bağlı katmandır."
+  daraltma-buyuk:
+    baslik: "1 × 1 daraltma"
+    kisa: "Daraltma"
+    metin: "Sarı çerçeveli bloklar 1 × 1 evrişim. 3 × 3 kolunda 1 × 1 evrişim 192 kanalı {daralt} kanala çeviriyor; bu daraltma sayılmaz. Kol {k1:b} parametre taşıyor, daraltmasız 3 × 3 ise {ucSiz:b}: 1 × 1 katman burada yalnızca maliyet ekledi. Daraltma ancak kanal sayısı belirgin düşünce kazandırır. 5 × 5 kolunda 16 kanala daraltma yine işe yarıyor: {k2:b} ile {besSiz:b}."
+  karsilastir:
+    baslik: "Modülün bedeli"
+    kisa: "Karşılaştır"
+    metin: "Modülün tamamı 1 × 1 daraltmayla {ile:b}, daraltmasız {siz:b} parametre: {kat:2} kat fark. Hesap da aşağı yukarı aynı oranda azalır, çünkü her ağırlık 28 × 28 konumun her birinde bir çarpmadır. GoogLeNet bu yolla AlexNet'ten yaklaşık 12 kat az parametreyle çok daha derin bir ağ kurdu."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "VGG ağı yalnızca 3 × 3 evrişimlerle derinleştirdi: küçük çekirdekleri üst üste koymak büyük çekirdekten ucuzdur ve araya daha çok ReLU girer. Inception aynı katmanda birkaç çekirdek boyunu yan yana kullandı ve 1 × 1 evrişimle kanalları daraltarak maliyeti düşürdü. İki ağ da 20 katman civarında kaldı; daha derin düz ağlar eğitimde kötüleşiyordu. Sonraki konu bunu çözen ResNet."
+hesap:
+  - "yığın: n × 9 × c × c = {n} × 9 × {kanal} × {kanal} = {yiginP:b}"
+  - "tek: {alan} × {alan} × {kanal} × {kanal} = {tekP:b}, oran {oran:2}"
+  - "VGG-16: {vggToplam:b}, fc6 yüzde {fc6Oran:1}"
+  - "Inception 3a: 1 × 1 ile {ile:b}, olmadan {siz:b}, {kat:2} kat"
+girdiler:
+  ag:
+    etiket: "Ağ"
+    ipucu: "0 VGG-16 ve 3 × 3 yığını, 1 Inception modülü ve 1 × 1 daraltma."
+  yigin:
+    etiket: "Yığın"
+    ipucu: "1 ile 3 arasında. VGG'de üst üste konan 3 × 3 evrişim sayısı; ağ 0 iken kullanılır."
+  daralt:
+    etiket: "Daraltma"
+    ipucu: "16 ile 192 arasında, 16'şar. 3 × 3 kolundaki 1 × 1 evrişimin çıkış kanalı; ağ 1 iken kullanılır."
+etiketler:
+  vgg: "VGG-16, 2014"
+  vggToplam: "{vggToplam:b} parametre"
+  blokSekil: "blok3: {bc} × {bh} × {bw}"
+  blokP: "3 evrişim, {blokP:b} parametre"
+  alanBaslik: "girdideki alan"
+  alan1: "1. evrişim: 3 × 3"
+  alan2: "2. evrişim: 5 × 5"
+  alan3: "3. evrişim: 7 × 7"
+  yiginEtiket: "yığın: {yiginP:b}"
+  tekEtiket: "tek {alan} × {alan}: {tekP:b}"
+  oran: "oran: {oran:2}"
+  fc6: "fc6: {fc6P:b} parametre"
+  fc6Oran: "ağın yüzde {fc6Oran:1} kadarı"
+  inception: "Inception 3a"
+  parametre: "parametre"
+  p0: "{k0:b}"
+  p1: "{k1:b}"
+  p2: "{k2:b}"
+  p3: "{k3:b}"
+  ile: "1 × 1 ile: {ile:b}"
+  siz: "1 × 1 olmadan: {siz:b}"
+dene: "Ağ 0 iken Yığın girdisini 1, 2 ve 3 yap; alan büyüdükçe iki çubuğun arası açılır. Ağı 1 yap ve Daraltma girdisini 16'dan 192'ye götür: 3 × 3 kolunun parametresi büyür, 176 ve 192'de daraltmasız halinden de pahalı olur."
+cozumluSoru:
+  soru: "Inception 3a'nın 5 × 5 kolu 192 kanallı girdiden 32 kanal üretiyor. Doğrudan 5 × 5 evrişimle ve önce 1 × 1 ile 16 kanala daraltarak kaç ağırlık gerekir? Bias'ları sayma."
+  adimlar:
+    - "Doğrudan: 5 × 5 × 192 × 32 = 153.600 ağırlık."
+    - "1 × 1 daraltma: 1 × 1 × 192 × 16 = 3072 ağırlık."
+    - "Daraltılmış girdiye 5 × 5: 5 × 5 × 16 × 32 = 12.800 ağırlık. Toplam 3072 + 12.800 = 15.872."
+    - "153.600 / 15.872 yaklaşık 9,7."
+  cevap: "Doğrudan 153.600, daraltmayla 15.872 ağırlık: yaklaşık 9,7 kat az."
+sorular:
+  - soru: "Üst üste üç 3 × 3 evrişim hangi boydaki tek evrişimle aynı alanı görür?"
+    secenekler:
+      - "7 × 7"
+      - "9 × 9"
+      - "5 × 5"
+    dogru: 0
+    aciklama: "Her 3 × 3 evrişim alanı iki piksel genişletir: 3, 5, 7. Yığın c × c'nin 3 × 9 = 27 katı ağırlık ister, tek 7 × 7 ise 49 katı."
+  - soru: "Inception modülündeki 1 × 1 evrişim ne işe yarar?"
+    secenekler:
+      - "Her pikselde kanalları karıştırıp kanal sayısını düşürür"
+      - "Haritayı yarı boyuna indirir"
+      - "Görüntüyü bulanıklaştırır"
+    dogru: 0
+    aciklama: "1 × 1 evrişim komşuya bakmaz; her pikselin kanallarını ağırlıklı toplar. Çıkış kanalı az seçilince pahalı 3 × 3 ve 5 × 5'in girdisi küçülür."
+  - soru: "VGG-16'nın parametrelerinin çoğu nerededir?"
+    secenekler:
+      - "fc6 tam bağlı katmanında"
+      - "İlk evrişim bloğunda"
+      - "Max pooling katmanlarında"
+    dogru: 0
+    aciklama: "fc6 tek başına 100 milyondan fazla parametre taşır, ağın yaklaşık dörtte üçü. Pooling'in parametresi yoktur."
+  - soru: "Inception modülünde dört kolun çıktısı nasıl birleşir?"
+    secenekler:
+      - "Kanal ekseninde art arda eklenir"
+      - "Toplanır"
+      - "En büyüğü seçilir"
+    dogru: 0
+    aciklama: "Kollar haritayı aynı boyda tutar ve kanalları yan yana eklenir: 3a'da 64 + 128 + 32 + 32 = 256 kanal."
+kaynaklar:
+  - eser: "Simonyan ve Zisserman, Very Deep Convolutional Networks for Large-Scale Image Recognition, ICLR, 2015"
+    baslik: "Very Deep Convolutional Networks for Large-Scale Image Recognition"
+  - eser: "Szegedy ve diğerleri, Going Deeper with Convolutions, CVPR, 2015"
+    baslik: "Going Deeper with Convolutions"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+---

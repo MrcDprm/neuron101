@@ -1,0 +1,132 @@
+---
+baslik: "Channels in convolution: color input, multi-channel filters and 1 × 1 convolution"
+terim: "Channels"
+karsilik: "Kanallar"
+tanim: "A channel is one of the numbers a tensor carries at each pixel: red, green and blue in a color image, each filter's map inside a network. A convolution filter has a separate weight table for every input channel; the channels' results are added, and the filter produces a single map. A 1 × 1 convolution mixes the channels at each pixel without looking at the neighborhood."
+zorluk: orta
+sure: 9
+adimlar:
+  renkli:
+    baslik: "Color input: three channels"
+    kisa: "Color"
+    metin: "The input is the ice cream image from unit 9, shrunk from 64 × 64 to 16 × 16; each new pixel is the mean of a 4 × 4 block. Every pixel holds three numbers: red, green and blue. For the network this is a 16 × 16 × 3 tensor. The dashed square is the 3 × 3 window the filter will look at."
+  kanallar:
+    baslik: "Three channels side by side"
+    kisa: "Channels"
+    metin: "The same image as three separate gray images: the red, green and blue channels; light means a large value. The pink scoop is light in the red channel and darker in the green channel; the sky is lightest in the blue channel. The digit in the convolutional layer topic had a single channel; here every window holds 3 × 3 × 3 = 27 numbers."
+  filtre-kirmizi:
+    baslik: "Filter: red minus green"
+    kisa: "Filter"
+    metin: "The filter of the selected output channel is 3 × 3 × 3: a separate 3 × 3 table for each channel, each table under its own channel. The filters in this topic were not trained; we chose them by hand so that what they look for is easy to read. This filter gives +1 to the nine pixels of the red channel, −1 to those of the green channel and 0 to the blue channel. It is positive where red exceeds green: on the pink scoop and the orange cone. Bias −0.5."
+  filtre-yesil:
+    baslik: "Filter: green"
+    kisa: "Filter"
+    metin: "The filter of the selected output channel is 3 × 3 × 3: a separate 3 × 3 table for each channel, each table under its own channel. The filters in this topic were not trained; we chose them by hand so that what they look for is easy to read. This filter gives +2 to the green channel and −1 to the red and blue channels. It is positive where green is clearly larger than the other two channels: on the pistachio scoop. The sky is light, but its three channels are close to each other, so it stays near zero. Bias −0.5."
+  filtre-mavi:
+    baslik: "Filter: blue minus red"
+    kisa: "Filter"
+    metin: "The filter of the selected output channel is 3 × 3 × 3: a separate 3 × 3 table for each channel, each table under its own channel. The filters in this topic were not trained; we chose them by hand so that what they look for is easy to read. This filter gives +1 to the blue channel, −1 to the red channel and 0 to the green channel. It is positive in the sky and negative on the pink scoop and the cone. Bias −0.5."
+  filtre-kenar:
+    baslik: "Filter: horizontal edge"
+    kisa: "Filter"
+    metin: "The filter of the selected output channel is 3 × 3 × 3: a separate 3 × 3 table for each channel, each table under its own channel. The filters in this topic were not trained; we chose them by hand so that what they look for is easy to read. This filter gives the same table to all three channels: +1 on the top row, −1 on the bottom row. It looks at brightness, not color, and is positive on horizontal edges that are light above and dark below, like the horizontal edge kernels in unit 9. Bias 0."
+  carpim:
+    baslik: "Each channel is multiplied separately"
+    kisa: "Products"
+    metin: "Each channel of the window was multiplied by the filter's table for that channel and summed; the numbers under the tables are these three sums: red {s0:2}, green {s1:2}, blue {s2:2}. This is the computation from the convolutional layer topic done three times, once for each channel."
+  toplam:
+    baslik: "Sum and bias"
+    kisa: "Sum"
+    metin: "The bias is added to the sum of the three channels: {s0:2}, {s1:2} and {s2:2} are added, {bias:1} is added on top, and the result is {z:2}. The channels are multiplied separately, but the result is a single number: the value at row {satir}, column {sutun} of the output map. However many input channels a filter looks at, it produces one map."
+  harita:
+    baslik: "Output map"
+    kisa: "Map"
+    metin: "The filter did the same computation at all 14 × 14 positions, and the map on the right came out; the yellow square is the selected position. Red is positive, blue is negative; the maps of the four filters are drawn on a shared scale. The values lie between {enKucuk:2} and {enBuyuk:2}. Compare the map with the image on the left: wherever the color or edge the filter looks for is, the map is red."
+  cikis-kanallari:
+    baslik: "Four output channels"
+    kisa: "Outputs"
+    metin: "The layer has four filters, and each produces its own map; the yellow frame is the selected channel. Top left is red minus green, top right green, bottom left blue minus red, bottom right the horizontal edge. These four maps are the four-channel input of the next layer. Each filter of the next layer also looks at all four channels; the rule is the same whatever the number of input channels."
+  bir-bir:
+    baslik: "1 × 1 convolution"
+    kisa: "1 × 1"
+    metin: "The kernel of a 1 × 1 convolution is a single pixel; it does not look at the neighborhood, it only mixes the channels of the same pixel. Here its three weights are 0.299, 0.587 and 0.114: the coefficients of the gray conversion in unit 9. The gray conversion is in fact a 1 × 1 convolution. At the pixel in the middle of the selected window the result is {gri:2}. In networks a 1 × 1 convolution is used to change the number of channels, for example to bring 256 channels down to 64; there its weights are learned too."
+  parametre:
+    baslik: "Parameter count"
+    kisa: "Parameters"
+    metin: "Each filter of the layer has 3 × 3 × 3 = 27 weights and one bias; four filters: 4 × 28 = {parametre}. The general rule: k × k × input channels × output channels, plus one bias per output channel. In a 1 × 1 convolution k = 1: three weights and one bias, {griParametre} in total. A 3 × 3 convolution from 256 channels to 64 channels needs 147,520 parameters, a 1 × 1 convolution 16,448."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "A convolution filter looks at all channels of its input at once: a separate table for each channel, a single map as the result. This is how color and shape, or the different patterns of the previous layer, come together in one filter. The number of output channels is the number of filters. A 1 × 1 convolution mixes channels without looking at the neighborhood and needs few parameters; Inception and ResNet use it to reduce the number of channels."
+hesap:
+  - "z = b + Σ w(k, i, j) × x(k, r + i, c + j); k is the channel, i and j from 0 to 2"
+  - "channels: {s0:2} + {s1:2} + {s2:2}, b = {bias:1}, z = {z:2}"
+  - "1 × 1: 0.299 R + 0.587 G + 0.114 B = {gri:2}"
+  - "parameters: 3 × 3 × 3 × 4 + 4 = {parametre}; 1 × 1: 3 + 1 = {griParametre}"
+girdiler:
+  kanal:
+    etiket: "Output channel"
+    ipucu: "Between 0 and 3. 0 red minus green, 1 green, 2 blue minus red, 3 horizontal edge filter."
+  konum:
+    etiket: "Position"
+    ipucu: "Between 0 and 3. 0 sky, 1 pink scoop, 2 pistachio scoop, 3 cone."
+etiketler:
+  renkli: "16 × 16 × 3"
+  kanalR: "red"
+  kanalG: "green"
+  kanalB: "blue"
+  toplam0: "{s0:2}"
+  toplam1: "{s1:2}"
+  toplam2: "{s2:2}"
+  z: "Σ + b = {z:2}"
+  harita: "output channel {kanal}"
+  cikisKanallari: "4 output channels"
+  birBir: "1 × 1 convolution"
+  griFormul: "0.299 R + 0.587 G + 0.114 B"
+  parametre: "3 × 3 × 3 × 4 + 4 = {parametre}"
+  griParametre: "1 × 1 × 3 + 1 = {griParametre}"
+dene: "Set the output channel to 1 and the position to 2: the green filter gives its largest value on the pistachio scoop. Set the position to 0 and choose the blue minus red filter; the sky comes out positive. Move the red minus green filter to the pistachio scoop and see which channel's sum pulls the result below zero."
+cozumluSoru:
+  soru: "A layer applies 32 filters of size 3 × 3 to a 16-channel input. How many parameters does it have? How many would a 1 × 1 convolution between the same channels need?"
+  adimlar:
+    - "Each filter looks at each of the 16 channels with its own 3 × 3 table: 3 × 3 × 16 = 144 weights."
+    - "32 filters with one bias each: 32 × 144 + 32 = 4640."
+    - "In a 1 × 1 convolution each filter has a single weight per channel: 16 × 32 + 32 = 544."
+  cevap: "4640 and 544. A 1 × 1 convolution does not look at the neighborhood, so it needs nine times fewer weights."
+sorular:
+  - soru: "How many weights does a 3 × 3 filter applied to a 3-channel input have?"
+    secenekler:
+      - "27"
+      - "9"
+      - "3"
+    dogru: 0
+    aciklama: "A separate 3 × 3 table for each input channel: 3 × 3 × 3 = 27. The bias is one more on top of these."
+  - soru: "How many maps does one filter produce from a 3-channel input?"
+    secenekler:
+      - "One"
+      - "Three"
+      - "Nine"
+    dogru: 0
+    aciklama: "The results of the three channels are added; each filter gives a single map. The number of output channels is the number of filters."
+  - soru: "What does a 1 × 1 convolution do?"
+    secenekler:
+      - "It mixes the channels at each pixel"
+      - "It blurs the image"
+      - "It halves the map"
+    dogru: 0
+    aciklama: "Its kernel is a single pixel, so it does not look at the neighborhood; it takes a weighted sum of the channels of the same pixel. Converting RGB to gray is such an operation."
+  - soru: "Where did the weights of the four filters in this topic come from?"
+    secenekler:
+      - "They were chosen by hand, not trained"
+      - "They were learned in training"
+      - "They were taken from a network trained on ImageNet"
+    dogru: 0
+    aciklama: "They were written by hand so that what they look for is easy to read. In a real network these weights are learned in training as well."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "9.5"
+    baslik: "Variants of the Basic Convolution Function"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+---

@@ -1,0 +1,114 @@
+---
+baslik: "Transfer öğrenme nedir, donmuş katmanlar az veriyle nasıl işe yarar"
+terim: "Transfer learning"
+karsilik: "Transfer öğrenme"
+tanim: "Transfer öğrenme, bir görevde eğitilmiş ağın katmanlarını başka bir göreve taşımaktır. Evrişim katmanları dondurulur, yani ağırlıkları değişmez; yalnızca yeni görevin son katmanı eğitilir. Az etiketli veriyle sıfırdan eğitimden daha iyi sonuç verir."
+zorluk: orta
+sure: 9
+adimlar:
+  kaynak:
+    baslik: "Rakamlarda eğitilmiş bir ağ"
+    kisa: "Kaynak ağ"
+    metin: "Önceki konulardaki küçük ağ 20 bin rakamla eğitildi ve deneme rakamlarının yüzde {anaDogruluk:1} kadarını doğru tanıyor. Rakamlar üretilmiş olduğu için bu sayı yüksek. İki evrişim katmanı çizgi, kenar ve köşe bulmayı öğrendi; son katman bu desenleri on rakama bağlıyor. Şimdi aynı ağdan başka bir iş isteyeceğiz: harf tanımak."
+  harfler:
+    baslik: "Yeni görev: altı harf, az örnek"
+    kisa: "Harfler"
+    metin: "Yeni görev altı büyük harf: A, E, H, L, T ve X. Harfler rakamlarla aynı yolla çizildi; elimizde her harften yalnızca {n} örnek var, toplam {toplamOrnek} görüntü. Solda her satır bir harf; beşten fazla örnek varsa ilk beşi görünüyor. Bu kadar az veriyle 3 binden fazla parametresi olan bir ağı sıfırdan eğitmek zordur: ağ örnekleri ezberler, yeni harfte şaşırır."
+  dondur:
+    baslik: "Evrişim katmanlarını dondur"
+    kisa: "Dondur"
+    metin: "Rakam ağının iki evrişim katmanını olduğu gibi alıyoruz ve donduruyoruz: {donmus} ağırlık ve bias artık değişmez. Yalnızca son katman yenilenir: 400 özellikten 6 harfe, 6 × 400 + 6 = {egitilen} sayı. Fikir şu: harfler de rakamlar gibi çizgilerden ve köşelerden oluşur, rakamlarda öğrenilen algılayıcılar harflerde de işe yarar."
+  ozellik:
+    baslik: "Bir harfin 400 özelliği"
+    kisa: "Özellik"
+    metin: "Bir deneme harfi donmuş katmanlardan geçiyor. Sağda ikinci evrişimin 16 haritası var, her biri 5 × 5, toplam 400 sayı. Son katman harfi yalnızca bu 400 sayıdan tanıyacak. Filtreler rakamlar için öğrenildi; yine de bir L'nin dikey çizgisi ve alt köşesi bu haritalarda iz bırakıyor."
+  egitim:
+    baslik: "Yalnızca son katmanı eğit"
+    kisa: "Eğitim"
+    metin: "Son katman tarayıcıda eğitildi: {toplamOrnek} harfin özellikleriyle 150 adım tam toplu gradyan inişi, öğrenme oranı 0,05, ağırlıklar sıfırdan başlıyor. Donmuş özelliklerin üstünde bu, çok sınıflı bir lojistik regresyondur ve anında biter. Kayıp {ilkKayip:2} ile başlıyor, bu ln 6'dır: altı sınıfa eşit olasılık. 150 adımın sonunda {sonKayip:3}. Eğitim harflerinde kayıp neredeyse sıfır; asıl soru yeni harflerde ne olacağı."
+  tahmin:
+    baslik: "Yeni bir harf"
+    kisa: "Tahmin"
+    metin: "Eğitimde görülmemiş deneme harfi için altı olasılık. Ağ {tahminHarf} diyor, olasılığı yüzde {guvenYuzde:0}; doğrusu da {gercekHarf}. Sınıf başına 1 ya da 2 örnekle eğitilen son katman bu harfi başka bir harfle karıştırıyor."
+  tahmin-yanlis:
+    baslik: "Yeni bir harf"
+    kisa: "Tahmin"
+    metin: "Eğitimde görülmemiş deneme harfi için altı olasılık. Ağ {tahminHarf} diyor, olasılığı yüzde {guvenYuzde:0}; ama harf {gercekHarf}. Sınıf başına {n} örnek, son katmanın bu harfi ayırmasına yetmedi. Örnek sayısını artır: sınıf başına 5 örnekten sonra bu harf doğru tanınıyor."
+  dogruluk:
+    baslik: "Transfer ve sıfırdan eğitim"
+    kisa: "Doğruluk"
+    metin: "120 deneme harfinin {dogru} tanesi doğru tanındı: yüzde {transferYuzde:1}. Aynı mimarideki ağ aynı {toplamOrnek} harfle sıfırdan eğitildiğinde doğruluğu yüzde {sifirdanYuzde:1}. Kırmızı eğri transfer, kesikli mavi eğri sıfırdan eğitim; dikey çizgi seçili örnek sayısı. Transfer beş örnek sayısının hepsinde önde, 7 ile 22 puan arasında. Örnek sayısı arttıkça sıfırdan eğitim de yaklaşıyor."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Transfer öğrenme, büyük bir veride öğrenilmiş katmanları küçük bir göreve taşır. Gerçek hayatta kaynak çoğu zaman ImageNet'te eğitilmiş bir ağdır: ResNet-18'in son katmanı sökülür, yerine sınıf sayısı kadar çıkışlı yeni bir katman konur ve önce yalnızca o eğitilir. Veri biraz çoğalınca son evrişim katmanları da küçük bir öğrenme oranıyla açılabilir; buna ince ayar denir. Bizim örnekte kazanç sınırlı, çünkü ağ da veri de küçük; büyük ağlarda ilk katmanların bulduğu kenar ve doku desenleri çok daha genel olur."
+hesap:
+  - "özellik = ReLU(conv2(pool(ReLU(conv1(x))))), 400 sayı"
+  - "z = W · özellik + b, W 6 × 400, p = softmax(z)"
+  - "eğitilen: 6 × 400 + 6 = {egitilen}, donmuş: {donmus}"
+  - "n = {n}: transfer yüzde {transferYuzde:1}, sıfırdan yüzde {sifirdanYuzde:1}"
+girdiler:
+  ornek:
+    etiket: "Sınıf başına örnek"
+    ipucu: "0 ile 4 arasında: 0 bir örnek, 1 iki, 2 beş, 3 on, 4 yirmi örnek. Son katman bu kadar harfle yeniden eğitilir."
+etiketler:
+  rakam: "rakam"
+  kaynak: "rakamlarda eğitildi"
+  harfler: "6 harf × {n} örnek"
+  yeniKafa: "son katman: 6 harf"
+  donmus: "donmuş"
+  egitilen: "eğitilir"
+  deneme: "deneme harfi"
+  ozellik: "16 × 5 × 5 = 400"
+  kayip: "son katmanın kaybı"
+  kayipDeger: "{ilkKayip:2} → {sonKayip:3}"
+  olasilik: "olasılık"
+  tahminEt: "tahmin {tahminHarf}, doğrusu {gercekHarf}"
+  dogruluk: "deneme doğruluğu"
+  eksen: "sınıf başına örnek"
+  karsilastirma: "transfer {transferYuzde:0}, sıfırdan {sifirdanYuzde:0}"
+dene: "Örnek sayısını 0'a indir: her harften tek örnekle transfer yüzde 35'e ulaşır, sıfırdan eğitim yüzde 25'te kalır; şans düzeyi altıda birdir. Sonra 4'e çıkar ve iki eğrinin arasındaki farkın nasıl daraldığına bak."
+cozumluSoru:
+  soru: "ImageNet'te eğitilmiş ResNet-18'in son evrişim bloğu 512 özellik veriyor ve son katman sökülünce ağda 11.176.512 parametre kalıyor. 10 sınıflı yeni bir görevde yalnızca yeni son katmanı eğitirsen kaç parametre eğitilir, bu bütün ağın yüzde kaçıdır?"
+  adimlar:
+    - "Yeni son katman 512 özelliği 10 sınıfa bağlar: 512 × 10 = 5120 ağırlık."
+    - "Her sınıfın bir bias'ı var: 5120 + 10 = 5130 parametre."
+    - "Bütün ağ: 11.176.512 + 5130 = 11.181.642 parametre."
+    - "Oran: 5130 / 11.181.642, yaklaşık 0,00046, yani yüzde 0,05 kadar."
+  cevap: "5130 parametre eğitilir, ağın yüzde 0,05 kadarı. Geri kalan 11 milyondan fazla sayı ImageNet'te öğrenildiği gibi kalır."
+sorular:
+  - soru: "Bir katmanı dondurmak ne demektir?"
+    secenekler:
+      - "Ağırlıkları eğitimde değişmez"
+      - "Ağdan çıkarılır"
+      - "Çıktısı sıfırlanır"
+    dogru: 0
+    aciklama: "Donmuş katman ileri yayılımda çalışmaya devam eder; yalnızca gradyan inişi onun ağırlıklarını değiştirmez."
+  - soru: "Rakamlarda öğrenilen evrişim katmanları neden harflerde de işe yarar?"
+    secenekler:
+      - "İkisi de çizgi, kenar ve köşelerden oluşur"
+      - "Harfler rakamların döndürülmüş halidir"
+      - "Evrişim katmanları görevden bağımsız rastgele ağırlıklardır"
+    dogru: 0
+    aciklama: "İlk katmanlar genel desenleri bulur. Görevler birbirine ne kadar benzerse taşınan katmanlar o kadar işe yarar."
+  - soru: "Elinde her sınıftan 10 etiketli fotoğraf var. Hangisi en makul başlangıçtır?"
+    secenekler:
+      - "ImageNet'te eğitilmiş bir ağın son katmanını değiştirip yalnızca onu eğitmek"
+      - "Büyük bir ağı sıfırdan eğitmek"
+      - "Fotoğrafları piksel piksel karşılaştırmak"
+    dogru: 0
+    aciklama: "Bu kadar az veriyle sıfırdan eğitilen büyük ağ örnekleri ezberler. Hazır özelliklerin üstünde küçük bir sınıflandırıcı çok daha az veri ister."
+  - soru: "İnce ayar nedir?"
+    secenekler:
+      - "Donmuş katmanların bir kısmını küçük bir öğrenme oranıyla yeniden eğitmek"
+      - "Son katmanın bias'larını elle ayarlamak"
+      - "Ağı daha küçük görüntülerle denemek"
+    dogru: 0
+    aciklama: "Önce yeni son katman eğitilir, sonra son evrişim katmanları açılır. Küçük öğrenme oranı öğrenilmiş özelliklerin bozulmasını önler."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "15.2"
+    baslik: "Transfer Learning and Domain Adaptation"
+  - eser: "Yosinski, Clune, Bengio ve Lipson, How Transferable Are Features in Deep Neural Networks?, NeurIPS, 2014"
+    baslik: "How Transferable Are Features in Deep Neural Networks?"
+---
