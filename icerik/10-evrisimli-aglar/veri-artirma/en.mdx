@@ -1,7 +1,7 @@
 ---
 baslik: "What is data augmentation, which transforms keep the label, and how does it make a network robust"
 terim: "Data augmentation"
-karsilik: "Veri artırma"
+karsilik: "Data augmentation"
 tanim: "Data augmentation randomly transforms training images in ways that do not change their label and shows them to the network as new examples: shifting, rotating, scaling, adding noise. The network never sees the same image twice, memorizing gets harder, and it becomes robust to the variations it saw in training."
 zorluk: orta
 sure: 8
@@ -13,7 +13,7 @@ adimlar:
   kaydirma:
     baslik: "Shifting"
     kisa: "Shift"
-    metin: "The digit was shifted {siddet} pixels to the left; the columns emptied on the right became zero. The label is still 2. Convolution and pooling already tolerate small shifts, but if the network sees the digit everywhere in the grid it also learns to read digits close to the edge."
+    metin: "The digit was shifted {siddet} px to the left; the columns emptied on the right became zero. The label is still 2. Convolution and pooling already tolerate small shifts, but if the network sees the digit everywhere in the grid it also learns to read digits close to the edge."
   dondurme:
     baslik: "Rotating"
     kisa: "Rotate"
@@ -66,7 +66,7 @@ etiketler:
   ozgun: "original"
   etiket: "label: 2"
   etiketSoru: "still a 2?"
-  kaydirmaEt: "{siddet} pixels left"
+  kaydirmaEt: "{siddet} px left"
   dondurmeEt: "rotated {aci}°"
   olceklemeEt: "scale {olcek:1}"
   gurultuEt: "noise σ = {sigma}"
