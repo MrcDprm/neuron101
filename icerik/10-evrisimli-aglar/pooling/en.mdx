@@ -1,7 +1,7 @@
 ---
 baslik: "What is pooling, and how do max and average pooling shrink a feature map"
 terim: "Pooling"
-karsilik: "Havuzlama"
+karsilik: "Pooling"
 tanim: "Pooling is a layer that splits a feature map into small windows and keeps one number from each window. Max pooling keeps the largest number, average pooling the mean. It has no learned parameters; it shrinks the map and makes it robust to small shifts."
 zorluk: kolay
 sure: 8
@@ -27,9 +27,9 @@ adimlar:
     kisa: "Pooling"
     metin: "The same operation was done in all 49 windows and the map dropped to 7 × 7; the yellow square is the result of the window just shown. The side was halved and the count of numbers dropped to a quarter. Pooling has no learned weights; it is just a fixed rule."
   kaydir:
-    baslik: "Shift the digit by {kayma} pixels"
+    baslik: "Shift the digit by {kayma} px"
     kisa: "Shift"
-    metin: "The same digit was shifted {kayma} pixels to the right. The filter is the same everywhere in the image, so the map moved {kayma} pixels to the right with it: the same response, in a different place. But the next layer looks at the map position by position, and for it the cells at the same place have changed."
+    metin: "The same digit was shifted {kayma} px to the right. The filter is the same everywhere in the image, so the map moved {kayma} px to the right with it: the same response, in a different place. But the next layer looks at the map position by position, and for it the cells at the same place have changed."
   harita-fark:
     baslik: "How much the map changed"
     kisa: "Map change"
@@ -41,7 +41,7 @@ adimlar:
   havuz-fark-kayar:
     baslik: "After pooling"
     kisa: "Pooled change"
-    metin: "In the pooled maps {havuzAyni:0} percent of the cells stayed the same. This time pooling did not help much: a shift of {kayma} pixels is large compared with the 2 × 2 window. With a 2 pixel shift the pooled map itself moves by exactly one cell. Pooling absorbs only shifts smaller than its window; robustness to larger shifts comes from stacking convolution and pooling layers again and again."
+    metin: "In the pooled maps {havuzAyni:0} percent of the cells stayed the same. This time pooling did not help much: a shift of {kayma} px is large compared with the 2 × 2 window. With a 2 pixel shift the pooled map itself moves by exactly one cell. Pooling absorbs only shifts smaller than its window; robustness to larger shifts comes from stacking convolution and pooling layers again and again."
   fark:
     baslik: "The differences side by side"
     kisa: "Differences"
@@ -74,7 +74,7 @@ etiketler:
   sonucOrt: "mean = {pencere:2}"
   havuzMax: "7 × 7, max"
   havuzOrt: "7 × 7, average"
-  kayikRakam: "{kayma} pixels right"
+  kayikRakam: "{kayma} px right"
   kayikHarita: "shifted map"
   onceHarita: "earlier map"
   haritaAyni: "unchanged cells: {haritaAyni:0} percent"
