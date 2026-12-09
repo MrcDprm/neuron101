@@ -1,0 +1,130 @@
+---
+baslik: "How non-maximum suppression removes extra boxes on the same object"
+terim: "NMS"
+karsilik: "Non-maximum suppression"
+tanim: "Detection networks usually give several boxes around one object. NMS sorts the boxes by confidence, keeps the most confident box and removes the boxes whose IoU with it is above a threshold; then it repeats the same work with the remaining boxes. In the end most objects are left with a single box."
+zorluk: orta
+sure: 8
+adimlar:
+  tuval:
+    baslik: "Canvas and true boxes"
+    kisa: "Canvas"
+    metin: "Canvas {tuval}: {rakam} digits on 48 × 48 paper and the true box of each. The network of the one-stage detection topic in this unit splits the canvas into 6 × 6 cells and gives a box, a class and a confidence for each cell. Most of the 36 boxes have a confidence near zero; a few gather around the same digit."
+  ham-yok:
+    baslik: "No candidate boxes"
+    kisa: "No candidates"
+    metin: "No cell's confidence passed the {guvenEsigi:2} threshold, so no box is left to go into NMS. Lower the confidence threshold: first the boxes of the digits arrive, then the weak boxes of their neighboring cells."
+  ham:
+    baslik: "Raw boxes"
+    kisa: "Raw boxes"
+    metin: "The {ham} boxes whose confidence passes the {guvenEsigi:2} threshold are drawn in brass; on the right they are sorted by confidence. Detection networks are usually evaluated with a very small confidence threshold so that weak but correct boxes are not lost. With a low threshold the neighboring cells of a digit give boxes too. If all of them stay, the same digit is counted several times."
+  sirala:
+    baslik: "Sort by confidence"
+    kisa: "Sort"
+    metin: "NMS is a greedy method. The boxes are sorted by confidence from largest to smallest. The box at the head of the list, the most confident one, is certainly kept: there is no better candidate. After that only the boxes that overlap it a lot are looked at."
+  tur:
+    baslik: "Round {sira}: the {tSinif} box is kept"
+    kisa: "Round {sira}"
+    metin: "At the head of the list is a {tSinif} box with confidence {tGuven:2}; it is kept and turns red. The IoU of every box in the list with it is computed. The {elenen} boxes whose IoU passes the {esik:2} threshold are taken to show the same object and are removed; the largest overlap had IoU {enYakin:2}. Removed boxes leave the list and cannot remove any other box."
+  tur-bos:
+    baslik: "Round {sira}: nothing removed"
+    kisa: "Round {sira}"
+    metin: "At the head of the list is a {tSinif} box with confidence {tGuven:2}, and it is kept. Among the remaining boxes the largest overlap with it has IoU {enYakin:2}; it does not pass the {esik:2} threshold, so no box is removed. Either this box shows a separate digit, or the threshold is too large to separate a box that falls on the same digit."
+  kalan:
+    baslik: "Remaining rounds"
+    kisa: "Other rounds"
+    metin: "The same step repeats until the list is empty: in the remaining {kalanTur} rounds {kalanElenen} more boxes were removed. Every round shortens the list by at least one box, so there are never more rounds than boxes. In every round the kept box is compared with all the remaining ones; the work grows with the square of the number of boxes but is fast even for a few hundred boxes."
+  sonuc:
+    baslik: "One box per digit"
+    kisa: "Result"
+    metin: "On the right, the {kalan} boxes left after NMS and the true boxes. Every box finds a digit with the right class and an IoU of 0.5 or more; nothing is extra or missed. The low confidence threshold brought more candidates, and NMS cleaned up the extras."
+  sonuc-fazla:
+    baslik: "Extra boxes remain"
+    kisa: "Result"
+    metin: "After NMS {kalan} boxes are left: {dogru} correct, {fazla} extra. An extra box is either a second box on the same digit or a box with the wrong class. The {esik:2} threshold was not enough to remove them, because the boxes of neighboring cells do not overlap fully. A smaller IoU threshold removes these boxes too."
+  sonuc-kacan:
+    baslik: "A digit is missed"
+    kisa: "Result"
+    metin: "After NMS {kalan} boxes are left: {dogru} correct, {fazla} extra, and {kacan} digits were missed. NMS does not add boxes, it only removes them; none of the missed digit's boxes passed the confidence threshold. Lowering the confidence threshold can bring that digit's box, but wrong boxes come too and NMS has to clean them up."
+  esik:
+    baslik: "How to choose the IoU threshold"
+    kisa: "IoU threshold"
+    metin: "The larger the threshold, the fewer boxes are removed: on this canvas a threshold of {ucAz:2} would leave {az} boxes and {ucCok:2} would leave {cok}. With a large threshold two boxes can stay on the same digit. The danger of a small threshold is different: in a crowded photo the boxes of two people standing side by side can overlap with IoU 0.4, and with a threshold of 0.3 the second person is deleted. In these canvases the digits were drawn so that they never touch, so even the smallest threshold does not delete a neighboring digit. Common detectors mostly use a threshold between 0.45 and 0.7."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Most one-stage and two-stage detectors use NMS as their last step. Here NMS ignored the classes; batched_nms in torchvision removes boxes for each class separately, so a person and a bicycle on top of each other do not delete each other. Soft-NMS lowers the confidence of a box instead of deleting it and loses fewer objects in crowds. Some newer models such as DETR are trained to give one box per object and do not need NMS."
+hesap:
+  - "candidates: confidence > {guvenEsigi:2}, {ham} boxes"
+  - "round: keep the most confident box, remove IoU > {esik:2}"
+  - "result: {kalan} boxes, {dogru} correct, {fazla} extra, {kacan} missed"
+girdiler:
+  tuval:
+    etiket: "Canvas"
+    ipucu: "Between 1 and 6. Which of the prepared detection canvases is used."
+  guven:
+    etiket: "Confidence threshold"
+    ipucu: "Between 0.01 and 0.9. The boxes of cells whose confidence passes this threshold become candidates."
+  esik:
+    etiket: "IoU threshold"
+    ipucu: "Between 0 and 0.9. A box whose IoU with the kept box passes this threshold is removed."
+etiketler:
+  tuval: "canvas {tuval}"
+  gercek: "black boxes are true, {rakam} digits"
+  hamYok: "no box passes the confidence threshold"
+  sirali: "sorted by confidence"
+  ham: "{ham} candidate boxes, confidence > {guvenEsigi:2}"
+  lejantAday: "brass candidate, red kept, faded removed"
+  sirala: "the most confident box is at the head"
+  tur: "round {sira}: {tSinif} kept, {elenen} boxes removed"
+  kalan: "{kalanElenen} boxes removed in the other {kalanTur} rounds"
+  nmsSonrasi: "after NMS"
+  sonuc: "{kalan} boxes: {dogru} correct, {fazla} extra, {kacan} missed"
+  lejantSonuc: "on the right only kept boxes, black true"
+  esik: "threshold {ucAz:2}: {az} boxes, {ucCok:2}: {cok} boxes"
+dene: "Set the confidence threshold to 0.5: the 8 is missed and NMS has no box to remove. Then lower it to 0.04 and raise the IoU threshold to 0.5: three boxes stay on the 1. At 0.6 the 7 box on top of the 5 stays as well. On canvas 1, even with a confidence threshold of 0.5, two raw boxes fall on the lower 7."
+cozumluSoru:
+  soru: "There are three boxes: A has confidence 0.9, B 0.8, C 0.7. IoU(A, B) = 0.6, IoU(A, C) = 0.1, IoU(B, C) = 0.5. With an IoU threshold of 0.4, which boxes does NMS keep?"
+  adimlar:
+    - "By confidence the order is A, B, C. A, at the head of the list, is kept."
+    - "IoU(A, B) = 0.6 passes the threshold, B is removed. IoU(A, C) = 0.1 does not, C stays in the list."
+    - "Only C is in the list, C is kept. Since B was removed, IoU(B, C) = 0.5 never counts."
+  cevap: "A and C. B overlaps C enough to remove it, but B was removed first; a removed box cannot remove another box."
+sorular:
+  - soru: "Which box is certainly kept in a round of NMS?"
+    secenekler:
+      - "The one with the highest confidence in the list"
+      - "The largest box"
+      - "The one closest to the true box"
+    dogru: 0
+    aciklama: "The true box is not known at run time. NMS only looks at confidence and at the IoU of the boxes with each other."
+  - soru: "What happens if the IoU threshold is too large?"
+    secenekler:
+      - "Several boxes stay on the same object"
+      - "One of two neighboring objects is deleted"
+      - "No box is left"
+    dogru: 0
+    aciklama: "The boxes of neighboring cells do not overlap fully; their IoU does not pass the threshold, so they are not removed."
+  - soru: "Which error grows if the IoU threshold is too small?"
+    secenekler:
+      - "One of two separate objects close to each other is deleted"
+      - "Two boxes stay on the same object"
+      - "Boxes with low confidence are kept"
+    dogru: 0
+    aciklama: "Even boxes that overlap a little count as the same object; in a crowd the box of a neighboring object is removed too."
+  - soru: "Can NMS find an object that the detector missed?"
+    secenekler:
+      - "No, NMS only removes boxes"
+      - "Yes, when the IoU threshold is raised"
+      - "Yes, when it runs per class"
+    dogru: 0
+    aciklama: "If the missed object's box did not pass the confidence threshold, it never enters NMS. To find it the confidence threshold is lowered."
+kaynaklar:
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2nd edition, Springer, 2022"
+    baslik: "Object detection"
+  - eser: "Bodla, Singh, Chellappa and Davis, Soft-NMS: Improving Object Detection With One Line of Code, ICCV, 2017"
+    baslik: "Soft-NMS"
+---

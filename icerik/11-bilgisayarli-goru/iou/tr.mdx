@@ -1,0 +1,125 @@
+---
+baslik: "Sınırlayıcı kutu nedir, IoU iki kutunun örtüşmesini nasıl ölçer"
+terim: "IoU"
+karsilik: "Kesişim bölü birleşim"
+tanim: "Sınırlayıcı kutu, bir nesneyi içine alan en küçük dik dörtgendir ve dört sayıyla yazılır. IoU, iki kutunun kesişim alanının birleşim alanına bölümüdür: aynı kutularda 1, hiç değmeyen kutularda 0. Tespitte bir tahmin kutusu, gerçek kutuyla IoU'su çoğunlukla 0,5 ya da daha büyükse doğru sayılır."
+zorluk: kolay
+sure: 7
+adimlar:
+  tuval:
+    baslik: "Gerçek kutu"
+    kisa: "Gerçek kutu"
+    metin: "Solda 48 × 48 bir tuval, sağda onun 24 × 24'lük bir parçası büyütülmüş. Tespit veri setinde her nesnenin etiketi bir sınıf ve bir kutudur: bu 7 rakamını içine alan en küçük dik dörtgen. Kutu, rakamın pikselleri çizilirken kaydedildi; elle çizilen etiketlerde kutunun kenarı bir iki piksel oynayabilir."
+  kose:
+    baslik: "Köşe gösterimi"
+    kisa: "Köşeler"
+    metin: "Bir kutu dört sayıyla yazılır. Köşe gösteriminde bunlar sol üst ve sağ alt köşedir: x1 = {x1}, y1 = {y1}, x2 = {x2}, y2 = {y2}. Görüntülerde y aşağı doğru büyür. Kutunun eni x2 − x1 = {w}, boyu y2 − y1 = {h} piksel. torchvision ve Pascal VOC bu gösterimi kullanır."
+  merkez:
+    baslik: "Merkez gösterimi"
+    kisa: "Merkez"
+    metin: "Aynı kutu merkezi, eni ve boyuyla da yazılabilir: cx = {cx}, cy = {cy:1}, en {w}, boy {h}. Köşeye dönmek kolaydır: x1 = cx − en / 2, x2 = cx + en / 2. Tek aşamalı ağlar kutuyu çoğunlukla bu biçimde tahmin eder; merkez bir hücreye düşer, en ve boy ayrı ayrı öğrenilir."
+  tahmin:
+    baslik: "Tahmin kutusu"
+    kisa: "Tahmin"
+    metin: "Bir model bu rakam için kırmızı kutuyu tahmin etmiş olsun: merkezi yatayda {dx}, dikeyde {dy} piksel kaymış, artı değer sağa ve aşağı demek; eni ve boyu gerçek kutunun yüzde {boy} kadarı, yani {tw} × {th}. Tahmin ne kadar iyi? Merkezler arasındaki uzaklık tek başına yetmez: aynı merkezli ama iki kat büyük bir kutu da kötü bir tahmindir."
+  kesisim:
+    baslik: "Kesişim"
+    kisa: "Kesişim"
+    metin: "İki kutunun ortak bölgesi de bir dik dörtgendir. Sol kenarı iki sol kenarın büyüğü, sağ kenarı iki sağ kenarın küçüğüdür; üst ve alt kenar da öyle. Burada {kw} × {kh} = {kesisim} piksel kare. Sağ kenar sol kenardan küçük çıkarsa kutular değmiyordur ve kesişim sıfır alınır."
+  kesisim-yok:
+    baslik: "Kesişim yok"
+    kisa: "Kesişim"
+    metin: "Kutular hiç değmiyor: tahmin kutusunun sol kenarı gerçek kutunun sağ kenarını geçti ya da kutular dikeyde ayrıldı. Kesişim formülünde en ya da boy eksi çıkar; bu durumda sıfır alınır. Kesişim sıfırsa IoU da sıfırdır, kutular ne kadar uzak olursa olsun."
+  birlesim:
+    baslik: "Birleşim"
+    kisa: "Birleşim"
+    metin: "İki kutunun kapladığı toplam alan: gerçek kutu {a}, tahmin {b} piksel kare. İkisi toplanınca kesişim iki kez sayılır, bu yüzden bir kez çıkarılır: {a} + {b} − {kesisim} = {birlesim}. Tahmin kutusu büyüdükçe birleşim de büyür; çok büyük bir kutu nesneyi içine alsa da cezalandırılır."
+  iou-dogru:
+    baslik: "IoU = {iou:2}, tespit doğru"
+    kisa: "IoU"
+    metin: "IoU kesişimin birleşime oranıdır: {kesisim} / {birlesim} = {iou:2}. Oran 0 ile 1 arasındadır ve kutuların yerinden, büyüklüğünden bağımsızdır. Pascal VOC'un ölçütünde IoU 0,5 ya da daha büyükse tahmin doğru sayılır; bu tahmin geçiyor. Kenarlardaki bir iki piksellik fark bile oranı hızla düşürür; son adımda bunu kutunun büyüklüğüyle birlikte göreceğiz."
+  iou-yanlis:
+    baslik: "IoU = {iou:2}, tespit yanlış"
+    kisa: "IoU"
+    metin: "IoU kesişimin birleşime oranıdır: {kesisim} / {birlesim} = {iou:2}. Oran 0 ile 1 arasındadır ve kutuların yerinden, büyüklüğünden bağımsızdır. Pascal VOC'un ölçütünde IoU 0,5'ten küçükse tahmin yanlış sayılır: model rakamı bulmuş olsa da kutusu yeterince iyi değil. COCO daha da sıkıdır; 0,5'ten 0,95'e kadar on eşiğin ortalamasını alır."
+  kenar:
+    baslik: "Küçük kutular daha hassas"
+    kisa: "Kutu boyu"
+    metin: "Aynı {kayma} piksellik kayma, kenarı 4, 8, 16 ve 32 piksel olan kare kutularda: IoU (kenar − kayma) / (kenar + kayma) olur. 32 piksellik kutuda {k32:2}, 4 piksellik kutuda {k4:2}. Küçük nesnelerde birkaç piksellik hata tespiti yanlışa çevirir; küçük nesne tespitinin zor olmasının bir nedeni budur."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "IoU tespitin temel ölçüsüdür: tahminin doğru sayılıp sayılmadığına, aynı nesneye düşen fazla kutuların elenmesine ve eğitimde hangi önerinin hangi nesneye ait sayılacağına IoU ile karar verilir. Sonraki konu NMS bunu kullanır. Segmentasyonda aynı oran kutular yerine piksel kümeleri için hesaplanır."
+hesap:
+  - "kesişim = max(0, min(x2) − max(x1)) × max(0, min(y2) − max(y1))"
+  - "kesişim = {kesisim}"
+  - "birleşim = {a} + {b} − {kesisim} = {birlesim}"
+  - "IoU = kesişim / birleşim = {iou:2}"
+girdiler:
+  dx:
+    etiket: "Yatay kayma"
+    ipucu: "−8 ile 8 arası. Tahmin kutusunun merkezinin kaç piksel sağa kaydığı; eksi sola."
+  dy:
+    etiket: "Dikey kayma"
+    ipucu: "−8 ile 8 arası. Tahmin kutusunun merkezinin kaç piksel aşağı kaydığı; eksi yukarı."
+  boy:
+    etiket: "Boy"
+    ipucu: "Yüzde 50 ile 200 arası. Tahmin kutusunun eni ve boyu gerçek kutunun yüzde kaçı."
+etiketler:
+  tuval: "48 × 48 tuval"
+  yakin: "yakın görünüm"
+  kose: "köşeler: {x1}, {y1} ve {x2}, {y2}"
+  merkez: "merkez {cx}, {cy:1}; en {w}, boy {h}"
+  tahmin: "tahmin: {tw} × {th}"
+  lejant: "siyah gerçek kutu, kırmızı tahmin"
+  kesisim: "kesişim {kw} × {kh} = {kesisim}"
+  kesisimYok: "kesişim yok, IoU = 0"
+  birlesim: "birleşim {a} + {b} − {kesisim} = {birlesim}"
+  iou: "IoU = {kesisim} / {birlesim} = {iou:2}"
+  kenarBaslik: "{kayma} piksel kayınca IoU"
+  kenar: "kare kutunun kenarı solda, IoU yüzde olarak sağda"
+dene: "Boyu 200 yap ve kaymaları sıfırla: kutu rakamı tamamen içine alır ama IoU 0,25'e düşer. Yatay kaymayı adım adım artır ve oranın 0,5'in altına ne zaman indiğine bak."
+cozumluSoru:
+  soru: "Gerçek kutu 0, 0, 10, 10; tahmin 5, 0, 15, 10. IoU kaçtır? Tahmin 0, 0, 20, 20 olsaydı?"
+  adimlar:
+    - "İlk tahminde kesişim 5, 0, 10, 10: 5 × 10 = 50."
+    - "Birleşim 100 + 100 − 50 = 150, IoU 50 / 150 ≈ 0,33."
+    - "İkinci tahmin gerçek kutuyu tamamen içine alır: kesişim 100, birleşim 400."
+    - "IoU 100 / 400 = 0,25."
+  cevap: "0,33 ve 0,25. İkisi de 0,5 eşiğinin altında: yarı kayan kutu da, nesneyi içine alan ama çok büyük kutu da yanlış sayılır."
+sorular:
+  - soru: "İki kutu tamamen aynıysa IoU kaçtır?"
+    secenekler:
+      - "1"
+      - "0,5"
+      - "0"
+    dogru: 0
+    aciklama: "Kesişim de birleşim de kutunun alanıdır; oranları 1."
+  - soru: "Birleşim neden iki alanın toplamından kesişim çıkarılarak bulunur?"
+    secenekler:
+      - "Kesişim iki alanda da sayıldığı için"
+      - "Sonucu 1'den küçük tutmak için"
+      - "Kutuların merkezini hesaba katmak için"
+    dogru: 0
+    aciklama: "Ortak bölge hem birinci hem ikinci kutunun alanında var; toplamda iki kez sayılır, bir kez çıkarılır."
+  - soru: "Aynı 2 piksellik kayma hangi kutuda IoU'yu daha çok düşürür?"
+    secenekler:
+      - "4 × 4 kutuda"
+      - "32 × 32 kutuda"
+      - "İkisinde eşit"
+    dogru: 0
+    aciklama: "Kare kutuda IoU (k − d) / (k + d): 4 piksellik kutuda 0,33, 32 piksellik kutuda 0,88."
+  - soru: "Merkez gösteriminde cx = 20, en = 8 ise x1 ve x2 nedir?"
+    secenekler:
+      - "16 ve 24"
+      - "12 ve 28"
+      - "20 ve 28"
+    dogru: 0
+    aciklama: "x1 = cx − en / 2 = 16, x2 = cx + en / 2 = 24."
+kaynaklar:
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+  - eser: "Everingham, Van Gool, Williams, Winn ve Zisserman, The Pascal Visual Object Classes Challenge, IJCV, 2010"
+    baslik: "Detection evaluation"
+---

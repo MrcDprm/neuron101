@@ -1,0 +1,185 @@
+---
+baslik: "Arka plan çıkarma nedir, sabit kamerada hareket eden nesne nasıl bulunur"
+terim: "Background subtraction"
+karsilik: "Arka plan çıkarma"
+tanim: "Arka plan çıkarma, sabit bir kameranın görüntüsünde arka planın bir modelini tutar ve her kareyi bu modelden çıkarır. Farkı eşikten büyük pikseller ön plandır, yani hareket eden ya da yeni gelen nesnelerdir. En basit model bir önceki karedir; daha iyisi kareden kareye güncellenen koşan ortalamadır."
+zorluk: kolay
+sure: 8
+adimlar:
+  video:
+    baslik: "Sabit kameranın kareleri"
+    kisa: "Video"
+    metin: "Sabit bir kameradan 48 × 32 piksellik 24 kare. Arka planda iki harf ve bir zemin çizgisi duruyor. Üç rakam geçiyor: 2 soldan sağa, 7 sağdan sola yürüyor; 4 sağdan girip {durIlk}. kareden {durSon}. kareye kadar yerinde duruyor. Solda {kare}. kare, sağda bir önceki kare var. Kamera kıpırdamadığı için değişen yalnızca rakamlar, ışık ve gürültüdür."
+  kare-farki:
+    baslik: "En basit yol: kare farkı"
+    kisa: "Kare farkı"
+    metin: "Kamera sabitse değişen pikseller hareket eden şeylerdir. En basit yol her kareyi bir öncekinden piksel piksel çıkarmak ve farkı eşiklemektir: bu karede {farkHam} piksel eşiği geçiyor, kırmızıyla boyalı olanlar. Zeminde tek tük noktalar varsa onlar gürültüdür; birazdan temizlenecek. Yöntemin bir kusuru var: yerinde duran bir nesne iki karede de aynıdır ve farkta kaybolur. Bu yüzden önceki kare yerine bir arka plan modeli tutulur."
+  arka:
+    baslik: "Koşan ortalama"
+    kisa: "Arka plan"
+    metin: "Arka plan modeli kareden kareye güncellenen bir ortalamadır: arka ← (1 − α) · arka + α · kare. İlk arka plan ilk karedir. α öğrenme hızıdır, burada {hiz:2}. Her yeni kare arka plana bu ağırlıkla girer, eski kareler üstel olarak unutulur. Bir piksel kalıcı olarak değişirse arka plan bu değişimin yarısını yaklaşık {yari:1} karede öğrenir. Sağdaki görüntü {kare}. kare gelmeden önceki arka plandır; yürüyen rakamlar onda soluk izler bırakır."
+  fark:
+    baslik: "Kareden arka planı çıkar"
+    kisa: "Fark"
+    metin: "Kare arka plandan piksel piksel çıkarılır ve mutlak değeri alınır: |kare − arka|. Arka planla aynı olan pikseller sıfıra yakındır ve açık görünür. Arka planda olmayan bir rakamın pikselleri büyük fark verir ve koyu görünür. Gürültü yüzünden zeminde de birkaç düzeylik farklar vardır."
+  esik:
+    baslik: "Eşikle: ön plan maskesi"
+    kisa: "Eşik"
+    metin: "Fark {esik} düzeyden büyükse piksel ön plan sayılır. 9. ünitedeki eşiklemenin aynısıdır, bu kez görüntünün kendisine değil farka uygulanır. Bu karede {ham} piksel ön planda; zeminde tek tük noktalar kaldıysa bir sonraki adımda temizlenir. Solda rakamların gerçek kutuları var: maske kutuların içine düşüyorsa yöntem işini yapıyordur. Eşik küçük olursa gürültü de ön plana geçer, büyük olursa soluk kenarlar kaybolur."
+  yuruyen:
+    baslik: "Bütün rakamlar yürüyor"
+    kisa: "Yürüyenler"
+    metin: "Bu karede henüz duran bir rakam yok. Kadrajdaki rakamlar yürüyor ve arka plan onları her karede başka bir yerde görüyor; arka planda yalnızca soluk izleri kalıyor, bu yüzden maskede rakamların hepsi var. Şeritteki her kare kendi arka planıyla karşılaştırıldı. 4 rakamı {durIlk}. karede duracak; kareyi ilerletip ona ne olduğuna bak."
+  gorunur:
+    baslik: "Duran 4 hala ön planda"
+    kisa: "Duran rakam"
+    metin: "4 rakamı {dur} karedir yerinde duruyor. Arka plan her karede onu biraz daha öğreniyor: o yerdeki payı 1 − (1 − α)^{dur} = {pay:2}. Fark henüz eşiğin üstünde; 4'ün mürekkep piksellerinin yüzde {yuzde4} kadarı maskede. Şeritte 4'ün maskesini kareden kareye izle. 4 daha uzun durursa ya da öğrenme hızı büyürse arka plana karışır."
+  karisti:
+    baslik: "Duran 4 arka plana karıştı"
+    kisa: "Duran rakam"
+    metin: "4 rakamı {dur} karedir yerinde duruyor ve arka plan onu öğrendi: o yerdeki payı 1 − (1 − α)^{dur} = {pay:2}. Kare ile arka plan arasındaki fark eşiğin altına indi; 4'ün mürekkep piksellerinin yalnızca yüzde {yuzde4} kadarı maskede. Şeritte 4'ün kareden kareye silindiği görünür. Koşan ortalama hareket etmeyen her şeyi zamanla arka plan sayar: park eden bir araba da birkaç dakika sonra maskeden kaybolur. Öğrenme hızı küçülürse bu daha geç olur."
+  hayalet:
+    baslik: "Hayalet: 4'ün eski yeri"
+    kisa: "Hayalet"
+    metin: "4 rakamı {durSon}. kareden sonra yürümeye başladı ama arka plan onu hala eski yerinde biliyor: oradaki payı yaklaşık {kalan:2}. Kare ile arka plan o yerde farklı olduğu için boş zemin ön plan sayılıyor; çerçeveli bölgede {hayalet} piksel hayalet var. Arka plan eski yeri kareden kareye unuttukça hayalet söner. Öğrenme hızı büyükse duran nesne çabuk karışır, hayalet de çabuk söner; küçükse ikisi de geç olur."
+  hayalet-yok:
+    baslik: "4'ün eski yeri temiz"
+    kisa: "Eski yer"
+    metin: "4 rakamı {durSon}. kareden sonra yürümeye başladı. Arka plandaki izi artık eşiği geçmiyor: oradaki payı yaklaşık {kalan:2}, çerçeveli bölgede ön plan sayılan {hayalet} piksel var. Arka plan onu ya hiç tam öğrenmedi ya da eski yerini yeterince unuttu. Daha erken bir kareye ya da daha büyük bir öğrenme hızına bakınca eski yerde bir hayalet görünür."
+  isik:
+    baslik: "Yavaş ışık değişimi arka plana katılır"
+    kisa: "Işık"
+    metin: "Video boyunca ışık yavaşça azalıyor, kağıt grileşiyor. Rakamların hiç geçmediği zemin piksellerinin ortalaması ilk karede {zemin0:1}, bu karede {zeminT:1}; 0 boş kağıt, 255 kalemdir. Koşan ortalama bu değişimi de öğrenir: arka planın zemini {zeminArka:1}, ışığı {gecikme:1} düzey geriden izliyor. Eşik {esik} ve medyan bu gecikmeyi ve gürültüyü karşılıyor; medyandan sonra zeminin {zeminSay} pikselinden {zeminTemiz} tanesi ön planda. Yavaş değişim arka plana, hızlı değişim ön plana gider."
+  isik-sizdi:
+    baslik: "Zemin ön plana sızıyor"
+    kisa: "Işık"
+    metin: "Video boyunca ışık yavaşça azalıyor, kağıt grileşiyor. Rakamların hiç geçmediği zemin piksellerinin ortalaması ilk karede {zemin0:1}, bu karede {zeminT:1}; 0 boş kağıt, 255 kalemdir. Arka planın zemini {zeminArka:1}, ışığı {gecikme:1} düzey geriden izliyor. Gürültü de her pikseli birkaç düzey oynatıyor. Eşik {esik} ikisinin toplamına yetmiyor ve sızan pikseller medyanın silemeyeceği kadar sık: medyandan sonra zeminin {zeminSay} pikselinden {zeminTemiz} tanesi ön planda. Eşiği büyütmek ya da öğrenme hızını artırmak bunu azaltır."
+  medyan:
+    baslik: "Medyan filtreyle temizlik"
+    kisa: "Medyan"
+    metin: "Eşiklenmiş maskeye {pencere} × {pencere} medyan filtre uygulanır: her piksel kendisiyle sekiz komşusunun ortancasını alır. Maske yalnızca 0 ve 255'ten oluştuğu için bu bir çoğunluk oyudur; dokuz pikselden en az beşi ön plandaysa piksel ön plan kalır. Tek tük gürültü pikselinin komşularının çoğu boştur ve silinir: zeminde önce {zeminHam}, sonra {zeminTemiz} piksel var. 2 piksel kalın bir çizgide pencerenin çoğunlukla altı pikseli doludur, çizgi kalır; uçlar biraz aşınır, tek piksellik boşluklar dolar. Maskenin tamamında önce {ham}, sonra {temiz} piksel var. 9. ünitenin 3 × 3 açması kullanılmadı, çünkü bu videodaki 2 piksellik çizgileri de siler."
+  medyan-temiz:
+    baslik: "Medyan: silinecek gürültü yok"
+    kisa: "Medyan"
+    metin: "Eşiklenmiş maskeye {pencere} × {pencere} medyan filtre uygulanır: her piksel kendisiyle sekiz komşusunun ortancasını alır. Maske yalnızca 0 ve 255'ten oluştuğu için bu bir çoğunluk oyudur; dokuz pikselden en az beşi ön plandaysa piksel ön plan kalır. Burada eşik {esik} gürültüyü zaten dışarıda bıraktı, zeminde silinecek piksel yok. 2 piksel kalın çizgiler çoğunlukla kalır; uçlar biraz aşınır, tek piksellik boşluklar dolar: maskede önce {ham}, sonra {temiz} piksel var. 9. ünitenin 3 × 3 açması kullanılmadı, çünkü bu videodaki 2 piksellik çizgileri de siler. Eşiği küçültürsen medyanın zemindeki gürültüyü nasıl sildiğini görürsün."
+  onceki-fark:
+    baslik: "İki karenin farkı"
+    kisa: "Fark"
+    metin: "Kamera sabitse değişen pikseller hareket eden şeylerdir. {kare}. kare {onceki}. kareden piksel piksel çıkarılır ve mutlak değeri alınır: |kare − önceki|. Koyu pikseller iki karede farklı olanlardır. Arka plan modeli yoktur; her kare bir öncekiyle karşılaştırılır."
+  onceki-esik:
+    baslik: "Eşikle: hareket maskesi"
+    kisa: "Eşik"
+    metin: "Fark {esik} düzeyden büyükse piksel ön plan sayılır: bu karede {ham} piksel. Işık iki kare arasında çok az değiştiği için zemin eşiği geçmez; kare farkı yavaş ışık değişimini görmez. Solda gerçek kutular var: maske kutuların içine düşüyor ama rakamları tam kaplamıyor."
+  kenarlar:
+    baslik: "Yeni yer ve eski yer"
+    kisa: "İki yer"
+    metin: "{rakam} rakamının bu karedeki {murekkep} mürekkep pikselinden {yeni} tanesi maskede. Rakam bir karede iki piksel kadar yürüdü ve çizgileri de iki piksel kalın; çizgilerin çoğu yeni yerinde önceki karenin kağıdının üstüne düştüğü için farkta neredeyse bütün rakam görünür. Maskedeki {eski} piksel ise rakamın önceki karede bulunduğu ve artık kağıt olan yerlerdir: kare farkı nesnenin hem geldiği hem gittiği yeri işaretler. Rakam yavaş yürüseydi ya da çizgileri kalın olsaydı, iki karede de mürekkep olan iç pikseller farkta silinir ve yalnızca kenarlar kalırdı."
+  duran:
+    baslik: "Duran rakam kaybolur"
+    kisa: "Duran rakam"
+    metin: "4 rakamı {onceki}. ve {kare}. karelerde aynı yerde. İki karede pikselleri aynı, aradaki fark yalnızca gürültü: 4'ün mürekkep piksellerinin yüzde {yuzde4} kadarı maskede. Kare farkı hareketi görür, nesneyi görmez; ışıkta bekleyen bir araba maskeden silinir. Şeritte 4'ün durduğu karelerde kaybolduğuna bak. Çözüm bir arka plan modeli tutmaktır: yöntemi koşan ortalamaya çevir."
+  duran-yok:
+    baslik: "Bu karede duran rakam yok"
+    kisa: "Duran rakam"
+    metin: "Kadrajdaki rakamlar iki kare arasında yer değiştirdi ve maskede görünüyor. 4 rakamı {durIlk}. kareden {durSon}. kareye kadar yerinde duruyor: o karelerden birine geçince 4'ün kare farkında tamamen kaybolduğunu görürsün. Şeritte her kare kendinden önceki kareyle karşılaştırıldı."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Arka plan çıkarma, kamera sabitken hareket eden nesneleri model eğitmeden bulur; trafik ve güvenlik kameraları, insan sayma ve nesne takibi bununla başlar. Kare farkı nesnenin hem yeni hem eski yerini işaretler, yavaş nesnede yalnızca kenarları verir ve duran nesneyi kaybeder. Koşan ortalama nesnenin bütününü verir ama öğrenme hızı bir uzlaşmadır: büyük α ışığa çabuk uyar, duran nesneyi de çabuk unutur. Stauffer ve Grimson her piksel için tek ortalama yerine birkaç Gauss dağılımından bir karışım tutar; OpenCV'de bu yöntem createBackgroundSubtractorMOG2 adıyla var. Kamera hareket ediyorsa bu yöntemlerin hiçbiri tek başına yetmez. Video bir betikle üretildi; gerçek kamera görüntüleri bu kadar temiz değildir."
+hesap:
+  - "fark = |kare − arka plan|"
+  - "ön plan: fark > {esik}, {ham} piksel"
+  - "{pencere} × {pencere} medyandan sonra: {temiz} piksel"
+  - "arka ← (1 − {hiz:2}) · arka + {hiz:2} · kare"
+girdiler:
+  yontem:
+    etiket: "Yöntem"
+    ipucu: "0 kare farkı: her kare bir öncekinden çıkarılır. 1 koşan ortalama: kare, kareden kareye güncellenen arka plandan çıkarılır."
+  hiz:
+    etiket: "Öğrenme hızı"
+    ipucu: "0,05 ile 0,5 arası. Koşan ortalamada her yeni karenin arka plana giriş ağırlığı α. Büyükse arka plan değişime çabuk uyar, duran nesneyi de çabuk öğrenir."
+  esik:
+    etiket: "Eşik"
+    ipucu: "10 ile 100 arası. Farkı bundan büyük olan piksel ön plan sayılır."
+  kare:
+    etiket: "Kare"
+    ipucu: "1 ile 23 arası. İncelenen kare. 4 rakamı 5. kareden 14. kareye kadar yerinde durur."
+etiketler:
+  kare: "kare {kare}"
+  onceki: "önceki kare {onceki}"
+  serit: "şerit: kare {bas} ile {son} arası, kırmızı bu kare"
+  kareFarki: "kare farkı > {esik}"
+  kareFarkiAlt: "önceki kareden fark: {farkHam} piksel eşiği geçti"
+  arka: "arka plan, α = {hiz:2}"
+  arkaAlt: "arka ← (1 − α) · arka + α · kare"
+  yariAlt: "değişimin yarısı {yari:1} karede öğrenilir"
+  fark: "|kare − arka|"
+  farkAlt: "koyu pikseller arka plandan farklı"
+  oncekiFark: "|kare − önceki|"
+  oncekiFarkAlt: "koyu pikseller iki karede farklı"
+  maske: "fark > {esik}"
+  maskeAlt: "{ham} piksel ön plan, solda gerçek kutular"
+  yuruyenAlt: "şerit: her kare kendi arka planıyla"
+  duranAlt: "duran 4: payı {pay:2}, yüzde {yuzde4} maskede"
+  hayaletAlt: "4'ün eski yerinde {hayalet} piksel ön plan"
+  isikAlt: "zemin: ilk kare {zemin0:1}, bu kare {zeminT:1}, arka {zeminArka:1}"
+  isikAlt2: "medyandan sonra zeminde: {zeminTemiz} / {zeminSay}"
+  temiz: "medyandan sonra"
+  medyanAlt: "{pencere} × {pencere} medyan: önce {ham}, sonra {temiz} piksel"
+  medyanAlt2: "zeminde önce {zeminHam}, sonra {zeminTemiz} piksel"
+  medyanTemizAlt2: "zeminde silinecek gürültü yok"
+  kenarAlt: "{rakam}: {yeni} yeni yer, {eski} eski yer pikseli"
+  kenarLejant: "siyah kutu bu kare, soluk kutu önceki kare"
+  duranFarkAlt: "duran 4'ün yüzde {yuzde4} kadarı maskede"
+  duranYokAlt: "şerit: her kare bir öncekiyle"
+dene: "Kareyi 14'te tut ve öğrenme hızını 0,05'e indir: 4 maskeye geri döner. Kareyi 16 yap: 4 yürümeye başlar, eski yerinde bir hayalet kalır. Yöntemi 0 yapınca duran 4 tamamen kaybolur. Eşiği 10'a indirip medyan adımına bak: zemindeki gürültü noktalarının çoğu silinir."
+cozumluSoru:
+  soru: "Koşan ortalamada α = 0,2. Bir pikselin arka plan değeri 0 iken oraya 200 değerinde bir nesne gelip duruyor. Üç kare sonra arka plan kaç olur? Eşik 50 ise nesne kaç kare sonra arka plana karışır?"
+  adimlar:
+    - "Her karede arka ← 0,8 · arka + 0,2 · 200."
+    - "Birinci kareden sonra 40, ikinciden sonra 72, üçüncüden sonra 97,6."
+    - "Dördüncü karede fark 200 − 97,6 = 102,4; eşikten büyük, piksel hala ön plan."
+    - "k kare sonra fark 200 · 0,8^k olur. 0,8⁶ ≈ 0,26 ile fark 52, 0,8⁷ ≈ 0,21 ile fark 42."
+  cevap: "97,6. Fark 7 kare sonra 50'nin altına iner ve nesne arka plana karışır."
+sorular:
+  - soru: "Kare farkında yerinde duran bir nesne neden kaybolur?"
+    secenekler:
+      - "İki karede pikselleri aynı olduğu için fark sıfıra yakın çıkar"
+      - "Eşik çok büyük seçildiği için"
+      - "Medyan filtre onu sildiği için"
+    dogru: 0
+    aciklama: "Kare farkı yalnızca iki kare arasında değişen pikselleri bulur; duran nesnenin pikselleri değişmez."
+  - soru: "Koşan ortalamada öğrenme hızı α büyürse ne olur?"
+    secenekler:
+      - "Arka plan değişime çabuk uyar, duran nesne de çabuk karışır"
+      - "Arka plan hiç değişmez"
+      - "Eşik kendiliğinden büyür"
+    dogru: 0
+    aciklama: "Her yeni kare arka plana α ağırlıkla girer; α büyükse arka plan yeni duruma birkaç karede gelir."
+  - soru: "Yavaş bir ışık değişimi koşan ortalamada neden ön plan sayılmaz?"
+    secenekler:
+      - "Arka plan da her karede güncellendiği için ışığı az bir gecikmeyle izler"
+      - "Işık değişimi eşikten her zaman büyüktür"
+      - "Medyan filtre ışık değişimini siler"
+    dogru: 0
+    aciklama: "Kare ile arka plan arasındaki ışık farkı yalnızca gecikme kadardır ve eşiğin altında kalır."
+  - soru: "Uzun süre duran bir nesne yürümeye başlayınca eski yerinde ne görülür?"
+    secenekler:
+      - "Bir süre ön plan sayılan bir hayalet"
+      - "Hiçbir şey"
+      - "Nesnenin kenarları"
+    dogru: 0
+    aciklama: "Arka plan nesneyi eski yerinde öğrenmiştir; boş zemin bu arka plandan farklı olduğu için ön plan sayılır, arka plan unuttukça söner."
+  - soru: "Bu videoda maskeyi temizlemek için neden 3 × 3 açma yerine 3 × 3 medyan kullanıldı?"
+    secenekler:
+      - "Açma 2 piksel kalın çizgileri de siler, medyan çoğunlukla tutar"
+      - "Medyan gürültüyü hiç silmez"
+      - "Açma yalnızca renkli görüntüde çalışır"
+    dogru: 0
+    aciklama: "Açma, 3 × 3 kareye sığmayan her şeyi siler. Medyan çoğunluk oyudur: 2 piksel kalın çizgide pencerenin altı pikseli dolu olduğu için çizgi kalır, tek tük gürültü pikseli gider."
+kaynaklar:
+  - eser: "Stauffer ve Grimson, Adaptive Background Mixture Models for Real-Time Tracking, CVPR, 1999"
+    baslik: "Adaptive background mixture models"
+  - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"
+    baslik: "Image subtraction"
+---
