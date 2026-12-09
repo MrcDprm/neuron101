@@ -1,0 +1,182 @@
+---
+baslik: "What is two-stage detection, and how does R-CNN find objects by proposing regions first and classifying them next"
+terim: "R-CNN"
+karsilik: "Region-based convolutional network"
+tanim: "Two-stage detection first proposes regions of the image that may contain an object, then classifies each proposal separately and corrects its box. R-CNN finds proposals with selective search and passes each one through a convolutional network. Fast R-CNN applies the network to the image once and cuts the proposals from the feature map; Faster R-CNN produces the proposals with a network as well."
+zorluk: orta
+sure: 9
+adimlar:
+  tuval:
+    baslik: "Two thresholds"
+    kisa: "Thresholds"
+    metin: "On the left, canvas {tuval}. The first stage proposes where an object may be without knowing what it is. Here the proposals start with two thresholds: 0.3 and 0.6. On the right, red pixels pass both and blue pixels pass only 0.3. The faint edges of the stroke join the object only at the low threshold, so the two thresholds give the same digit two slightly different boxes."
+  bilesen:
+    baslik: "Connected components"
+    kisa: "Components"
+    metin: "At each threshold, pixels that touch each other through 8-neighborhood form a component; the simplest form of region-based segmentation from unit 9. Components smaller than 3 pixels count as noise and are dropped. The two thresholds gave {bilesenSayisi} distinct boxes, each one a proposal. Since the digits do not touch, each component here covers one digit. In a real photo a single object is often split into many color regions."
+  birlestir:
+    baslik: "Hierarchical grouping"
+    kisa: "Grouping"
+    metin: "An object may be split into several regions. So at each threshold the two closest regions are merged, and the box around both becomes a new region and a new proposal; this goes on until one region is left. Closeness is the sum of the horizontal and vertical gaps between two boxes. With {birlesimSayisi} merges the number of proposals became {oneriSayisi}; the same box is not proposed twice. Real selective search merges regions by similarity of color, texture, size and fill, and gives thousands of proposals for a photo; on these canvases there are between 2 and 10 proposals."
+  birlestir-yok:
+    baslik: "Nothing to merge"
+    kisa: "Grouping"
+    metin: "This canvas has a single digit: each threshold gives one component and there is no second region to merge. The proposals are just the components, {oneriSayisi} proposals. With several regions, the two closest are merged and the box around both becomes a new proposal. Real selective search merges regions by similarity of color, texture, size and fill, and gives thousands of proposals for a photo; on these canvases there are between 2 and 10 proposals."
+  kirpinti:
+    baslik: "Cutting a proposal with its surroundings"
+    kisa: "Crop"
+    metin: "The second stage looks at each proposal separately. The selected proposal is {oneri}: top-left corner {x1}, {y1}, size {en} × {boy} pixels. The piece that is cut is not the proposal itself but the faint dashed box, enlarged by {px} and {py} pixels on each side: about a quarter of its width and height. The part outside the canvas counts as paper. This way the network sees whether the digit spills out of the box and can correct the box in the right direction. The piece is resized to 16 × 16 with bilinear interpolation; the aspect ratio is not kept. R-CNN also takes a 16 pixel margin around a proposal and stretches it to 227 × 227."
+  sinif-nesne:
+    baslik: "Class: {sinif}"
+    kisa: "Class"
+    metin: "The crop goes into the small convolutional network of unit 10. This version has 11 output classes: 10 digits and, in the bottom bar, background. In training the network saw proposals with IoU 0.5 or more with a true box as that digit and those below 0.3 as background. For this proposal the highest probability belongs to digit {sinif}: {guven:2}. On the test crops held out by the script the accuracy is {dogruluk} percent; the generated canvases are far less varied than real photos, so this is an easy exam."
+  sinif-arka:
+    baslik: "Class: background"
+    kisa: "Class"
+    metin: "The crop goes into the small convolutional network of unit 10. This version has 11 output classes: 10 digits and, in the bottom bar, background. In training the network saw proposals with IoU 0.5 or more with a true box as that digit and those below 0.3 as background. This proposal covers more than one digit and its IoU with the true box it overlaps most is {once:2}; the network calls it background with probability {guven:2}. Most proposals are removed this way."
+  duzeltme-kotu:
+    baslik: "Box correction"
+    kisa: "Correction"
+    metin: "One more layer on the same 400 features gives 4 numbers: {d0:2}, {d1:2}, {d2:2}, {d3:2}. The first two shift the center, measured in the proposal's width and height: new center x = cx + d0 × width. The last two are logarithms of the scale: new width = width × e^d2; the same number corrects a small and a large box by the same proportion. These numbers are very small, so in training they were scaled by 10, 10, 5 and 5 as in Faster R-CNN; otherwise classification dominates the loss and the box head learns almost nothing. This proposal did not fit the true box exactly, but this time the correction could not bring it closer: IoU {once:2} before, {sonra:2} after. The correction of a small network does not help on every proposal; it helps on average: on 200 random canvases the mean IoU of proposals that do not fit exactly rises from 0.85 to 0.87 with the correction."
+  duzeltme-iyi:
+    baslik: "Box correction"
+    kisa: "Correction"
+    metin: "One more layer on the same 400 features gives 4 numbers: {d0:2}, {d1:2}, {d2:2}, {d3:2}. The first two shift the center, measured in the proposal's width and height: new center x = cx + d0 × width. The last two are logarithms of the scale: new width = width × e^d2; the same number corrects a small and a large box by the same proportion. These numbers are very small, so in training they were scaled by 10, 10, 5 and 5 as in Faster R-CNN; otherwise classification dominates the loss and the box head learns almost nothing. This proposal did not fit the true box exactly; the correction moved it closer: IoU {once:2} before, {sonra:2} after. This is the job of the correction: bringing a rough proposal closer to the true box."
+  duzeltme-uzak:
+    baslik: "Box correction"
+    kisa: "Correction"
+    metin: "One more layer on the same 400 features gives 4 numbers: {d0:2}, {d1:2}, {d2:2}, {d3:2}. The first two shift the center, measured in the proposal's width and height: new center x = cx + d0 × width. The last two are logarithms of the scale: new width = width × e^d2; the same number corrects a small and a large box by the same proportion. These numbers are very small, so in training they were scaled by 10, 10, 5 and 5 as in Faster R-CNN; otherwise classification dominates the loss and the box head learns almost nothing. This proposal was far from the true box: IoU {once:2} before and {sonra:2} after, still below 0.5. The correction removes shifts of a few pixels; it cannot rescue a proposal that landed in the wrong place or covers two digits at once. Such boxes are removed by NMS or by the confidence threshold."
+  duzeltme-tam:
+    baslik: "A proposal that fits exactly"
+    kisa: "Correction"
+    metin: "One more layer on the same 400 features gives 4 numbers: {d0:2}, {d1:2}, {d2:2}, {d3:2}. The first two shift the center, measured in the proposal's width and height: new center x = cx + d0 × width. The last two are logarithms of the scale: new width = width × e^d2; the same number corrects a small and a large box by the same proportion. These numbers are very small, so in training they were scaled by 10, 10, 5 and 5 as in Faster R-CNN; otherwise classification dominates the loss and the box head learns almost nothing. This proposal is identical to the true box, IoU 1: the true boxes also come from the pen pixels, so on these canvases half of the digit proposals fit exactly. The correction adds a small deviation to them and IoU becomes {sonra:2}. The correction was learned to bring rough proposals closer to the true box; a proposal that fits exactly has nothing to correct."
+  duzeltme-yok:
+    baslik: "Background is not corrected"
+    kisa: "Correction"
+    metin: "One more layer on the same 400 features gives 4 numbers that correct the box, but they are used only for proposals that are not background; in training, too, the correction loss was computed only on digit proposals. This proposal is dropped here. The form of the correction: the center shifts in units of the proposal's width and height, and width and height are multiplied by e to the d2 and e to the d3."
+  adaylar:
+    baslik: "All proposals"
+    kisa: "Proposals"
+    metin: "The same was done for all {oneriSayisi} proposals: {nesneSayisi} proposals came out as a digit and {arkaSayisi} as background. Digit proposals are red with their corrected boxes, background proposals faint. On the right, the true boxes. Because the components of both thresholds cover the same digit separately, some digits have two red boxes on top of each other."
+  nms:
+    baslik: "NMS"
+    kisa: "NMS"
+    metin: "Each digit should keep one box. NMS from the previous topic sorts the boxes by confidence, keeps the most confident box and removes those whose IoU with it is above 0.3. Of {nesneSayisi} boxes {sonucSayisi} remained and {elenenSayisi} were removed. All {rakamSayisi} digits on the canvas were found with the right class; IoU with the true boxes is between {enAzIou:2} and {enCokIou:2}, all above the 0.5 threshold."
+  rcnn:
+    baslik: "The cost of R-CNN"
+    kisa: "R-CNN"
+    metin: "In this approach the network runs from scratch for each proposal: {oneriSayisi} proposals, {oneriSayisi} forward passes. The strip on the right is one of them: a 16 × 16 crop, two convolutions, one pooling and an 11-class layer. R-CNN stretches about 2000 proposals of a photo to 227 × 227 and passes each through a large convolutional network. Overlapping proposals process the same pixels again and again, and a photo takes seconds."
+  fast:
+    baslik: "Fast R-CNN: the network looks once"
+    kisa: "Fast R-CNN"
+    metin: "Fast R-CNN applies the convolutional layers to the image once. Proposals are cut not from the image but from the map of the last convolution: in this small network the 48 × 48 canvas becomes a 21 × 21 map and a proposal box shrinks to about half its size. RoI pooling divides each proposal piece into a 5 × 5 grid and takes the largest value in each cell; proposals of different sizes give the same 400 numbers. Class and box correction are learned together in one network. The strip shows how this network would look in the Fast R-CNN layout; the detections in the scene were made the R-CNN way."
+  faster:
+    baslik: "Faster R-CNN: a network gives the proposals too"
+    kisa: "Faster R-CNN"
+    metin: "In Fast R-CNN the slowest step was the proposals: selective search runs on the CPU and takes about 2 seconds for a photo. Faster R-CNN produces the proposals with a region proposal network. This network looks at 9 anchor boxes at each position of the same convolutional map, from 3 sizes and 3 aspect ratios; for each anchor it predicts whether there is an object and how to correct the box. Since the two networks share the same map, the proposals come at almost no extra cost."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Two-stage detection splits the work in two: first where something may be, then what it is and exactly where its box lies. Faster R-CNN and Mask R-CNN, built on top of it, are still used where accuracy matters more than speed. The price is a second computation for each proposal. The next topic, one-stage detection, removes the proposal stage and gives all boxes in a single forward pass."
+hesap:
+  - "proposal {oneri}: {x1}, {y1}, {x2}, {y2}"
+  - "d = {d0:2}, {d1:2}, {d2:2}, {d3:2}"
+  - "new cx = cx + d0 × width, new width = width × e^d2"
+  - "IoU: before {once:2}, with correction {sonra:2}"
+girdiler:
+  tuval:
+    etiket: "Canvas"
+    ipucu: "1 to 6. One of six detection canvases; each has 1 to 3 digits."
+  oneri:
+    etiket: "Proposal"
+    ipucu: "0 to 9. The proposal examined closely in the second stage; if the canvas has fewer proposals, the last one is selected."
+etiketler:
+  tuvalBaslik: "canvas {tuval}"
+  esikBaslik: "thresholds 0.3 and 0.6"
+  esikLejant: "blue passes only 0.3, red passes 0.6 too"
+  bilesen: "{bilesenSayisi} component boxes at two thresholds"
+  birlestir: "{oneriSayisi} proposals with {birlesimSayisi} merges"
+  birlestirYok: "nothing to merge, {oneriSayisi} proposals"
+  oneriEtiket: "proposal {oneri}"
+  kirpintiBaslik: "16 × 16 crop"
+  kirpinti: "proposal {oneri}: {en} × {boy} pixels, with margin to 16 × 16"
+  payLejant: "faint dashed box: the crop with its margin"
+  olasilikBaslik: "11 class probabilities"
+  arkaEtiket: "background {guven:2}"
+  sinifNesne: "most likely class {sinif}, probability {guven:2}"
+  sinifArka: "most likely background, probability {guven:2}"
+  duzeltme: "black true, dashed proposal, red corrected box"
+  duzeltmeIou: "IoU before correction {once:2}, after {sonra:2}"
+  duzeltmeYok: "a background proposal's box is not corrected"
+  gercekBaslik: "true boxes"
+  adaylar: "{nesneSayisi} digit proposals, {arkaSayisi} background"
+  lejant: "red corrected box, faint background proposal"
+  nms: "NMS kept {sonucSayisi} of {nesneSayisi} boxes"
+  sonucIou: "IoU with true boxes from {enAzIou:2} to {enCokIou:2}"
+  rcnnBaslik: "R-CNN: a pass per box"
+  rcnnSerit: "16 × 16 in, 11 classes"
+  rcnn: "{oneriSayisi} proposals, {oneriSayisi} forward passes"
+  fastBaslik: "Fast R-CNN"
+  fastSerit: "48 × 48 input, once"
+  fast: "proposals cut from the 21 × 21 map, pooled to 5 × 5"
+  fasterBaslik: "Faster R-CNN"
+  fasterSerit: "proposals from this map"
+  faster: "the proposal network checks 9 anchors per position"
+  ozet: "{rakamSayisi} digits, {sonucSayisi} detections"
+dene: "Change the proposal input: the large boxes from merging come out as background, the component boxes as a digit. Components at the 0.3 threshold fit the true box exactly and the correction adds a small deviation to them. At the 0.6 threshold the result is mixed: on canvas 1, proposals 6 and 7 move closer and proposal 5 moves slightly away. On canvas 3, proposal 3 covers two 4s at once but is taken for a 4; NMS removes it."
+cozumluSoru:
+  soru: "The proposal box is 10, 20, 30, 40. The box head gives d = 0.1, −0.05, 0 and ln 2 ≈ 0.69. What is the corrected box?"
+  adimlar:
+    - "The proposal's width and height are 20, its center 20, 30."
+    - "New center x = 20 + 0.1 × 20 = 22, y = 30 − 0.05 × 20 = 29."
+    - "New width 20 × e^0 = 20, new height 20 × e^ln 2 = 40."
+    - "Corners: 22 − 10 = 12, 29 − 20 = 9, 22 + 10 = 32, 29 + 20 = 49."
+  cevap: "12, 9, 32, 49. The box moved slightly right and up, its width stayed the same and its height doubled."
+sorular:
+  - soru: "What is the input of the second stage in R-CNN?"
+    secenekler:
+      - "The image of the proposal, cut out and resized to a fixed size"
+      - "The whole image"
+      - "The true boxes"
+    dogru: 0
+    aciklama: "Each proposal is cut from the image, stretched to the size the network expects and passed through the network separately."
+  - soru: "What does Fast R-CNN change compared to R-CNN?"
+    secenekler:
+      - "The convolutions run on the image once and proposals are cut from the map"
+      - "The proposals come from a network"
+      - "NMS is removed"
+    dogru: 0
+    aciklama: "The proposals still come from selective search, but the convolutions are not recomputed for each of them; RoI pooling takes a fixed-size piece from the map."
+  - soru: "What gives the region proposals in Faster R-CNN?"
+    secenekler:
+      - "A proposal network running on the convolutional map"
+      - "Selective search"
+      - "Connected components"
+    dogru: 0
+    aciklama: "The region proposal network predicts, for the anchor boxes at each position, whether there is an object and how to correct the box; it shares the map with the detection network."
+  - soru: "Why are width and height learned as the logarithm of a ratio in box correction?"
+    secenekler:
+      - "So the same number corrects small and large boxes by the same proportion and the width never turns negative"
+      - "So training needs fewer examples"
+      - "So the center shift can be computed"
+    dogru: 0
+    aciklama: "New width = width × e^d: d = 0 leaves the box unchanged, d = ln 2 doubles a box of any size, and the result is always positive."
+  - soru: "If a proposal covers two digits at once, what should the classifier answer?"
+    secenekler:
+      - "Background"
+      - "The digit with the higher confidence"
+      - "The average of the two digits"
+    dogru: 0
+    aciklama: "Such a proposal has a low IoU with both true boxes; in training, proposals below 0.3 were counted as background."
+kaynaklar:
+  - eser: "Girshick, Donahue, Darrell and Malik, Rich Feature Hierarchies for Accurate Object Detection and Semantic Segmentation, CVPR, 2014"
+    baslik: "R-CNN"
+  - eser: "Girshick, Fast R-CNN, ICCV, 2015"
+    baslik: "RoI pooling"
+  - eser: "Ren, He, Girshick and Sun, Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks, NeurIPS, 2015"
+    baslik: "Region proposal networks"
+  - eser: "Uijlings et al., Selective Search for Object Recognition, IJCV, 2013"
+    baslik: "Selective search"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2nd edition, Springer, 2022"
+    baslik: "Object detection"
+---

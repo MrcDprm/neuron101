@@ -1,0 +1,167 @@
+---
+baslik: "Anlamsal segmentasyon nedir, U-Net her pikseli nasıl sınıflar"
+terim: "Semantic segmentation, U-Net"
+karsilik: "Anlamsal segmentasyon, U-Net"
+tanim: "Anlamsal segmentasyon, görüntünün her pikselini bir sınıfa atar. U-Net bunu iki yolla yapar: daralan yol evrişim ve pooling ile neyin nerede olduğunu kabaca bulur, genişleyen yol ters evrişimle haritayı yeniden büyütür. Atlama bağlantıları daralan yolun ayrıntılı haritalarını genişleyen yola taşır ve sınırları keskinleştirir."
+zorluk: orta
+sure: 10
+adimlar:
+  tuval:
+    baslik: "Her piksele bir sınıf"
+    kisa: "Tuval"
+    metin: "Solda 48 × 48 bir tuval: rakamlar ve harfler karışık duruyor. Sağda aynı tuvalin etiketi: her piksel kağıt, rakam ya da harf. Tespitte nesnenin çevresine bir kutu çizilir; anlamsal segmentasyonda her pikselin sınıfı ayrı ayrı tahmin edilir. Etiket, tuval çizilirken kalemin geçtiği piksellerden çıkarıldı."
+  daralan:
+    baslik: "Daralan yol"
+    kisa: "Daralan yol"
+    metin: "U-Net'in ilk yarısı bildiğimiz evrişimli ağdır: 3 × 3 evrişim, ReLU ve 2 × 2 max pooling. Harita 48'den 24'e, sonra 12'ye iner; kanal sayısı 8'den 16'ya çıkar. Aşağıda en derindeki orta katmanın 16 haritası var. Buradaki her hücre tuvalin geniş bir bölgesine bakar: hangi sınıfın nerede olduğunu kabaca bilir, ama 12 × 12'lik haritada çizginin tam sınırı kaybolmuştur."
+  genisleyen:
+    baslik: "Genişleyen yol"
+    kisa: "Genişleyen yol"
+    metin: "İkinci yarı haritayı yeniden büyütür. Ters evrişim, çekirdeği 2 × 2 ve adımı 2 olan bir katmandır: her girdi pikseli çıktıda 2 × 2'lik bir kareye yayılır ve dört ağırlıkla çarpılır. Harita 12'den 24'e, sonra 48'e çıkar. y1'in haritalarındaki damalı desen bu yayılmanın izidir; ardından gelen evrişim onu düzeltir. En sonda 1 × 1 evrişim her piksel için üç skor verir."
+  atlama:
+    baslik: "Atlama bağlantısı"
+    kisa: "Atlama"
+    metin: "Daralan yolun e1 ve e2 haritaları, genişleyen yolda aynı boydaki haritaların kanallarına eklenir: y1'in 8 kanalına e2'nin 16 kanalı, y2'nin 8 kanalına e1'in 8 kanalı. Bu yüzden d1'in girdisi 24, d2'nin girdisi 16 kanaldır. Ağ neyin nerede olduğunu derin katmandan, sınırın tam yerini 12 × 12'ye hiç inmemiş sığ katmandan öğrenir. Bütün ağda {pA:b} parametre var."
+  atlama-kapali:
+    baslik: "Atlama kapalı"
+    kisa: "Atlama"
+    metin: "Atlama bağlantıları kapalı: genişleyen yol yalnızca 12 × 12'lik haritadan büyür. Bu ağ ayrı eğitildi; aynı veriyle, aynı adımlarla, yalnızca bağlantılar yok. d1'in ve d2'nin girdisi 8 kanala iner, parametre sayısı {pA:b} yerine {pB:b} olur. Ağ sınıfları yine bulur, ama sınırın tam yerini kaba haritadan tahmin etmek zorundadır."
+  katman:
+    baslik: "Katman: {kAd}"
+    kisa: "Katman"
+    metin: "Seçilen katmanın bütün kanalları aşağıda, ortak bir ölçekle: kırmızı artı, mavi eksi değerler, kağıt rengi sıfır. Bu katmanın çıktısı {kc} kanal ve {kn} × {kn} piksel, ağırlıkları {kp:b} parametre; bütün ağda {parametre:b} parametre var. Katman girdisiyle girdiden çıktıya kadar her haritaya bakabilirsin. d2'nin haritalarında atlama açıkken çizgiler keskin, kapalıyken bulanıktır."
+  tahmin:
+    baslik: "Her pikselin sınıfı"
+    kisa: "Tahmin"
+    metin: "Son katman her piksel için kağıt, rakam ve harf skorlarını verir; en yüksek skorlu sınıf o pikselin tahminidir. Solda gerçek etiket, sağda tahmin. İki harita neredeyse aynı. Rakamla harfin mürekkebi aynı renkte; ağ onları tek tek piksellerin parlaklığından değil, çevrelerindeki şekilden ayırıyor."
+  tahmin-atlamasiz:
+    baslik: "Atlamasız tahmin"
+    kisa: "Tahmin"
+    metin: "Son katman her piksel için kağıt, rakam ve harf skorlarını verir; en yüksek skorlu sınıf o pikselin tahminidir. Solda gerçek etiket, sağda atlamasız ağın tahmini. Rakamla harf yine ayrılıyor, ama çizgiler kalınlaşmış ve delikli rakamların içi dolmaya başlamış: ağ ayrıntıyı 12 × 12'lik haritadan geri getirmeye çalışıyor."
+  hata:
+    baslik: "Yanlış pikseller"
+    kisa: "Hatalar"
+    metin: "Sağda tuvalin üstünde yanlış sınıflanan pikseller kırmızı: 2304 pikselin {hata} tanesi. Doğru pikselleri saymak en basit ölçüttür: piksel doğruluğu {dogruSayi} / 2304 = {dogru:3}. Hatalar çoğunlukla çizgilerin kenarında. Kalemin yarı geçtiği bir pikselin rakam mı kağıt mı olduğuna etiket de bir eşikle karar verdi."
+  olcut:
+    baslik: "Sınıf başına IoU"
+    kisa: "IoU"
+    metin: "Piksel doğruluğu yanıltabilir: bu tuvalde piksellerin yüzde {kagit:0} kadarı kağıt, her şeye kağıt diyen bir ağ bile bu kadar doğruluk alır. Bu yüzden her sınıf için ayrı IoU hesaplanır: IoU konusundaki oranın aynısı, kutular yerine piksel kümeleriyle. Rakamda kesişim {kes1}, birleşim {bir1} piksel, IoU {iou1:2}. Harfte {iou2:2}, kağıtta {iou0:2}. Sınıfların ortalamasına mIoU denir."
+  karsilastirma:
+    baslik: "Atlamalı ve atlamasız"
+    kisa: "Karşılaştırma"
+    metin: "Solda atlamalı, sağda atlamasız ağın tahmini. Bu tuvalde rakam IoU'su {rakamA:2} ve {rakamB:2}, harf IoU'su {harfA:2} ve {harfB:2}; yanlış piksel {hataA} ve {hataB}. Eğitimde ayrılan 300 deneme tuvalinde de fark aynı yönde: piksel doğruluğu {dDogruA:3} ve {dDogruB:3}, rakam IoU'su {dRakamA:2} ve {dRakamB:2}. Piksel doğruluğu iki ağı az ayırıyor, IoU açıkça. Tuvaller üretilmiş ve birbirine benziyor; gerçek fotoğraflarda bu sayılar daha düşük olur."
+  ornek:
+    baslik: "Anlamsal ve örnek segmentasyonu"
+    kisa: "Nesneler"
+    metin: "Anlamsal segmentasyon yalnızca sınıfı söyler: bütün rakamlar aynı rakam maskesine düşer, yan yana duran iki rakam tek bir leke gibi görünebilir. Örnek segmentasyonu aynı sınıftaki her nesneye ayrı bir maske verir; sağdaki kutular bu tuvaldeki her rakamı ayrı bir nesne olarak işaretliyor. Mask R-CNN gibi modeller önce nesneyi tespit eder, sonra kutunun içinde maskesini çıkarır."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Anlamsal segmentasyon sınıflamayı piksel düzeyine indirir: tıbbi görüntüde organın sınırı, sürücüsüz araçta yol ve kaldırım, uydu görüntüsünde bina ve tarla. U-Net 2015'te mikroskop görüntüleri için önerildi; tam evrişimli ağların fikrini atlama bağlantılarıyla geliştirdi ve az veriyle de keskin sınır çıkarabildiği için hala yaygın. Difüzyon modellerinde gürültüyü tahmin eden ağ da çoğunlukla bir U-Net'tir."
+hesap:
+  - "doğru piksel = {dogruSayi} / 2304 = {dogru:3}"
+  - "kağıt IoU = {iou0:3}"
+  - "rakam IoU = {kes1} / {bir1} = {iou1:2}"
+  - "harf IoU = {kes2} / {bir2} = {iou2:2}"
+  - "parametre = {parametre:b}"
+girdiler:
+  tuval:
+    etiket: "Tuval"
+    ipucu: "0 ile 3 arası. Dört tuvalin hangisinin segmentlendiği; her birinde bir iki rakam ve bir iki harf var."
+  atlama:
+    etiket: "Atlama bağlantısı"
+    ipucu: "1 açık, 0 kapalı. Kapalıyken bağlantılar olmadan ayrı eğitilmiş ağ kullanılır."
+  katman:
+    etiket: "Katman"
+    ipucu: "0 ile 8 arası: 0 girdi, 1 e1, 2 e2, 3 orta, 4 y1, 5 d1, 6 y2, 7 d2, 8 çıkış. Haritaları gösterilen katman."
+etiketler:
+  tuval: "48 × 48 tuval"
+  etiket: "gerçek etiket"
+  siniflar: "her pikselin bir sınıfı var: kağıt, rakam ya da harf"
+  lejant: "kırmızı rakam, mavi harf, açık renk kağıt"
+  mimari: "U-Net: daralan ve genişleyen yol"
+  daralan: "daralan yol: 48 → 24 → 12, kanallar 8 → 16"
+  renkler: "kırmızı evrişim, kahverengi ters evrişim"
+  genisleyen: "genişleyen yol: ters evrişimle 12 → 24 → 48"
+  atlamaAcik: "atlama açık: daralan yolun haritaları eklenir"
+  atlamaKapali: "atlama kapalı: ayrıntı yalnızca 12 × 12'den gelir"
+  atlamaCizgi: "kesikli çizgiler atlama bağlantısı"
+  atlamaSoluk: "soluk çizgiler kapatılan bağlantılar"
+  k0: "x: ağın girdisi, tuvalin kendisi"
+  k1: "e1: çizgi ve kenar bulan ilk evrişim"
+  k2: "e2: yarı boyda, daha büyük parçalara bakar"
+  k3: "orta: en küçük harita, en geniş bakış"
+  k4: "y1: ters evrişim, her piksel 2 × 2 kareye yayılır"
+  k5: "d1: büyütülen haritayı düzelten evrişim"
+  k6: "y2: ikinci ters evrişim, 24'ten 48'e"
+  k7: "d2: çıktıdan önceki son haritalar"
+  k8: "cikis: her piksel için üç skor, 1 × 1 evrişim"
+  kSekil: "{kc} kanal, {kn} × {kn}; {kp:b} parametre"
+  tahminA: "U-Net tahmini"
+  tahminB: "atlamasız tahmin"
+  tahmin: "her piksel en yüksek skorlu sınıfı alır"
+  hataBaslik: "yanlış pikseller"
+  hata: "2304 pikselin {hata} tanesi yanlış"
+  dogruluk: "piksel doğruluğu {dogru:3}"
+  iouBaslik: "sınıf başına IoU"
+  olcut: "0 kağıt, 1 rakam, 2 harf"
+  kagit: "kağıt payı yüzde {kagit:0}"
+  atlamali: "atlamalı"
+  atlamasiz: "atlamasız"
+  karsilastirma: "rakam IoU {rakamA:2} ve {rakamB:2}, harf IoU {harfA:2} ve {harfB:2}"
+  hataKarsi: "yanlış piksel: {hataA} ve {hataB}"
+  anlamsal: "anlamsal"
+  ornekSeg: "örnek segmentasyonu"
+  ornek: "örnek segmentasyonu her rakamı ayrı nesne sayar"
+  n1: "1. rakam"
+  n2: "2. rakam"
+  n3: "3. rakam"
+dene: "Atlamayı 0 yap ve tahmin adımına bak: delikli rakamların içi dolar, harfler kalınlaşır. Katmanı 0'dan 8'e adım adım artırıp haritanın önce küçülüp sonra büyüdüğünü izle; 4 ve 6'daki ters evrişim haritalarında damalı desen görünür."
+cozumluSoru:
+  soru: "Bir sınıfın tahmin maskesi 120, gerçek maskesi 100 piksel; ikisinin ortak pikseli 90. Bu sınıfın IoU'su kaçtır? Görüntü 2304 piksel ve öteki bütün pikseller doğruysa piksel doğruluğu kaçtır?"
+  adimlar:
+    - "Kesişim ortak piksellerdir: 90."
+    - "Birleşim 120 + 100 − 90 = 130, IoU 90 / 130 ≈ 0,69."
+    - "Yanlış pikseller: tahminde olup gerçekte olmayan 30, gerçekte olup tahminde olmayan 10; toplam 40."
+    - "Piksel doğruluğu (2304 − 40) / 2304 ≈ 0,983."
+  cevap: "IoU 0,69, piksel doğruluğu 0,98. Doğruluk yüksek görünür, çünkü piksellerin çoğu bu sınıfın dışında ve doğru; IoU ise yalnızca sınıfın kendisine bakar."
+sorular:
+  - soru: "Çekirdeği 2 × 2 ve adımı 2 olan ters evrişim 12 × 12 haritayı hangi boya büyütür?"
+    secenekler:
+      - "24 × 24"
+      - "12 × 12"
+      - "48 × 48"
+    dogru: 0
+    aciklama: "Her girdi pikseli çıktıda 2 × 2'lik bir kareye yayılır: 12 × 2 = 24."
+  - soru: "Atlama bağlantısı genişleyen yola ne taşır?"
+    secenekler:
+      - "Daralan yolun aynı boydaki ayrıntılı haritalarını"
+      - "Gerçek etiketleri"
+      - "Ağın son skorlarını"
+    dogru: 0
+    aciklama: "e1 ve e2'nin haritaları genişleyen yoldaki haritaların kanallarına eklenir; sınırın tam yeri kısa yoldan gelir."
+  - soru: "Piksellerin yüzde 90'ı kağıt olan bir tuvalde her piksele kağıt diyen ağın piksel doğruluğu kaçtır?"
+    secenekler:
+      - "0,9"
+      - "0"
+      - "0,5"
+    dogru: 0
+    aciklama: "Kağıt piksellerin hepsi doğru sayılır; rakam ve harf IoU'su ise 0 olur. Sınıf başına IoU bu yüzden gerekir."
+  - soru: "Anlamsal segmentasyonla örnek segmentasyonu arasındaki fark nedir?"
+    secenekler:
+      - "Örnek segmentasyonu aynı sınıftaki nesneleri birbirinden ayırır"
+      - "Anlamsal segmentasyon her nesneye kutu çizer"
+      - "İkisi aynı şeydir"
+    dogru: 0
+    aciklama: "Anlamsal segmentasyonda iki rakam aynı rakam maskesine düşer; örnek segmentasyonu her birine ayrı maske verir."
+kaynaklar:
+  - eser: "Ronneberger, Fischer ve Brox, U-Net: Convolutional Networks for Biomedical Image Segmentation, MICCAI, 2015"
+    baslik: "Network architecture"
+  - eser: "Long, Shelhamer ve Darrell, Fully Convolutional Networks for Semantic Segmentation, CVPR, 2015"
+    baslik: "Fully convolutional networks"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2. baskı, Springer, 2022"
+    baslik: "Semantic segmentation"
+---

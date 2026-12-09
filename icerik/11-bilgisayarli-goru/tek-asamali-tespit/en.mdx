@@ -1,0 +1,166 @@
+---
+baslik: "One-stage detection: how a network gives all the boxes after one look at the image"
+terim: "One-stage detection, YOLO"
+karsilik: "One-stage detection, YOLO"
+tanim: "A one-stage detector looks at the image once: a convolutional network reduces the image to a grid and gives an object probability, a box and class probabilities for every cell. The boxes whose confidence passes a threshold go through NMS. There is no proposal stage; YOLO is the first widely used example of this approach."
+zorluk: orta
+sure: 10
+adimlar:
+  tuval:
+    baslik: "Canvas and true boxes"
+    kisa: "Canvas"
+    metin: "Canvas {tuval}: {rakam} digits on 48 × 48 paper and their true boxes. In the two-stage approach region proposals came first, then every proposal was classified on its own. In the one-stage approach there are no proposals: one convolutional network looks at the whole canvas once and gives all the boxes at the same time."
+  tuval-cizim:
+    baslik: "Your drawing"
+    kisa: "Drawing"
+    metin: "Canvas 0 is your drawing: a coarse 24 × 24 grid, each cell of which is a 2 × 2 pixel pen stroke on the canvas. Fill a cell with the Draw pen, empty it with the Erase pen; the network runs again after every change. The network was trained on canvases drawn with a thin pen, so thick and blocky strokes may look unfamiliar to it. There are no true boxes, so you judge the result by eye."
+  izgara:
+    baslik: "The 6 × 6 grid"
+    kisa: "Grid"
+    metin: "The canvas is split into 36 cells of {hucreBoyu} × {hucreBoyu} pixels. A single cell is responsible for each digit: the one that contains the center of the digit's box. On the right the responsible cells are red. In training only these cells were taught a box and a class; the other cells were told there is no object. The canvases were drawn so that the centers of two digits never fall in the same cell."
+  izgara-cizim:
+    baslik: "The 6 × 6 grid"
+    kisa: "Grid"
+    metin: "The canvas is split into 36 cells of {hucreBoyu} × {hucreBoyu} pixels. In training a single cell was responsible for each digit: the one that contains the center of the digit's box. If the centers of two digits fall in the same cell, the network can give only one of them; the first version of YOLO struggled with small and crowded objects for this reason."
+  mimari:
+    baslik: "One forward pass"
+    kisa: "Architecture"
+    metin: "Like in unit 10, the network is made of convolution, ReLU and pooling layers. Three poolings reduce the 48 × 48 canvas to 6 × 6; the last 1 × 1 convolution gives 15 numbers at every position. The output is a 15 × 6 × 6 tensor and every cell carries its own 15 numbers. The network has {parametre:b} parameters. There is no fully connected layer; the same weights are used in every cell."
+  hucre:
+    baslik: "Cell {satir}, {sutun}: 15 outputs"
+    kisa: "Cell"
+    metin: "The 15 numbers of the selected cell. The first is the object probability: {nesne:2}. The next four go through a sigmoid: x {ox:2} and y {oy:2} place the center inside the cell, width {ow:2} and height {oh:2} are the box's share of the canvas. The box center is x = {cx:1}, y = {cy:1}, and its size {en:1} × {boy:1} pixels. The last ten numbers are class probabilities from a softmax; the largest is {sinif}, {psinif:2}. The confidence is the product of the two: {hguven:2}."
+  hucre-bos:
+    baslik: "Cell {satir}, {sutun}: no object"
+    kisa: "Cell"
+    metin: "The object probability of this cell is {nesne:2}: according to the network no digit has its center in this cell. The network still computes a box and class probabilities, because every cell does the same computation; this faded box will be dropped at the confidence threshold. The confidence is the object probability times the largest class probability: {hguven:2}. In the confidence map of the next step you can tap a cell to select another one."
+  harita:
+    baslik: "Confidence map"
+    kisa: "Confidence"
+    metin: "The confidences of the 36 cells came out of the same forward pass; a dark cell means high confidence. The cells at the centers of the digits are close to 1, most cells close to zero. Sometimes a neighboring cell of a digit also gives a medium confidence: when the center is near the border of two cells, both cells take on the responsibility. Tap a cell in the map to select its 15 outputs."
+  esik:
+    baslik: "Confidence threshold"
+    kisa: "Threshold"
+    metin: "The boxes of the {aday} cells whose confidence passes the {guvenEsigi:2} threshold become candidates; the others are dropped. If the threshold goes up, correct boxes the network is unsure about are lost too; if it goes down, weak boxes of neighboring cells come in."
+  esik-yok:
+    baslik: "No candidate boxes"
+    kisa: "Threshold"
+    metin: "No cell's confidence passed the {guvenEsigi:2} threshold, so the network found nothing on this canvas. Lowering the threshold brings in weak boxes."
+  nms:
+    baslik: "NMS"
+    kisa: "NMS"
+    metin: "Several boxes can fall on the same digit. The candidates go through the NMS of the previous topic: the box with the highest confidence is kept, and the boxes whose IoU with it passes the {nmsEsigi:2} threshold are removed. Of {aday} candidates, {kalan} boxes are left."
+  sonuc:
+    baslik: "Result: every digit found"
+    kisa: "Result"
+    metin: "Black true boxes and red predictions. Each of the {kalan} boxes finds a digit with the right class and an IoU of 0.5 or more. The network was also tried on 500 random canvases: of {olcutRakam} digits it found {olcutDogru} correctly, missed {olcutKacan} and gave {olcutYanlis} wrong boxes. Those canvases were drawn the same way as the training canvases; they are not as varied as real photos."
+  sonuc-kacan:
+    baslik: "Result: there are errors"
+    kisa: "Result"
+    metin: "{dogru} correct, {yanlis} wrong boxes and {kacan} missed digits. The box of a missed digit stayed under the confidence threshold or its IoU did not reach 0.5. Lowering the confidence threshold can find the missed digit but can also bring wrong boxes; the threshold is a balance between the two. The network was also tried on 500 random canvases: of {olcutRakam} digits it found {olcutDogru} correctly, missed {olcutKacan} and gave {olcutYanlis} wrong boxes."
+  sonuc-cizim:
+    baslik: "Result: your drawing"
+    kisa: "Result"
+    metin: "The network found {kalan} boxes in your drawing; the labels show the class and the confidence. There are no true boxes, so you judge whether it is right. Drawing a digit one cell thick and 6 to 10 cells tall usually raises the confidence, since the training digits had this size. If you draw two digits very close to each other, their centers fall in the same cell and the network gives only one of them."
+  karsilastir:
+    baslik: "One look, many looks"
+    kisa: "Comparison"
+    metin: "On this canvas the two-stage approach finds {oneri} proposals and runs the classifier {oneri} times; the one-stage network ran once. In this small example the proposal classifier is very small: the network takes {tekCarpim:b} multiplications, all the proposals together {oneriCarpim:b}. The difference shows in large images: R-CNN passed about 2000 proposals per image through a large network one by one. In the one-stage network the convolution work is shared by all the cells."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "One-stage detectors are fast because they look at the image once; YOLO and SSD did real-time detection this way. The price at first was localization accuracy: on small and crowded objects two-stage methods were better. Later versions added grids at several scales and ready-made box templates called anchors, and narrowed the gap. Finding the class of every pixel instead of boxes is the job of the next topic, semantic segmentation."
+hesap:
+  - "confidence = object × class = {nesne:2} × {psinif:2} = {hguven:2}"
+  - "x = (column + σ) × 8 = ({sutun} + {ox:2}) × 8 = {cx:1}"
+  - "width = σ × 48 = {ow:2} × 48 = {en:1}"
+  - "{aday} candidates, {kalan} boxes after NMS"
+girdiler:
+  tuval:
+    etiket: "Canvas"
+    ipucu: "Between 0 and 6. 1 to 6 are prepared canvases; 0 is your drawing, which starts as a coarse copy of the selected canvas."
+  hucre:
+    etiket: "Cell"
+    ipucu: "Between 0 and 35, row × 6 + column. You can also select it by tapping a cell in the confidence map."
+  guven:
+    etiket: "Confidence threshold"
+    ipucu: "Between 0.01 and 0.95. The boxes of cells whose confidence passes this threshold go into NMS."
+etiketler:
+  tuval: "canvas {tuval}"
+  cizim: "your drawing"
+  tuvalAlt: "black boxes are true, {rakam} digits"
+  cizimAlt: "tap the grid with the Draw and Erase pens"
+  sorumlu: "responsible cells"
+  izgaraAlt: "36 cells, each {hucreBoyu} × {hucreBoyu} pixels"
+  mimari: "48 × 48 → 15 × 6 × 6"
+  mimariAlt: "{parametre:b} parameters, one forward pass"
+  siniflar: "class probabilities"
+  cikti: "obj {nesne:2}, x {ox:2}, y {oy:2}, w {ow:2}, h {oh:2}"
+  kutuAlt: "box {en:1} × {boy:1} pixels, confidence {hguven:2}"
+  harita: "confidence map"
+  haritaAlt: "confidence = object × class; tap a cell to select"
+  esikAlt: "{aday} cells have confidence above {guvenEsigi:2}"
+  nmsAlt: "{kalan} boxes after NMS, IoU threshold {nmsEsigi:2}"
+  sonucAlt: "{dogru} correct, {yanlis} wrong, {kacan} missed"
+  sonucCizim: "{kalan} boxes found"
+  lejant: "black true, red prediction, faded removed"
+  maliyet: "forward passes"
+  tekBaslik: "one-stage network"
+  tekSayi: "1 time"
+  ikiBaslik: "two-stage approach"
+  ikiSayi: "{oneri} times"
+  carpimAlt: "multiplications: network {tekCarpim:b}, proposals {oneriCarpim:b}"
+dene: "On canvas 3 lower the confidence threshold to 0.4: the missed 4 is found. On canvas 6 the threshold has to go down to 0.09 to find the 8, and NMS removes the second box of the 1. Then set the canvas to 0: the selected canvas turns into a coarse grid. Erase it and draw your own digits; make each digit 6 to 10 cells tall and one cell thick."
+cozumluSoru:
+  soru: "The grid is 6 × 6, a cell is 8 pixels, the canvas 48 pixels. The cell in row 2, column 3 outputs x = 0.25, y = 0.5, width = 0.2, height = 0.25, object probability 0.9 and a largest class probability of 0.8. What are the box and the confidence?"
+  adimlar:
+    - "Center x = (3 + 0.25) × 8 = 26, y = (2 + 0.5) × 8 = 20."
+    - "Width 0.2 × 48 = 9.6, height 0.25 × 48 = 12."
+    - "Corners x1 = 26 − 4.8 = 21.2, x2 = 26 + 4.8 = 30.8, y1 = 20 − 6 = 14, y2 = 20 + 6 = 26."
+    - "Confidence 0.9 × 0.8 = 0.72."
+  cevap: "x1 = 21.2, y1 = 14, x2 = 30.8, y2 = 26 and confidence 0.72. With a threshold of 0.5 this box goes into NMS."
+sorular:
+  - soru: "How many numbers does this network output for each cell?"
+    secenekler:
+      - "15"
+      - "10"
+      - "4"
+    dogru: 0
+    aciklama: "The object probability, the four numbers of the box and 10 class probabilities: 1 + 4 + 10 = 15."
+  - soru: "Which cell is responsible for a digit?"
+    secenekler:
+      - "The cell containing the center of the digit's box"
+      - "The cell containing most of the digit's pixels"
+      - "The cell containing the top-left corner of the box"
+    dogru: 0
+    aciklama: "In training the box and class were taught only to the cell containing the center."
+  - soru: "How is the confidence of a cell computed?"
+    secenekler:
+      - "Object probability × largest class probability"
+      - "Object probability + largest class probability"
+      - "Only the object probability"
+    dogru: 0
+    aciklama: "There must be an object in the cell and it must be of this class; the two probabilities are multiplied."
+  - soru: "What is the main difference between the one-stage and the two-stage approach?"
+    secenekler:
+      - "There is no proposal stage, the network looks at the image once"
+      - "It does not use NMS"
+      - "It does not classify"
+    dogru: 0
+    aciklama: "One-stage detectors also use NMS and give classes. The difference is that proposals are not classified one by one."
+  - soru: "If the centers of two digits fall in the same cell, what can this network do?"
+    secenekler:
+      - "It can give only one of them"
+      - "It gives both"
+      - "It surely misses both"
+    dogru: 0
+    aciklama: "Every cell gives one box. Later versions of YOLO reduced this problem with several boxes per cell and anchors."
+kaynaklar:
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+  - eser: "Redmon, Divvala, Girshick and Farhadi, You Only Look Once: Unified, Real-Time Object Detection, CVPR, 2016"
+    baslik: "YOLO"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2nd edition, Springer, 2022"
+    baslik: "Object detection"
+---

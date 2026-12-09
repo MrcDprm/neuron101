@@ -1,0 +1,166 @@
+---
+baslik: "Tek aşamalı tespit: ağ görüntüye bir kez bakıp bütün kutuları nasıl verir"
+terim: "One-stage detection, YOLO"
+karsilik: "Tek aşamalı tespit, YOLO"
+tanim: "Tek aşamalı dedektör görüntüye bir kez bakar: evrişimli ağ görüntüyü bir ızgaraya indirir ve her hücre için bir nesne olasılığı, bir kutu ve sınıf olasılıkları verir. Güveni eşiği geçen kutular NMS'ten geçer. Öneri aşaması yoktur; YOLO bu yolun ilk yaygın örneğidir."
+zorluk: orta
+sure: 10
+adimlar:
+  tuval:
+    baslik: "Tuval ve gerçek kutular"
+    kisa: "Tuval"
+    metin: "Tuval {tuval}: 48 × 48 kağıtta {rakam} rakam ve gerçek kutuları. İki aşamalı yolda önce bölge önerileri çıkıyor, sonra her öneri ayrı ayrı sınıflanıyordu. Tek aşamalı yolda öneri yok: bir evrişimli ağ tuvalin tamamına bir kez bakar ve bütün kutuları aynı anda verir."
+  tuval-cizim:
+    baslik: "Senin çizimin"
+    kisa: "Çizim"
+    metin: "Tuval 0 senin çizimin: 24 × 24 kaba bir ızgara, her hücresi tuvalde 2 × 2 piksel kalemdir. Çiz kalemiyle hücre doldur, Sil kalemiyle boşalt; ağ her değişiklikte yeniden çalışır. Ağ ince kalemle çizilmiş tuvallerde eğitildi, kalın ve köşeli çizgiler ona yabancı gelebilir. Gerçek kutu olmadığı için sonucu gözle değerlendireceksin."
+  izgara:
+    baslik: "6 × 6 ızgara"
+    kisa: "Izgara"
+    metin: "Tuval {hucreBoyu} × {hucreBoyu} piksellik 36 hücreye bölünür. Her rakamdan tek bir hücre sorumludur: rakamın kutusunun merkezi hangi hücreye düşüyorsa o. Sağda sorumlu hücreler kırmızı. Eğitimde yalnızca bu hücrelere kutu ve sınıf öğretildi, öteki hücrelere nesne yok denildi. Tuvaller çizilirken iki rakamın merkezi aynı hücreye düşmesin diye dikkat edildi."
+  izgara-cizim:
+    baslik: "6 × 6 ızgara"
+    kisa: "Izgara"
+    metin: "Tuval {hucreBoyu} × {hucreBoyu} piksellik 36 hücreye bölünür. Eğitimde her rakamdan tek bir hücre sorumluydu: rakamın kutusunun merkezi hangi hücreye düşüyorsa o. İki rakamın merkezi aynı hücreye düşerse ağ yalnızca birini verebilir; YOLO'nun ilk sürümü de küçük ve kalabalık nesnelerde bu yüzden zorlanıyordu."
+  mimari:
+    baslik: "Bir ileri yayılım"
+    kisa: "Mimari"
+    metin: "Ağ 10. ünitedeki gibi evrişim, ReLU ve pooling katmanlarından oluşur. Üç pooling 48 × 48 tuvali 6 × 6'ya indirir; son 1 × 1 evrişim her konumda 15 sayı verir. Çıktı 15 × 6 × 6'lık bir tensördür ve her hücre kendi 15 sayısını taşır. Ağda {parametre:b} parametre var. Tam bağlı katman yoktur; aynı ağırlıklar her hücrede kullanılır."
+  hucre:
+    baslik: "Hücre {satir}, {sutun}: 15 çıktı"
+    kisa: "Hücre"
+    metin: "Seçili hücrenin 15 sayısı. İlki nesne olasılığı: {nesne:2}. Sonraki dördü sigmoid'den geçer: x {ox:2} ve y {oy:2} merkezin hücre içindeki yeri, en {ow:2} ve boy {oh:2} kutunun tuvale oranı. Kutunun merkezi x = {cx:1}, y = {cy:1}, boyu {en:1} × {boy:1} piksel. Son on sayı softmax'tan geçen sınıf olasılıklarıdır; en büyüğü {sinif}, {psinif:2}. Güven ikisinin çarpımı: {hguven:2}."
+  hucre-bos:
+    baslik: "Hücre {satir}, {sutun}: nesne yok"
+    kisa: "Hücre"
+    metin: "Bu hücrenin nesne olasılığı {nesne:2}: ağa göre merkezi bu hücreye düşen bir rakam yok. Ağ yine de bir kutu ve sınıf olasılıkları hesaplar, çünkü her hücre aynı hesabı yapar; soluk çizilen bu kutu güven eşiğinde atılacak. Güven, nesne olasılığı ile en büyük sınıf olasılığının çarpımıdır: {hguven:2}. Sonraki adımdaki güven haritasında bir hücreye dokunarak başka bir hücre seçebilirsin."
+  harita:
+    baslik: "Güven haritası"
+    kisa: "Güven"
+    metin: "36 hücrenin güveni aynı ileri yayılımdan çıktı; koyu hücre yüksek güven demek. Rakamların merkezine düşen hücreler 1'e yakın, çoğu hücre sıfıra yakın. Bazen bir rakamın komşu hücresi de orta düzey bir güven verir: merkez iki hücrenin sınırına yakınsa iki hücre de sorumluluğu üstlenir. Haritada bir hücreye dokunursan o hücrenin 15 çıktısı seçilir."
+  esik:
+    baslik: "Güven eşiği"
+    kisa: "Eşik"
+    metin: "Güveni {guvenEsigi:2} eşiğini geçen {aday} hücrenin kutusu aday olur, ötekiler atılır. Eşik yükselirse ağın emin olmadığı doğru kutular da kaybolur; düşerse komşu hücrelerin zayıf kutuları gelir."
+  esik-yok:
+    baslik: "Aday kutu yok"
+    kisa: "Eşik"
+    metin: "Hiçbir hücrenin güveni {guvenEsigi:2} eşiğini geçmedi, ağ bu tuvalde bir şey bulmadı. Eşiği düşürmek zayıf kutuları getirir."
+  nms:
+    baslik: "NMS"
+    kisa: "NMS"
+    metin: "Aynı rakama birden çok kutu düşebilir. Adaylar önceki konudaki NMS'ten geçer: güveni en yüksek kutu tutulur, onunla IoU'su {nmsEsigi:2} eşiğini geçen kutular elenir. {aday} adaydan {kalan} kutu kaldı."
+  sonuc:
+    baslik: "Sonuç: her rakam bulundu"
+    kisa: "Sonuç"
+    metin: "Siyah gerçek kutular ve kırmızı tahminler. {kalan} kutunun her biri bir rakamı doğru sınıfla ve 0,5 ya da daha büyük IoU ile buluyor. Ağ 500 rastgele tuvalde de denendi: {olcutRakam} rakamdan {olcutDogru} tanesini doğru buldu, {olcutKacan} tanesini kaçırdı ve {olcutYanlis} yanlış kutu verdi. Bu tuvaller eğitim tuvalleriyle aynı yolla çizildi; gerçek fotoğraflar kadar çeşitli değiller."
+  sonuc-kacan:
+    baslik: "Sonuç: hata var"
+    kisa: "Sonuç"
+    metin: "{dogru} doğru, {yanlis} yanlış kutu ve {kacan} kaçan rakam. Kaçan rakamın kutusu güven eşiğinin altında kaldı ya da IoU'su 0,5'e ulaşmadı. Güven eşiğini düşürmek kaçanı bulabilir ama yanlış kutu da getirebilir; eşik bu ikisi arasında bir dengedir. Ağ 500 rastgele tuvalde de denendi: {olcutRakam} rakamdan {olcutDogru} tanesini doğru buldu, {olcutKacan} tanesini kaçırdı ve {olcutYanlis} yanlış kutu verdi."
+  sonuc-cizim:
+    baslik: "Sonuç: senin çizimin"
+    kisa: "Sonuç"
+    metin: "Ağ çiziminde {kalan} kutu buldu; etiketlerde sınıf ve güven yazıyor. Gerçek kutu olmadığı için doğruluğu sen değerlendir. Rakamı tek hücre kalınlığında ve 6 ile 10 hücre boyunda çizmek çoğunlukla güveni artırır, eğitimdeki rakamlar bu boydaydı. İki rakamı birbirine çok yakın çizersen merkezleri aynı hücreye düşer ve ağ yalnızca birini verir."
+  karsilastir:
+    baslik: "Bir bakış, birçok bakış"
+    kisa: "Karşılaştırma"
+    metin: "İki aşamalı yol bu tuvalde {oneri} öneri çıkarıp sınıflayıcıyı {oneri} kez çalıştırır; tek aşamalı ağ bir kez çalıştı. Bu küçük örnekte öneri sınıflayıcısı çok küçüktür: çarpma sayısı tek ağda {tekCarpim:b}, önerilerin hepsinde toplam {oneriCarpim:b}. Fark büyük görüntülerde ortaya çıkar: R-CNN her görüntüde yaklaşık 2000 öneriyi büyük bir ağdan ayrı ayrı geçiriyordu. Tek aşamalı ağda evrişimin hesabı bütün hücreler arasında paylaşılır."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Tek aşamalı dedektörler görüntüye bir kez baktığı için hızlıdır; YOLO ve SSD bu yolla gerçek zamanlı tespit yaptı. Bedeli başta konum doğruluğuydu: küçük ve kalabalık nesnelerde iki aşamalı yöntemler daha iyiydi. Sonraki sürümler birden çok ölçekte ızgaralar ve anchor denen hazır kutu kalıpları ekleyerek farkı azalttı. Kutu yerine her pikselin sınıfını bulmak ise sonraki konunun, anlamsal segmentasyonun işi."
+hesap:
+  - "güven = nesne × sınıf = {nesne:2} × {psinif:2} = {hguven:2}"
+  - "x = (sütun + σ) × 8 = ({sutun} + {ox:2}) × 8 = {cx:1}"
+  - "en = σ × 48 = {ow:2} × 48 = {en:1}"
+  - "{aday} aday, NMS'ten sonra {kalan} kutu"
+girdiler:
+  tuval:
+    etiket: "Tuval"
+    ipucu: "0 ile 6 arası. 1 ile 6 hazır tuvallerdir; 0 senin çizimin, seçili tuvalin kaba haliyle başlar."
+  hucre:
+    etiket: "Hücre"
+    ipucu: "0 ile 35 arası, satır × 6 + sütun. Güven haritasında bir hücreye dokunarak da seçilir."
+  guven:
+    etiket: "Güven eşiği"
+    ipucu: "0,01 ile 0,95 arası. Güveni bu eşiği geçen hücrelerin kutuları NMS'e girer."
+etiketler:
+  tuval: "tuval {tuval}"
+  cizim: "senin çizimin"
+  tuvalAlt: "siyah kutular gerçek, {rakam} rakam"
+  cizimAlt: "Çiz ve Sil kalemleriyle ızgaraya dokun"
+  sorumlu: "sorumlu hücreler"
+  izgaraAlt: "36 hücre, her biri {hucreBoyu} × {hucreBoyu} piksel"
+  mimari: "48 × 48 → 15 × 6 × 6"
+  mimariAlt: "{parametre:b} parametre, tek ileri yayılım"
+  siniflar: "sınıf olasılıkları"
+  cikti: "nesne {nesne:2}, x {ox:2}, y {oy:2}, en {ow:2}, boy {oh:2}"
+  kutuAlt: "kutu {en:1} × {boy:1} piksel, güven {hguven:2}"
+  harita: "güven haritası"
+  haritaAlt: "güven = nesne × sınıf; seçmek için hücreye dokun"
+  esikAlt: "{aday} hücrenin güveni {guvenEsigi:2} üstünde"
+  nmsAlt: "NMS sonrası {kalan} kutu, IoU eşiği {nmsEsigi:2}"
+  sonucAlt: "{dogru} doğru, {yanlis} yanlış, {kacan} kaçan"
+  sonucCizim: "{kalan} kutu bulundu"
+  lejant: "siyah gerçek, kırmızı tahmin, soluk elenen"
+  maliyet: "kaç ileri yayılım"
+  tekBaslik: "tek aşamalı ağ"
+  tekSayi: "1 kez"
+  ikiBaslik: "iki aşamalı yol"
+  ikiSayi: "{oneri} kez"
+  carpimAlt: "çarpma: tek ağ {tekCarpim:b}, öneriler {oneriCarpim:b}"
+dene: "Tuval 3'te güven eşiğini 0,4'e indir: kaçan 4 bulunur. Tuval 6'da 8'i bulmak için eşiği 0,09'a kadar indirmek gerekir, 1'in ikinci kutusunu NMS eler. Sonra tuvali 0 yap: seçili tuval kaba bir ızgaraya döner. Silip kendi rakamlarını çiz; her rakam 6 ile 10 hücre boyunda ve tek hücre kalınlığında olsun."
+cozumluSoru:
+  soru: "Izgara 6 × 6, hücre 8 piksel, tuval 48 piksel. Satır 2, sütun 3'teki hücrenin çıktısı: x = 0,25, y = 0,5, en = 0,2, boy = 0,25, nesne olasılığı 0,9 ve en büyük sınıf olasılığı 0,8. Kutu ve güven nedir?"
+  adimlar:
+    - "Merkez x = (3 + 0,25) × 8 = 26, y = (2 + 0,5) × 8 = 20."
+    - "En 0,2 × 48 = 9,6, boy 0,25 × 48 = 12."
+    - "Köşeler x1 = 26 − 4,8 = 21,2, x2 = 26 + 4,8 = 30,8, y1 = 20 − 6 = 14, y2 = 20 + 6 = 26."
+    - "Güven 0,9 × 0,8 = 0,72."
+  cevap: "x1 = 21,2, y1 = 14, x2 = 30,8, y2 = 26 ve güven 0,72. Eşik 0,5 ise bu kutu NMS'e girer."
+sorular:
+  - soru: "Bu ağın çıktısında her hücre için kaç sayı var?"
+    secenekler:
+      - "15"
+      - "10"
+      - "4"
+    dogru: 0
+    aciklama: "Nesne olasılığı, kutunun dört sayısı ve 10 sınıf olasılığı: 1 + 4 + 10 = 15."
+  - soru: "Bir rakamdan hangi hücre sorumludur?"
+    secenekler:
+      - "Rakamın kutusunun merkezinin düştüğü hücre"
+      - "Rakamın en çok pikselinin bulunduğu hücre"
+      - "Kutunun sol üst köşesinin düştüğü hücre"
+    dogru: 0
+    aciklama: "Eğitimde kutu ve sınıf yalnızca merkezin düştüğü hücreye öğretildi."
+  - soru: "Bir hücrenin güveni nasıl hesaplanır?"
+    secenekler:
+      - "Nesne olasılığı × en büyük sınıf olasılığı"
+      - "Nesne olasılığı + en büyük sınıf olasılığı"
+      - "Yalnızca nesne olasılığı"
+    dogru: 0
+    aciklama: "Hücrede bir nesne olması ve onun bu sınıftan olması birlikte gerekir; iki olasılık çarpılır."
+  - soru: "Tek aşamalı yolu iki aşamalıdan ayıran temel fark nedir?"
+    secenekler:
+      - "Öneri aşaması yoktur, ağ görüntüye bir kez bakar"
+      - "NMS kullanmaz"
+      - "Sınıflandırma yapmaz"
+    dogru: 0
+    aciklama: "Tek aşamalı dedektörler de NMS kullanır ve sınıf verir. Fark, önerilerin ayrı ayrı sınıflanmamasıdır."
+  - soru: "İki rakamın merkezi aynı hücreye düşerse bu ağ ne yapabilir?"
+    secenekler:
+      - "Yalnızca birini verebilir"
+      - "İkisini de verir"
+      - "İkisini de kesin kaçırır"
+    dogru: 0
+    aciklama: "Her hücre tek kutu verir. YOLO'nun sonraki sürümleri hücre başına birden çok kutu ve anchor ile bu sorunu azalttı."
+kaynaklar:
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+  - eser: "Redmon, Divvala, Girshick ve Farhadi, You Only Look Once: Unified, Real-Time Object Detection, CVPR, 2016"
+    baslik: "YOLO"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2. baskı, Springer, 2022"
+    baslik: "Object detection"
+---
