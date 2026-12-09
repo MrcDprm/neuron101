@@ -1,0 +1,154 @@
+---
+baslik: "What is HOG, and how do gradient histograms recognize a digit even when the light changes"
+terim: "HOG"
+karsilik: "Histogram of oriented gradients"
+tanim: "HOG is a histogram of oriented gradients: the image is split into small cells, each cell gets a histogram of gradient orientations weighted by magnitude, and blocks of neighboring cells are normalized. The result is a fixed-length feature vector that goes into a classifier. Dalal and Triggs proposed it in 2005 for pedestrian detection; before convolutional networks it was one of the most widely used features in image recognition."
+zorluk: orta
+sure: 9
+adimlar:
+  rakam:
+    baslik: "A test digit"
+    kisa: "Digit"
+    metin: "A 16 × 16 digit as in unit 10: 0 is paper, 255 is right on the pen stroke. It is one of 1000 test digits not used in training; the first sample all three classifiers get right on white paper was chosen. In this topic we turn the digit into a hand-designed feature before giving it to a classifier: HOG."
+  gradyan:
+    baslik: "Gradient"
+    kisa: "Gradient"
+    metin: "HOG starts with the gradient. As in edge detection in unit 9, two differences are taken at each pixel: gx is the pixel on the right minus the one on the left, gy the pixel below minus the one above. The magnitude is √(gx² + gy²), the orientation atan2(gy, gx). On the right is the magnitude: high at the edges of the stroke, zero on the paper and in the middle of the stroke. scikit-image sets the gradient to zero in the outermost rows and columns of the image. HOG drops the sign of the orientation and folds the angle into 0 to 180 degrees: an edge from paper to pen and one from pen to paper give the same orientation."
+  hucre:
+    baslik: "Cells"
+    kisa: "Cells"
+    metin: "The image is split into cells of {hucre} × {hucre} pixels: {hs} × {hs} cells in a 16 × 16 digit. Each cell summarizes the gradients inside it. In the flower on the right each cell gets nine lines; the length of a line is the total gradient in that orientation, and the line is drawn perpendicular to the gradient, so it shows the edge itself. The cell with the yellow frame has the strongest gradient. Small cells keep detail, large cells are less sensitive to small shifts."
+  histogram:
+    baslik: "The cell's histogram"
+    kisa: "Histogram"
+    metin: "0 to 180 degrees is split into 9 bins of 20 degrees. Each of the {pikselSayisi} pixels in the chosen cell votes for the bin its gradient orientation falls in, with a weight equal to its gradient magnitude; scikit-image divides the sum by the number of pixels in the cell. In this cell the tallest bar lies between {tepeA} and {tepeB} degrees. Dalal and Triggs split each vote between the two neighboring bins, scikit-image gives each vote to a single bin. The histogram forgets where in the cell the edge is; it keeps only its orientation and how strong it is."
+  blok:
+    baslik: "Block normalization"
+    kisa: "Block"
+    metin: "2 × 2 neighboring cells form a block: 4 × 9 = 36 numbers. The block is first divided by its own length, here {norm:2}. Then values above 0.2 are clipped to 0.2 and the vector is divided by its length again. This is L2-Hys normalization. The division removes the overall size of the gradients: the block of a faint pen and the block of a dark pen end up on the same scale. The clipping keeps a single strong edge from taking over the whole block."
+  ozellik:
+    baslik: "A feature vector of {boyut} numbers"
+    kisa: "Features"
+    metin: "The block slides over the grid one cell at a time: in 4 × 4 cells there are 3 × 3 = {bloklar} blocks, 36 numbers each, {boyut} in all. The blocks overlap; a cell in the middle appears in four different blocks, each time normalized together with other neighbors. The bars on the left are all the numbers of this vector. This vector goes into the classifier instead of the 256 pixels. How to compute it was decided by hand, not learned from the data."
+  ozellik-buyuk:
+    baslik: "A feature vector of {boyut} numbers"
+    kisa: "Features"
+    metin: "With 8 × 8 pixel cells a 16 × 16 digit has 2 × 2 cells, so a single block: the feature vector has {boyut} numbers. As cells grow the vector gets shorter and the detail of the digit is lost. The classifiers in this topic were trained only on the 324 numbers of 4 pixel cells and cannot be applied to a vector of 36 numbers. The cell input therefore changes only the flower and the feature length; the scores in the next steps are computed from 4 pixel cells."
+  skor:
+    baslik: "A linear classifier"
+    kisa: "Classifier"
+    metin: "The 324 numbers go into a linear classifier with softmax: 324 weights and one bias for each digit, 3250 numbers in all. The classifier was trained on 6000 training digits and works with 4 pixel cells. For this digit the highest probability is {hogT0}, {hogY0:0} percent. On 1000 test digits its accuracy is {hog0Y:1} percent. The same classifier trained on the 256 raw pixels reaches {pik0Y:1} percent: for a linear model gradient orientations are a far more useful input than raw pixels."
+  isik:
+    baslik: "When the light changes"
+    kisa: "Light"
+    metin: "Light level {isik}: the paper turns gray and the difference between pen and paper shrinks. The paper's value is now {kagit}, the value right on the stroke {kalem}. The pixels changed a lot: the similarity between the pixel vectors of the lit and the unlit digit is {pikselBenzer:2}. Similarity is the cosine of the angle between two vectors; 1 means the same direction. The similarity of the HOG vectors is {hogBenzer:3}; the flower is almost the same. The number the paper adds to every pixel cancels in the differences. The lower contrast shrinks all gradients by the same factor, which block normalization removes. The small difference left comes from rounding values to whole numbers."
+  isik-yok:
+    baslik: "Same light"
+    kisa: "Light"
+    metin: "Light level 0: white paper, the digit as in training. Increase the light input: the paper turns gray and the difference between pen and paper shrinks. The pixels change a lot, but the HOG flower stays almost the same. In the next step the three classifiers are compared under this light."
+  karsilastirma:
+    baslik: "Three classifiers"
+    kisa: "Comparison"
+    metin: "The lit digit goes into three classifiers. The HOG classifier says {hogT}, the raw pixel classifier {pikT}, the convolutional network of unit 10 {cnnT}; the true answer is {rakam}. In the raw pixel classifier the number the paper adds to every pixel is multiplied by the weights and added to the scores, which upsets their order. The convolutional network also starts from the pixels themselves and was trained only on white paper: it never saw anything like this input. Under this light the network's answers mostly pile up on the same digit."
+  karsilastirma-beyaz:
+    baslik: "Three classifiers"
+    kisa: "Comparison"
+    metin: "On white paper all three classifiers say {rakam}: the HOG classifier, the raw pixel classifier and the convolutional network of unit 10. The digit was chosen that way. The difference shows up when the light changes; increase the light input and come back to this step."
+  dogruluk:
+    baslik: "Accuracy on 1000 digits"
+    kisa: "Accuracy"
+    metin: "1000 test digits at five light levels. The HOG classifier is right on {hog0Y:1} percent on white paper and {hogSonY:1} percent in the dimmest light: it barely changes. The raw pixel classifier starts at {pik0Y:1} percent and ends at {pikSonY:1} percent in the dimmest light. The convolutional network is by far the best on white paper with {cnn0Y:1} percent, but it falls as the light changes and reaches {cnnSonY:1} percent in the dimmest light; with ten classes that is chance level. This is not a fair race: the network was trained only on white paper. Trained on digits with randomly changed light, that is with data augmentation, it would hold up. The robustness of HOG was not learned; it was designed in through block normalization. At the chosen level HOG gets {hogDY:1} percent, pixels {pikDY:1} percent, the network {cnnDY:1} percent."
+  ozet:
+    baslik: "Hand-designed and learned"
+    kisa: "Summary"
+    metin: "HOG is a hand-designed feature: the gradient, the cell size, the 9 orientations and block normalization are choices Dalal and Triggs made for pedestrian detection. Robustness to light comes with these choices, but the feature cannot capture more than its designer foresaw; here the linear classifier stays at {hog0Y:1} percent accuracy. The filters of a convolutional network are learned from data: on the same digits it is far more accurate, but it holds up only against the changes it saw in training. After 2012 learned features took over recognition; HOG kept being used where data is small and computation must be cheap. The next topic explains how detected boxes are measured: IoU. The digits were generated by a script and are not as varied as real handwriting."
+hesap:
+  - "gx = I(x + 1) − I(x − 1), gy = I(y + 1) − I(y − 1)"
+  - "magnitude = √(gx² + gy²), angle = atan2(gy, gx) mod 180°"
+  - "features = {bloklar} blocks × 4 cells × 9 orientations = {ozellikSayisi}"
+  - "light level {isik}: HOG {hogSonuc}, pixels {pikselSonuc}, network {agSonuc}"
+girdiler:
+  rakam:
+    etiket: "Digit"
+    ipucu: "Between 0 and 9. Which digit's test sample to use."
+  hucre:
+    etiket: "Cell"
+    ipucu: "4 or 8 pixels. The classifiers were trained with 4 pixel cells; 8 changes only the flower and the feature length."
+  isik:
+    etiket: "Light level"
+    ipucu: "Between 0 and 4. 0 is white paper; as the level rises the paper turns gray and the difference between pen and paper shrinks."
+etiketler:
+  rakam: "test digit: {rakam}"
+  gradyan: "gradient magnitude"
+  gradyanAlt: "gx right minus left, gy below minus above"
+  cicek: "HOG: {hs} × {hs} cells"
+  hucreAlt: "{hucre} × {hucre} pixel cells, 9 orientations each"
+  histogram: "chosen cell, 9 bins"
+  histogramAlt: "tallest bar between {tepeA} and {tepeB} degrees"
+  blok: "block: 4 cells × 9 = 36"
+  blokAlt: "length {norm:2}: divide, clip at 0.2, divide again"
+  ozellik: "features: {boyut} numbers"
+  ozellikAlt: "{bloklar} × 36 numbers = {boyut}"
+  skorBaslik: "HOG classifier"
+  skorAlt: "probabilities in percent, highest: {hogT0}"
+  isikli: "light level {isik}"
+  cicekIsikli: "HOG, light level {isik}"
+  isikAlt: "similarity: pixels {pikselBenzer:2}, HOG {hogBenzer:3}"
+  ucSiniflayici: "three classifiers"
+  hogDogru: "HOG: {hogT}, correct"
+  hogYanlis: "HOG: {hogT}, wrong"
+  pikselDogru: "pixels: {pikT}, correct"
+  pikselYanlis: "pixels: {pikT}, wrong"
+  agDogru: "network: {cnnT}, correct"
+  agYanlis: "network: {cnnT}, wrong"
+  dogruCevap: "true answer {rakam}; network is the CNN of unit 10"
+  grafikBaslik: "accuracy on 1000 test digits"
+  lejant: "bars HOG, red CNN, dashed blue pixels"
+  lejant2: "horizontal axis light level, yellow line chosen level"
+dene: "Raise the light level step by step from 0 to 4: the digit on the left fades, the flower on the right stays almost the same. Set the cell to 8 and see how the flower gets coarser and the feature vector drops to 36 numbers. Do not be fooled when the convolutional network gets the 8 right in dim light too: in dim light the network says 8 for most digits."
+cozumluSoru:
+  soru: "At a pixel gx = 0.3 and gy = −0.3. What is the gradient magnitude, and which bin does it vote for? What changes if every value of the image is multiplied by 0.5 and 0.2 is added?"
+  adimlar:
+    - "Magnitude √(0.3² + 0.3²) ≈ 0.42."
+    - "atan2(−0.3, 0.3) = −45 degrees; adding 180 gives 135 degrees. With 20 degree bins this lies between 120 and 140, the seventh bin."
+    - "Adding 0.2 does not change the differences; multiplying by 0.5 halves gx and gy. The magnitude becomes 0.21, the orientation is still 135 degrees."
+    - "Block normalization divides each block by its own length, so gradients that are all halved give the same feature vector."
+  cevap: "Magnitude about 0.42, orientation 135 degrees, the bin between 120 and 140. After the light change the magnitude is halved, but the orientation and the normalized block stay the same."
+sorular:
+  - soru: "Why does HOG fold the gradient angle into 0 to 180 degrees?"
+    secenekler:
+      - "So that the same edge gives the same orientation whether it goes from paper to pen or from pen to paper"
+      - "To speed up the computation"
+      - "So that the histogram has 18 bins"
+    dogru: 0
+    aciklama: "Once the sign is dropped it no longer matters which side of the edge is dark; only the orientation of the edge remains."
+  - soru: "How does block normalization make HOG robust to light changes?"
+    secenekler:
+      - "It divides each block by its own length and removes the overall scale of the gradients"
+      - "It subtracts the paper's value from every pixel"
+      - "It clips bright pixels"
+    dogru: 0
+    aciklama: "The constant the paper adds already cancels in the gradient. Lower contrast shrinks all gradients by the same factor; dividing by the length removes that factor."
+  - soru: "For a 16 × 16 image with 4 pixel cells and 2 × 2 cell blocks, how many numbers are in the feature vector?"
+    secenekler:
+      - "324"
+      - "144"
+      - "256"
+    dogru: 0
+    aciklama: "4 × 4 cells hold 3 × 3 = 9 sliding 2 × 2 blocks, each with 4 × 9 = 36 numbers: 9 × 36 = 324."
+  - soru: "Why did the convolutional network fall to chance level on digits with changed light?"
+    secenekler:
+      - "It was trained only on white paper and never saw anything like these inputs"
+      - "Convolution cannot detect a change in light"
+      - "The network has fewer parameters than the HOG classifier"
+    dogru: 0
+    aciklama: "Had light changes been added to the training data, that is with data augmentation, the network would be robust to them too. The network has 5258 parameters, the HOG classifier 3250."
+kaynaklar:
+  - eser: "Dalal and Triggs, Histograms of Oriented Gradients for Human Detection, CVPR, 2005"
+    baslik: "Histograms of Oriented Gradients for Human Detection"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2nd edition, Springer, 2022"
+    baslik: "Recognition"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+---

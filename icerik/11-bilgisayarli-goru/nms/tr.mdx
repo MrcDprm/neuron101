@@ -1,0 +1,130 @@
+---
+baslik: "Non-maximum suppression aynı nesneye düşen fazla kutuları nasıl eler"
+terim: "NMS"
+karsilik: "Maksimum olmayanları bastırma"
+tanim: "Tespit ağları bir nesnenin çevresinde çoğunlukla birden çok kutu verir. NMS kutuları güvene göre sıralar, en güvenilir kutuyu tutar ve onunla IoU'su eşiği geçen kutuları eler; sonra kalan kutularla aynı işi sürdürür. Sonuçta her nesneye çoğunlukla tek kutu kalır."
+zorluk: orta
+sure: 8
+adimlar:
+  tuval:
+    baslik: "Tuval ve gerçek kutular"
+    kisa: "Tuval"
+    metin: "Tuval {tuval}: 48 × 48 kağıtta {rakam} rakam ve her birinin gerçek kutusu. Bu ünitenin tek aşamalı tespit konusundaki ağ tuvali 6 × 6 hücreye böler ve her hücre için bir kutu, bir sınıf ve bir güven verir. 36 kutunun çoğunun güveni sıfıra yakındır; birkaç kutu ise aynı rakamın çevresinde toplanır."
+  ham-yok:
+    baslik: "Aday kutu yok"
+    kisa: "Aday yok"
+    metin: "Hiçbir hücrenin güveni {guvenEsigi:2} eşiğini geçmedi, NMS'e girecek kutu kalmadı. Güven eşiğini düşür: önce rakamların kutuları, sonra onların komşu hücrelerindeki zayıf kutular gelir."
+  ham:
+    baslik: "Ham kutular"
+    kisa: "Ham kutular"
+    metin: "Güveni {guvenEsigi:2} eşiğini geçen {ham} kutu pirinç rengiyle çizildi; sağda güvene göre sıralı duruyorlar. Tespit ağları değerlendirilirken güven eşiği çoğunlukla çok küçük seçilir ki zayıf ama doğru kutular kaybolmasın. Eşik düşük olunca bir rakamın komşu hücreleri de kutu verir. Bu kutuların hepsi kalırsa aynı rakam birkaç kez sayılır."
+  sirala:
+    baslik: "Güvene göre sırala"
+    kisa: "Sırala"
+    metin: "NMS açgözlü bir yöntemdir. Kutular güvene göre büyükten küçüğe sıralanır. Listenin başındaki kutu, yani en güvenilir kutu, kesin tutulur: ondan daha iyi bir aday yoktur. Sonra yalnızca ona çok binen kutulara bakılır."
+  tur:
+    baslik: "{sira}. tur: {tSinif} kutusu tutuldu"
+    kisa: "Tur {sira}"
+    metin: "Listenin başında güveni {tGuven:2} olan bir {tSinif} kutusu var; tutulur ve kırmızıya döner. Listedeki her kutunun onunla IoU'su hesaplanır. IoU'su {esik:2} eşiğini geçen {elenen} kutu aynı nesneyi gösteriyor sayılır ve elenir; en çok binenin IoU'su {enYakin:2} idi. Elenen kutular listeden çıkar ve başka kutuyu eleyemez."
+  tur-bos:
+    baslik: "{sira}. tur: elenen yok"
+    kisa: "Tur {sira}"
+    metin: "Listenin başında güveni {tGuven:2} olan bir {tSinif} kutusu var ve tutulur. Kalan kutular içinde ona en çok binenin IoU'su {enYakin:2}; {esik:2} eşiğini geçmediği için hiçbir kutu elenmez. Bu kutu ya ayrı bir rakamı gösteriyor ya da eşik, aynı rakama düşen kutuyu ayırmaya yetmeyecek kadar büyük."
+  kalan:
+    baslik: "Kalan turlar"
+    kisa: "Kalan turlar"
+    metin: "Aynı işlem liste boşalana kadar sürer: kalan {kalanTur} turda {kalanElenen} kutu daha elendi. Her tur listeyi en az bir kutu kısaltır, bu yüzden tur sayısı kutu sayısını geçmez. Her turda tutulan kutu kalanların hepsiyle karşılaştırılır; iş kutu sayısının karesiyle büyür ama birkaç yüz kutuda bile hızlıdır."
+  sonuc:
+    baslik: "Her rakama bir kutu"
+    kisa: "Sonuç"
+    metin: "Sağda NMS'ten sonra kalan {kalan} kutu ve gerçek kutular. Her kutu bir rakamı doğru sınıfla ve 0,5 ya da daha büyük IoU ile buluyor; fazla ya da kaçan yok. Düşük güven eşiği daha çok aday getirdi, NMS de fazlalarını temizledi."
+  sonuc-fazla:
+    baslik: "Fazla kutu kaldı"
+    kisa: "Sonuç"
+    metin: "NMS'ten sonra {kalan} kutu kaldı: {dogru} doğru, {fazla} fazla. Fazla kutu ya aynı rakama düşen ikinci bir kutudur ya da yanlış sınıflı bir kutu. {esik:2} eşiği bunları elemeye yetmedi, çünkü komşu hücrelerin kutuları birbirine tam binmez. IoU eşiğini küçültmek bu kutuları da eler."
+  sonuc-kacan:
+    baslik: "Kaçan rakam var"
+    kisa: "Sonuç"
+    metin: "NMS'ten sonra {kalan} kutu kaldı: {dogru} doğru, {fazla} fazla ve {kacan} rakam kaçtı. NMS kutu eklemez, yalnızca eler; kaçan rakamın hiçbir kutusu güven eşiğini geçmemiş. Güven eşiğini düşürmek o rakamın kutusunu getirebilir, ama yanlış kutular da gelir ve onları NMS'in temizlemesi gerekir."
+  esik:
+    baslik: "IoU eşiği nasıl seçilir"
+    kisa: "IoU eşiği"
+    metin: "Eşik büyüdükçe daha az kutu elenir: bu tuvalde eşik {ucAz:2} olsaydı {az}, {ucCok:2} olsaydı {cok} kutu kalırdı. Büyük eşikte aynı rakama iki kutu kalabilir. Küçük eşiğin tehlikesi başka: kalabalık bir fotoğrafta yan yana duran iki kişinin kutuları 0,4 IoU ile örtüşebilir ve eşik 0,3 ise ikinci kişi silinir. Bu tuvallerde rakamlar birbirine değmeyecek biçimde çizildi, bu yüzden en küçük eşikte bile komşu rakam silinmez. Yaygın dedektörler çoğunlukla 0,45 ile 0,7 arası bir eşik kullanır."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Tek ve iki aşamalı dedektörlerin çoğu son adımda NMS kullanır. Burada NMS sınıfa bakmadan yapıldı; torchvision'daki batched_nms her sınıfı ayrı eler, böylece üst üste duran bir kişi ile bir bisiklet birbirini silmez. Soft-NMS kutuyu silmek yerine güvenini düşürür ve kalabalıkta daha az nesne kaybeder. DETR gibi bazı yeni modeller her nesneye tek kutu verecek biçimde eğitilir ve NMS'e ihtiyaç duymaz."
+hesap:
+  - "aday: güven > {guvenEsigi:2}, {ham} kutu"
+  - "tur: en güvenilir kutuyu tut, IoU > {esik:2} olanları ele"
+  - "sonuç: {kalan} kutu, {dogru} doğru, {fazla} fazla, {kacan} kaçan"
+girdiler:
+  tuval:
+    etiket: "Tuval"
+    ipucu: "1 ile 6 arası. Hazır tespit tuvallerinden hangisinin kullanılacağı."
+  guven:
+    etiket: "Güven eşiği"
+    ipucu: "0,01 ile 0,9 arası. Güveni bu eşiği geçen hücrelerin kutuları aday olur."
+  esik:
+    etiket: "IoU eşiği"
+    ipucu: "0 ile 0,9 arası. Tutulan kutuyla IoU'su bu eşiği geçen kutu elenir."
+etiketler:
+  tuval: "tuval {tuval}"
+  gercek: "siyah kutular gerçek, {rakam} rakam"
+  hamYok: "güven eşiğini geçen kutu yok"
+  sirali: "güvene göre sıralı"
+  ham: "{ham} aday kutu, güven > {guvenEsigi:2}"
+  lejantAday: "pirinç aday, kırmızı tutulan, soluk elenen"
+  sirala: "en güvenilir kutu listenin başında"
+  tur: "{sira}. tur: {tSinif} tutuldu, {elenen} kutu elendi"
+  kalan: "kalan {kalanTur} turda {kalanElenen} kutu elendi"
+  nmsSonrasi: "NMS sonrası"
+  sonuc: "{kalan} kutu: {dogru} doğru, {fazla} fazla, {kacan} kaçan"
+  lejantSonuc: "sağda yalnızca tutulanlar, siyah gerçek"
+  esik: "eşik {ucAz:2} ise {az} kutu, {ucCok:2} ise {cok} kutu"
+dene: "Güven eşiğini 0,5 yap: 8 kaçar ve NMS'in eleyeceği kutu kalmaz. Sonra 0,04'e indir ve IoU eşiğini 0,5'e çıkar: 1'e üç kutu kalır. Eşik 0,6 olunca 5'in üstündeki 7 kutusu da kalır. Tuval 1'de güven eşiği 0,5 iken bile alttaki 7'ye iki ham kutu düşer."
+cozumluSoru:
+  soru: "Üç kutu var: A'nın güveni 0,9, B'nin 0,8, C'nin 0,7. IoU(A, B) = 0,6, IoU(A, C) = 0,1, IoU(B, C) = 0,5. IoU eşiği 0,4 ise NMS hangi kutuları tutar?"
+  adimlar:
+    - "Güvene göre sıra A, B, C. Listenin başındaki A tutulur."
+    - "IoU(A, B) = 0,6 eşiği geçer, B elenir. IoU(A, C) = 0,1 geçmez, C listede kalır."
+    - "Listede yalnızca C var, C tutulur. B elendiği için IoU(B, C) = 0,5 hiç hesaba girmez."
+  cevap: "A ve C. B, C'yi eleyecek kadar binse de önce kendisi elendi; elenen kutu başka kutuyu eleyemez."
+sorular:
+  - soru: "NMS'in bir turunda hangi kutu kesin tutulur?"
+    secenekler:
+      - "Listede güveni en yüksek olan"
+      - "En büyük kutu"
+      - "Gerçek kutuya en yakın olan"
+    dogru: 0
+    aciklama: "Çalışma anında gerçek kutu bilinmez. NMS yalnızca güvene ve kutuların birbiriyle IoU'suna bakar."
+  - soru: "IoU eşiği çok büyük seçilirse ne olur?"
+    secenekler:
+      - "Aynı nesneye birden çok kutu kalır"
+      - "Yan yana iki nesneden biri silinir"
+      - "Hiç kutu kalmaz"
+    dogru: 0
+    aciklama: "Komşu hücrelerin kutuları birbirine tam binmez; IoU'ları eşiği geçmediği için elenmezler."
+  - soru: "IoU eşiği çok küçük seçilirse hangi hata artar?"
+    secenekler:
+      - "Birbirine yakın iki ayrı nesneden biri silinir"
+      - "Aynı nesneye iki kutu kalır"
+      - "Güveni düşük kutular tutulur"
+    dogru: 0
+    aciklama: "Az örtüşen kutular bile aynı nesne sayılır; kalabalıkta komşu nesnenin kutusu da elenir."
+  - soru: "NMS bir dedektörün kaçırdığı nesneyi bulabilir mi?"
+    secenekler:
+      - "Hayır, NMS yalnızca kutu eler"
+      - "Evet, IoU eşiği büyütülünce"
+      - "Evet, sınıf başına çalıştırılınca"
+    dogru: 0
+    aciklama: "Kaçan nesnenin kutusu güven eşiğini geçmemişse NMS'e hiç girmez. Onu bulmak için güven eşiği düşürülür."
+kaynaklar:
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2. baskı, Springer, 2022"
+    baslik: "Object detection"
+  - eser: "Bodla, Singh, Chellappa ve Davis, Soft-NMS: Improving Object Detection With One Line of Code, ICCV, 2017"
+    baslik: "Soft-NMS"
+---

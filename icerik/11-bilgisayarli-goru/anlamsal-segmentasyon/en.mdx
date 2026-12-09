@@ -1,0 +1,167 @@
+---
+baslik: "What is semantic segmentation, and how does U-Net classify every pixel"
+terim: "Semantic segmentation, U-Net"
+karsilik: "Semantic segmentation, U-Net"
+tanim: "Semantic segmentation assigns every pixel of an image to a class. U-Net does this along two paths: the contracting path finds roughly what is where with convolution and pooling, and the expanding path enlarges the map again with transposed convolution. Skip connections carry the detailed maps of the contracting path to the expanding path and sharpen the boundaries."
+zorluk: orta
+sure: 10
+adimlar:
+  tuval:
+    baslik: "A class for every pixel"
+    kisa: "Canvas"
+    metin: "On the left a 48 × 48 canvas with digits and letters mixed together. On the right the labels of the same canvas: every pixel is paper, digit or letter. Detection draws a box around an object; semantic segmentation predicts the class of each pixel separately. The labels were taken from the pixels the pen passed over while the canvas was drawn."
+  daralan:
+    baslik: "The contracting path"
+    kisa: "Contracting"
+    metin: "The first half of U-Net is the convolutional network we already know: 3 × 3 convolution, ReLU and 2 × 2 max pooling. The map shrinks from 48 to 24, then to 12; the number of channels grows from 8 to 16. Below are the 16 maps of orta, the deepest layer. Each cell here looks at a wide region of the canvas: it knows roughly which class is where, but on a 12 × 12 map the exact edge of a stroke is lost."
+  genisleyen:
+    baslik: "The expanding path"
+    kisa: "Expanding"
+    metin: "The second half enlarges the map again. A transposed convolution is a layer with a 2 × 2 kernel and stride 2: every input pixel spreads to a 2 × 2 square in the output and is multiplied by four weights. The map grows from 12 to 24, then to 48. The checkerboard pattern in the maps of y1 is the trace of this spreading; the convolution that follows smooths it out. At the end a 1 × 1 convolution gives three scores for each pixel."
+  atlama:
+    baslik: "Skip connections"
+    kisa: "Skip"
+    metin: "The maps e1 and e2 of the contracting path are concatenated to the channels of the maps of the same size on the expanding path: the 16 channels of e2 to the 8 channels of y1, the 8 channels of e1 to the 8 channels of y2. This is why the input of d1 has 24 channels and the input of d2 has 16. The network learns what is where from the deep layer and the exact place of the boundary from a shallow layer that never went down to 12 × 12. The whole network has {pA:b} parameters."
+  atlama-kapali:
+    baslik: "Skip connections off"
+    kisa: "Skip"
+    metin: "The skip connections are off: the expanding path grows only from the 12 × 12 map. This network was trained separately, with the same data and the same steps, only without the connections. The inputs of d1 and d2 drop to 8 channels and the parameter count becomes {pB:b} instead of {pA:b}. The network still finds the classes, but it has to guess the exact place of the boundary from the coarse map."
+  katman:
+    baslik: "Layer: {kAd}"
+    kisa: "Layer"
+    metin: "All channels of the chosen layer are below, on a common scale: red for positive, blue for negative values, paper color for zero. The output of this layer is {kc} channels of {kn} × {kn} pixels, and its weights are {kp:b} parameters; the whole network has {parametre:b}. With the layer input you can look at every map from the input to the output. In the maps of d2 the strokes are sharp with the skip connections on and blurred with them off."
+  tahmin:
+    baslik: "The class of every pixel"
+    kisa: "Prediction"
+    metin: "The last layer gives scores for paper, digit and letter at each pixel; the class with the highest score is the prediction for that pixel. On the left the true labels, on the right the prediction. The two maps are almost the same. Digits and letters have the same ink; the network tells them apart not by the brightness of single pixels but by the shape around them."
+  tahmin-atlamasiz:
+    baslik: "Prediction without skip"
+    kisa: "Prediction"
+    metin: "The last layer gives scores for paper, digit and letter at each pixel; the class with the highest score is the prediction for that pixel. On the left the true labels, on the right the prediction of the network without skip connections. Digits and letters are still separated, but the strokes got thicker and the holes of digits start to fill in: the network is trying to bring back detail from the 12 × 12 map."
+  hata:
+    baslik: "Wrong pixels"
+    kisa: "Errors"
+    metin: "On the right the wrongly classified pixels are red on top of the canvas: {hata} of the 2304 pixels. Counting correct pixels is the simplest measure: pixel accuracy is {dogruSayi} / 2304 = {dogru:3}. Most errors are on the edges of strokes. Whether a pixel the pen half covered is digit or paper was also decided by a threshold in the labels."
+  olcut:
+    baslik: "IoU per class"
+    kisa: "IoU"
+    metin: "Pixel accuracy can mislead: on this canvas about {kagit:0} percent of the pixels are paper, so even a network that calls everything paper gets that much accuracy. This is why IoU is computed for each class: the same ratio as in the IoU topic, for sets of pixels instead of boxes. For digits the intersection is {kes1} and the union {bir1} pixels, IoU {iou1:2}. For letters it is {iou2:2}, for paper {iou0:2}. The mean over the classes is called mIoU."
+  karsilastirma:
+    baslik: "With and without skip"
+    kisa: "Comparison"
+    metin: "On the left the prediction with skip connections, on the right without. On this canvas the digit IoU is {rakamA:2} and {rakamB:2}, the letter IoU {harfA:2} and {harfB:2}; wrong pixels {hataA} and {hataB}. On the 300 test canvases held out from training the difference points the same way: pixel accuracy {dDogruA:3} and {dDogruB:3}, digit IoU {dRakamA:2} and {dRakamB:2}. Pixel accuracy barely separates the two networks, IoU clearly does. The canvases are generated and look alike; on real photos these numbers would be lower."
+  ornek:
+    baslik: "Semantic and instance segmentation"
+    kisa: "Objects"
+    metin: "Semantic segmentation only tells the class: all digits fall into the same digit mask, and two digits side by side can look like a single blob. Instance segmentation gives each object of the same class its own mask; the boxes on the right mark each digit on this canvas as a separate object. Models like Mask R-CNN first detect the object, then cut out its mask inside the box."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Semantic segmentation brings classification down to the pixel level: the boundary of an organ in a medical image, road and sidewalk for a self-driving car, buildings and fields in a satellite image. U-Net was proposed in 2015 for microscope images; it extended the idea of fully convolutional networks with skip connections, and because it gets sharp boundaries even from little data it is still widely used. The network that predicts the noise in diffusion models is usually a U-Net too."
+hesap:
+  - "correct pixels = {dogruSayi} / 2304 = {dogru:3}"
+  - "paper IoU = {iou0:3}"
+  - "digit IoU = {kes1} / {bir1} = {iou1:2}"
+  - "letter IoU = {kes2} / {bir2} = {iou2:2}"
+  - "parameters = {parametre:b}"
+girdiler:
+  tuval:
+    etiket: "Canvas"
+    ipucu: "Between 0 and 3. Which of the four canvases is segmented; each has one or two digits and one or two letters."
+  atlama:
+    etiket: "Skip connections"
+    ipucu: "1 on, 0 off. When off, a network trained separately without the connections is used."
+  katman:
+    etiket: "Layer"
+    ipucu: "Between 0 and 8: 0 input, 1 e1, 2 e2, 3 orta, 4 y1, 5 d1, 6 y2, 7 d2, 8 output. The layer whose maps are shown."
+etiketler:
+  tuval: "48 × 48 canvas"
+  etiket: "true labels"
+  siniflar: "every pixel has a class: paper, digit or letter"
+  lejant: "red digit, blue letter, light paper"
+  mimari: "U-Net: contracting and expanding path"
+  daralan: "contracting path: 48 → 24 → 12, channels 8 → 16"
+  renkler: "red convolution, brown transposed convolution"
+  genisleyen: "expanding path: transposed conv 12 → 24 → 48"
+  atlamaAcik: "skip on: contracting maps are concatenated"
+  atlamaKapali: "skip off: detail comes only from 12 × 12"
+  atlamaCizgi: "the dashed lines are skip connections"
+  atlamaSoluk: "faded lines are the removed connections"
+  k0: "x: the network input, the canvas itself"
+  k1: "e1: first convolution, finds strokes and edges"
+  k2: "e2: half size, looks at larger parts"
+  k3: "orta: smallest map, widest view"
+  k4: "y1: transposed conv, each pixel spreads to 2 × 2"
+  k5: "d1: convolution that smooths the enlarged map"
+  k6: "y2: second transposed conv, 24 to 48"
+  k7: "d2: the last maps before the output"
+  k8: "cikis: three scores per pixel, 1 × 1 convolution"
+  kSekil: "{kc} channels, {kn} × {kn}; {kp:b} parameters"
+  tahminA: "U-Net prediction"
+  tahminB: "prediction without skip"
+  tahmin: "each pixel takes the class with the top score"
+  hataBaslik: "wrong pixels"
+  hata: "{hata} of 2304 pixels are wrong"
+  dogruluk: "pixel accuracy {dogru:3}"
+  iouBaslik: "IoU per class"
+  olcut: "0 paper, 1 digit, 2 letter"
+  kagit: "paper share {kagit:0} percent"
+  atlamali: "with skip"
+  atlamasiz: "without skip"
+  karsilastirma: "digit IoU {rakamA:2} and {rakamB:2}, letter IoU {harfA:2} and {harfB:2}"
+  hataKarsi: "wrong pixels: {hataA} and {hataB}"
+  anlamsal: "semantic"
+  ornekSeg: "instance segmentation"
+  ornek: "instance segmentation separates each digit"
+  n1: "digit 1"
+  n2: "digit 2"
+  n3: "digit 3"
+dene: "Set the skip connections to 0 and look at the prediction step: the holes of digits fill in and letters get thicker. Increase the layer from 0 to 8 step by step and watch the map shrink and then grow; the transposed convolution maps at 4 and 6 show a checkerboard pattern."
+cozumluSoru:
+  soru: "The predicted mask of a class has 120 pixels, the true mask 100; they share 90 pixels. What is the IoU of this class? If the image has 2304 pixels and all other pixels are correct, what is the pixel accuracy?"
+  adimlar:
+    - "The intersection is the shared pixels: 90."
+    - "Union 120 + 100 − 90 = 130, IoU 90 / 130 ≈ 0.69."
+    - "Wrong pixels: 30 in the prediction but not in the truth, 10 in the truth but not in the prediction; 40 in total."
+    - "Pixel accuracy (2304 − 40) / 2304 ≈ 0.983."
+  cevap: "IoU 0.69, pixel accuracy 0.98. Accuracy looks high because most pixels are outside this class and correct; IoU looks only at the class itself."
+sorular:
+  - soru: "A transposed convolution with a 2 × 2 kernel and stride 2 enlarges a 12 × 12 map to what size?"
+    secenekler:
+      - "24 × 24"
+      - "12 × 12"
+      - "48 × 48"
+    dogru: 0
+    aciklama: "Every input pixel spreads to a 2 × 2 square in the output: 12 × 2 = 24."
+  - soru: "What does a skip connection carry to the expanding path?"
+    secenekler:
+      - "The detailed maps of the same size from the contracting path"
+      - "The true labels"
+      - "The final scores of the network"
+    dogru: 0
+    aciklama: "The maps of e1 and e2 are concatenated to the channels of the maps on the expanding path; the exact place of the boundary comes along the short path."
+  - soru: "On a canvas where 90 percent of the pixels are paper, what is the pixel accuracy of a network that calls every pixel paper?"
+    secenekler:
+      - "0.9"
+      - "0"
+      - "0.5"
+    dogru: 0
+    aciklama: "All paper pixels count as correct; the digit and letter IoU are 0. This is why IoU per class is needed."
+  - soru: "What is the difference between semantic and instance segmentation?"
+    secenekler:
+      - "Instance segmentation separates objects of the same class from each other"
+      - "Semantic segmentation draws a box around each object"
+      - "They are the same thing"
+    dogru: 0
+    aciklama: "In semantic segmentation two digits fall into the same digit mask; instance segmentation gives each its own mask."
+kaynaklar:
+  - eser: "Ronneberger, Fischer and Brox, U-Net: Convolutional Networks for Biomedical Image Segmentation, MICCAI, 2015"
+    baslik: "Network architecture"
+  - eser: "Long, Shelhamer and Darrell, Fully Convolutional Networks for Semantic Segmentation, CVPR, 2015"
+    baslik: "Fully convolutional networks"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2nd edition, Springer, 2022"
+    baslik: "Semantic segmentation"
+---

@@ -1,0 +1,185 @@
+---
+baslik: "What is background subtraction, and how does a fixed camera find moving objects"
+terim: "Background subtraction"
+karsilik: "Background subtraction"
+tanim: "Background subtraction keeps a model of the background of a fixed camera's view and subtracts each frame from that model. Pixels whose difference is above a threshold are the foreground, the objects that move or newly arrive. The simplest model is the previous frame; a better one is a running average updated from frame to frame."
+zorluk: kolay
+sure: 8
+adimlar:
+  video:
+    baslik: "Frames from a fixed camera"
+    kisa: "Video"
+    metin: "24 frames of 48 × 32 pixels from a fixed camera. Two letters and a ground line stand in the background. Three digits pass: 2 walks left to right, 7 right to left; 4 enters from the right and stands still from frame {durIlk} to frame {durSon}. On the left is frame {kare}, on the right the previous frame. The camera does not move, so only the digits, the light and the noise change."
+  kare-farki:
+    baslik: "The simplest way: frame difference"
+    kisa: "Frame diff"
+    metin: "If the camera is fixed, the pixels that change are the things that move. The simplest way is to subtract each frame from the previous one pixel by pixel and threshold the difference: in this frame {farkHam} pixels pass the threshold, the ones painted red. Scattered dots on the ground, if any, are noise; they are cleaned up shortly. The method has a flaw: an object standing still is the same in both frames and vanishes from the difference. That is why a background model is kept instead of the previous frame."
+  arka:
+    baslik: "Running average"
+    kisa: "Background"
+    metin: "The background model is an average updated from frame to frame: bg ← (1 − α) · bg + α · frame. The first background is the first frame. α is the learning rate, here {hiz:2}. Each new frame enters the background with this weight and older frames are forgotten exponentially. If a pixel changes for good, the background learns half of the change in about {yari:1} frames. The image on the right is the background before frame {kare} arrives; walking digits leave faint trails in it."
+  fark:
+    baslik: "Subtract the background from the frame"
+    kisa: "Difference"
+    metin: "The background is subtracted from the frame pixel by pixel and the absolute value is taken: |frame − bg|. Pixels that match the background are close to zero and look light. Pixels of a digit that is not in the background give a large difference and look dark. Because of noise the ground also shows differences of a few levels."
+  esik:
+    baslik: "Threshold: the foreground mask"
+    kisa: "Threshold"
+    metin: "A pixel whose difference is above {esik} levels counts as foreground. It is the same thresholding as in unit 9, applied to the difference this time instead of the image itself. In this frame {ham} pixels are foreground; scattered dots left on the ground, if any, are cleaned up in the next step. On the left are the true boxes of the digits: if the mask falls inside the boxes, the method is doing its job. A small threshold lets noise into the foreground too, a large one loses faint edges."
+  yuruyen:
+    baslik: "All digits are walking"
+    kisa: "Walkers"
+    metin: "No digit stands still in this frame yet. The digits in view are walking and the background sees them in a different place in every frame; only faint trails of them stay in the background, so all of them are in the mask. Each frame in the strip was compared with its own background. Digit 4 stops at frame {durIlk}; move the frame forward and see what happens to it."
+  gorunur:
+    baslik: "The standing 4 is still in the foreground"
+    kisa: "Standing digit"
+    metin: "Digit 4 has stood in place for {dur} frames. The background learns it a little more each frame: its share at that spot is 1 − (1 − α)^{dur} = {pay:2}. The difference is still above the threshold; {yuzde4} percent of the ink pixels of 4 are in the mask. Follow the mask of 4 from frame to frame in the strip. If 4 stands longer or the learning rate grows, it blends into the background."
+  karisti:
+    baslik: "The standing 4 blended into the background"
+    kisa: "Standing digit"
+    metin: "Digit 4 has stood in place for {dur} frames and the background has learned it: its share at that spot is 1 − (1 − α)^{dur} = {pay:2}. The difference between frame and background dropped below the threshold; only {yuzde4} percent of the ink pixels of 4 are in the mask. The strip shows 4 fading out frame by frame. A running average counts everything that does not move as background in time: a parked car also disappears from the mask after a few minutes. A smaller learning rate makes this happen later."
+  hayalet:
+    baslik: "Ghost: the old place of 4"
+    kisa: "Ghost"
+    metin: "Digit 4 started walking after frame {durSon}, but the background still knows it in its old place: its share there is about {kalan:2}. Frame and background differ at that spot, so empty ground counts as foreground; the framed region holds {hayalet} ghost pixels. The ghost fades as the background forgets the old place frame by frame. With a large learning rate a standing object blends in quickly and its ghost also fades quickly; with a small one both take longer."
+  hayalet-yok:
+    baslik: "The old place of 4 is clean"
+    kisa: "Old place"
+    metin: "Digit 4 started walking after frame {durSon}. Its trace in the background no longer passes the threshold: its share there is about {kalan:2}, and the framed region has {hayalet} foreground pixels. The background either never fully learned it or has forgotten the old place enough. Look at an earlier frame or a larger learning rate and a ghost appears in the old place."
+  isik:
+    baslik: "Slow light changes join the background"
+    kisa: "Light"
+    metin: "The light dims slowly over the video and the paper turns grey. The mean of the ground pixels, which no digit ever crossed, is {zemin0:1} in the first frame and {zeminT:1} in this one; 0 is blank paper, 255 is pen. The running average learns this change too: the ground of the background is {zeminArka:1}, following the light {gecikme:1} levels behind. Threshold {esik} and the median cover this lag and the noise; after the median {zeminTemiz} of the {zeminSay} ground pixels are foreground. Slow change goes into the background, fast change into the foreground."
+  isik-sizdi:
+    baslik: "The ground leaks into the foreground"
+    kisa: "Light"
+    metin: "The light dims slowly over the video and the paper turns grey. The mean of the ground pixels, which no digit ever crossed, is {zemin0:1} in the first frame and {zeminT:1} in this one; 0 is blank paper, 255 is pen. The ground of the background is {zeminArka:1}, following the light {gecikme:1} levels behind. Noise also moves each pixel by a few levels. Threshold {esik} is not enough for both together, and the leaking pixels are too dense for the median to remove: after the median {zeminTemiz} of the {zeminSay} ground pixels are foreground. A larger threshold or a higher learning rate reduces this."
+  medyan:
+    baslik: "Cleaning up with a median filter"
+    kisa: "Median"
+    metin: "A {pencere} × {pencere} median filter is applied to the thresholded mask: each pixel takes the median of itself and its eight neighbours. Since the mask holds only 0 and 255, this is a majority vote; a pixel stays foreground if at least five of the nine pixels are foreground. Most neighbours of a lone noise pixel are empty, so it is removed: the ground has {zeminHam} pixels before and {zeminTemiz} after. On a stroke two pixels thick the window usually holds six full pixels, so the stroke stays; its ends wear a little and one-pixel gaps fill in. The whole mask has {ham} pixels before and {temiz} after. The 3 × 3 opening from unit 9 was not used, because it also removes the two-pixel strokes of this video."
+  medyan-temiz:
+    baslik: "Median: no noise to remove"
+    kisa: "Median"
+    metin: "A {pencere} × {pencere} median filter is applied to the thresholded mask: each pixel takes the median of itself and its eight neighbours. Since the mask holds only 0 and 255, this is a majority vote; a pixel stays foreground if at least five of the nine pixels are foreground. Here threshold {esik} already kept the noise out, so there are no pixels to remove on the ground. Strokes two pixels thick mostly stay; their ends wear a little and one-pixel gaps fill in: the mask has {ham} pixels before and {temiz} after. The 3 × 3 opening from unit 9 was not used, because it also removes the two-pixel strokes of this video. Lower the threshold to see the median remove the noise on the ground."
+  onceki-fark:
+    baslik: "The difference of two frames"
+    kisa: "Difference"
+    metin: "If the camera is fixed, the pixels that change are the things that move. Frame {kare} is subtracted from frame {onceki} pixel by pixel and the absolute value is taken: |frame − previous|. Dark pixels are the ones that differ between the two frames. There is no background model; each frame is compared with the one before it."
+  onceki-esik:
+    baslik: "Threshold: the motion mask"
+    kisa: "Threshold"
+    metin: "A pixel whose difference is above {esik} levels counts as foreground: {ham} pixels in this frame. The light changes very little between two frames, so the ground does not pass the threshold; frame difference does not see slow light changes. On the left are the true boxes: the mask falls inside them but does not fully cover the digits."
+  kenarlar:
+    baslik: "New place and old place"
+    kisa: "Two places"
+    metin: "{yeni} of the {murekkep} ink pixels of digit {rakam} in this frame are in the mask. The digit walked about two pixels in one frame and its strokes are two pixels thick, so most of its strokes land on what was paper in the previous frame and almost the whole digit shows up in the difference. The {eski} other pixels in the mask are where the digit was in the previous frame and is now paper: frame difference marks both where the object arrived and where it left. Had the digit moved slower or had thicker strokes, the inner pixels that are ink in both frames would cancel out and only the edges would remain."
+  duran:
+    baslik: "The standing digit disappears"
+    kisa: "Standing digit"
+    metin: "Digit 4 is in the same place in frames {onceki} and {kare}. Its pixels are the same in both frames and the difference is only noise: {yuzde4} percent of the ink pixels of 4 are in the mask. Frame difference sees motion, not objects; a car waiting at a light vanishes from the mask. In the strip, see 4 disappear in the frames where it stands. The fix is to keep a background model: switch the method to running average."
+  duran-yok:
+    baslik: "No standing digit in this frame"
+    kisa: "Standing digit"
+    metin: "The digits in view moved between the two frames and show up in the mask. Digit 4 stands still from frame {durIlk} to frame {durSon}: go to one of those frames and you will see 4 vanish completely from the frame difference. Each frame in the strip was compared with the frame before it."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Background subtraction finds moving objects from a fixed camera without training a model; traffic and security cameras, people counting and object tracking start from it. Frame difference marks both the new and the old place of an object, gives only the edges of a slow object and loses objects that stand still. A running average gives the whole object, but the learning rate is a trade-off: a large α adapts to light quickly and also forgets a standing object quickly. Stauffer and Grimson keep a mixture of several Gaussians per pixel instead of a single average; OpenCV has this method as createBackgroundSubtractorMOG2. If the camera moves, none of these methods is enough on its own. The video was generated by a script; real camera footage is not this clean."
+hesap:
+  - "diff = |frame − background|"
+  - "foreground: diff > {esik}, {ham} pixels"
+  - "after {pencere} × {pencere} median: {temiz} pixels"
+  - "bg ← (1 − {hiz:2}) · bg + {hiz:2} · frame"
+girdiler:
+  yontem:
+    etiket: "Method"
+    ipucu: "0 frame difference: each frame is subtracted from the previous one. 1 running average: the frame is subtracted from a background updated from frame to frame."
+  hiz:
+    etiket: "Learning rate"
+    ipucu: "Between 0.05 and 0.5. The weight α with which each new frame enters the running average. When large, the background adapts to change quickly and also learns standing objects quickly."
+  esik:
+    etiket: "Threshold"
+    ipucu: "Between 10 and 100. A pixel whose difference is larger counts as foreground."
+  kare:
+    etiket: "Frame"
+    ipucu: "Between 1 and 23. The frame being examined. Digit 4 stands still from frame 5 to frame 14."
+etiketler:
+  kare: "frame {kare}"
+  onceki: "previous frame {onceki}"
+  serit: "strip: frames {bas} to {son}, red is this frame"
+  kareFarki: "frame diff > {esik}"
+  kareFarkiAlt: "difference from previous: {farkHam} pixels passed"
+  arka: "background, α = {hiz:2}"
+  arkaAlt: "bg ← (1 − α) · bg + α · frame"
+  yariAlt: "half of a change is learned in {yari:1} frames"
+  fark: "|frame − bg|"
+  farkAlt: "dark pixels differ from the background"
+  oncekiFark: "|frame − previous|"
+  oncekiFarkAlt: "dark pixels differ between the two frames"
+  maske: "diff > {esik}"
+  maskeAlt: "{ham} foreground pixels, true boxes on the left"
+  yuruyenAlt: "strip: each frame with its own background"
+  duranAlt: "standing 4: share {pay:2}, {yuzde4} percent in the mask"
+  hayaletAlt: "{hayalet} foreground pixels at the old place of 4"
+  isikAlt: "ground: first {zemin0:1}, this frame {zeminT:1}, bg {zeminArka:1}"
+  isikAlt2: "ground after the median: {zeminTemiz} / {zeminSay}"
+  temiz: "after the median"
+  medyanAlt: "{pencere} × {pencere} median: {ham} pixels before, {temiz} after"
+  medyanAlt2: "ground: {zeminHam} pixels before, {zeminTemiz} after"
+  medyanTemizAlt2: "no noise to remove on the ground"
+  kenarAlt: "{rakam}: {yeni} new place, {eski} old place pixels"
+  kenarLejant: "black box this frame, faint box previous"
+  duranFarkAlt: "{yuzde4} percent of the standing 4 is in the mask"
+  duranYokAlt: "strip: each frame with the previous one"
+dene: "Keep the frame at 14 and lower the learning rate to 0.05: 4 comes back into the mask. Set the frame to 16: 4 starts walking and leaves a ghost in its old place. With method 0 the standing 4 disappears completely. Lower the threshold to 10 and look at the median step: most noise dots on the ground are removed."
+cozumluSoru:
+  soru: "In a running average α = 0.2. A pixel's background value is 0 when an object of value 200 arrives there and stays. What is the background after three frames? With threshold 50, after how many frames does the object blend into the background?"
+  adimlar:
+    - "Each frame bg ← 0.8 · bg + 0.2 · 200."
+    - "After the first frame 40, after the second 72, after the third 97.6."
+    - "In the fourth frame the difference is 200 − 97.6 = 102.4; above the threshold, the pixel is still foreground."
+    - "After k frames the difference is 200 · 0.8^k. With 0.8⁶ ≈ 0.26 the difference is 52, with 0.8⁷ ≈ 0.21 it is 42."
+  cevap: "97.6. After 7 frames the difference drops below 50 and the object blends into the background."
+sorular:
+  - soru: "Why does an object that stands still disappear in frame difference?"
+    secenekler:
+      - "Its pixels are the same in both frames, so the difference is close to zero"
+      - "Because the threshold is too large"
+      - "Because the median filter removes it"
+    dogru: 0
+    aciklama: "Frame difference only finds pixels that change between two frames; the pixels of a standing object do not change."
+  - soru: "What happens when the learning rate α of a running average grows?"
+    secenekler:
+      - "The background adapts to change quickly, and standing objects blend in quickly too"
+      - "The background never changes"
+      - "The threshold grows by itself"
+    dogru: 0
+    aciklama: "Each new frame enters the background with weight α; with a large α the background reaches the new state within a few frames."
+  - soru: "Why does a slow light change not count as foreground in a running average?"
+    secenekler:
+      - "The background is updated every frame too, so it follows the light with a small lag"
+      - "The light change is always above the threshold"
+      - "The median filter removes the light change"
+    dogru: 0
+    aciklama: "The light difference between frame and background is only as large as the lag and stays below the threshold."
+  - soru: "What appears in the old place of an object that stood for a long time and then starts walking?"
+    secenekler:
+      - "A ghost that counts as foreground for a while"
+      - "Nothing"
+      - "The edges of the object"
+    dogru: 0
+    aciklama: "The background has learned the object in its old place; the empty ground differs from this background, so it counts as foreground and fades as the background forgets."
+  - soru: "Why was a 3 × 3 median used instead of a 3 × 3 opening to clean the mask in this video?"
+    secenekler:
+      - "Opening also removes strokes two pixels thick, the median mostly keeps them"
+      - "The median does not remove noise at all"
+      - "Opening only works on colour images"
+    dogru: 0
+    aciklama: "Opening removes everything a 3 × 3 square does not fit into. The median is a majority vote: on a stroke two pixels thick six pixels of the window are full, so the stroke stays and a lone noise pixel goes."
+kaynaklar:
+  - eser: "Stauffer and Grimson, Adaptive Background Mixture Models for Real-Time Tracking, CVPR, 1999"
+    baslik: "Adaptive background mixture models"
+  - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"
+    baslik: "Image subtraction"
+---

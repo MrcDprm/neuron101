@@ -1,0 +1,154 @@
+---
+baslik: "HOG nedir, gradyan histogramları bir rakamı ışık değişse de nasıl tanır"
+terim: "HOG"
+karsilik: "Yönlü gradyan histogramı"
+tanim: "HOG, yönlü gradyan histogramıdır: görüntü küçük hücrelere bölünür, her hücrede gradyan yönlerinin büyüklükle ağırlıklı histogramı çıkarılır ve komşu hücrelerden oluşan bloklar normalleştirilir. Sonuç, bir sınıflayıcıya giren sabit uzunlukta bir özellik vektörüdür. Dalal ve Triggs 2005'te yaya tespiti için önerdi; evrişimli ağlardan önce görüntü tanımanın en yaygın özelliklerinden biriydi."
+zorluk: orta
+sure: 9
+adimlar:
+  rakam:
+    baslik: "Bir deneme rakamı"
+    kisa: "Rakam"
+    metin: "10. ünitedeki gibi 16 × 16 bir rakam: 0 kağıt, 255 kalemin tam üstü. Eğitimde kullanılmamış 1000 deneme rakamından biri; üç sınıflayıcının da beyaz kağıtta doğru bildiği ilk örnek seçildi. Bu konuda rakamı sınıflayıcıya vermeden önce elle tasarlanmış bir özelliğe çevireceğiz: HOG."
+  gradyan:
+    baslik: "Gradyan"
+    kisa: "Gradyan"
+    metin: "HOG gradyanla başlar. 9. ünitedeki kenar bulmada olduğu gibi her pikselde iki fark alınır: gx sağdaki eksi soldaki, gy alttaki eksi üstteki piksel. Büyüklük √(gx² + gy²), yön atan2(gy, gx). Sağda büyüklük var: kalemin kenarlarında yüksek, kağıtta ve kalemin ortasında sıfır. scikit-image görüntünün en dış satır ve sütunlarında gradyanı sıfır alır. HOG yönün işaretini atar ve açıyı 0 ile 180 derece arasına katlar: kağıttan kaleme ve kalemden kağıda geçen kenar aynı yönü verir."
+  hucre:
+    baslik: "Hücreler"
+    kisa: "Hücreler"
+    metin: "Görüntü {hucre} × {hucre} piksellik hücrelere bölünür: 16 × 16 rakamda {hs} × {hs} hücre. Her hücre kendi içindeki gradyanları özetler. Sağdaki çiçekte her hücreye dokuz çizgi çizilir; çizginin uzunluğu o yöndeki toplam gradyandır ve çizgi gradyana dik durur, yani kenarın kendisini gösterir. Sarı çerçeveli hücre gradyanı en güçlü hücre. Küçük hücre ayrıntıyı tutar, büyük hücre küçük kaymalara daha az duyarlıdır."
+  histogram:
+    baslik: "Hücrenin histogramı"
+    kisa: "Histogram"
+    metin: "0 ile 180 derece, 20 derecelik 9 kutuya bölünür. Seçili hücredeki {pikselSayisi} pikselin her biri, gradyan yönünün düştüğü kutuya kendi gradyan büyüklüğü kadar oy verir; scikit-image toplamı hücredeki piksel sayısına böler. Bu hücrede en uzun çubuk {tepeA} ile {tepeB} derece arası. Dalal ve Triggs oyu komşu iki kutu arasında paylaştırır, scikit-image her oyu tek kutuya verir. Histogram kenarın hücrenin neresinde olduğunu unutur; yalnızca hangi yönde ve ne kadar güçlü olduğunu tutar."
+  blok:
+    baslik: "Blok normalleştirmesi"
+    kisa: "Blok"
+    metin: "Komşu 2 × 2 hücre bir blok olur: 4 × 9 = 36 sayı. Blok önce kendi uzunluğuna bölünür, burada uzunluk {norm:2}. Sonra 0,2'den büyük değerler 0,2'ye kırpılır ve vektör yeniden uzunluğuna bölünür. Bu L2-Hys normalleştirmesidir. Bölme gradyanların genel büyüklüğünü siler: soluk bir kalemin bloğu da koyu bir kalemin bloğu da aynı ölçeğe gelir. Kırpma, tek bir güçlü kenarın bütün bloğu ele geçirmesini engeller."
+  ozellik:
+    baslik: "{boyut} sayılık özellik vektörü"
+    kisa: "Özellik"
+    metin: "Blok ızgarada birer hücre kayarak ilerler: 4 × 4 hücrede 3 × 3 = {bloklar} blok, her biri 36 sayı, toplam {boyut}. Bloklar örtüşür; ortadaki bir hücre dört ayrı blokta, her birinde başka komşularıyla normalleştirilmiş olarak yer alır. Soldaki çubuklar bu vektörün bütün sayıları. Sınıflayıcıya 256 pikselin yerine bu vektör girer. Nasıl hesaplanacağına veriye bakılarak değil, elle karar verildi."
+  ozellik-buyuk:
+    baslik: "{boyut} sayılık özellik vektörü"
+    kisa: "Özellik"
+    metin: "8 × 8 piksellik hücrelerle 16 × 16 rakamda 2 × 2 hücre var, yani tek blok: özellik vektörü {boyut} sayı. Hücre büyüdükçe vektör kısalır ve rakamın ayrıntısı kaybolur. Bu konudaki sınıflayıcılar yalnızca 4 piksellik hücrelerin 324 sayısıyla eğitildi ve 36 sayılık bir vektöre uygulanamaz. Hücre girdisi bu yüzden yalnızca çiçeği ve özellik boyunu değiştirir; sonraki adımlardaki skorlar 4 piksellik hücrelerden hesaplanır."
+  skor:
+    baslik: "Doğrusal sınıflayıcı"
+    kisa: "Sınıflayıcı"
+    metin: "324 sayı softmax'lı doğrusal bir sınıflayıcıya girer: her rakam için 324 ağırlık ve bir eşik değeri, toplam 3250 sayı. Sınıflayıcı 6000 eğitim rakamında eğitildi ve 4 piksellik hücrelerle çalışır. Bu rakam için en yüksek olasılık {hogT0}, yüzde {hogY0:0}. 1000 deneme rakamında doğruluğu yüzde {hog0Y:1}. Aynı sınıflayıcı 256 ham piksel üstünde eğitilince doğruluk yüzde {pik0Y:1} olur: doğrusal bir model için gradyan yönleri ham piksellerden çok daha kullanışlı bir girdidir."
+  isik:
+    baslik: "Işık değişince"
+    kisa: "Işık"
+    metin: "Işık düzeyi {isik}: kağıt griye döner, kalemle kağıt arasındaki fark azalır. Kağıdın değeri artık {kagit}, kalemin tam üstü {kalem}. Pikseller çok değişti: ışıklı ve ışıksız rakamın piksel vektörleri arasındaki benzerlik {pikselBenzer:2}. Benzerlik iki vektör arasındaki açının kosinüsüdür, 1 aynı yön demektir. HOG vektörlerinin benzerliği ise {hogBenzer:3}; çiçek neredeyse aynı. Kağıdın her piksele eklediği sayı farkta silinir. Azalan karşıtlık bütün gradyanları aynı oranla küçültür ve blok normalleştirmesinde silinir. Kalan küçük fark, değerlerin tam sayıya yuvarlanmasından gelir."
+  isik-yok:
+    baslik: "Işık aynı"
+    kisa: "Işık"
+    metin: "Işık düzeyi 0: kağıt beyaz, rakam eğitimdeki gibi. Işık girdisini artır: kağıt griye döner, kalemle kağıt arasındaki fark azalır. Pikseller çok değişir ama HOG çiçeği neredeyse aynı kalır. Sonraki adımda üç sınıflayıcı bu ışıkta karşılaştırılır."
+  karsilastirma:
+    baslik: "Üç sınıflayıcı"
+    kisa: "Karşılaştırma"
+    metin: "Işıklı rakam üç sınıflayıcıya veriliyor. HOG sınıflayıcısı {hogT}, ham piksel sınıflayıcısı {pikT}, 10. ünitenin evrişimli ağı {cnnT} diyor; doğru cevap {rakam}. Ham piksel sınıflayıcısında kağıdın her piksele eklediği sayı ağırlıklarla çarpılıp skorlara eklenir ve sıralamayı bozar. Evrişimli ağ da piksellerin kendisinden başlar ve yalnızca beyaz kağıtla eğitildi: bu girdiye benzer bir şey hiç görmedi. Bu ışıkta ağın cevapları çoğunlukla aynı rakamda toplanır."
+  karsilastirma-beyaz:
+    baslik: "Üç sınıflayıcı"
+    kisa: "Karşılaştırma"
+    metin: "Beyaz kağıtta üç sınıflayıcı da {rakam} diyor: HOG sınıflayıcısı, ham piksel sınıflayıcısı ve 10. ünitenin evrişimli ağı. Rakam zaten böyle seçildi. Fark ışık değişince ortaya çıkar; ışık girdisini artırıp bu adıma yeniden bak."
+  dogruluk:
+    baslik: "1000 rakamda doğruluk"
+    kisa: "Doğruluk"
+    metin: "Beş ışık düzeyinde 1000 deneme rakamı. HOG sınıflayıcısı beyaz kağıtta yüzde {hog0Y:1}, en loş ışıkta yüzde {hogSonY:1} doğru: neredeyse değişmez. Ham piksel sınıflayıcısı yüzde {pik0Y:1} ile başlar, en loş ışıkta yüzde {pikSonY:1} olur. Evrişimli ağ beyaz kağıtta yüzde {cnn0Y:1} ile açık ara en iyisi, ama ışık değişince düşer ve en loş ışıkta yüzde {cnnSonY:1} olur; on sınıfta bu şans düzeyidir. Bu adil bir yarış değil: ağ yalnızca beyaz kağıtla eğitildi. Işığı rastgele değiştirilmiş rakamlarla, yani veri artırmayla eğitilseydi dayanırdı. HOG'un dayanıklılığı ise öğrenilmedi, blok normalleştirmesiyle tasarıma kondu. Seçili düzeyde HOG yüzde {hogDY:1}, piksel yüzde {pikDY:1}, ağ yüzde {cnnDY:1}."
+  ozet:
+    baslik: "Elle tasarlanmış, öğrenilmiş"
+    kisa: "Özet"
+    metin: "HOG elle tasarlanmış bir özelliktir: gradyan, hücre boyu, 9 yön ve blok normalleştirmesi Dalal ve Triggs'in yaya tespiti için yaptığı seçimlerdir. Işığa dayanıklılık bu seçimlerle gelir, ama özellik tasarımcının öngördüğünden fazlasını tutamaz; doğrusal sınıflayıcı burada yüzde {hog0Y:1} doğrulukta kalır. Evrişimli ağın filtreleri ise veriden öğrenilir: aynı rakamlarda çok daha isabetlidir, ama yalnızca eğitimde gördüğü değişimlere dayanır. 2012'den sonra tanımada öğrenilmiş özellikler yaygınlaştı; HOG küçük veride ve az hesapla çalışması gereken yerlerde kullanılmaya devam etti. Sonraki konu tespit edilen kutuların nasıl ölçüldüğünü anlatır: IoU. Rakamlar bir betikle üretildi, gerçek el yazısı kadar çeşitli değildir."
+hesap:
+  - "gx = I(x + 1) − I(x − 1), gy = I(y + 1) − I(y − 1)"
+  - "büyüklük = √(gx² + gy²), açı = atan2(gy, gx) mod 180°"
+  - "özellik = {bloklar} blok × 4 hücre × 9 yön = {ozellikSayisi}"
+  - "ışık düzeyi {isik}: HOG {hogSonuc}, piksel {pikselSonuc}, ağ {agSonuc}"
+girdiler:
+  rakam:
+    etiket: "Rakam"
+    ipucu: "0 ile 9 arası. Hangi rakamın deneme örneği kullanılacağı."
+  hucre:
+    etiket: "Hücre"
+    ipucu: "4 ya da 8 piksel. Sınıflayıcılar 4 piksellik hücrelerle eğitildi; 8 yalnızca çiçeği ve özellik boyunu değiştirir."
+  isik:
+    etiket: "Işık düzeyi"
+    ipucu: "0 ile 4 arası. 0 beyaz kağıt; düzey arttıkça kağıt griye döner ve kalemle kağıt arasındaki fark azalır."
+etiketler:
+  rakam: "deneme rakamı: {rakam}"
+  gradyan: "gradyan büyüklüğü"
+  gradyanAlt: "gx sağ eksi sol, gy alt eksi üst"
+  cicek: "HOG: {hs} × {hs} hücre"
+  hucreAlt: "{hucre} × {hucre} piksellik hücre, her hücrede 9 yön"
+  histogram: "seçili hücre, 9 yön"
+  histogramAlt: "en uzun çubuk {tepeA} ile {tepeB} derece arası"
+  blok: "blok: 4 hücre × 9 = 36"
+  blokAlt: "uzunluk {norm:2}: böl, 0,2'de kırp, yeniden böl"
+  ozellik: "özellik: {boyut} sayı"
+  ozellikAlt: "{bloklar} blok × 36 sayı = {boyut}"
+  skorBaslik: "HOG sınıflayıcısı"
+  skorAlt: "olasılıklar yüzde olarak, en yüksek: {hogT0}"
+  isikli: "ışık düzeyi {isik}"
+  cicekIsikli: "HOG, ışık düzeyi {isik}"
+  isikAlt: "benzerlik: pikseller {pikselBenzer:2}, HOG {hogBenzer:3}"
+  ucSiniflayici: "üç sınıflayıcı"
+  hogDogru: "HOG: {hogT}, doğru"
+  hogYanlis: "HOG: {hogT}, yanlış"
+  pikselDogru: "piksel: {pikT}, doğru"
+  pikselYanlis: "piksel: {pikT}, yanlış"
+  agDogru: "ağ: {cnnT}, doğru"
+  agYanlis: "ağ: {cnnT}, yanlış"
+  dogruCevap: "doğru cevap {rakam}; ağ, 10. ünitenin evrişimli ağı"
+  grafikBaslik: "1000 deneme rakamında doğruluk"
+  lejant: "çubuk HOG, kırmızı evrişimli ağ, kesikli mavi piksel"
+  lejant2: "yatay eksen ışık düzeyi, sarı çizgi seçili düzey"
+dene: "Işık düzeyini 0'dan 4'e adım adım artır: soldaki rakam solar, sağdaki çiçek neredeyse aynı kalır. Hücreyi 8 yap ve çiçeğin nasıl kabalaştığına, özellik vektörünün 36 sayıya indiğine bak. 8 rakamında evrişimli ağın loş ışıkta da doğru çıkmasına aldanma: ağ loş ışıkta çoğu rakama 8 der."
+cozumluSoru:
+  soru: "Bir pikselde gx = 0,3 ve gy = −0,3. Gradyan büyüklüğü kaç, hangi kutuya oy verir? Görüntünün bütün değerleri 0,5 ile çarpılıp 0,2 eklenirse ne değişir?"
+  adimlar:
+    - "Büyüklük √(0,3² + 0,3²) ≈ 0,42."
+    - "atan2(−0,3, 0,3) = −45 derece; 180 eklenince 135 derece. 20 derecelik kutularda bu 120 ile 140 arasıdır, yedinci kutu."
+    - "0,2 eklemek farkları değiştirmez; 0,5 ile çarpmak gx ve gy'yi yarıya indirir. Büyüklük 0,21 olur, yön yine 135 derece."
+    - "Blok normalleştirmesi bloğu kendi uzunluğuna böldüğü için hepsi yarıya inen gradyanlar aynı özellik vektörünü verir."
+  cevap: "Büyüklük yaklaşık 0,42, yön 135 derece, 120 ile 140 arasındaki kutu. Işık değişiminden sonra büyüklük yarıya iner, ama yön ve normalleştirilmiş blok aynı kalır."
+sorular:
+  - soru: "HOG gradyan açısını neden 0 ile 180 derece arasına katlar?"
+    secenekler:
+      - "Kağıttan kaleme ve kalemden kağıda geçen aynı kenar aynı yönü versin diye"
+      - "Hesabı hızlandırmak için"
+      - "Histogramın 18 kutusu olsun diye"
+    dogru: 0
+    aciklama: "İşaret atılınca kenarın hangi tarafının koyu olduğu önemsizleşir; yalnızca kenarın yönü kalır."
+  - soru: "Blok normalleştirmesi HOG'u ışık değişimine karşı nasıl dayanıklı yapar?"
+    secenekler:
+      - "Bloğu kendi uzunluğuna bölerek gradyanların genel ölçeğini siler"
+      - "Kağıdın değerini her pikselden çıkarır"
+      - "Parlak pikselleri kırpar"
+    dogru: 0
+    aciklama: "Kağıdın eklediği sabit sayı gradyanda zaten silinir. Karşıtlığın azalması bütün gradyanları aynı oranla küçültür; uzunluğa bölmek bu oranı ortadan kaldırır."
+  - soru: "16 × 16 bir görüntüde 4 piksellik hücre ve 2 × 2 hücrelik blokla özellik vektörü kaç sayıdır?"
+    secenekler:
+      - "324"
+      - "144"
+      - "256"
+    dogru: 0
+    aciklama: "4 × 4 hücrede kayan 2 × 2 bloktan 3 × 3 = 9 tane var, her blokta 4 × 9 = 36 sayı: 9 × 36 = 324."
+  - soru: "Evrişimli ağ ışığı değiştirilmiş rakamlarda neden şans düzeyine indi?"
+    secenekler:
+      - "Yalnızca beyaz kağıtla eğitildi, bu girdilere benzer bir şey görmedi"
+      - "Evrişim ışık değişimini algılayamaz"
+      - "Ağın parametresi HOG sınıflayıcısınınkinden az"
+    dogru: 0
+    aciklama: "Eğitim verisine ışık değişimi eklenseydi, yani veri artırmayla, ağ bu değişime de dayanıklı olurdu. Ağın 5258 parametresi var, HOG sınıflayıcısının 3250."
+kaynaklar:
+  - eser: "Dalal ve Triggs, Histograms of Oriented Gradients for Human Detection, CVPR, 2005"
+    baslik: "Histograms of Oriented Gradients for Human Detection"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2. baskı, Springer, 2022"
+    baslik: "Recognition"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+---

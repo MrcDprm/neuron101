@@ -2719,6 +2719,13 @@ a.dugme {
   font-size: 10px;
 }
 
+/* Tespit kutusunun üstündeki sınıf ve güven yazısı. */
+.kutu-etiketi {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
 /* Matris tezgahı */
 .tezgah-sayi {
   font-family: var(--font-mono);

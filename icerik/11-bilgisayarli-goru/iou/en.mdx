@@ -1,0 +1,125 @@
+---
+baslik: "What is a bounding box, and how does IoU measure the overlap of two boxes"
+terim: "IoU"
+karsilik: "Intersection over union"
+tanim: "A bounding box is the smallest axis-aligned rectangle that contains an object, written with four numbers. IoU is the area of the intersection of two boxes divided by the area of their union: 1 for identical boxes, 0 for boxes that do not touch. In detection, a predicted box usually counts as correct when its IoU with the true box is 0.5 or more."
+zorluk: kolay
+sure: 7
+adimlar:
+  tuval:
+    baslik: "The true box"
+    kisa: "True box"
+    metin: "On the left a 48 × 48 canvas, on the right a 24 × 24 piece of it enlarged. In a detection dataset the label of each object is a class and a box: here the smallest axis-aligned rectangle around this 7. The box was recorded while the digit's pixels were drawn; in hand-drawn labels the edge of a box can be off by a pixel or two."
+  kose:
+    baslik: "Corner form"
+    kisa: "Corners"
+    metin: "A box is written with four numbers. In corner form they are the top-left and bottom-right corners: x1 = {x1}, y1 = {y1}, x2 = {x2}, y2 = {y2}. In images y grows downwards. The width of the box is x2 − x1 = {w}, its height y2 − y1 = {h} pixels. torchvision and Pascal VOC use this form."
+  merkez:
+    baslik: "Center form"
+    kisa: "Center"
+    metin: "The same box can be written with its center, width and height: cx = {cx}, cy = {cy:1}, width {w}, height {h}. Going back to corners is easy: x1 = cx − width / 2, x2 = cx + width / 2. One-stage networks usually predict boxes in this form; the center falls in a cell and width and height are learned separately."
+  tahmin:
+    baslik: "The predicted box"
+    kisa: "Prediction"
+    metin: "Suppose a model predicted the red box for this digit: its center moved {dx} pixels horizontally and {dy} vertically, positive meaning right and down, and its width and height are {boy} percent of the true box, {tw} × {th}. How good is the prediction? The distance between centers is not enough on its own: a box with the same center but twice the size is also a poor prediction."
+  kesisim:
+    baslik: "Intersection"
+    kisa: "Intersection"
+    metin: "The common region of two boxes is also a rectangle. Its left edge is the larger of the two left edges, its right edge the smaller of the two right edges; the top and bottom edges work the same way. Here it is {kw} × {kh} = {kesisim} square pixels. If the right edge comes out smaller than the left edge, the boxes do not touch and the intersection is taken as zero."
+  kesisim-yok:
+    baslik: "No intersection"
+    kisa: "Intersection"
+    metin: "The boxes do not touch: the left edge of the predicted box passed the right edge of the true box, or the boxes separated vertically. The width or height in the intersection formula comes out negative; it is taken as zero. With zero intersection IoU is zero too, however far apart the boxes are."
+  birlesim:
+    baslik: "Union"
+    kisa: "Union"
+    metin: "The total area the two boxes cover: the true box {a}, the prediction {b} square pixels. Adding the two counts the intersection twice, so it is subtracted once: {a} + {b} − {kesisim} = {birlesim}. As the predicted box grows the union grows too; a very large box is penalized even if it contains the object."
+  iou-dogru:
+    baslik: "IoU = {iou:2}, detection correct"
+    kisa: "IoU"
+    metin: "IoU is the ratio of the intersection to the union: {kesisim} / {birlesim} = {iou:2}. The ratio lies between 0 and 1 and does not depend on where the boxes are or how large they are. By the Pascal VOC criterion a prediction counts as correct when IoU is 0.5 or more; this one passes. A difference of a pixel or two at the edges lowers the ratio quickly; the last step shows this together with the size of the box."
+  iou-yanlis:
+    baslik: "IoU = {iou:2}, detection wrong"
+    kisa: "IoU"
+    metin: "IoU is the ratio of the intersection to the union: {kesisim} / {birlesim} = {iou:2}. The ratio lies between 0 and 1 and does not depend on where the boxes are or how large they are. By the Pascal VOC criterion a prediction with IoU below 0.5 counts as wrong: the model found the digit, but its box is not good enough. COCO is stricter; it averages over ten thresholds from 0.5 to 0.95."
+  kenar:
+    baslik: "Small boxes are more sensitive"
+    kisa: "Box size"
+    metin: "The same {kayma} pixel shift on square boxes with sides of 4, 8, 16 and 32 pixels: IoU becomes (side − shift) / (side + shift). For the 32 pixel box it is {k32:2}, for the 4 pixel box {k4:2}. On small objects an error of a few pixels turns a detection wrong; this is one reason small object detection is hard."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "IoU is the basic measure of detection: whether a prediction counts as correct, which extra boxes on the same object are removed, and during training which proposal belongs to which object are all decided with IoU. The next topic, NMS, uses it. In segmentation the same ratio is computed for sets of pixels instead of boxes."
+hesap:
+  - "intersection = max(0, min(x2) − max(x1)) × max(0, min(y2) − max(y1))"
+  - "intersection = {kesisim}"
+  - "union = {a} + {b} − {kesisim} = {birlesim}"
+  - "IoU = intersection / union = {iou:2}"
+girdiler:
+  dx:
+    etiket: "Horizontal shift"
+    ipucu: "Between −8 and 8. How many pixels the center of the predicted box moves right; negative is left."
+  dy:
+    etiket: "Vertical shift"
+    ipucu: "Between −8 and 8. How many pixels the center of the predicted box moves down; negative is up."
+  boy:
+    etiket: "Size"
+    ipucu: "Between 50 and 200 percent. Width and height of the predicted box as a percentage of the true box."
+etiketler:
+  tuval: "48 × 48 canvas"
+  yakin: "close-up"
+  kose: "corners: {x1}, {y1} and {x2}, {y2}"
+  merkez: "center {cx}, {cy:1}; width {w}, height {h}"
+  tahmin: "prediction: {tw} × {th}"
+  lejant: "black true box, red prediction"
+  kesisim: "intersection {kw} × {kh} = {kesisim}"
+  kesisimYok: "no intersection, IoU = 0"
+  birlesim: "union {a} + {b} − {kesisim} = {birlesim}"
+  iou: "IoU = {kesisim} / {birlesim} = {iou:2}"
+  kenarBaslik: "IoU after a {kayma} pixel shift"
+  kenar: "left: side of the square box, right: IoU in percent"
+dene: "Set the size to 200 and the shifts to zero: the box fully contains the digit but IoU drops to 0.25. Increase the horizontal shift step by step and see when the ratio falls below 0.5."
+cozumluSoru:
+  soru: "The true box is 0, 0, 10, 10; the prediction 5, 0, 15, 10. What is IoU? What if the prediction were 0, 0, 20, 20?"
+  adimlar:
+    - "In the first prediction the intersection is 5, 0, 10, 10: 5 × 10 = 50."
+    - "Union 100 + 100 − 50 = 150, IoU 50 / 150 ≈ 0.33."
+    - "The second prediction fully contains the true box: intersection 100, union 400."
+    - "IoU 100 / 400 = 0.25."
+  cevap: "0.33 and 0.25. Both are below the 0.5 threshold: a box shifted halfway and a box that contains the object but is far too large both count as wrong."
+sorular:
+  - soru: "What is IoU when two boxes are identical?"
+    secenekler:
+      - "1"
+      - "0.5"
+      - "0"
+    dogru: 0
+    aciklama: "Both the intersection and the union are the area of the box; their ratio is 1."
+  - soru: "Why is the union found by subtracting the intersection from the sum of the two areas?"
+    secenekler:
+      - "Because the intersection is counted in both areas"
+      - "To keep the result below 1"
+      - "To take the centers of the boxes into account"
+    dogru: 0
+    aciklama: "The common region is in the area of both the first and the second box; it is counted twice in the sum and subtracted once."
+  - soru: "In which box does the same 2 pixel shift lower IoU more?"
+    secenekler:
+      - "In a 4 × 4 box"
+      - "In a 32 × 32 box"
+      - "Equally in both"
+    dogru: 0
+    aciklama: "For a square box IoU is (k − d) / (k + d): 0.33 for the 4 pixel box, 0.88 for the 32 pixel box."
+  - soru: "In center form cx = 20 and width = 8. What are x1 and x2?"
+    secenekler:
+      - "16 and 24"
+      - "12 and 28"
+      - "20 and 28"
+    dogru: 0
+    aciklama: "x1 = cx − width / 2 = 16, x2 = cx + width / 2 = 24."
+kaynaklar:
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "10"
+    baslik: "Convolutional networks"
+  - eser: "Everingham, Van Gool, Williams, Winn and Zisserman, The Pascal Visual Object Classes Challenge, IJCV, 2010"
+    baslik: "Detection evaluation"
+---

@@ -1,0 +1,146 @@
+---
+baslik: "What is object tracking, and how do a Kalman filter and matching carry identities from frame to frame"
+terim: "Multi-object tracking, Kalman filter"
+karsilik: "Multi-object tracking, Kalman filter"
+tanim: "Object tracking links the detections in each frame of a video from frame to frame and gives every object a lasting identity. SORT predicts the next position of each track with a Kalman filter, matches the predictions to the new detections with an IoU cost and corrects each matched track with its measurement. The Kalman filter weighs the prediction and the measurement by their uncertainties."
+zorluk: orta
+sure: 9
+adimlar:
+  video:
+    baslik: "The video and three digits"
+    kisa: "Video"
+    metin: "Frame {kare} of the video: 48 × 32 pixels, one of 24 frames. Three digits pass: the 2 walks left to right, the 7 right to left, and the 4 enters from the right, stops for a while and walks back out. The 2 and the 7 cross in the middle. The tracker gives every digit an identity and keeps it while the digit stays in view."
+  olcum:
+    baslik: "Detections are noisy"
+    kisa: "Detections"
+    metin: "In every frame a detector gives the boxes of the digits. In this topic the true boxes stand in for the detector, and their centers are shifted by normal noise of σ = {sigma:1} pixels. This frame has {tespit} detections. The tracker does not know which box belongs to which digit; all it has are these red boxes and the tracks left from earlier frames."
+  olcum-ortme:
+    baslik: "One digit is hidden"
+    kisa: "Detections"
+    metin: "This frame has only {tespit} detections: the 2 is behind the 7 and the detector missed it. With occlusion on, a digit is not detected when the box of the digit in front overlaps it by more than 0.15; in the video this happens in frames {ortmeIlk} and {ortmeSon}. The centers of the remaining detections were shifted by noise of σ = {sigma:1} pixels."
+  tahmin:
+    baslik: "Kalman prediction, the ellipse grows"
+    kisa: "Prediction"
+    metin: "Every track has a Kalman filter. The state is four numbers: the x and y of the center and the velocity in each direction. Under the constant velocity assumption the position moves by the velocity in one frame: x⁻ = F x. The uncertainty grows too: P⁻ = F P Fᵀ + Q. Q is the process noise, here q = {q:1}; it says the velocity can change from frame to frame. On the right the dots are the earlier positions of a track, the ring is the prediction, the dashed ellipse the two standard deviation uncertainty and the dashed box the predicted box. The semi-major axis of the ellipse of track {odak} grew from {e0:1} to {e1:1} pixels. Since x and y are modeled with the same noise, the ellipse is a circle here."
+  eslesme:
+    baslik: "Matching with IoU"
+    kisa: "Matching"
+    metin: "Now {izSayisi} predicted boxes have to be matched to {tespit} detections. The cost of each pair is 1 − IoU, and the matching with the smallest total cost is sought. SORT uses the Hungarian method for this, and SciPy's linear_sum_assignment gives the same result; with so few objects every matching is tried here. A pair with IoU below {esikIou:1} does not count as matched. In this frame {eslesen} pairs were matched, the lowest IoU is {enAzIou:2}; the {yeniIz} unmatched detections start new tracks with new identities. The number above each box on the left is the identity it received."
+  duzeltme:
+    baslik: "Correction, the ellipse shrinks"
+    kisa: "Correction"
+    metin: "Every matched track is corrected with its measurement. The Kalman gain decides how much to trust the prediction and how much the measurement from the ratio of the two uncertainties: K = P⁻ Hᵀ (H P⁻ Hᵀ + R)⁻¹. R is the measurement noise, r = σ² but at least 0.25. For track {dzKimlik} the gain for x is {kazanc:2}: the new position goes this far along the way from the prediction to the measurement. The semi-major axis of the ellipse dropped from {e1d:1} to {e2:1} pixels. The velocity is not measured, but it is learned from the correction of the position as well."
+  duzeltme-yok:
+    baslik: "No track to correct"
+    kisa: "Correction"
+    metin: "In this frame no prediction was matched to a detection. The tracks stay without measurements; their positions are only predictions and their ellipses keep growing. The unmatched detections started new tracks."
+  kayip:
+    baslik: "A track without measurements"
+    kisa: "Lost"
+    metin: "Track {kayipKimlik} has had no measurement for {kayipSure} frames: its digit is behind another digit or is leaving the view. The track is not deleted right away; it moves on with the Kalman prediction and its ellipse grows every frame, now {kayipElips:1} pixels. When the digit reappears and the predicted box overlaps it enough, the identity is kept. A track that gets no measurement for more than {enCokKayip} frames is deleted."
+  ortme-yok:
+    baslik: "Every track measured in this frame"
+    kisa: "Occlusion"
+    metin: "In this frame every track was matched to a measurement. The 2 is behind the 7 in frames {ortmeIlk} and {ortmeSon}. Set the frame to {ortmeIlk} or {ortmeSon}: the track of the 2 gets no measurement, keeps walking with the prediction and gets the same identity back when the 2 reappears."
+  ortme-kapali:
+    baslik: "Occlusion off"
+    kisa: "Occlusion"
+    metin: "Occlusion is off: the detector also finds the digit behind, and every digit is measured in every frame it is in view. In real videos objects often occlude each other; that is why a tracker has to bridge frames without measurements with its prediction. Turn occlusion on and look at frame {ortmeIlk}."
+  kalmansiz-karisir:
+    baslik: "Without Kalman the identities get mixed"
+    kisa: "No Kalman"
+    metin: "On the right is the same tracking without Kalman: the prediction is just the last measured position. When the 2 goes behind the 7, its track waits at the old place. The 7 passes there, overlaps that box more and takes the identity of the 2; when the 2 reappears it is matched to the idle track of the 7. In the video there are {degisimKapali} identity switches without Kalman and {degisim} with it. The filter knows the velocity and predicts that the 2 keeps walking during the occlusion."
+  kalmansiz-ikisi:
+    baslik: "Identities can switch with Kalman too"
+    kisa: "No Kalman"
+    metin: "On the right is the same tracking without Kalman: the prediction is just the last measured position. In the video there are {degisimKapali} identity switches without Kalman and {degisim} with it. Kalman is still better but not perfect: as the noise grows the velocity estimate gets worse. For example, when the 4 stops suddenly the constant velocity assumption carries it forward, the predicted box loses the measurement and the 4 gets a new identity."
+  kalmansiz-ayni:
+    baslik: "Kalman does not come out ahead here"
+    kisa: "No Kalman"
+    metin: "On the right is the same tracking without Kalman: the prediction is just the last measured position. In the video there are {degisim} identity switches with Kalman and {degisimKapali} without it. With small noise or with occlusion off, the digits move much less than their own size in one frame; the box at the last position still overlaps the new box enough. The constant velocity assumption has a cost as well: when the 4 stops suddenly the filter carries it forward, and for some inputs one identity switches because of that."
+  ozet:
+    baslik: "A small SORT"
+    kisa: "Summary"
+    metin: "This tracker has the structure of SORT: detection, Kalman prediction, matching with a 1 − IoU cost, correction, starting new tracks and deleting tracks that stay without measurements too long. The original SORT also keeps the area and the aspect ratio of the box in the state; here width and height come from the last measurement. Methods like DeepSORT add appearance features to the matching, so identities survive long occlusions too. A tracker cannot be better than its detector: it can only bridge missed detections for a few frames with its prediction. The video was generated by a script; it has none of the crowds, lighting and camera motion of real footage."
+hesap:
+  - "x⁻ = F x,  P⁻ = F P Fᵀ + q I"
+  - "K = P⁻ Hᵀ (H P⁻ Hᵀ + r I)⁻¹"
+  - "x = x⁻ + K (z − H x⁻),  P = P⁻ − K H P⁻"
+  - "q = {q:1}, r = σ² but at least 0.25: {r:2}"
+  - "cost = 1 − IoU, matched if IoU ≥ {esikIou:1}"
+  - "ID switches: {degisim} with Kalman, {degisimKapali} without"
+girdiler:
+  sigma:
+    etiket: "Measurement noise σ"
+    ipucu: "0 to 2 pixels. Standard deviation of the noise added to the centers of the detected boxes; the Kalman measurement noise is r = σ², at least 0.25."
+  q:
+    etiket: "Process noise q"
+    ipucu: "0 to 1. How much room the Kalman filter leaves for the velocity to change from frame to frame. The larger it is, the more the ellipse grows in prediction and the more the measurement is trusted in correction."
+  ortme:
+    etiket: "Occlusion"
+    ipucu: "0 off, 1 on. When on, the 2 is behind the 7 in frames 13 and 14 and is not detected."
+  kare:
+    etiket: "Frame"
+    ipucu: "4 to 23. The frame of the tracking shown step by step."
+etiketler:
+  solBaslik: "frame {kare}: detections"
+  sagBaslik: "tracks and Kalman"
+  video: "2 walks right, 7 walks left; 4 enters and stops"
+  olcum: "{tespit} detections, noise σ = {sigma:1} pixels"
+  olcumOrtme: "{tespit} detections: the 2 is behind the 7"
+  lejant: "red: detection, dashed box: Kalman track"
+  tahmin: "track {odak}: ellipse {e0:1} → {e1:1} pixels"
+  eslesme: "matched {eslesen}, new tracks {yeniIz}, lowest IoU {enAzIou:2}"
+  duzeltme: "track {dzKimlik}: ellipse {e1d:1} → {e2:1}, gain {kazanc:2}"
+  duzeltmeYok: "no matched track, ellipses keep growing"
+  kayip: "track {kayipKimlik}: no measurement for {kayipSure} frames"
+  ortmeYok: "occlusion in frames {ortmeIlk} and {ortmeSon}"
+  ortmeKapali: "occlusion off, every digit measured"
+  kalmanAcik: "with Kalman"
+  kalmanKapali: "without Kalman"
+  kalmansiz: "ID switches: {degisim} with Kalman, {degisimKapali} without"
+dene: "Turn occlusion on and step the frame from 12 to 16: the track of the 2 stays without measurements for two frames, its ellipse grows and the 2 gets the same identity back when it reappears. Set q to 0 and see how small the ellipses get; set the measurement noise to 2 and count the identity switches."
+cozumluSoru:
+  soru: "On a one-dimensional track the predicted position is 10 with uncertainty P⁻ = 3. A measurement of 14 arrives with measurement noise r = 1. What are the Kalman gain, the corrected position and the new uncertainty?"
+  adimlar:
+    - "In one dimension the gain is K = P⁻ / (P⁻ + r) = 3 / 4 = 0.75."
+    - "The corrected position is 10 + 0.75 × (14 − 10) = 13."
+    - "The new uncertainty is P = (1 − K) × P⁻ = 0.25 × 3 = 0.75."
+  cevap: "K = 0.75, position 13, P = 0.75. The prediction is less certain than the measurement, so the new position lies closer to the measurement; since a measurement arrived, the uncertainty drops from 3 to 0.75 and the ellipse shrinks."
+sorular:
+  - soru: "If a digit stays behind another digit for two frames, what does the Kalman tracker do?"
+    secenekler:
+      - "It moves the track on with the prediction, and the ellipse grows every frame"
+      - "It deletes the track right away"
+      - "It freezes the track at its last position"
+    dogru: 0
+    aciklama: "In a frame without a measurement only the prediction step runs: the position moves by the velocity and P grows. If no measurement arrives for more than a few frames, the track is deleted."
+  - soru: "With which cost are predicted boxes matched to new detections?"
+    secenekler:
+      - "1 − IoU"
+      - "The difference of the box areas"
+      - "The class of the digit"
+    dogru: 0
+    aciklama: "SORT uses a 1 − IoU cost and finds the matching with the smallest total cost with the Hungarian method. A pair whose IoU stays below the threshold does not count as matched."
+  - soru: "What happens to the Kalman gain when the measurement noise r grows?"
+    secenekler:
+      - "It shrinks, and the prediction is trusted more"
+      - "It grows, and the measurement is trusted more"
+      - "It does not change"
+    dogru: 0
+    aciklama: "In one dimension K = P⁻ / (P⁻ + r): as r grows K shrinks and the corrected position stays close to the prediction."
+  - soru: "When is the constant velocity model most wrong?"
+    secenekler:
+      - "When the object stops suddenly or changes direction"
+      - "When the object walks at the same speed"
+      - "When the object does not move at all"
+    dogru: 0
+    aciklama: "The model predicts the next position from the last velocity. When the 4 stops suddenly the filter carries it forward for a few frames; if the noise is large too, the predicted box can lose the measurement."
+kaynaklar:
+  - eser: "Bewley, Ge, Ott, Ramos and Upcroft, Simple Online and Realtime Tracking, ICIP, 2016"
+    baslik: "SORT"
+  - eser: "Kalman, A New Approach to Linear Filtering and Prediction Problems, Journal of Basic Engineering, 1960"
+    baslik: "Kalman filter"
+  - eser: "Kuhn, The Hungarian Method for the Assignment Problem, Naval Research Logistics Quarterly, 1955"
+    baslik: "Hungarian method"
+---

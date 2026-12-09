@@ -1,0 +1,146 @@
+---
+baslik: "Nesne takibi nedir, Kalman filtresi ve eşleme kimlikleri kareden kareye nasıl taşır"
+terim: "Multi-object tracking, Kalman filter"
+karsilik: "Çoklu nesne takibi, Kalman filtresi"
+tanim: "Nesne takibi, videonun her karesindeki tespitleri kareden kareye bağlayıp her nesneye kalıcı bir kimlik vermektir. SORT her iz için bir Kalman filtresiyle sonraki konumu tahmin eder, tahminleri yeni tespitlerle IoU maliyetiyle eşler ve eşlenen izi ölçümle düzeltir. Kalman filtresi tahmini ve ölçümü belirsizliklerine göre ağırlıklandırır."
+zorluk: orta
+sure: 9
+adimlar:
+  video:
+    baslik: "Video ve üç rakam"
+    kisa: "Video"
+    metin: "Videonun {kare}. karesi: 48 × 32 piksel, 24 karenin biri. Üç rakam geçer: 2 soldan sağa, 7 sağdan sola yürür, 4 sağdan girer, bir süre durur ve geri çıkar. 2 ile 7 videonun ortasında kesişir. Takipçinin işi her rakama bir kimlik vermek ve rakam kadrajda kaldıkça aynı kimliği korumaktır."
+  olcum:
+    baslik: "Tespitler gürültülü"
+    kisa: "Tespitler"
+    metin: "Her karede bir dedektör rakamların kutularını verir. Bu konuda dedektörün yerine gerçek kutular kullanılır ve merkezleri σ = {sigma:1} piksellik normal gürültüyle kaydırılır. Bu karede {tespit} tespit var. Takipçi hangi kutunun hangi rakama ait olduğunu bilmez; elinde yalnızca bu kırmızı kutular ve önceki karelerden kalan izler vardır."
+  olcum-ortme:
+    baslik: "Bir rakam görünmüyor"
+    kisa: "Tespitler"
+    metin: "Bu karede yalnızca {tespit} tespit var: 2 rakamı 7'nin arkasında kaldı ve dedektör onu bulamadı. Örtme açıkken önden geçen rakamın kutusu arkadakiyle 0,15'ten fazla örtüşünce arkadaki tespit edilmez; videoda bu {ortmeIlk}. ve {ortmeSon}. karelerde olur. Kalan tespitlerin merkezi σ = {sigma:1} piksellik gürültüyle kaydırıldı."
+  tahmin:
+    baslik: "Kalman tahmini, elips büyür"
+    kisa: "Tahmin"
+    metin: "Her izin bir Kalman filtresi var. Durum dört sayıdır: merkezin x ve y'si ile iki yöndeki hız. Sabit hız varsayımıyla bir kare sonra konum hız kadar ilerler: x⁻ = F x. Belirsizlik de büyür: P⁻ = F P Fᵀ + Q. Q süreç gürültüsüdür, burada q = {q:1}; hızın kareden kareye değişebileceğini söyler. Sağda noktalar izin önceki konumları, halka tahmin, kesikli elips iki standart sapmalık belirsizlik, kesikli kutu tahmin kutusudur. {odak} kimlikli izin elipsinin büyük yarı ekseni {e0:1} pikselden {e1:1} piksele çıktı. x ve y aynı gürültüyle modellendiği için elips burada bir çemberdir."
+  eslesme:
+    baslik: "IoU ile eşleme"
+    kisa: "Eşleme"
+    metin: "Şimdi {izSayisi} tahmin kutusu ile {tespit} tespit eşlenmeli. Her çiftin maliyeti 1 − IoU'dur ve toplam maliyeti en küçük eşleme aranır. SORT bunun için Macar yöntemini kullanır, SciPy'ın linear_sum_assignment'ı da aynı sonucu verir; burada nesne az olduğu için bütün eşlemeler denenir. IoU'su {esikIou:1}'den küçük çift eşlenmiş sayılmaz. Bu karede {eslesen} çift eşlendi, en küçük IoU {enAzIou:2}; eşlenmeyen {yeniIz} tespit yeni kimlikle yeni iz açar. Soldaki kutuların üstündeki sayı aldıkları kimliktir."
+  duzeltme:
+    baslik: "Düzeltme, elips küçülür"
+    kisa: "Düzeltme"
+    metin: "Eşlenen her iz ölçümle düzeltilir. Kalman kazancı tahmine mi ölçüme mi daha çok güvenileceğini iki belirsizliğin oranından seçer: K = P⁻ Hᵀ (H P⁻ Hᵀ + R)⁻¹. R ölçüm gürültüsüdür, r = σ² ama en az 0,25. {dzKimlik} kimlikli izde x için kazanç {kazanc:2}: yeni konum tahminden ölçüme giden yolun bu kadarını gider. Elipsin büyük yarı ekseni {e1d:1} pikselden {e2:1} piksele indi. Hız ölçülmez ama konumdaki düzeltmeden o da öğrenilir."
+  duzeltme-yok:
+    baslik: "Düzeltilecek iz yok"
+    kisa: "Düzeltme"
+    metin: "Bu karede hiçbir tahmin bir tespitle eşlenmedi. İzler ölçümsüz kalır; konumları yalnızca tahmindir ve elipsleri büyümeye devam eder. Eşlenmeyen tespitler yeni izler açtı."
+  kayip:
+    baslik: "Ölçümsüz iz"
+    kisa: "Kayıp"
+    metin: "{kayipKimlik} kimlikli iz {kayipSure} karedir ölçüm almadı: rakamı başka bir rakamın arkasında kaldı ya da kadrajdan çıkıyor. İz hemen silinmez; Kalman tahminiyle ilerler ve elipsi her karede büyür, şimdi {kayipElips:1} piksel. Rakam yeniden görününce tahmin kutusu onunla yeterince örtüşürse kimlik korunur. {enCokKayip} kareden uzun süre ölçüm gelmezse iz silinir."
+  ortme-yok:
+    baslik: "Bu karede her iz ölçüldü"
+    kisa: "Örtme"
+    metin: "Bu karede her iz bir ölçümle eşlendi. 2 rakamı {ortmeIlk}. ve {ortmeSon}. karelerde 7'nin arkasında kalır. Kareyi {ortmeIlk} ya da {ortmeSon} yap: 2'nin izi ölçüm alamaz, tahminle yürümeye devam eder ve 2 yeniden görününce aynı kimliği alır."
+  ortme-kapali:
+    baslik: "Örtme kapalı"
+    kisa: "Örtme"
+    metin: "Örtme kapalı: dedektör arkada kalan rakamı da bulur, her rakam kadrajda olduğu her karede ölçülür. Gerçek videolarda nesneler birbirini sık sık örter; takipçi bu yüzden ölçümsüz kareleri tahminle geçmek zorundadır. Örtmeyi açıp {ortmeIlk}. kareye bak."
+  kalmansiz-karisir:
+    baslik: "Kalman olmadan kimlikler karışır"
+    kisa: "Kalman'sız"
+    metin: "Sağda aynı takip Kalman'sız: tahmin yalnızca son ölçülen konumdur. 2 7'nin arkasına girince izi eski yerinde bekler. 7 oradan geçerken o kutuyla daha çok örtüşür ve 2'nin kimliğini alır; 2 yeniden görününce 7'nin boşta kalan izine eşlenir. Videoda Kalman'sız {degisimKapali}, Kalman'la {degisim} kimlik değişimi var. Hızı bilen filtre 2'nin örtme sırasında da yürüdüğünü tahmin eder."
+  kalmansiz-ikisi:
+    baslik: "Kalman'la da kimlik değişebilir"
+    kisa: "Kalman'sız"
+    metin: "Sağda aynı takip Kalman'sız: tahmin yalnızca son ölçülen konumdur. Videoda Kalman'sız {degisimKapali}, Kalman'la {degisim} kimlik değişimi var. Kalman yine daha iyi ama kusursuz değil: gürültü büyüdükçe hız kestirimi bozulur. Örneğin 4 aniden durunca sabit hız varsayımı onu ileri taşır, tahmin kutusu ölçümden kopar ve 4 yeni bir kimlik alır."
+  kalmansiz-ayni:
+    baslik: "Bu girdilerde Kalman öne geçmiyor"
+    kisa: "Kalman'sız"
+    metin: "Sağda aynı takip Kalman'sız: tahmin yalnızca son ölçülen konumdur. Videoda Kalman'la {degisim}, Kalman'sız {degisimKapali} kimlik değişimi var. Gürültü küçükken ya da örtme kapalıyken rakamlar bir karede kendi boylarından çok daha az yer değiştirir; son konumdaki kutu yeni kutuyla yeterince örtüşür. Sabit hız varsayımının da bedeli var: 4 aniden durunca filtre onu ileri taşır ve bazı girdilerde bu yüzden bir kimlik fazladan değişir."
+  ozet:
+    baslik: "SORT'un küçük hali"
+    kisa: "Özet"
+    metin: "Bu takipçi SORT'un yapısındadır: tespit, Kalman tahmini, 1 − IoU maliyetiyle eşleme, düzeltme, yeni iz açma ve uzun süre ölçümsüz kalan izi silme. Asıl SORT kutunun alanını ve en boy oranını da durumda tutar; burada en ve boy son ölçümden alınır. DeepSORT gibi yöntemler eşlemeye görünüş özelliklerini de katar, böylece uzun örtmelerden sonra da kimlik korunur. Takipçi tespitçiden iyi olamaz: kaçan tespitleri yalnızca birkaç kare tahminle kapatabilir. Video bir betikle üretildi; gerçek görüntülerdeki kalabalık, ışık ve kamera hareketi burada yoktur."
+hesap:
+  - "x⁻ = F x,  P⁻ = F P Fᵀ + q I"
+  - "K = P⁻ Hᵀ (H P⁻ Hᵀ + r I)⁻¹"
+  - "x = x⁻ + K (z − H x⁻),  P = P⁻ − K H P⁻"
+  - "q = {q:1}, r = σ² ama en az 0,25: {r:2}"
+  - "maliyet = 1 − IoU, eşleme için IoU ≥ {esikIou:1}"
+  - "kimlik değişimi: Kalman ile {degisim}, olmadan {degisimKapali}"
+girdiler:
+  sigma:
+    etiket: "Ölçüm gürültüsü σ"
+    ipucu: "0 ile 2 piksel arası. Tespit kutularının merkezine eklenen gürültünün standart sapması; Kalman'ın ölçüm gürültüsü r = σ², en az 0,25."
+  q:
+    etiket: "Süreç gürültüsü q"
+    ipucu: "0 ile 1 arası. Kalman'ın hızın kareden kareye değişebileceğine verdiği pay. Büyüdükçe elips tahminde daha çok büyür ve düzeltmede ölçüme daha çok güvenilir."
+  ortme:
+    etiket: "Örtme"
+    ipucu: "0 kapalı, 1 açık. Açıkken 2 rakamı 13. ve 14. karelerde 7'nin arkasında kalır ve tespit edilmez."
+  kare:
+    etiket: "Kare"
+    ipucu: "4 ile 23 arası. Takibin adım adım gösterilen karesi."
+etiketler:
+  solBaslik: "kare {kare}: tespitler"
+  sagBaslik: "izler ve Kalman"
+  video: "2 sağa, 7 sola yürür; 4 girer ve durur"
+  olcum: "{tespit} tespit, gürültü σ = {sigma:1} piksel"
+  olcumOrtme: "{tespit} tespit: 2 rakamı 7'nin arkasında"
+  lejant: "kırmızı tespit, kesikli kutu Kalman izi"
+  tahmin: "{odak} kimlikli iz: elips {e0:1} → {e1:1} piksel"
+  eslesme: "eşlenen {eslesen}, yeni iz {yeniIz}, en küçük IoU {enAzIou:2}"
+  duzeltme: "{dzKimlik} kimlikli iz: elips {e1d:1} → {e2:1}, kazanç {kazanc:2}"
+  duzeltmeYok: "eşlenen iz yok, elipsler büyüyor"
+  kayip: "{kayipKimlik} kimlikli iz {kayipSure} karedir ölçümsüz"
+  ortmeYok: "örtme {ortmeIlk}. ve {ortmeSon}. karelerde"
+  ortmeKapali: "örtme kapalı, her rakam her karede ölçülür"
+  kalmanAcik: "Kalman ile"
+  kalmanKapali: "Kalman olmadan"
+  kalmansiz: "kimlik değişimi: Kalman ile {degisim}, olmadan {degisimKapali}"
+dene: "Örtmeyi aç ve kareyi 12'den 16'ya adım adım ilerlet: 2'nin izi iki kare ölçümsüz kalır, elipsi büyür ve 2 yeniden görününce aynı kimliği alır. q'yu 0 yap ve elipslerin ne kadar küçüldüğüne bak; ölçüm gürültüsünü 2 yap ve kimlik değişimlerini say."
+cozumluSoru:
+  soru: "Tek boyutlu bir izde tahmin edilen konum 10, belirsizliği P⁻ = 3. Ölçüm 14 geliyor, ölçüm gürültüsü r = 1. Kalman kazancı, düzeltilmiş konum ve yeni belirsizlik nedir?"
+  adimlar:
+    - "Tek boyutta kazanç K = P⁻ / (P⁻ + r) = 3 / 4 = 0,75."
+    - "Düzeltilmiş konum 10 + 0,75 × (14 − 10) = 13."
+    - "Yeni belirsizlik P = (1 − K) × P⁻ = 0,25 × 3 = 0,75."
+  cevap: "K = 0,75, konum 13, P = 0,75. Tahmin ölçümden daha belirsiz olduğu için yeni konum ölçüme daha yakındır; ölçüm geldiği için belirsizlik 3'ten 0,75'e iner ve elips küçülür."
+sorular:
+  - soru: "Bir rakam iki kare boyunca başka bir rakamın arkasında kalırsa Kalman'lı takipçi ne yapar?"
+    secenekler:
+      - "İzi tahminle ilerletir, elips her karede büyür"
+      - "İzi hemen siler"
+      - "İzi son konumunda dondurur"
+    dogru: 0
+    aciklama: "Ölçüm gelmeyen karede yalnızca tahmin adımı çalışır: konum hız kadar ilerler, P büyür. Birkaç kareden uzun süre ölçüm gelmezse iz silinir."
+  - soru: "Tahmin kutuları ile yeni tespitler hangi maliyetle eşlenir?"
+    secenekler:
+      - "1 − IoU"
+      - "Kutu alanlarının farkı"
+      - "Rakamın sınıfı"
+    dogru: 0
+    aciklama: "SORT 1 − IoU maliyetini kullanır ve toplam maliyeti en küçük eşlemeyi Macar yöntemiyle bulur. IoU'su eşiğin altında kalan çift eşlenmiş sayılmaz."
+  - soru: "Ölçüm gürültüsü r büyürse Kalman kazancı ne olur?"
+    secenekler:
+      - "Küçülür, tahmine daha çok güvenilir"
+      - "Büyür, ölçüme daha çok güvenilir"
+      - "Değişmez"
+    dogru: 0
+    aciklama: "Tek boyutta K = P⁻ / (P⁻ + r): r büyüdükçe K küçülür ve düzeltilmiş konum tahmine yakın kalır."
+  - soru: "Sabit hız modeli en çok hangi durumda yanılır?"
+    secenekler:
+      - "Nesne aniden durunca ya da yön değiştirince"
+      - "Nesne aynı hızla yürürken"
+      - "Nesne hiç kıpırdamazken"
+    dogru: 0
+    aciklama: "Model bir sonraki konumu son hıza göre tahmin eder. 4 aniden durduğunda filtre onu birkaç kare ileri taşır; gürültü de büyükse tahmin kutusu ölçümden kopabilir."
+kaynaklar:
+  - eser: "Bewley, Ge, Ott, Ramos ve Upcroft, Simple Online and Realtime Tracking, ICIP, 2016"
+    baslik: "SORT"
+  - eser: "Kalman, A New Approach to Linear Filtering and Prediction Problems, Journal of Basic Engineering, 1960"
+    baslik: "Kalman filter"
+  - eser: "Kuhn, The Hungarian Method for the Assignment Problem, Naval Research Logistics Quarterly, 1955"
+    baslik: "Hungarian method"
+---

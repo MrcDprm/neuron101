@@ -1,0 +1,182 @@
+---
+baslik: "İki aşamalı tespit nedir, R-CNN önce bölge önerip sonra sınıflayarak nesneleri nasıl bulur"
+terim: "R-CNN"
+karsilik: "Bölge tabanlı evrişimli ağ"
+tanim: "İki aşamalı tespit önce görüntüde nesne olabilecek bölgeleri önerir, sonra her öneriyi ayrı sınıflar ve kutusunu düzeltir. R-CNN önerileri seçici aramayla bulur ve her birini evrişimli ağdan geçirir. Fast R-CNN ağı görüntüye bir kez uygular ve önerileri haritadan keser; Faster R-CNN önerileri de bir ağla çıkarır."
+zorluk: orta
+sure: 9
+adimlar:
+  tuval:
+    baslik: "İki eşik"
+    kisa: "Eşikler"
+    metin: "Solda tuval {tuval}. Birinci aşama, nesnenin ne olduğunu bilmeden nerede olabileceğini önerir. Burada öneriler iki eşikle başlar: 0,3 ve 0,6. Sağda kırmızı pikseller ikisini de, mavi pikseller yalnızca 0,3'ü geçiyor. Kalemin soluk kenarları yalnızca düşük eşikte nesneye katılır; iki eşik aynı rakama biraz farklı iki kutu verir."
+  bilesen:
+    baslik: "Bağlantılı bileşenler"
+    kisa: "Bileşenler"
+    metin: "Her eşikte birbirine 8 komşulukla değen pikseller bir bileşen olur; 9. ünitedeki bölge tabanlı segmentasyonun en sade hali. 3 pikselden küçük bileşenler gürültü sayılıp atılır. İki eşikte {bilesenSayisi} farklı kutu çıktı ve her biri bir öneri. Rakamlar birbirine değmediği için burada her bileşen bir rakamı kapsar. Gerçek bir fotoğrafta tek bir nesne çoğu zaman birçok renk bölgesine bölünür."
+  birlestir:
+    baslik: "Hiyerarşik birleştirme"
+    kisa: "Birleştirme"
+    metin: "Bir nesne birkaç bölgeye bölünmüş olabilir. Bu yüzden her eşikte en yakın iki bölge birleştirilir ve ikisini kapsayan kutu hem yeni bir bölge hem yeni bir öneri olur; tek bölge kalana kadar sürer. Yakınlık, iki kutu arasındaki yatay ve dikey boşlukların toplamıdır. {birlesimSayisi} birleşimle öneri sayısı {oneriSayisi} oldu; aynı kutu iki kez önerilmez. Gerçek seçici arama bölgeleri renk, doku, boyut ve doluluk benzerliğine göre birleştirir ve bir fotoğrafta binlerce öneri verir; bu tuvallerde öneri sayısı 2 ile 10 arasındadır."
+  birlestir-yok:
+    baslik: "Birleştirilecek bölge yok"
+    kisa: "Birleştirme"
+    metin: "Bu tuvalde tek rakam var: her eşikte tek bileşen çıkar ve birleştirilecek ikinci bölge yoktur. Öneriler yalnızca bileşenlerdir, {oneriSayisi} öneri. Birden çok bölgede en yakın iki bölge birleştirilir ve ikisini kapsayan kutu yeni bir öneri olur. Gerçek seçici arama bölgeleri renk, doku, boyut ve doluluk benzerliğine göre birleştirir ve bir fotoğrafta binlerce öneri verir; bu tuvallerde öneri sayısı 2 ile 10 arasındadır."
+  kirpinti:
+    baslik: "Öneriyi çevresiyle kesmek"
+    kisa: "Kırpıntı"
+    metin: "İkinci aşama her öneriye ayrı bakar. Seçili öneri {oneri}: sol üst köşesi {x1}, {y1}, boyu {en} × {boy} piksel. Kesilen parça önerinin kendisi değil, her yanda {px} ve {py} piksel büyütülmüş soluk kesikli kutudur: eninin ve boyunun yaklaşık dörtte biri. Tuvalin dışına taşan kısım kağıt sayılır. Ağ böylece rakamın kutudan taşıp taşmadığını görür ve kutuyu doğru yöne düzeltebilir. Parça çift doğrusal ara değerle 16 × 16'ya ölçeklenir; en boy oranı korunmaz. R-CNN de önerinin çevresinden 16 piksellik bir pay alıp 227 × 227'ye gerer."
+  sinif-nesne:
+    baslik: "Sınıf: {sinif}"
+    kisa: "Sınıf"
+    metin: "Kırpıntı 10. ünitenin küçük evrişimli ağına girer. Bu sürümün çıktısı 11 sınıftır: 10 rakam ve en alttaki çubuk, arka plan. Ağ eğitimde gerçek kutuyla IoU'su 0,5 ya da daha büyük önerileri o rakam, 0,3'ten küçükleri arka plan olarak gördü. Bu öneride en büyük olasılık {sinif} rakamının: {guven:2}. Betiğin ayırdığı deneme kırpıntılarında doğruluk yüzde {dogruluk}; üretilmiş tuvaller gerçek fotoğraflar kadar çeşitli olmadığı için bu kolay bir sınavdır."
+  sinif-arka:
+    baslik: "Sınıf: arka plan"
+    kisa: "Sınıf"
+    metin: "Kırpıntı 10. ünitenin küçük evrişimli ağına girer. Bu sürümün çıktısı 11 sınıftır: 10 rakam ve en alttaki çubuk, arka plan. Ağ eğitimde gerçek kutuyla IoU'su 0,5 ya da daha büyük önerileri o rakam, 0,3'ten küçükleri arka plan olarak gördü. Bu öneri birden çok rakamı kapsıyor ve en çok örtüştüğü gerçek kutuyla IoU'su {once:2}; ağ ona {guven:2} olasılıkla arka plan diyor. Önerilerin çoğu böyle elenir."
+  duzeltme-kotu:
+    baslik: "Kutu düzeltmesi"
+    kisa: "Düzeltme"
+    metin: "Aynı 400 özellikten bir katman daha 4 sayı verir: {d0:2}, {d1:2}, {d2:2}, {d3:2}. İlk ikisi merkezin kaymasıdır ve önerinin eni ve boyuyla ölçülür: yeni merkez x = cx + d0 × en. Son ikisi ölçeğin logaritmasıdır: yeni en = en × e^d2; aynı sayı küçük ve büyük kutuda aynı oranda düzeltir. Bu sayılar çok küçük olduğu için eğitimde Faster R-CNN'deki gibi 10, 10, 5 ve 5 ile büyütüldü; yoksa kayıpta sınıflama ağır basar ve kutu başı neredeyse hiç öğrenmez. Bu öneri gerçek kutuya tam oturmuyordu ama düzeltme onu bu kez yaklaştıramadı: IoU önce {once:2}, sonra {sonra:2}. Küçük bir ağın düzeltmesi her öneride işe yaramaz; ortalamada yarar: 200 rastgele tuvalde tam oturmayan önerilerin ortalama IoU'su düzeltmeyle 0,85'ten 0,87'ye çıkıyor."
+  duzeltme-iyi:
+    baslik: "Kutu düzeltmesi"
+    kisa: "Düzeltme"
+    metin: "Aynı 400 özellikten bir katman daha 4 sayı verir: {d0:2}, {d1:2}, {d2:2}, {d3:2}. İlk ikisi merkezin kaymasıdır ve önerinin eni ve boyuyla ölçülür: yeni merkez x = cx + d0 × en. Son ikisi ölçeğin logaritmasıdır: yeni en = en × e^d2; aynı sayı küçük ve büyük kutuda aynı oranda düzeltir. Bu sayılar çok küçük olduğu için eğitimde Faster R-CNN'deki gibi 10, 10, 5 ve 5 ile büyütüldü; yoksa kayıpta sınıflama ağır basar ve kutu başı neredeyse hiç öğrenmez. Bu öneri gerçek kutuya tam oturmuyordu; düzeltme onu yaklaştırdı: IoU önce {once:2}, sonra {sonra:2}. Düzeltmenin işi budur: kaba bir öneriyi gerçek kutuya yaklaştırmak."
+  duzeltme-uzak:
+    baslik: "Kutu düzeltmesi"
+    kisa: "Düzeltme"
+    metin: "Aynı 400 özellikten bir katman daha 4 sayı verir: {d0:2}, {d1:2}, {d2:2}, {d3:2}. İlk ikisi merkezin kaymasıdır ve önerinin eni ve boyuyla ölçülür: yeni merkez x = cx + d0 × en. Son ikisi ölçeğin logaritmasıdır: yeni en = en × e^d2; aynı sayı küçük ve büyük kutuda aynı oranda düzeltir. Bu sayılar çok küçük olduğu için eğitimde Faster R-CNN'deki gibi 10, 10, 5 ve 5 ile büyütüldü; yoksa kayıpta sınıflama ağır basar ve kutu başı neredeyse hiç öğrenmez. Bu öneri gerçek kutudan uzaktı: IoU önce {once:2}, sonra {sonra:2}, 0,5'in altında kaldı. Düzeltme birkaç piksellik kaymaları giderir; yanlış yere düşmüş ya da iki rakamı birden kapsayan bir öneriyi kurtaramaz. Böyle kutuları NMS ya da güven eşiği eler."
+  duzeltme-tam:
+    baslik: "Tam oturan öneri"
+    kisa: "Düzeltme"
+    metin: "Aynı 400 özellikten bir katman daha 4 sayı verir: {d0:2}, {d1:2}, {d2:2}, {d3:2}. İlk ikisi merkezin kaymasıdır ve önerinin eni ve boyuyla ölçülür: yeni merkez x = cx + d0 × en. Son ikisi ölçeğin logaritmasıdır: yeni en = en × e^d2; aynı sayı küçük ve büyük kutuda aynı oranda düzeltir. Bu sayılar çok küçük olduğu için eğitimde Faster R-CNN'deki gibi 10, 10, 5 ve 5 ile büyütüldü; yoksa kayıpta sınıflama ağır basar ve kutu başı neredeyse hiç öğrenmez. Bu öneri gerçek kutunun aynısı, IoU 1: gerçek kutular da kalem piksellerinden çıkarıldığı için bu tuvallerde rakam önerilerinin yarısı tam oturur. Düzeltme bunlara küçük bir sapma ekler ve IoU {sonra:2} olur. Düzeltme kaba önerileri gerçek kutuya yaklaştırmak için öğrenildi; tam oturan bir öneride düzeltilecek bir şey yoktur."
+  duzeltme-yok:
+    baslik: "Arka plan düzeltilmez"
+    kisa: "Düzeltme"
+    metin: "Aynı 400 özellikten bir katman daha kutuyu düzelten 4 sayı verir, ama bu sayılar yalnızca arka plan olmayan önerilerde kullanılır; eğitimde de düzeltme kaybı yalnızca rakam önerilerinde hesaplandı. Bu öneri burada elenir. Düzeltmenin biçimi: merkez önerinin eni ve boyu cinsinden kayar, en ve boy e üzeri d2 ve e üzeri d3 ile çarpılır."
+  adaylar:
+    baslik: "Bütün öneriler"
+    kisa: "Öneriler"
+    metin: "Aynı iş {oneriSayisi} önerinin hepsine yapıldı: {nesneSayisi} öneri bir rakam, {arkaSayisi} öneri arka plan çıktı. Rakam önerileri düzeltilmiş kutularıyla kırmızı, arka plan önerileri soluk. Sağda gerçek kutular. Aynı rakamı iki eşiğin bileşenleri ayrı ayrı kapsadığı için bazı rakamlarda iki kırmızı kutu üst üste biniyor."
+  nms:
+    baslik: "NMS"
+    kisa: "NMS"
+    metin: "Her rakama tek kutu kalmalı. Önceki konudaki NMS kutuları güvene göre sıralar, en güvenilir kutuyu tutar ve onunla IoU'su 0,3'ten büyük olanları eler. {nesneSayisi} kutudan {sonucSayisi} kaldı, {elenenSayisi} kutu elendi. Tuvaldeki {rakamSayisi} rakamın hepsi doğru sınıfla bulundu; gerçek kutularla IoU {enAzIou:2} ile {enCokIou:2} arasında, hepsi 0,5 eşiğinin üstünde."
+  rcnn:
+    baslik: "R-CNN'in bedeli"
+    kisa: "R-CNN"
+    metin: "Bu yolda ağ her öneri için baştan çalışır: {oneriSayisi} öneri, {oneriSayisi} ileri yayılım. Sağdaki şerit bunlardan biridir: 16 × 16 kırpıntı, iki evrişim, bir pooling ve 11 sınıflı katman. R-CNN bir fotoğrafta yaklaşık 2000 öneriyi 227 × 227'ye gerip her birini büyük bir evrişimli ağdan geçirir. Üst üste binen öneriler aynı pikselleri defalarca işler ve bir fotoğraf saniyeler sürer."
+  fast:
+    baslik: "Fast R-CNN: ağ bir kez bakar"
+    kisa: "Fast R-CNN"
+    metin: "Fast R-CNN evrişim katmanlarını görüntüye bir kez uygular. Öneriler görüntüden değil son evrişimin haritasından kesilir: bu küçük ağda 48 × 48 tuval 21 × 21'lik bir haritaya iner, öneri kutusu da yaklaşık yarı boyuna. RoI pooling her öneri parçasını 5 × 5'lik bir ızgaraya böler ve her hücrede en büyük değeri alır; farklı boydaki öneriler aynı 400 sayıyı verir. Sınıf ve kutu düzeltmesi tek ağda birlikte öğrenilir. Şerit bu ağın Fast R-CNN düzeninde nasıl görüneceğini gösterir; sahnedeki tespitler R-CNN yoluyla yapıldı."
+  faster:
+    baslik: "Faster R-CNN: önerileri de ağ verir"
+    kisa: "Faster R-CNN"
+    metin: "Fast R-CNN'de en yavaş adım öneriler kaldı: seçici arama işlemcide çalışır ve bir fotoğrafta yaklaşık 2 saniye sürer. Faster R-CNN önerileri bir bölge öneri ağıyla çıkarır. Bu ağ aynı evrişim haritasının her konumunda 3 boy ve 3 en boy oranından 9 çapa kutusuna bakar; her çapa için nesne olup olmadığını ve kutunun nasıl düzeltileceğini tahmin eder. İki ağ aynı haritayı paylaştığı için öneriler neredeyse ek maliyetsiz gelir."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "İki aşamalı tespit işi ikiye böler: önce nerede bir şey olabileceği, sonra o şeyin ne olduğu ve kutusunun tam yeri. Faster R-CNN ve onun üstüne kurulan Mask R-CNN, doğruluğun hızdan önemli olduğu işlerde hala kullanılır. Bedeli her öneri için ikinci bir hesaptır. Sonraki konu, tek aşamalı tespit, öneri aşamasını kaldırır ve bütün kutuları tek ileri yayılımda verir."
+hesap:
+  - "öneri {oneri}: {x1}, {y1}, {x2}, {y2}"
+  - "d = {d0:2}, {d1:2}, {d2:2}, {d3:2}"
+  - "yeni cx = cx + d0 × en, yeni en = en × e^d2"
+  - "IoU: önce {once:2}, düzeltmeyle {sonra:2}"
+girdiler:
+  tuval:
+    etiket: "Tuval"
+    ipucu: "1 ile 6 arası. Altı tespit tuvalinden biri; her birinde 1 ile 3 rakam var."
+  oneri:
+    etiket: "Öneri"
+    ipucu: "0 ile 9 arası. İkinci aşamada yakından bakılan önerinin sırası; tuvalde daha az öneri varsa sonuncusu seçilir."
+etiketler:
+  tuvalBaslik: "tuval {tuval}"
+  esikBaslik: "0,3 ve 0,6 eşikleri"
+  esikLejant: "mavi yalnızca 0,3'ü, kırmızı 0,6'yı da geçen piksel"
+  bilesen: "iki eşikte {bilesenSayisi} bileşen kutusu"
+  birlestir: "{birlesimSayisi} birleşimle {oneriSayisi} öneri"
+  birlestirYok: "birleştirilecek bölge yok, {oneriSayisi} öneri"
+  oneriEtiket: "öneri {oneri}"
+  kirpintiBaslik: "16 × 16 kırpıntı"
+  kirpinti: "öneri {oneri}: {en} × {boy} piksel, çevresiyle 16 × 16'ya"
+  payLejant: "soluk kesikli kutu: çevre paylı kırpıntı"
+  olasilikBaslik: "11 sınıfın olasılığı"
+  arkaEtiket: "arka plan {guven:2}"
+  sinifNesne: "en olası sınıf {sinif}, olasılık {guven:2}"
+  sinifArka: "en olası sınıf arka plan, olasılık {guven:2}"
+  duzeltme: "siyah gerçek, kesikli öneri, kırmızı düzeltilmiş kutu"
+  duzeltmeIou: "IoU düzeltmeden önce {once:2}, sonra {sonra:2}"
+  duzeltmeYok: "arka plan önerisinin kutusu düzeltilmez"
+  gercekBaslik: "gerçek kutular"
+  adaylar: "{nesneSayisi} öneri rakam, {arkaSayisi} öneri arka plan"
+  lejant: "kırmızı düzeltilmiş kutu, soluk arka plan önerisi"
+  nms: "NMS {nesneSayisi} kutudan {sonucSayisi} tanesini tuttu"
+  sonucIou: "gerçek kutularla IoU {enAzIou:2} ile {enCokIou:2} arası"
+  rcnnBaslik: "R-CNN: öneri başına ağ"
+  rcnnSerit: "16 × 16 girdi, 11 sınıf"
+  rcnn: "{oneriSayisi} öneri, {oneriSayisi} ileri yayılım"
+  fastBaslik: "Fast R-CNN"
+  fastSerit: "48 × 48 girdi, bir kez"
+  fast: "öneriler 21 × 21 haritadan kesilip 5 × 5'e iner"
+  fasterBaslik: "Faster R-CNN"
+  fasterSerit: "öneriler bu haritadan"
+  faster: "öneri ağı her konumda 9 çapa kutusuna bakar"
+  ozet: "{rakamSayisi} rakam, {sonucSayisi} tespit"
+dene: "Öneri girdisini değiştir: birleştirmeden doğan büyük kutular arka plan çıkar, bileşen kutuları bir rakam. 0,3 eşiğindeki bileşenler gerçek kutuya tam oturur ve düzeltme onlara küçük bir sapma ekler. 0,6 eşiğindekilerde sonuç karışık: tuval 1'de öneri 6 ve 7 yaklaşır, öneri 5 biraz uzaklaşır. Tuval 3'te öneri 3 iki 4'ü birden kapsar ama 4 sanılır; onu NMS eler."
+cozumluSoru:
+  soru: "Öneri kutusu 10, 20, 30, 40. Kutu başı d = 0,1, −0,05, 0 ve ln 2 ≈ 0,69 veriyor. Düzeltilmiş kutu nedir?"
+  adimlar:
+    - "Önerinin eni ve boyu 20, merkezi 20, 30."
+    - "Yeni merkez x = 20 + 0,1 × 20 = 22, y = 30 − 0,05 × 20 = 29."
+    - "Yeni en 20 × e^0 = 20, yeni boy 20 × e^ln 2 = 40."
+    - "Köşeler: 22 − 10 = 12, 29 − 20 = 9, 22 + 10 = 32, 29 + 20 = 49."
+  cevap: "12, 9, 32, 49. Kutu biraz sağa ve yukarı kaydı, eni aynı kaldı, boyu iki katına çıktı."
+sorular:
+  - soru: "R-CNN'de ikinci aşamanın girdisi nedir?"
+    secenekler:
+      - "Önerinin kesilip sabit boya ölçeklenmiş görüntüsü"
+      - "Bütün görüntü"
+      - "Gerçek kutular"
+    dogru: 0
+    aciklama: "Her öneri görüntüden kesilir, ağın beklediği boya gerilir ve ağdan ayrı ayrı geçer."
+  - soru: "Fast R-CNN, R-CNN'e göre neyi değiştirir?"
+    secenekler:
+      - "Evrişimler görüntüye bir kez uygulanır, öneriler haritadan kesilir"
+      - "Öneriler bir ağla çıkarılır"
+      - "NMS kaldırılır"
+    dogru: 0
+    aciklama: "Öneriler hala seçici aramadan gelir ama her biri için evrişimler baştan hesaplanmaz; RoI pooling haritadan sabit boyda bir parça alır."
+  - soru: "Faster R-CNN'de bölge önerilerini ne verir?"
+    secenekler:
+      - "Evrişim haritası üstünde çalışan bir öneri ağı"
+      - "Seçici arama"
+      - "Bağlantılı bileşenler"
+    dogru: 0
+    aciklama: "Bölge öneri ağı her konumdaki çapa kutuları için nesne olup olmadığını ve kutu düzeltmesini tahmin eder; haritayı tespit ağıyla paylaşır."
+  - soru: "Kutu düzeltmesinde en ve boy neden oranın logaritmasıyla öğrenilir?"
+    secenekler:
+      - "Aynı sayı küçük ve büyük kutuda aynı oranda düzeltsin ve en eksi çıkmasın diye"
+      - "Eğitim daha az örnekle bitsin diye"
+      - "Merkez kayması hesaplanabilsin diye"
+    dogru: 0
+    aciklama: "Yeni en = en × e^d: d = 0 kutuyu değiştirmez, d = ln 2 her boyda kutuyu iki katına çıkarır ve sonuç hep artıdır."
+  - soru: "Bir öneri iki rakamı birden kapsıyorsa sınıflayıcının cevabı ne olmalı?"
+    secenekler:
+      - "Arka plan"
+      - "Güveni yüksek olan rakam"
+      - "İki rakamın ortalaması"
+    dogru: 0
+    aciklama: "Böyle bir önerinin iki gerçek kutuyla da IoU'su düşüktür; eğitimde 0,3'ün altındaki öneriler arka plan sayıldı."
+kaynaklar:
+  - eser: "Girshick, Donahue, Darrell ve Malik, Rich Feature Hierarchies for Accurate Object Detection and Semantic Segmentation, CVPR, 2014"
+    baslik: "R-CNN"
+  - eser: "Girshick, Fast R-CNN, ICCV, 2015"
+    baslik: "RoI pooling"
+  - eser: "Ren, He, Girshick ve Sun, Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks, NeurIPS, 2015"
+    baslik: "Region proposal networks"
+  - eser: "Uijlings ve diğerleri, Selective Search for Object Recognition, IJCV, 2013"
+    baslik: "Selective search"
+  - eser: "Szeliski, Computer Vision: Algorithms and Applications, 2. baskı, Springer, 2022"
+    baslik: "Object detection"
+---

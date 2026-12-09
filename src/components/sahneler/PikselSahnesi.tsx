@@ -21,7 +21,8 @@ export interface Izgara {
   readonly n: number;
   readonly m: number;
   readonly v: readonly number[];
-  readonly mod: 'ikili' | 'gri' | 'isi';
+  // sinif: hücre değeri sınıf numarasıdır; 0 kağıt, 1 rota kırmızısı, 2 göl mavisi.
+  readonly mod: 'ikili' | 'gri' | 'isi' | 'sinif';
   // Verilirse hücreye dokununca boyanan parçanın adı bu önek ve hücrenin sırasıdır, örneğin p17.
   readonly dokun: string;
   readonly vurgu: number;
@@ -76,6 +77,59 @@ function hucreYazisi(t: string, dil: 'tr' | 'en'): string {
   return m[1] ? sabitSayi(Number(t), m[1].length, dil) : sayi(Number(t), dil);
 }
 
+// Kutu türleri: gerçek kutu mürekkep, tahmin rota kırmızısı, öneri pirinç ve kesikli, elenen soluk ve kesikli. Tür
+// verilmeyen eski kutu pirinç ve kesiklidir. Etiket kutunun üstüne küçük yazıyla yazılır.
+export type KutuTuru = 'gercek' | 'tahmin' | 'oneri' | 'elenen' | 'eski';
+const KUTU_TURLERI: readonly KutuTuru[] = ['gercek', 'tahmin', 'oneri', 'elenen'];
+export interface KutuVarligi {
+  readonly id: string;
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+  readonly tur: KutuTuru;
+  readonly etiket: string;
+}
+export const KUTU_YAZI_BOYU = 11;
+// Kutu etiketinin kapladığı yer: kutunun sol üst köşesinin hemen üstünde.
+export const kutuEtiketKutusu = (k: KutuVarligi) => ({ x: k.x, y: k.y - KUTU_YAZI_BOYU - 2, width: k.etiket.length * KUTU_YAZI_BOYU * 0.62 + 2, height: KUTU_YAZI_BOYU + 2 });
+
+const kutuStili = (tur: KutuTuru) =>
+  tur === 'gercek'
+    ? { stroke: RENK.murekkep, strokeWidth: 2 }
+    : tur === 'tahmin'
+      ? { stroke: RENK.rota, strokeWidth: 2.5 }
+      : tur === 'oneri'
+        ? { stroke: RENK.pirinc, strokeWidth: 1.6, strokeDasharray: '4 3' }
+        : tur === 'elenen'
+          ? { stroke: RENK.murekkep, strokeWidth: 1.4, strokeOpacity: 0.3, strokeDasharray: '3 3' }
+          : { stroke: RENK.pirinc, strokeWidth: 2.5, strokeDasharray: '6 4' };
+
+// HOG çiçeği: hücre başına dokuz çizgi. Çizgi yönü o yöndeki gradyana diktir, yani kenarın kendisi; uzunluğu
+// histogram değeri. v hücre satırı, hücre sütunu, yön sırasıyla 0-1 arası.
+export interface HogCicegi {
+  readonly id: string;
+  readonly x: number;
+  readonly y: number;
+  readonly h: number;
+  readonly n: number;
+  readonly m: number;
+  readonly v: readonly number[];
+  readonly vurgu: number;
+}
+
+// İz: bir nesnenin kareler boyunca merkezleri, Kalman'ın tahmin noktası ve belirsizlik elipsi. Yerler sahne pikselidir.
+export interface IzVarligi {
+  readonly id: string;
+  readonly noktalar: readonly (readonly [number, number])[];
+  readonly tahmin: readonly [number, number] | null;
+  readonly rx: number;
+  readonly ry: number;
+  readonly aci: number;
+  readonly renk: number;
+}
+const IZ_RENKLERI = [RENK.rota, RENK.gol, RENK.pirinc, RENK.toprak[5]] as const;
+
 export interface Aktarim {
   readonly x: number;
   readonly y: number;
@@ -114,6 +168,7 @@ export const yaziKutusu = (y: Yazi) => {
 
 export function pikselYerlesimi(frame: SceneState, etiketler: Readonly<Record<string, string>>, degerler: Readonly<Record<string, Value | undefined>>, dil: 'tr' | 'en') {
   const varliklar = Object.entries(frame);
+  const sayilar = (v: Value | undefined) => yaziOf(v).split(',').filter(Boolean).map(Number);
   const izgaralar: Izgara[] = varliklar
     .filter(([id]) => id.startsWith('izgara-'))
     .map(([id, e]) => {
@@ -127,7 +182,7 @@ export function pikselYerlesimi(frame: SceneState, etiketler: Readonly<Record<st
         n,
         m: Math.max(1, Math.round(sayiOf(e['m'], n))),
         v: yaziOf(e['v']).split(',').filter(Boolean).map(Number),
-        mod: mod === 'gri' || mod === 'isi' ? mod : 'ikili',
+        mod: mod === 'gri' || mod === 'isi' || mod === 'sinif' ? mod : 'ikili',
         dokun: yaziOf(e['dokun']),
         vurgu: Math.round(sayiOf(e['vurgu'], -1)),
         opak: sayiOf(e['opacity'], 1),
@@ -145,9 +200,49 @@ export function pikselYerlesimi(frame: SceneState, etiketler: Readonly<Record<st
       etiket: yaziOf(e['etiket']),
       vurgu: sayiOf(e['vurgu']) >= 0.5,
     }));
-  const kutular = varliklar
+  const kutular: KutuVarligi[] = varliklar
     .filter(([id]) => id.startsWith('kutu-'))
+    .map(([id, e]) => {
+      const tur = yaziOf(e['tur']) as KutuTuru;
+      const anahtar = yaziOf(e['etiket']);
+      return {
+        id,
+        x: sayiOf(e['x']),
+        y: sayiOf(e['y']),
+        w: sayiOf(e['w']),
+        h: sayiOf(e['h']),
+        tur: KUTU_TURLERI.includes(tur) ? tur : 'eski',
+        // Etiket bir metin anahtarı değilse olduğu gibi yazılır; boşlukla ayrılmış her sayı dile göre, 0.93 Türkçede 0,93.
+        etiket: anahtar && etiketler[anahtar] ? doldur(etiketler[anahtar] ?? '', degerler, dil) : anahtar.split(' ').map((t) => (t ? hucreYazisi(t, dil) : t)).join(' '),
+      };
+    });
+  const kesisimler = varliklar
+    .filter(([id]) => id.startsWith('kesisim-'))
     .map(([id, e]) => ({ id, x: sayiOf(e['x']), y: sayiOf(e['y']), w: sayiOf(e['w']), h: sayiOf(e['h']) }));
+  const hoglar: HogCicegi[] = varliklar
+    .filter(([id]) => id.startsWith('hog-'))
+    .map(([id, e]) => {
+      const n = Math.max(1, Math.round(sayiOf(e['n'], 4)));
+      return { id, x: sayiOf(e['x']), y: sayiOf(e['y']), h: sayiOf(e['h'], 20), n, m: Math.max(1, Math.round(sayiOf(e['m'], n))), v: sayilar(e['v']), vurgu: Math.round(sayiOf(e['vurgu'], -1)) };
+    });
+  const nokta = (s: string): [number, number] | null => {
+    const [a, b] = s.split(',').map(Number);
+    return a === undefined || b === undefined || Number.isNaN(a) || Number.isNaN(b) ? null : [a, b];
+  };
+  const izler: IzVarligi[] = varliklar
+    .filter(([id]) => id.startsWith('iz-'))
+    .map(([id, e]) => ({
+      id,
+      noktalar: yaziOf(e['noktalar'])
+        .split(';')
+        .map(nokta)
+        .filter((p): p is [number, number] => p !== null),
+      tahmin: nokta(yaziOf(e['tahmin'])),
+      rx: sayiOf(e['rx']),
+      ry: sayiOf(e['ry']),
+      aci: sayiOf(e['aci']),
+      renk: Math.round(sayiOf(e['renk'])) % IZ_RENKLERI.length,
+    }));
   const yazilar: Yazi[] = varliklar
     .filter(([id]) => id.startsWith('yazi-'))
     .map(([id, e]) => {
@@ -155,7 +250,6 @@ export function pikselYerlesimi(frame: SceneState, etiketler: Readonly<Record<st
       return { id, x: sayiOf(e['x']), y: sayiOf(e['y']), metin: anahtar && etiketler[anahtar] ? doldur(etiketler[anahtar] ?? '', degerler, dil) : anahtar };
     })
     .filter((y) => y.metin);
-  const sayilar = (v: Value | undefined) => yaziOf(v).split(',').filter(Boolean).map(Number);
   const resimler: ResimVarligi[] = varliklar
     .filter(([id]) => id.startsWith('resim-'))
     .map(([id, e]) => ({ id, x: sayiOf(e['x']), y: sayiOf(e['y']), w: sayiOf(e['w']), h: sayiOf(e['h']), src: yaziOf(e['src']), opak: sayiOf(e['opacity'], 1) }))
@@ -191,7 +285,7 @@ export function pikselYerlesimi(frame: SceneState, etiketler: Readonly<Record<st
   const aktarim: Aktarim | null = a ? { x: sayiOf(a['x']), y: sayiOf(a['y']), w: sayiOf(a['w']), h: sayiOf(a['h']), v: sayilar(a['v']) } : null;
   const b = frame['buyutec'];
   const buyutec = b ? { x: sayiOf(b['x']), y: sayiOf(b['y']), s: sayiOf(b['s']), ax: sayiOf(b['ax']), ay: sayiOf(b['ay']), as: sayiOf(b['as']) } : null;
-  return { izgaralar, cubuklar, kutular, yazilar, resimler, histogramlar, tensorler, aktarim, buyutec };
+  return { izgaralar, cubuklar, kutular, kesisimler, hoglar, izler, yazilar, resimler, histogramlar, tensorler, aktarim, buyutec };
 }
 
 // 0-1 arası değerleri kutunun içinde soldan sağa çizgi olarak çizer.
@@ -211,6 +305,7 @@ interface Props {
 function hucreRengi(z: Izgara, v: number): { fill: string; opacity: number } {
   if (z.mod === 'ikili') return { fill: v >= 0.5 ? RENK.murekkep : RENK.levha, opacity: 1 };
   if (z.mod === 'gri') return { fill: RENK.murekkep, opacity: Math.min(1, Math.max(0, v)) };
+  if (z.mod === 'sinif') return { fill: v === 1 ? RENK.rota : v === 2 ? RENK.gol : RENK.levha, opacity: 1 };
   return { fill: v >= 0 ? RENK.rota : RENK.gol, opacity: Math.min(1, Math.abs(v)) };
 }
 
@@ -367,9 +462,72 @@ export default function PikselSahnesi({ frame, baslik, etiketler, degerler, dil,
           <rect x={y.buyutec.ax} y={y.buyutec.ay} width={y.buyutec.as} height={y.buyutec.as} />
         </g>
       )}
-      {y.kutular.map((k) => (
-        <rect key={k.id} x={k.x} y={k.y} width={k.w} height={k.h} fill="none" stroke={RENK.pirinc} strokeWidth={2.5} strokeDasharray="6 4" />
+      {y.hoglar.map((g) => (
+        <g key={g.id}>
+          <rect x={g.x} y={g.y} width={g.n * g.h} height={g.m * g.h} fill={RENK.levha} stroke={RENK.murekkep} strokeWidth={1.5} />
+          <path
+            d={Array.from({ length: g.n * g.m }, (_, c) => {
+              const [cx, cy] = [g.x + ((c % g.n) + 0.5) * g.h, g.y + (Math.floor(c / g.n) + 0.5) * g.h];
+              return Array.from({ length: 9 }, (_, k) => {
+                const d = g.v[c * 9 + k] ?? 0;
+                if (d <= 0) return '';
+                // Gradyan açısı (k + 0,5) × 20 derece; kenar ona diktir. Ekranda y aşağı doğru büyür.
+                const a = (((k + 0.5) * 20 + 90) * Math.PI) / 180;
+                const [dx, dy] = [(Math.cos(a) * d * g.h) / 2.2, (Math.sin(a) * d * g.h) / 2.2];
+                return `M${(cx - dx).toFixed(1)} ${(cy - dy).toFixed(1)}L${(cx + dx).toFixed(1)} ${(cy + dy).toFixed(1)}`;
+              }).join('');
+            }).join('')}
+            stroke={RENK.rota}
+            strokeWidth={1.6}
+            strokeLinecap="round"
+          />
+          {Array.from({ length: g.n - 1 }, (_, k) => (
+            <line key={`d${k}`} x1={g.x + (k + 1) * g.h} y1={g.y} x2={g.x + (k + 1) * g.h} y2={g.y + g.m * g.h} stroke={RENK.murekkep} strokeOpacity={0.15} />
+          ))}
+          {Array.from({ length: g.m - 1 }, (_, k) => (
+            <line key={`y${k}`} x1={g.x} y1={g.y + (k + 1) * g.h} x2={g.x + g.n * g.h} y2={g.y + (k + 1) * g.h} stroke={RENK.murekkep} strokeOpacity={0.15} />
+          ))}
+          {g.vurgu >= 0 && g.vurgu < g.n * g.m && (
+            <rect x={g.x + (g.vurgu % g.n) * g.h} y={g.y + Math.floor(g.vurgu / g.n) * g.h} width={g.h} height={g.h} fill="none" stroke={RENK.pirinc} strokeWidth={3} />
+          )}
+        </g>
       ))}
+      {y.kesisimler.map((k) => (
+        <rect key={k.id} x={k.x} y={k.y} width={k.w} height={k.h} fill={RENK.rota} fillOpacity={0.35} />
+      ))}
+      {y.kutular.map((k) => (
+        <rect key={k.id} x={k.x} y={k.y} width={k.w} height={k.h} fill="none" {...kutuStili(k.tur)} />
+      ))}
+      {/* Etiketler bütün kutulardan sonra ve zemin renkli bir dolgunun üstünde çizilir; komşu kutunun çizgisi
+          altından geçse de yazı okunur. */}
+      {y.kutular
+        .filter((k) => k.etiket)
+        .map((k) => {
+          const e = kutuEtiketKutusu(k);
+          return (
+            <g key={`${k.id}-etiket`}>
+              <rect x={e.x} y={e.y} width={e.width} height={e.height} fill={RENK.levha} fillOpacity={0.85} />
+              <text x={k.x + 1} y={k.y - 3} className="kutu-etiketi" fill={kutuStili(k.tur).stroke} fillOpacity={k.tur === 'elenen' ? 0.5 : 1}>
+                {k.etiket}
+              </text>
+            </g>
+          );
+        })}
+      {y.izler.map((z) => {
+        const renk = IZ_RENKLERI[z.renk];
+        return (
+          <g key={z.id} stroke={renk} fill="none">
+            {z.tahmin && z.rx > 0 && (
+              <ellipse cx={z.tahmin[0]} cy={z.tahmin[1]} rx={z.rx} ry={Math.max(0.5, z.ry)} transform={`rotate(${z.aci} ${z.tahmin[0]} ${z.tahmin[1]})`} strokeWidth={1.5} strokeDasharray="4 3" />
+            )}
+            {z.noktalar.length > 1 && <polyline points={z.noktalar.map((p) => p.join(',')).join(' ')} strokeWidth={2} strokeOpacity={0.8} />}
+            {z.noktalar.map((p, i) => (
+              <circle key={i} cx={p[0]} cy={p[1]} r={i === z.noktalar.length - 1 ? 3.5 : 2} fill={renk} stroke="none" />
+            ))}
+            {z.tahmin && <circle cx={z.tahmin[0]} cy={z.tahmin[1]} r={4} strokeWidth={2} fill={RENK.levha} fillOpacity={0.6} />}
+          </g>
+        );
+      })}
       {y.cubuklar.map((c) => (
         <g key={c.id}>
           <text x={c.x + CUBUK_ETIKET / 2} y={c.y + CUBUK_BOYU - 2} textAnchor="middle" className="ag-agirlik">
