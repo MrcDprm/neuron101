@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
+import { konuAdresi } from '../src/lib/yol.ts';
 import { ac } from './sayfa.ts';
 
 // Yazılmış konuların Türkçe adresleri, konu.ts dosyalarındaki ünite ve slug alanlarından.
@@ -10,12 +11,20 @@ const konular = readdirSync(kok, { withFileTypes: true })
     readdirSync(new URL(`${u.name}/`, kok), { withFileTypes: true })
       .filter((d) => d.isDirectory())
       .map((k) => {
-        const kaynak = readFileSync(new URL(`${u.name}/${k.name}/konu.ts`, kok), 'utf8');
+        const dosya = `${u.name}/${k.name}/konu.ts`;
+        const kaynak = readFileSync(new URL(dosya, kok), 'utf8');
         const unite = /unite:\s*'([^']+)'/.exec(kaynak)?.[1];
         const slug = /slug:\s*'([^']+)'/.exec(kaynak)?.[1];
+        if (!unite || !slug) throw new Error(`icerik/${dosya} içinde unite ya da slug alanı okunamadı`);
         return `/${unite}/${slug}/`;
       }),
   );
+// Aynı konuların İngilizce adresleri. İngilizce metin daha uzun olabildiği için düzen iki dilde de denenir.
+const ingilizce = konular.map((a) => {
+  const en = konuAdresi(a.slice(1, -1), 'en');
+  if (!en) throw new Error(`${a} yol haritasında yok`);
+  return `${en}/`;
+});
 
 // Tarayıcı hataları, konsol hataları ve CSP ihlalleri sayfa açılmadan dinlenmeye başlanır.
 function hatalariTopla(page: Page): string[] {
@@ -48,7 +57,7 @@ async function gorunur(page: Page, secici: string) {
   return !!kutu && !!vp && kutu.y >= 0 && kutu.x >= 0 && kutu.y + kutu.height <= vp.height + 1 && kutu.x + kutu.width <= vp.width + 1 && kutu.height > 0;
 }
 
-for (const adres of konular) {
+for (const adres of [...konular, ...ingilizce]) {
   test(`${adres} kaymıyor, sahne geniş, hata yok`, async ({ page }, info) => {
     const hatalar = hatalariTopla(page);
     await ac(page, adres);
@@ -204,10 +213,8 @@ test('tanıtım ilk gelişte açılır, dört durağı gezer ve bir daha açılm
   expect(hatalar).toEqual([]);
 });
 
-test('İngilizce konu sayfası da kaymıyor', async ({ page }) => {
-  const hatalar = hatalariTopla(page);
+// Kayma ve hata denetimi yukarıdaki döngüde İngilizce sayfalar için de yapılır; burada yalnızca arayüz dili denenir.
+test('İngilizce konu sayfasında düğmeler İngilizce', async ({ page }) => {
   await ac(page, '/en/search/a-star/');
-  expect((await kaymaz(page)).y).toBeLessThanOrEqual(0);
   await expect(page.locator('.adim-karti .ileri')).toContainText('Next');
-  expect(hatalar).toEqual([]);
 });

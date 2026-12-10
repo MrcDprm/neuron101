@@ -9,7 +9,7 @@ adimlar:
   blok:
     baslik: "The residual block"
     kisa: "Residual block"
-    metin: "In a residual block two 3 × 3 convolutions compute a correction to the input: F(x). The block's output is this correction plus the input itself, after a ReLU: relu(x + F(x)). The dashed path on top is the shortcut; the input reaches the addition without passing through any layer. If F(x) is zero, the block passes its input through unchanged. So adding a block at worst leaves the network as it was."
+    metin: "In a residual block two 3 × 3 convolutions compute a correction to the input, F(x); the output is relu(x + F(x)). The dashed shortcut on top carries the input to the addition without passing through any layer. If F(x) is zero the block passes its input through unchanged, so adding a block at worst leaves the network as it was."
   ag-duz:
     baslik: "The plain network in the experiment"
     kisa: "Plain net"
@@ -107,7 +107,7 @@ sorular:
       - "One per channel"
     dogru: 0
     aciklama: "The input is added as it is. If the channel count or size changes, the shortcut is matched to the shape with a 1 × 1 convolution, and then it has parameters."
-  - soru: "What does it show when a deep plain network keeps a higher training loss than a shallow one?"
+  - soru: "What does it show if a deep plain network has a higher training loss than a shallow one?"
     secenekler:
       - "The problem is not memorizing but training the deep network itself"
       - "The deep network is memorizing"
