@@ -1,0 +1,140 @@
+---
+baslik: "LSTM ve GRU nedir, kapılar uzun bağımlılığı nasıl taşır"
+terim: "Long short-term memory, gated recurrent unit"
+karsilik: "LSTM ve GRU"
+tanim: "LSTM ve GRU, kapıları olan yinelemeli ağlardır. Kapı, 0 ile 1 arasında değer alan ve bir vektörü birim birim süzen öğrenilmiş bir çarpandır. LSTM'de unutma, girdi ve çıktı kapıları ayrı bir hücre durumunu yönetir; GRU güncelleme ve sıfırlama kapılarıyla gizli durumu yönetir. Kapı açık kaldıkça bilgi ve gradyan adımlar boyunca W_hh'ye ve tanh'ın türevine uğramadan taşınır; uzun bağımlılık böylece öğrenilebilir."
+zorluk: zor
+sure: 9
+adimlar:
+  gorev:
+    baslik: "Aynı görev, kapılı ağlar"
+    kisa: "Görev"
+    metin: "Zamanda geri yayılımdaki hatırlama görevi: ilk adımda A, sonra {gecikme} adım gürültü, son adımda soru. Ağ son adımda ilk sembolü söylemelidir. Bu kez ağ LSTM ya da GRU; ikisinin de RNN gibi {gizli} birimi var ve ikisi de {egitim} adımlık gecikmeyle eğitildi. Girdi ve kayıp aynı, değişen yalnızca hücrenin içi."
+  bant:
+    baslik: "Hücre durumu"
+    kisa: "Hücre durumu"
+    metin: "LSTM'in gizli durumunun yanında ikinci bir vektörü var: hücre durumu c. Her sütun bir adımın hücre durumu. c bir adımdan ötekine iki işlemle geçer: önce unutma kapısıyla birim birim çarpılır, sonra girdi kapısının süzdüğü yeni aday eklenir. c_t = f ⊙ c_t−1 + i ⊙ g. Arada matris çarpımı ve tanh yok; renkler bu yüzden sütundan sütuna bant gibi akar. Son adımda hücre durumunun ortalama büyüklüğü {cSon:2}; tanh'tan geçmediği için 1'i aşabilir."
+  kapilar:
+    baslik: "{t}. adımın kapıları"
+    kisa: "Kapılar"
+    metin: "Altta {t}. adımın üç kapısı, her biri {gizli} birim. Kapı sigmoidden geçer: 0 kapalı, 1 açık. Unutma kapısı f önceki hücre durumunun ne kadarının kalacağını seçer, burada ortalaması {fT:2}. Girdi kapısı i yeni adayın ne kadarının yazılacağını seçer, ortalaması {iT:2}. Çıktı kapısı o hücre durumunun ne kadarının gizli duruma çıkacağını seçer: h_t = o ⊙ tanh(c_t), ortalaması {oT:2}. Kapıların değeri o adımın girdisine ve önceki gizli duruma bağlıdır; her adımda yeniden açılıp kapanır."
+  unutma:
+    baslik: "Unutma kapısı her adımda"
+    kisa: "Unutma"
+    metin: "Şerit şimdi her adımın unutma kapısını gösteriyor. Gürültü adımlarında f'nin ortalaması {fOrt:2}; {koruyan} birimde ortalama 0,9'un üstünde. İlk adımın hücre durumundan sona doğrudan taşınan pay, o birimin f'lerinin çarpımıdır; en iyi birimde {carpim:2}. RNN'de aynı yol her adımda W_hh'den ve tanh'ın türevinden geçiyordu."
+  cevap:
+    baslik: "Cevap"
+    kisa: "Cevap"
+    metin: "Şerit yeniden hücre durumunu gösteriyor. LSTM soruda doğru cevap veriyor: p(A) = {pHedef:2}. Model {egitim} adımlık gecikmeyle eğitildi ve bu gürültü dizisinde 1'den 32'ye her gecikmede doğru cevap veriyor. Cevabı çıkış katmanı son gizli durumdan okur; son gizli durum da hücre durumundan çıkar."
+  gradyan:
+    baslik: "Gradyan hücre yolundan akar"
+    kisa: "Gradyan"
+    metin: "Çubuklar her adımda kaybın hücre durumuna göre gradyanının normu, logaritmik ölçekte. Geri yayılımda bu gradyan iki yoldan gelir: gizli durum üstünden ve doğrudan sonraki hücre durumundan. İkinci yolda yalnızca unutma kapısıyla çarpılır: δc_t−1 = δc_t ⊙ f_t. İlk adımın hücre durumuna ulaşan gradyan {gC1:e}, son gizli durumunkinin {oranC:e} katı. Aynı gecikmede RNN'de ilk adıma ulaşan gradyan sondakinin {oranRnn:e} katıydı."
+  gru-bant:
+    baslik: "GRU'nun gizli durumu"
+    kisa: "Gizli durum"
+    metin: "GRU'da ayrı bir hücre durumu yoktur; bilgi gizli durumda taşınır. Her sütun bir adımın gizli durumu. GRU iki kapıyla çalışır ve LSTM'den bir kapı, bir de durum vektörü eksiktir. Cho ve diğerleri 2014'te çeviri modeli için önerdi."
+  gru-kapilar:
+    baslik: "{t}. adımın kapıları"
+    kisa: "Kapılar"
+    metin: "Altta {t}. adımın iki kapısı. Sıfırlama kapısı r yeni aday hesaplanırken önceki gizli durumun ne kadar kullanılacağını seçer: n = tanh(W_in x + b_in + r ⊙ (W_hn h + b_hn)); ortalaması {rT:2}. Güncelleme kapısı z eskiyle yeniyi karıştırır: h_t = (1 − z) ⊙ n + z ⊙ h_t−1; ortalaması {zT:2}. LSTM'in unutma ve girdi kapısının işini z tek başına görür: biri z, öteki 1 − z."
+  guncelleme:
+    baslik: "Güncelleme kapısı her adımda"
+    kisa: "Güncelleme"
+    metin: "Şerit şimdi her adımın güncelleme kapısını gösteriyor. Gürültü adımlarında z'nin ortalaması {zOrt:2}, ama {kopya} birimde ortalama 0,9'un üstünde: bu birimler gizli durumu adımdan adıma neredeyse aynen kopyalar, renkleri sütun boyunca koyu kalır. İlk adımın gizli durumundan sona doğrudan taşınan pay z'lerin çarpımıdır; en iyi birimde {carpim:3}. Geri yayılımda gradyan da bu yoldan z ile çarpılarak akar; bu sitede GRU'nun gradyanı hesaplanmıyor."
+  gru-cevap:
+    baslik: "Cevap"
+    kisa: "Cevap"
+    metin: "Şerit yeniden gizli durumu gösteriyor. GRU soruda doğru cevap veriyor: p(A) = {pHedef:2}. Model {egitim} adımlık gecikmeyle eğitildi ve bu gürültü dizisinde 1'den 32'ye her gecikmede doğru cevap veriyor."
+  tablo:
+    baslik: "Üç ağ, altı gecikme"
+    kisa: "Tablo"
+    metin: "Hesap kutusundaki tabloda her ağ her gecikme için baştan ve aynı sürede eğitildi, sonra 400 yeni dizide denendi. RNN 8 adım ve üstünde yüzde {rnn8} ile {rnn32} arasında kaldı; dört sembolde şans düzeyi yüzde 25. LSTM 16 adıma kadar tam, 32'de yüzde {lstm32}: o da öğrenemedi. GRU her gecikmede yüzde {gru32}. Sahnedeki modeller 16 adımla eğitildi ve 32'de de hatırlıyor: hatırlamak ile hatırlamayı öğrenmek ayrı şeyler. Parametre sayıları RNN {pRnn}, LSTM {pLstm}, GRU {pGru}. LSTM'in yinelemeli kısmı RNN'inkinin dört, GRU'nunki üç katı, çünkü her kapının kendi ağırlıkları var."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "LSTM ve GRU, RNN'in sönen gradyanına yapıyla çare bulur: açık kalan kapılar bilgiyi ve gradyanı adımlar boyunca W_hh'ye ve tanh'ın türevine uğramadan taşır. Kapılar da öğrenilir; ağ neyi saklayacağını ve neyi unutacağını eğitimde seçer. Bedeli parametredir. Sonraki konudaki çeviri modeli GRU kullanır. Bugün uzun diziler çoğunlukla transformer'la işlenir; LSTM ve GRU küçük ve adım adım çalışan modellerde kullanılmaya devam ediyor."
+hesap:
+  - "doğruluk, yüzde; gecikme 1 · 2 · 4 · 8 · 16 · 32"
+  - "RNN: {rnn1} · {rnn2} · {rnn4} · {rnn8} · {rnn16} · {rnn32}"
+  - "LSTM: {lstm1} · {lstm2} · {lstm4} · {lstm8} · {lstm16} · {lstm32}"
+  - "GRU: {gru1} · {gru2} · {gru4} · {gru8} · {gru16} · {gru32}"
+  - "parametre: RNN {pRnn}, LSTM {pLstm}, GRU {pGru}"
+  - "16 adımda ilk adımın gradyanı / son adımınki: RNN {oranRnn16:e}, LSTM {oranLstm16:e}"
+girdiler:
+  model:
+    etiket: "Model"
+    ipucu: "0 LSTM, 1 GRU."
+  gecikme:
+    etiket: "Gecikme"
+    ipucu: "1 ile 32 arası. İlk sembol ile soru arasındaki gürültü adımı sayısı."
+  adim:
+    etiket: "Adım"
+    ipucu: "1 ile 34 arası. Kapıları gösterilen adım; dizi daha kısaysa son adım seçilir."
+etiketler:
+  baslikLstm: "LSTM, {gecikme} adım gecikme, {egitim} adımla eğitildi"
+  baslikGru: "GRU, {gecikme} adım gecikme, {egitim} adımla eğitildi"
+  gorev: "ilk adımda A, sonra {gecikme} adım gürültü, sonda soru"
+  bant: "hücre durumu c = f ⊙ c + i ⊙ g, adımdan adıma"
+  kapilar: "{t}. adımın kapıları: 0 kapalı, 1 açık"
+  kapiF: "unutma kapısı {fT:2}"
+  kapiI: "girdi kapısı {iT:2}"
+  kapiO: "çıktı kapısı {oT:2}"
+  kapiZ: "güncelleme kapısı {zT:2}"
+  kapiR: "sıfırlama kapısı {rT:2}"
+  unutma: "her adımın f'si; en iyi birimde çarpım {carpim:2}"
+  gradyan: "ilk adımda ‖δc‖ = {gC1:e}, son ‖δh‖'nin {oranC:e} katı"
+  tablo: "ayrı eğitilen üç ağın doğruluğu hesap kutusunda"
+  ozetLstm: "hücre yolu bilgiyi de gradyanı da taşır"
+  gruBant: "gizli durum h = (1 − z) ⊙ n + z ⊙ h, adımdan adıma"
+  guncelleme: "her adımın z'si; en iyi birimde çarpım {carpim:3}"
+  ozetGru: "z'si 1'e yakın birimler h'yi aynen taşır"
+dene: "Modeli 1 yapıp GRU'nun güncelleme kapısına bak: birkaç birim her adımda 1'e yakın kalır. Gecikmeyi 32 yap: sahnedeki iki model de hatırlıyor, ama tabloya göre 32 adımla baştan eğitilen LSTM öğrenemedi. Adımı değiştirip kapıların her adımda nasıl açılıp kapandığını izle."
+cozumluSoru:
+  soru: "Bir LSTM biriminde unutma kapısı 20 adım boyunca hep 0,97. Hücre durumunun ilk adımdaki değerinin ne kadarı doğrudan sona taşınır? Unutma kapısı 0,8 olsaydı ne olurdu?"
+  adimlar:
+    - "Hücre yolunda her adımda c_t = f ⊙ c_t−1 + i ⊙ g; ilk değerin payı her adımda f ile çarpılır."
+    - "20 adımda 0,97²⁰ ≈ 0,54."
+    - "0,8²⁰ ≈ 0,012."
+    - "Gradyan da hücre yolunda geriye aynı çarpanlarla akar: δc_t−1 = δc_t ⊙ f_t."
+  cevap: "Yaklaşık yüzde 54. Unutma kapısı 0,8 olsaydı yüzde 1,2'ye düşerdi; uzun bağımlılık için kapının 1'e yakın kalması gerekir."
+sorular:
+  - soru: "LSTM'de hücre durumu bir adımdan ötekine nasıl geçer?"
+    secenekler:
+      - "Unutma kapısıyla çarpılır, girdi kapısının süzdüğü aday eklenir"
+      - "W_hh ile çarpılıp tanh'tan geçer"
+      - "Her adımda sıfırlanır"
+    dogru: 0
+    aciklama: "c_t = f ⊙ c_t−1 + i ⊙ g. Arada matris çarpımı ve tanh yoktur; f 1'e yakınsa değer ve gradyan uzun süre korunur."
+  - soru: "GRU'da güncelleme kapısı z bir birimde 1'e yakınsa ne olur?"
+    secenekler:
+      - "O birimin gizli durumu neredeyse aynen kopyalanır"
+      - "O birim her adımda sıfırlanır"
+      - "O birim yalnızca yeni girdiyi gösterir"
+    dogru: 0
+    aciklama: "h_t = (1 − z) ⊙ n + z ⊙ h_t−1; z = 1 iken yeni aday n'nin payı sıfırdır ve önceki değer olduğu gibi kalır."
+  - soru: "Aynı gizli boyutta LSTM'in yinelemeli kısmı RNN'inkinin kaç katı parametre taşır?"
+    secenekler:
+      - "4"
+      - "3"
+      - "2"
+    dogru: 0
+    aciklama: "LSTM'de i, f, g ve o için dört ayrı ağırlık takımı vardır; GRU'da r, z ve n için üç."
+  - soru: "Sahnedeki LSTM 32 adımda doğru, 32 adımla eğitilen LSTM şans düzeyinde. Neden?"
+    secenekler:
+      - "Saklayabilmek ile saklamayı öğrenmek ayrı şeylerdir"
+      - "Tablo yanlıştır"
+      - "Gürültü 32 adımda kaybolur"
+    dogru: 0
+    aciklama: "16 adımla eğitilen model saklamayı daha kısa dizilerde öğrendi. 32 adımla baştan eğitimde ağ ilk sembol ile cevap arasındaki bağı bulamadı. GRU bu görevde 32 adımı da öğrendi."
+kaynaklar:
+  - eser: "Hochreiter ve Schmidhuber, Neural Computation, 1997"
+    baslik: "Long Short-Term Memory"
+  - eser: "Cho ve diğerleri, EMNLP, 2014"
+    baslik: "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation"
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "10"
+    baslik: "Sequence modeling: recurrent and recursive nets"
+  - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"
+    baslik: "RNNs and LSTMs"
+---

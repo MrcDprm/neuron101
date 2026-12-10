@@ -1,0 +1,105 @@
+---
+baslik: "RNN: cümleyi kelime kelime okuyan ağ"
+terim: "RNN"
+karsilik: "Yinelemeli sinir ağı"
+tanim: "Yinelemeli sinir ağı, RNN, bir diziyi adım adım okur. Her adımda o adımın girdisi ve bir önceki adımın gizli durumu aynı ağırlıklarla birleşir ve yeni gizli durumu verir. Gizli durum dizinin o ana kadarki özetidir; dil modelinde ondan sonraki kelimenin olasılıkları çıkar."
+zorluk: orta
+sure: 9
+adimlar:
+  gomme:
+    baslik: "Kelime vektörü"
+    kisa: "Gömme"
+    metin: "Model cümleyi soldan sağa, her adımda bir kelime okur. Girdi bir noktayla başlar, çünkü model bir cümle bittikten sonra yenisinin nasıl başladığını böyle öğrendi. Sahnede {ilkTr}. adımın kelimesi var; altındaki şerit onun 16 sayılık gömme vektörüdür, gömme tablosundan seçilen satır. Kırmızı hücreler artı, mavi hücreler eksi değerlerdir."
+  gizli:
+    baslik: "Gizli durum"
+    kisa: "Gizli durum"
+    metin: "RNN hücresi iki şeyi birleştirir: bu adımın kelime vektörü x ve bir önceki adımın gizli durumu h. İkisi ayrı ağırlık matrisleriyle çarpılır, toplanır ve tanh'tan geçer; sonuç yeni gizli durumdur, yine {gizli} sayı. İlk adımda önceki gizli durum sıfır vektörüdür. Soldan gelen ok önceki gizli durumu taşır; pencerenin solunda kalan adımlar bu okun içindedir."
+  aday:
+    baslik: "Sonraki kelime için adaylar"
+    kisa: "Adaylar"
+    metin: "Gizli durum bir çıkış katmanından geçer: sözlükteki {sozlukTr} kelimenin her biri için bir skor, softmax'tan sonra bir olasılık. Altta en olası üç aday yazar; doğru kelime aralarındaysa yanında bir işaret durur. İlk sütunda en olası adayın olasılığı {ilkAdayTr:2}. Model tek bir kelime seçmez, her kelimeye bir olasılık verir; eğitimde doğru kelimenin olasılığı yükseltilir."
+  acilim:
+    baslik: "Ağ cümle boyunca açılır"
+    kisa: "Açılım"
+    metin: "Aynı hücre sonraki kelimelere de uygulanır ve her adımın gizli durumu bir sonrakine geçer. Bu çizim ağın zamanda açılmış halidir; gerçekte tek bir hücre vardır ve bir döngüde tekrar tekrar çalışır. Türkçe cümle {uzunlukTr} adım sürer; sahne {ilkTr}. adımdan {adimTr}. adıma kadar olan kısmı gösterir. Bir adımın hedefi, bir sonraki adımın girdisidir."
+  agirlik:
+    baslik: "Her adımda aynı ağırlıklar"
+    kisa: "Ağırlıklar"
+    metin: "Üç hücre aynı ağırlıkları kullanır: kelimeden gelen matris, önceki gizli durumdan gelen matris ve sapma. Cümle 4 kelime de olsa 17 kelime de olsa parametre sayısı değişmez. Bu modelin tamamı {paramTr} parametredir, gömme tablosu ve çıkış katmanı dahil. Aynı kural her adımda uygulandığı için model, bir kelimeden sonra ne geldiğini cümlenin neresinde görürse görsün aynı ağırlıklara öğretir."
+  tahmin:
+    baslik: "Seçilen adımın tahmini"
+    kisa: "Tahmin"
+    metin: "{adimTr}. adımda doğru kelimenin olasılığı {phTr:2}, en olası adayınki {p1Tr:2}. Bu tahmin yalnızca bu adımın kelimesinden gelmez, gizli durumun taşıdığı önceki kelimelerden de gelir. Deneme cümlelerinde modelin ortalama kaybı {kayipTr:2}, doğru kelimeyi ilk sırada bilme oranı yüzde {dogrulukTr:0}. Bir kelimeden sonra birçok kelime gelebildiği için bu oran düşüktür."
+  bellek:
+    baslik: "Gizli durum bağlamı taşır"
+    kisa: "Bellek"
+    metin: "Aynı kelime cümlenin başında, önceki kelimeler olmadan verilince adaylar değişir; altta o durumun en olası üç adayı var. Doğru kelimenin olasılığı {phTr:2} iken {yalnizTr:2} olur. Aradaki fark, gizli durumun önceki kelimelerden taşıdığı bilgidir. Gizli durum yalnızca {gizli} sayıdır; uzak geçmiş bu sayılara sığmaz ve zamanla silinir. Sonraki konular bunu anlatır."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "RNN, Elman'ın 1990'da tanıttığı ağdır: sabit boylu bir gizli durum ve her adımda aynı ağırlıklar. Bu sayede her uzunlukta bir diziyi okuyabilir. Eğitimde her adımın kaybı toplanır ve gradyan zamanda geriye akar; sonraki konu bunu gösterir. Buradaki model birkaç bin parametrelik bir ağdır ve yalnızca küçük dünyanın cümlelerini bilir; gerçek dil modellerinde milyarlarca parametre vardır."
+hesap:
+  - "h′ = tanh(W_ih x + b_ih + W_hh h + b_hh)"
+  - "p = softmax(W_çıkış h′ + b_çıkış)"
+  - "{adimTr}. adım: doğru kelime {phTr:2}, öncekiler olmadan {yalnizTr:2}"
+  - "gizli durumun boyu |h| = {normTr:2}"
+  - "deneme: kayıp {kayipTr:2}, doğruluk yüzde {dogrulukTr:0}"
+  - "parametre sayısı: {paramTr}"
+girdiler:
+  cumle:
+    etiket: "Cümle"
+    ipucu: "0 ile 7 arası. Küçük dünyanın örnek cümlelerinden biri; Türkçesi İngilizcesinden kısadır."
+  adim:
+    etiket: "Adım"
+    ipucu: "3 ile 17 arası. Sahnenin son sütunu bu adımdır; cümle daha kısaysa son kelimesinde durur."
+etiketler:
+  rnn: "RNN"
+  formul: "h′ = tanh(W_ih x + W_hh h + b)"
+  ayni: "her adımda aynı W_ih, W_hh ve b"
+  bellek: "aynı kelime cümlenin başında olsaydı:"
+dene: "Adımı 3 yap: pencere cümlenin başına döner ve ilk sütunda nokta görünür. Cümleyi 4 yapıp adımı 17'ye çek: Türkçe cümle daha kısa olduğu için son kelimesinde durur."
+cozumluSoru:
+  soru: "Tek sayılık bir RNN'de h′ = tanh(x + 0,5 h), ilk gizli durum 0. Girdi dizisi 1, 0, 0 ise üç adımın gizli durumları kaçtır?"
+  adimlar:
+    - "1. adım: h = tanh(1 + 0,5 · 0) = tanh(1) ≈ 0,762."
+    - "2. adım: h = tanh(0 + 0,5 · 0,762) = tanh(0,381) ≈ 0,364."
+    - "3. adım: h = tanh(0 + 0,5 · 0,364) = tanh(0,182) ≈ 0,180."
+  cevap: "Yaklaşık 0,762, 0,364 ve 0,180. İlk girdinin izi gizli durumda kalır ama her adımda aşağı yukarı yarıya iner; uzun dizilerde RNN'in eski girdileri unutması buradan gelir."
+sorular:
+  - soru: "RNN'de ağırlıklar adımdan adıma nasıl değişir?"
+    secenekler:
+      - "Değişmez, her adımda aynı ağırlıklar kullanılır"
+      - "Her adımın kendi ağırlıkları vardır"
+      - "Her adımda yarıya iner"
+    dogru: 0
+    aciklama: "Aynı hücre her adımda çalışır. Parametre sayısı bu yüzden dizinin uzunluğuna bağlı değildir."
+  - soru: "Gizli durum ne taşır?"
+    secenekler:
+      - "O ana kadar okunan kelimelerden süzülmüş bilgiyi"
+      - "Yalnızca son kelimeyi"
+      - "Sözlüğün tamamını"
+    dogru: 0
+    aciklama: "Gizli durum her adımda önceki gizli durumdan ve yeni kelimeden hesaplanır; aynı kelime farklı bağlamda farklı gizli durum verir."
+  - soru: "İlk adımda önceki gizli durum nedir?"
+    secenekler:
+      - "Sıfır vektörü"
+      - "Rastgele bir vektör"
+      - "Son kelimenin gömmesi"
+    dogru: 0
+    aciklama: "PyTorch'un nn.RNN'i de başlangıç durumu verilmezse sıfırla başlar."
+  - soru: "Dil modeli olarak RNN her adımda ne üretir?"
+    secenekler:
+      - "Sözlükteki her kelime için bir olasılık"
+      - "Tek bir kelime"
+      - "Cümlenin çevirisi"
+    dogru: 0
+    aciklama: "Çıkış katmanı ve softmax sözlüğün tamamı üstünde bir dağılım verir. Kelime seçmek ayrı bir adımdır; ünitenin sonundaki dil modeli konusu bunu anlatır."
+kaynaklar:
+  - eser: "Elman, Cognitive Science, 1990"
+    baslik: "Finding Structure in Time"
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "10"
+    baslik: "Sequence modeling: recurrent and recursive nets"
+  - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"
+    baslik: "RNNs and LSTMs"
+---

@@ -1,0 +1,140 @@
+---
+baslik: "What LSTM and GRU are and how gates carry long dependencies"
+terim: "Long short-term memory, gated recurrent unit"
+karsilik: "LSTM and GRU"
+tanim: "LSTM and GRU are recurrent networks with gates. A gate is a learned factor between 0 and 1 that filters a vector unit by unit. In an LSTM the forget, input and output gates manage a separate cell state; a GRU manages its hidden state with an update gate and a reset gate. While a gate stays open, information and gradient travel across the steps without passing through W_hh and the tanh derivative, so a long dependency can be learned."
+zorluk: zor
+sure: 9
+adimlar:
+  gorev:
+    baslik: "The same task, gated networks"
+    kisa: "Task"
+    metin: "The recall task from backpropagation through time: A at the first step, {gecikme} noise steps, a question at the last step. This time the network is an LSTM or a GRU; like the RNN, each has {gizli} units and was trained with a delay of {egitim} steps. The input and the loss are the same; only the inside of the cell changes."
+  bant:
+    baslik: "The cell state"
+    kisa: "Cell state"
+    metin: "Besides its hidden state an LSTM has a second vector: the cell state c. Each column is the cell state of one step. c passes from one step to the next in two operations: it is first multiplied unit by unit by the forget gate, then the new candidate filtered by the input gate is added. c_t = f ⊙ c_t−1 + i ⊙ g. There is no matrix product and no tanh in between, so the colours flow from column to column like a band. At the last step the cell state has a mean size of {cSon:2}; it does not pass through tanh, so it can exceed 1."
+  kapilar:
+    baslik: "The gates of step {t}"
+    kisa: "Gates"
+    metin: "Below are the three gates of step {t}, each with {gizli} units. A gate passes through a sigmoid: 0 is closed, 1 is open. The forget gate f chooses how much of the previous cell state stays; its mean here is {fT:2}. The input gate i chooses how much of the new candidate is written; its mean is {iT:2}. The output gate o chooses how much of the cell state reaches the hidden state: h_t = o ⊙ tanh(c_t); its mean is {oT:2}. The gate values depend on the input of the step and the previous hidden state; they open and close again at every step."
+  unutma:
+    baslik: "The forget gate at every step"
+    kisa: "Forget"
+    metin: "The band now shows the forget gate of every step. During the noise steps the mean of f is {fOrt:2}; in {koruyan} units the mean is above 0.9. The share of the first cell state carried directly to the end is the product of that unit's f values; in the best unit it is {carpim:2}. In the RNN the same path passed through W_hh and the tanh derivative at every step."
+  cevap:
+    baslik: "The answer"
+    kisa: "Answer"
+    metin: "The band shows the cell state again. The LSTM answers the question correctly: p(A) = {pHedef:2}. The model was trained with a delay of {egitim} steps and answers correctly on this noise sequence for every delay from 1 to 32. The output layer reads the answer from the last hidden state, which comes out of the cell state."
+  gradyan:
+    baslik: "The gradient flows along the cell path"
+    kisa: "Gradient"
+    metin: "The bars show, at every step, the norm of the gradient of the loss with respect to the cell state, on a logarithmic scale. In backpropagation this gradient arrives by two paths: through the hidden state and directly from the next cell state. On the second path it is only multiplied by the forget gate: δc_t−1 = δc_t ⊙ f_t. The gradient that reaches the first cell state is {gC1:e}, {oranC:e} times the one at the last hidden state. With the same delay, in the RNN the gradient reaching the first step was {oranRnn:e} times the one at the end."
+  gru-bant:
+    baslik: "The hidden state of the GRU"
+    kisa: "Hidden state"
+    metin: "A GRU has no separate cell state; the information travels in the hidden state. Each column is the hidden state of one step. A GRU works with two gates; compared with the LSTM it has one gate and one state vector fewer. Cho and colleagues proposed it in 2014 for a translation model."
+  gru-kapilar:
+    baslik: "The gates of step {t}"
+    kisa: "Gates"
+    metin: "Below are the two gates of step {t}. The reset gate r chooses how much of the previous hidden state is used to compute the new candidate: n = tanh(W_in x + b_in + r ⊙ (W_hn h + b_hn)); its mean is {rT:2}. The update gate z mixes the old and the new: h_t = (1 − z) ⊙ n + z ⊙ h_t−1; its mean is {zT:2}. z alone does the work of the LSTM's forget and input gates: one is z, the other 1 − z."
+  guncelleme:
+    baslik: "The update gate at every step"
+    kisa: "Update"
+    metin: "The band now shows the update gate of every step. During the noise steps the mean of z is {zOrt:2}, but in {kopya} units the mean is above 0.9: these units copy the hidden state from step to step almost unchanged, and their colours stay dark along the columns. The share of the first hidden state carried directly to the end is the product of the z values; in the best unit it is {carpim:3}. In backpropagation the gradient also flows back along this path, multiplied by z; this site does not compute the gradient of the GRU."
+  gru-cevap:
+    baslik: "The answer"
+    kisa: "Answer"
+    metin: "The band shows the hidden state again. The GRU answers the question correctly: p(A) = {pHedef:2}. The model was trained with a delay of {egitim} steps and answers correctly on this noise sequence for every delay from 1 to 32."
+  tablo:
+    baslik: "Three networks, six delays"
+    kisa: "Table"
+    metin: "In the table in the calculation box each network was trained from scratch for each delay with the same budget, then tested on 400 new sequences. From 8 steps on the RNN stayed between {rnn8} and {rnn32} percent; chance with four symbols is 25 percent. The LSTM is perfect up to 16 steps and at {lstm32} percent at 32: it failed to learn as well. The GRU reaches {gru32} percent at every delay. The models in the scene were trained with 16 steps and still remember at 32: remembering and learning to remember are different things. The parameter counts are RNN {pRnn}, LSTM {pLstm}, GRU {pGru}. The recurrent part of the LSTM is four times that of the RNN and the GRU's three times, because each gate has its own weights."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "LSTM and GRU fix the fading gradient of the RNN through their structure: gates that stay open carry information and gradient across the steps without passing through W_hh and the tanh derivative. The gates are learned too; during training the network chooses what to keep and what to forget. The price is parameters. The translation model in the next topic uses a GRU. Today long sequences are mostly processed with transformers; LSTM and GRU are still used in small models that run step by step."
+hesap:
+  - "accuracy, percent; delay 1 · 2 · 4 · 8 · 16 · 32"
+  - "RNN: {rnn1} · {rnn2} · {rnn4} · {rnn8} · {rnn16} · {rnn32}"
+  - "LSTM: {lstm1} · {lstm2} · {lstm4} · {lstm8} · {lstm16} · {lstm32}"
+  - "GRU: {gru1} · {gru2} · {gru4} · {gru8} · {gru16} · {gru32}"
+  - "parameters: RNN {pRnn}, LSTM {pLstm}, GRU {pGru}"
+  - "at 16 steps, first-step gradient / last: RNN {oranRnn16:e}, LSTM {oranLstm16:e}"
+girdiler:
+  model:
+    etiket: "Model"
+    ipucu: "0 LSTM, 1 GRU."
+  gecikme:
+    etiket: "Delay"
+    ipucu: "From 1 to 32. The number of noise steps between the first symbol and the question."
+  adim:
+    etiket: "Step"
+    ipucu: "From 1 to 34. The step whose gates are shown; if the sequence is shorter, the last step is chosen."
+etiketler:
+  baslikLstm: "LSTM, delay of {gecikme} steps, trained with {egitim}"
+  baslikGru: "GRU, delay of {gecikme} steps, trained with {egitim}"
+  gorev: "A at the first step, then {gecikme} noise steps, a question"
+  bant: "cell state c = f ⊙ c + i ⊙ g, step by step"
+  kapilar: "gates of step {t}: 0 closed, 1 open"
+  kapiF: "forget gate {fT:2}"
+  kapiI: "input gate {iT:2}"
+  kapiO: "output gate {oT:2}"
+  kapiZ: "update gate {zT:2}"
+  kapiR: "reset gate {rT:2}"
+  unutma: "f at every step; product {carpim:2} in the best unit"
+  gradyan: "‖δc‖ at the first step {gC1:e}, {oranC:e} of the last ‖δh‖"
+  tablo: "accuracy of three separately trained networks: see the box"
+  ozetLstm: "the cell path carries information and gradient"
+  gruBant: "hidden state h = (1 − z) ⊙ n + z ⊙ h, step by step"
+  guncelleme: "z at every step; product {carpim:3} in the best unit"
+  ozetGru: "units with z near 1 carry h unchanged"
+dene: "Set the model to 1 and look at the update gate of the GRU: a few units stay near 1 at every step. Set the delay to 32: both models in the scene remember, but according to the table an LSTM trained from scratch with 32 steps did not learn. Change the step and watch the gates open and close at every step."
+cozumluSoru:
+  soru: "In an LSTM unit the forget gate is 0.97 for 20 steps. How much of the first cell state is carried directly to the end? What if the forget gate were 0.8?"
+  adimlar:
+    - "On the cell path c_t = f ⊙ c_t−1 + i ⊙ g at every step; the share of the first value is multiplied by f at each step."
+    - "Over 20 steps 0.97²⁰ ≈ 0.54."
+    - "0.8²⁰ ≈ 0.012."
+    - "The gradient flows back along the cell path with the same factors: δc_t−1 = δc_t ⊙ f_t."
+  cevap: "About 54 percent. With a forget gate of 0.8 it would drop to 1.2 percent; a long dependency needs the gate to stay close to 1."
+sorular:
+  - soru: "How does the cell state of an LSTM pass from one step to the next?"
+    secenekler:
+      - "It is multiplied by the forget gate and the candidate filtered by the input gate is added"
+      - "It is multiplied by W_hh and passed through tanh"
+      - "It is reset at every step"
+    dogru: 0
+    aciklama: "c_t = f ⊙ c_t−1 + i ⊙ g. There is no matrix product and no tanh in between; if f is close to 1, the value and the gradient are kept for a long time."
+  - soru: "What happens in a GRU unit whose update gate z is close to 1?"
+    secenekler:
+      - "Its hidden state is copied almost unchanged"
+      - "It is reset at every step"
+      - "It only shows the new input"
+    dogru: 0
+    aciklama: "h_t = (1 − z) ⊙ n + z ⊙ h_t−1; with z = 1 the new candidate n gets no share and the previous value stays as it is."
+  - soru: "With the same hidden size, how many times the parameters of the RNN's recurrent part does the LSTM's recurrent part have?"
+    secenekler:
+      - "4"
+      - "3"
+      - "2"
+    dogru: 0
+    aciklama: "An LSTM has four separate sets of weights for i, f, g and o; a GRU has three, for r, z and n."
+  - soru: "The LSTM in the scene is right at 32 steps, one trained on 32 steps is at chance. Why?"
+    secenekler:
+      - "Being able to keep and learning to keep are different things"
+      - "The table is wrong"
+      - "The noise disappears at 32 steps"
+    dogru: 0
+    aciklama: "The model trained with 16 steps learned to keep the information on shorter sequences. Trained from scratch with 32 steps, the network did not find the link between the first symbol and the answer. The GRU learned 32 steps on this task as well."
+kaynaklar:
+  - eser: "Hochreiter and Schmidhuber, Neural Computation, 1997"
+    baslik: "Long Short-Term Memory"
+  - eser: "Cho and others, EMNLP, 2014"
+    baslik: "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation"
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "10"
+    baslik: "Sequence modeling: recurrent and recursive nets"
+  - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"
+    baslik: "RNNs and LSTMs"
+---

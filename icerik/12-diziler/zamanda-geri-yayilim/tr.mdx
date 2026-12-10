@@ -1,0 +1,150 @@
+---
+baslik: "Zamanda geri yayılım nedir, RNN'de gradyan neden kaybolur"
+terim: "Backpropagation through time"
+karsilik: "Zamanda geri yayılım"
+tanim: "Zamanda geri yayılım, adımlar boyunca açılmış bir RNN'de sıradan geri yayılımdır. Kayıp son adımda doğar; gradyan geriye giderken her adımda aynı yinelemeli ağırlık matrisinden ve aktivasyonun türevinden geçer. Bu çarpım genelde söner ve ilk adımların payı sıfıra yaklaşır; bazı ağırlıklarda katlanarak büyür. Büyüyen gradyan kırpmayla sınırlanır."
+zorluk: zor
+sure: 9
+adimlar:
+  gorev:
+    baslik: "Hatırlama görevi"
+    kisa: "Görev"
+    metin: "Ağa {n} adımlık bir dizi verilir. İlk adımda dört sembolden biri gelir; burada A, beş kanallı girdinin ilk kanalında 1. Sonra {gecikme} adım boyunca ilk dört kanala rastgele gürültü gelir, son adımda beşinci kanal soruyu sorar. Ağ son adımda ilk sembolü söylemelidir. Kayıp yalnızca bu cevapta hesaplanır; aradaki adımların hedefi yoktur."
+  ileri-dogru:
+    baslik: "İleri geçiş: cevap doğru"
+    kisa: "İleri"
+    metin: "Her sütun bir adımın gizli durumu: {gizli} birim, kırmızı artı, mavi eksi. Ağ {egitim} adımlık gecikmeyle eğitildi ve burada doğru cevap veriyor: p(A) = {pHedef:2}. Gürültü adımlarında birimlerin ortalama büyüklüğü {hOrt:2}. tanh'ın sınırı 1'dir; bu sayı 1'e yaklaştıkça gizli durum doyuma girer. Doyum bilgiyi gürültüye karşı sağlam tutar; gradyana ne yaptığı geri geçişte görünecek."
+  ileri-tek:
+    baslik: "İleri geçiş: cevap yanlış"
+    kisa: "İleri"
+    metin: "Ağ {egitim} adımlık gecikmeyle eğitildi ve gecikme tek sayı olunca hep yanılıyor: p(A) = {pHedef:e}. Nedeni gizli durumda görünür: birimlerin ortalama büyüklüğü {hOrt:2}, neredeyse hepsi her adımda işaret değiştirir ve bilgi bu salınımda saklanır. Eğitimde gecikme hep 4 olduğu için tek sayılı gecikmede soru salınımın ters evresine denk gelir. Yanlış cevapta kayıp büyüktür."
+  ileri-yanlis:
+    baslik: "İleri geçiş: cevap yanlış"
+    kisa: "İleri"
+    metin: "Ağ {egitim} adımlık gecikmeyle ve ölçek 1 ile eğitildi. W_hh {olcek} ile çarpılınca ağ eğitildiği ağırlıklarla çalışmıyor ve yanılıyor: p(A) = {pHedef:e}. Gürültü adımlarında birimlerin ortalama büyüklüğü {hOrt:2}. Yanlış cevapta kayıp büyüktür, son adımın gradyanı da büyük çıkar."
+  kayip:
+    baslik: "Kayıp son adımda"
+    kisa: "Kayıp"
+    metin: "Kayıp −log p(A) = {kayip:e} ve yalnızca son adımda doğar. Gradyan oradan başlar: kaybın son gizli duruma göre türevi, çıkış katmanının devriği çarpı p eksi hedefin one-hot'u. Normu {gSon:e}; sağdaki çubuk bunu gösterir. Çubuklar logaritmik ölçekte: bir basamak aşağısı on kat küçük demektir."
+  bir-adim:
+    baslik: "Bir adım geri"
+    kisa: "Bir adım"
+    metin: "Gradyan bir adım geri giderken iki şeyden geçer: önce tanh'ın türevi 1 − h² ile birim birim çarpılır, sonra W_hh'nin devriğiyle. Son adımda 1 − h²'nin ortalaması {turevSon:e}. Gradyanın normu {gSon:e} iken bir önceki adımda {gOnceki:e} olur. Aynı W_hh her adımda kullanıldığı için bu çarpım her adımda yeniden yapılır."
+  akis-sondu:
+    baslik: "Gradyan söner"
+    kisa: "Söner"
+    metin: "Çarpım her adımda tekrarlanır. İlk adıma ulaşan gradyanın normu {gIlk:e}, sondakinin {oran:e} katı. Ağırlıkların gradyanı her adımın payının toplamıdır. İlk sembolden gelen pay bu kadar küçük olunca toplamı son adımlar belirler ve ağ A ile cevap arasındaki bağı öğrenemez. RNN'lerin uzun bağımlılıkları zor öğrenmesinin nedeni budur."
+  akis-buyudu:
+    baslik: "Gradyan büyüdü"
+    kisa: "Büyüdü"
+    metin: "Bu kez gradyan geriye giderken büyüdü: ilk adımda {gIlk:e}, sondakinin {oran:e} katı. Gizli durum doyumda değilken tanh'ın türevi 1'e yakındır; W_hh de vektörleri büyütebiliyorsa adım başına çarpan 1'i aşar. Sonraki adımlar bunun hangi ölçekte olduğunu gösterir."
+  secili:
+    baslik: "{t}. adım"
+    kisa: "Seçili adım"
+    metin: "{t}. adımda gradyanın normu {gSecili:e}. Bu adımın gizli durumunda 1 − h²'nin ortalaması {turevSecili:e}. Gradyan buradan bir önceki adıma geçerken normu {oranSecili:e} ile çarpılır. Doyumdaki bir birimde h artı ya da eksi 1'e yakındır, türevi sıfıra yakındır ve o birimden geriye neredeyse hiçbir şey geçmez."
+  secili-ilk:
+    baslik: "İlk adım"
+    kisa: "İlk adım"
+    metin: "İlk adımda gradyanın normu {gSecili:e}, tanh türevinin ortalaması {turevSecili:e}. Bu adımın girdisi A'nın one-hot'udur. Ağırlıkların gradyanına A'yı gördüğü andan gelen pay en çok bu büyüklükte olabilir. Ağ A'yı hatırlamayı bu paydan öğrenmek zorundadır."
+  olcek-bir:
+    baslik: "Ağırlığı büyütmek"
+    kisa: "Ölçek"
+    metin: "Bir matrisin en büyük tekil değeri, bir vektörü en çok kaç kat büyütebileceğidir. Pascanu ve diğerlerine göre W_hh'ninki 1'den küçükse tanh'lı RNN'de gradyan kesin söner, büyükse patlayabilir. Bu matrisinki {svMax:2}, yine de gradyan sönüyor: tanh doyumda, gürültü adımlarında 1 − h²'nin ortalaması {turevOrt:e}. W_hh'yi 2 ile çarpınca ilk adımın gradyanı {gIlkIki:e} olur; patlamaz, daha da küçülür, çünkü büyük ağırlık tanh'ı daha çok doyurur. Bu modelde gradyan yalnızca ölçek 0,3 civarında büyür: bu gecikmede ilk adımın gradyanı sondakinin {oranUc:e} katı, 24 adımlık gecikmede {oranUc24:e} katı."
+  olcek-kuculdu:
+    baslik: "Ölçek {olcek}"
+    kisa: "Ölçek"
+    metin: "W_hh {olcek} ile çarpıldı. İlk adımın gradyanı {gIlk:e}, ölçek 1'de {gIlkBir:e}: daha küçük. Ölçek büyüyünce gizli durum daha çok doyar ve gürültü adımlarında 1 − h²'nin ortalaması {turevOrt:e} olur. Ölçekli matrisin en büyük tekil değeri {kazanc:2}, ama doyumdaki birimden gradyan geçmez. Büyük ağırlık bu ağda gradyanı patlatmaz, daha hızlı söndürür."
+  olcek-buyudu:
+    baslik: "Ölçek {olcek}"
+    kisa: "Ölçek"
+    metin: "W_hh {olcek} ile çarpıldı. İlk adımın gradyanı {gIlk:e}, ölçek 1'de {gIlkBir:e}: daha büyük. Ölçek küçülünce gizli durum doyumdan çıkar, gürültü adımlarında 1 − h²'nin ortalaması {turevOrt:e} olur ve geriye daha çok gradyan geçer. Ölçekli matrisin en büyük tekil değeri {kazanc:2}; bu sayı 1'in altına inerse gradyan yine kesin söner."
+  patlama:
+    baslik: "Gradyan patladı"
+    kisa: "Patlama"
+    metin: "W_hh {olcek} ile çarpılınca gradyan geriye giderken büyüdü: ilk adımda {gIlk:e}, sondakinin {oran:e} katı. Ölçekli matrisin en büyük tekil değeri {kazanc:2}, 1'den büyük; gizli durum da doyumda değil, 1 − h²'nin ortalaması {turevOrt:e}. İki çarpan birlikte 1'i aşınca gradyan adım adım katlanır. Bu modelde bu yalnızca ölçek 0,3 civarında olur. Ağ burada iki davranışın sınırında durur; Pascanu ve diğerleri patlamanın en çok böyle sınırlarda görüldüğünü anlatır."
+  kirpma-var:
+    baslik: "Gradyan kırpma"
+    kisa: "Kırpma"
+    metin: "Patlayan gradyanın yaygın çaresi kırpmaktır: bütün parametrelerin gradyanı tek bir vektör sayılır, normu eşiği aşarsa vektör eşiğe inecek kadar küçültülür. Yön aynı kalır, yalnızca adımın boyu sınırlanır. Burada norm {gTop:e}, eşik {esik}: gradyan {kirpCarpan:e} ile çarpılır ve normu {kirpilmis:2} olur. Sitedeki hatırlama ağları da bu eşikle kırpılarak eğitildi."
+  kirpma-yok:
+    baslik: "Gradyan kırpma"
+    kisa: "Kırpma"
+    metin: "Patlayan gradyanın yaygın çaresi kırpmaktır: bütün parametrelerin gradyanı tek bir vektör sayılır, normu eşiği aşarsa vektör eşiğe inecek kadar küçültülür. Burada norm {gTop:e}, eşik {esik}: kırpma bir şey değiştirmez. Kırpma kaybolan gradyana çare değildir, küçük gradyanı büyütmez. Onun çaresi ağın yapısını değiştirmektir: sonraki konudaki LSTM ve GRU."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Zamanda geri yayılım, açılmış ağda sıradan geri yayılımdır: kayıp son adımda doğar, gradyan her adımda aynı W_hh'den ve tanh'ın türevinden geçer. Çarpım genelde söner ve ağ uzun bağımlılığı öğrenemez: 8 adımlık gecikmeyle baştan eğitilen aynı boy RNN'in doğruluğu yüzde {rnn8}, dört sembolde şans düzeyi yüzde 25. Buradaki ağ 4 adımla eğitildiği için hatırlayabiliyor; sorun bilgiyi saklamakta değil, saklamayı öğrenmekte. Patlayan gradyan kırpmayla sınırlanır; sönen gradyan için LSTM ve GRU geliştirildi."
+hesap:
+  - "h_t = tanh(W_ih x_t + {olcek} · W_hh h_t−1 + b)"
+  - "δh_T = W_çıkışᵀ (p − y), ‖δh_T‖ = {gSon:e}"
+  - "δh_t−1 = {olcek} · W_hhᵀ ((1 − h_t²) ⊙ δh_t)"
+  - "‖δh_1‖ = {gIlk:e}, ‖δh_1‖ / ‖δh_T‖ = {oran:e}"
+  - "kırpma: g ← g · min(1, {esik} / ‖g‖), ‖g‖ = {gTop:e}"
+girdiler:
+  gecikme:
+    etiket: "Gecikme"
+    ipucu: "2 ile 32 arası. İlk sembol ile soru arasındaki gürültü adımı sayısı."
+  olcek:
+    etiket: "Ağırlık ölçeği"
+    ipucu: "0,25 ile 2 arası. W_hh bu sayıyla çarpılır; 1 eğitilmiş ağırlıklardır."
+  adim:
+    etiket: "Adım"
+    ipucu: "1 ile 34 arası. Ayrıntısı gösterilen adım; dizi daha kısaysa son adım seçilir."
+etiketler:
+  baslik: "RNN, {gecikme} adım gecikme, W_hh × {olcek}"
+  gorev: "ilk adımda A, sonra {gecikme} adım gürültü, sonda soru"
+  kayip: "kayıp yalnızca son adımda: −log p(A) = {kayip:e}"
+  birAdim: "bir adım geri: ‖δh‖ {gSon:e} → {gOnceki:e}"
+  akis: "ilk adımda ‖δh‖ = {gIlk:e}, sondakinin {oran:e} katı"
+  secili: "adım {t}: ‖δh‖ = {gSecili:e}, 1 − h² ortalama {turevSecili:e}"
+  seciliIlk: "adım 1: ‖δh‖ = {gSecili:e}, A'nın aldığı gradyan"
+  olcek: "ölçek {olcek}: ilk adımda {gIlk:e}, ölçek 1'de {gIlkBir:e}"
+  kirpmaVar: "‖g‖ = {gTop:e}, eşik {esik}: gradyan {kirpCarpan:e} ile çarpılır"
+  kirpmaYok: "‖g‖ = {gTop:e}, eşik {esik}: kırpma bir şey değiştirmez"
+  ozet: "kayıp sonda doğar, gradyan geriye akarken söner"
+dene: "Ölçeği 2 yap: gradyan patlamaz, daha hızlı söner. Sonra ölçeği 0,3, gecikmeyi 24 yap: gradyan geriye doğru yüzlerce kat büyür ve kırpma devreye girer. Gecikmeyi 9 yapınca 4 adımla eğitilen ağın tek sayılı gecikmede yanıldığını görürsün."
+cozumluSoru:
+  soru: "Bir RNN'de gradyan her adımda yaklaşık 0,05 ile çarpılıyor. Son adımdaki gradyanın normu 1e−4 ise 10 adım gerideki norm kaçtır? Kırpma eşiği 1 ise kırpma bunu değiştirir mi?"
+  adimlar:
+    - "10 adımda çarpan 0,05¹⁰ ≈ 9,8e−14 olur."
+    - "1e−4 · 9,8e−14 ≈ 9,8e−18."
+    - "Kırpma yalnızca normu eşiği aşan gradyanı küçültür; bu kadar küçük bir gradyana dokunmaz."
+  cevap: "Yaklaşık 1e−17. Kırpma bir şey değiştirmez, çünkü kaybolan gradyanı büyütmez."
+sorular:
+  - soru: "Hatırlama görevinde kayıp hangi adımda hesaplanır?"
+    secenekler:
+      - "Yalnızca son adımda"
+      - "Her adımda"
+      - "Yalnızca ilk adımda"
+    dogru: 0
+    aciklama: "Cevap yalnızca soru adımında istenir. İlk adımın ağırlıklara etkisi, gradyanın son adımdan oraya kadar geri akmasıyla ölçülür."
+  - soru: "Gradyan bir adım geri giderken hangi iki şeyle çarpılır?"
+    secenekler:
+      - "tanh'ın türevi 1 − h² ve W_hh'nin devriği"
+      - "Öğrenme oranı ve kayıp"
+      - "Girdi ve çıkış ağırlıkları"
+    dogru: 0
+    aciklama: "δh_t−1 = W_hhᵀ ((1 − h_t²) ⊙ δh_t). İkisi de her adımda yeniden çarpılır; çarpan 1'den küçükse gradyan söner, büyükse büyür."
+  - soru: "Bu konudaki RNN'de W_hh'yi 2 ile çarpmak gradyana ne yapar?"
+    secenekler:
+      - "tanh daha çok doyduğu için gradyan daha hızlı söner"
+      - "Gradyan patlar"
+      - "Hiçbir şey değişmez"
+    dogru: 0
+    aciklama: "Büyük ağırlık gizli durumu artı ya da eksi 1'e iter; 1 − h² sıfıra yaklaşır ve bu çarpan matrisin büyümesinden daha hızlı küçülür. Patlama yalnızca ağ doyumda değilken olur."
+  - soru: "Gradyan kırpma ne yapar?"
+    secenekler:
+      - "Normu eşiği aşan gradyanı aynı yönde eşiğe kadar küçültür"
+      - "Küçük gradyanları büyütür"
+      - "Gradyanın işaretini çevirir"
+    dogru: 0
+    aciklama: "Kırpma yalnızca adımın boyunu sınırlar. Kaybolan gradyanı düzeltmez; onun için LSTM ve GRU gibi yapılar gerekir."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "10"
+    baslik: "Sequence modeling: recurrent and recursive nets"
+  - eser: "Bengio, Simard ve Frasconi, IEEE Transactions on Neural Networks, 1994"
+    baslik: "Learning Long-Term Dependencies with Gradient Descent is Difficult"
+  - eser: "Pascanu, Mikolov ve Bengio, ICML, 2013"
+    baslik: "On the Difficulty of Training Recurrent Neural Networks"
+---
