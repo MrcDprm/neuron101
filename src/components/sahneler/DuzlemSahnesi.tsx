@@ -1,6 +1,7 @@
 import type { Rect, SceneState, Value } from '@root101/cekirdek';
 import { icinde, okBasiYolu, okCizgisi, px, py, RENK, yayYolu, yMaxOf, type DuzlemOlcek } from '@neuron101/cizim';
 import { doldur } from '@/lib/bicim.ts';
+import { dildeMi, dilYazisi } from '@/lib/sahne-dili.ts';
 import type { TutamacYeri } from '@/lib/donusum.ts';
 import type { DuzlemTanimi } from '@/lib/konu.ts';
 import { halkaOf, KALABALIK } from '@/lib/tutamac.ts';
@@ -601,9 +602,14 @@ export function duzlemYerlesimi(
   const boy = dar ? ETIKET_BOYU_DAR : ETIKET_BOYU;
   // Etiket, noktası ya da okun ucu ile arasında tutamaç halkasının sığacağı kadar boşluk bırakır.
   const uzak = capaUzakligi(dar);
-  const varliklar = Object.entries(frame);
+  const varliklar = Object.entries(frame).filter(([, e]) => dildeMi(e, dil));
   const tur = (on: string) => varliklar.filter(([id]) => id.startsWith(on));
   const etiketMetni = (anahtar: string) => (anahtar && etiketler[anahtar] ? doldur(etiketler[anahtar] ?? '', degerler, dil) : '');
+  // Varlığın etiketi: metindeki etiketler anahtarı ya da, anahtar yoksa, varlığın kendi iki dilli metni.
+  const varlikMetni = (e: Readonly<Record<string, Value>>) => {
+    const anahtar = yazi(e['etiket']);
+    return anahtar ? etiketMetni(anahtar) : dilYazisi(e, dil);
+  };
   const etiketlerOut: Etiket[] = [];
   const engeller: Engel[] = tutamacEngelleri(tutamaclar, dar);
 
@@ -620,7 +626,7 @@ export function duzlemYerlesimi(
 
   const oklar = tur('ok-').map(([id, e]) => {
     const [x0, y0, x1, y1] = [px(o, sayi(e['x0'])), py(o, sayi(e['y0'])), px(o, sayi(e['x'])), py(o, sayi(e['y']))];
-    const metin = etiketMetni(yazi(e['etiket']));
+    const metin = varlikMetni(e);
     // Okun etiketi ucunun ötesinde, okun baktığı yönde; orası doluysa ucun çevresinde başka bir yerde.
     const u = Math.hypot(x1 - x0, y1 - y0);
     const [ux, uy] = u > 1e-6 ? [(x1 - x0) / u, (y1 - y0) / u] : [0, 0];
@@ -642,7 +648,7 @@ export function duzlemYerlesimi(
   const noktalar = tur('nokta-').map(([id, e]) => {
     const x = px(o, sayi(e['x']));
     const y = py(o, sayi(e['y']));
-    const metin = etiketMetni(yazi(e['etiket']));
+    const metin = varlikMetni(e);
     // Etiket noktanın sağ üstünde; yer: 'alt' ise sağ altında. Orası doluysa noktanın çevresinde başka bir yerde.
     const alt = yazi(e['yer']) === 'alt';
     if (metin) etiketlerOut.push({ id, metin, boy, x, y, hiza: 'start', capalar: [{ x, y, r: uzak, yon: alt ? [1, 1] : [1, -1] }] });
@@ -661,7 +667,7 @@ export function duzlemYerlesimi(
     const r = sayi(e['r'], 30);
     const a0 = sayi(e['a0']);
     const a1 = sayi(e['a1']);
-    const metin = etiketMetni(yazi(e['etiket']));
+    const metin = varlikMetni(e);
     // ters: 1 ise etiket yayın karşı tarafına, başlangıç noktasının öbür yanına yazılır.
     const orta = (a0 + a1) / 2 + (sayi(e['ters']) === 1 ? Math.PI : 0);
     if (metin) {
@@ -682,7 +688,7 @@ export function duzlemYerlesimi(
   }));
   // Serbest yazılar: bir alanın ya da bölgenin adı, verilen noktaya ortalanır.
   for (const [id, e] of tur('yazi-')) {
-    const metin = etiketMetni(yazi(e['etiket']));
+    const metin = varlikMetni(e);
     if (metin) etiketlerOut.push({ id, metin, boy, x: px(o, sayi(e['x'])), y: py(o, sayi(e['y'])) + boy * 0.35, hiza: 'middle' });
   }
 

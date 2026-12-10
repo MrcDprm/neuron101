@@ -1,11 +1,14 @@
 import type { SceneState, Value } from '@root101/cekirdek';
 import { RENK } from '@neuron101/cizim';
 import { doldur, kisaSayi, sayi } from '@/lib/bicim.ts';
+import { dildeMi, dilYazisi } from '@/lib/sahne-dili.ts';
 
 // Ağ tahtası: düğümler daire, bağlantılar çizgi. Pozitif ağırlık rota kırmızısı, negatif göl mavisi; çizginin
 // kalınlığı ağırlığın büyüklüğüdür. Ağırlık değeri çizginin üstünde küçük bir kutuda yazar. Düğümün içinde o
 // anki değeri, yanında adı durur. Düşen nöron, dropout'taki gibi, kesik çizgili soluk bir daire ve üstünde
 // çarpıdır. Yerler sahne pikselindedir.
+// Diziler ünitesi için üç parça daha: vektör, değeri renkle gösterilen küçük kareler şeridi; blok, ağın bir
+// katmanını ya da bölümünü gösteren adlı kutu; ok, bloklar arasında akışın yönü. Karar kaydı 008, bölüm 3.
 export const SAHNE = { genislik: 560, yukseklik: 336 } as const;
 export const DUGUM_R = 24;
 export const AGIRLIK_KUTU = { genislik: 52, yukseklik: 22 } as const;
@@ -60,9 +63,56 @@ export interface Kenar {
 
 const RENKLER: Readonly<Record<string, string>> = { rota: RENK.rota, gol: RENK.gol, pirinc: RENK.pirinc, murekkep: RENK.murekkep, toprak: RENK.toprak[1] };
 
+export const VEKTOR_HUCRE = 12;
+
+export interface Vektor {
+  readonly id: string;
+  readonly x: number;
+  readonly y: number;
+  readonly v: readonly number[];
+  readonly hucre: number;
+  // Değer bu büyüklükte olunca renk tam doygun.
+  readonly olcek: number;
+  readonly dikey: boolean;
+  readonly ad: string;
+  readonly adYeri: 'sol' | 'ust' | 'alt';
+  readonly vurgu: boolean;
+  readonly opak: number;
+}
+
+export interface Blok {
+  readonly id: string;
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+  readonly metin: string;
+  readonly renk: string;
+  readonly vurgu: boolean;
+  readonly kesik: boolean;
+  readonly opak: number;
+}
+
+export interface Ok {
+  readonly id: string;
+  readonly x1: number;
+  readonly y1: number;
+  readonly x2: number;
+  readonly y2: number;
+  readonly opak: number;
+}
+
+// Vektörün değer dizisi varlıkta virgülle ayrılmış yazıdır; çizelge yalnızca sayı ve yazı taşır.
+export const vektorYazisi = (v: readonly number[]): string => v.map((x) => x.toFixed(4)).join(',');
+
 export function agYerlesimi(frame: SceneState, etiketler: Readonly<Record<string, string>>, degerler: Readonly<Record<string, Value | undefined>>, dil: 'tr' | 'en') {
-  const varliklar = Object.entries(frame);
+  const varliklar = Object.entries(frame).filter(([, e]) => dildeMi(e, dil));
   const metinOf = (anahtar: string) => (anahtar && etiketler[anahtar] ? doldur(etiketler[anahtar] ?? '', degerler, dil) : anahtar);
+  // Ad ya da yazı: etiket anahtarı verilmişse o, yoksa varlığın kendi iki dilli metni.
+  const adOf = (e: Readonly<Record<string, Value>>, alan: string) => {
+    const anahtar = yaziOf(e[alan]);
+    return anahtar ? metinOf(anahtar) : dilYazisi(e, dil);
+  };
   const dugumler: Dugum[] = varliklar
     .filter(([id]) => id.startsWith('dugum-'))
     .map(([id, e]) => {
@@ -72,7 +122,7 @@ export function agYerlesimi(frame: SceneState, etiketler: Readonly<Record<string
         x: sayiOf(e['x']),
         y: sayiOf(e['y']),
         deger: typeof e['deger'] === 'number' ? e['deger'] : null,
-        ad: metinOf(yaziOf(e['ad'])),
+        ad: adOf(e, 'ad'),
         adYeri: yer === 'alt' || yer === 'sol' || yer === 'sag' ? yer : 'ust',
         vurgu: sayiOf(e['vurgu']) >= 0.5,
         renk: RENKLER[yaziOf(e['renk'])] ?? RENK.levha,
@@ -100,9 +150,47 @@ export function agYerlesimi(frame: SceneState, etiketler: Readonly<Record<string
     });
   const yazilar = varliklar
     .filter(([id]) => id.startsWith('yazi-'))
-    .map(([id, e]) => ({ id, x: sayiOf(e['x']), y: sayiOf(e['y']), metin: metinOf(yaziOf(e['etiket'])), opak: sayiOf(e['opacity'], 1) }))
+    .map(([id, e]) => ({ id, x: sayiOf(e['x']), y: sayiOf(e['y']), metin: adOf(e, 'etiket'), opak: sayiOf(e['opacity'], 1) }))
     .filter((y) => y.metin);
-  return { dugumler, kenarlar, yazilar };
+  const vektorler: Vektor[] = varliklar
+    .filter(([id]) => id.startsWith('vektor-'))
+    .map(([id, e]) => {
+      const yer = yaziOf(e['yer']);
+      return {
+        id,
+        x: sayiOf(e['x']),
+        y: sayiOf(e['y']),
+        v: yaziOf(e['v'])
+          .split(',')
+          .filter((s) => s !== '')
+          .map(Number),
+        hucre: sayiOf(e['hucre'], VEKTOR_HUCRE),
+        olcek: sayiOf(e['olcek'], 1) || 1,
+        dikey: yaziOf(e['yon']) === 'dikey',
+        ad: adOf(e, 'ad'),
+        adYeri: yer === 'ust' || yer === 'alt' ? yer : 'sol',
+        vurgu: sayiOf(e['vurgu']) >= 0.5,
+        opak: sayiOf(e['opacity'], 1),
+      };
+    });
+  const bloklar: Blok[] = varliklar
+    .filter(([id]) => id.startsWith('blok-'))
+    .map(([id, e]) => ({
+      id,
+      x: sayiOf(e['x']),
+      y: sayiOf(e['y']),
+      w: sayiOf(e['w'], 80),
+      h: sayiOf(e['h'], 32),
+      metin: adOf(e, 'etiket'),
+      renk: RENKLER[yaziOf(e['renk'])] ?? RENK.levha,
+      vurgu: sayiOf(e['vurgu']) >= 0.5,
+      kesik: sayiOf(e['kesik']) >= 0.5,
+      opak: sayiOf(e['opacity'], 1),
+    }));
+  const oklar: Ok[] = varliklar
+    .filter(([id]) => id.startsWith('ok-'))
+    .map(([id, e]) => ({ id, x1: sayiOf(e['x1']), y1: sayiOf(e['y1']), x2: sayiOf(e['x2']), y2: sayiOf(e['y2']), opak: sayiOf(e['opacity'], 1) }));
+  return { dugumler, kenarlar, yazilar, vektorler, bloklar, oklar };
 }
 
 // Serbest yazının kutusu: 15 piksellik italik yazı, karakter başına 0,6 em; çakışma testi de bunu kullanır.
@@ -121,6 +209,25 @@ export function adKutusu(d: Dugum) {
   return { x: d.x - genislik / 2, y: d.y - DUGUM_R - 8 - boy, width: genislik, height: boy };
 }
 
+// Vektör şeridinin kutusu, adı dahil değil; adın kutusu ayrıdır. Ad 13 piksel italik, karakter başına 0,6 em.
+export const vektorKutusu = (v: Vektor) => ({ x: v.x, y: v.y, width: v.dikey ? v.hucre : v.hucre * v.v.length, height: v.dikey ? v.hucre * v.v.length : v.hucre });
+export function vektorAdKutusu(v: Vektor) {
+  const k = vektorKutusu(v);
+  const genislik = v.ad.length * 13 * 0.6;
+  if (v.adYeri === 'ust') return { x: k.x + k.width / 2 - genislik / 2, y: k.y - 18, width: genislik, height: 15 };
+  if (v.adYeri === 'alt') return { x: k.x + k.width / 2 - genislik / 2, y: k.y + k.height + 3, width: genislik, height: 15 };
+  return { x: k.x - 6 - genislik, y: k.y + k.height / 2 - 8, width: genislik, height: 15 };
+}
+
+// Değerin rengi: artı rota kırmızısı, eksi göl mavisi; büyüklük ölçeğe oranla doygunluk olur.
+const vektorDolgusu = (x: number, olcek: number) => ({ fill: x >= 0 ? RENK.rota : RENK.gol, fillOpacity: Math.min(1, Math.abs(x) / olcek) * 0.9 + 0.05 });
+
+function okUcu(o: Ok) {
+  const aci = Math.atan2(o.y2 - o.y1, o.x2 - o.x1);
+  const uc = (d: number) => `${(o.x2 - 8 * Math.cos(aci + d)).toFixed(1)} ${(o.y2 - 8 * Math.sin(aci + d)).toFixed(1)}`;
+  return `M${uc(0.45)} L${o.x2} ${o.y2} L${uc(-0.45)}`;
+}
+
 interface Props {
   readonly frame: SceneState;
   readonly baslik: string;
@@ -134,6 +241,50 @@ export default function AgSahnesi({ frame, baslik, etiketler, degerler, dil }: P
   return (
     <svg viewBox={`0 0 ${SAHNE.genislik} ${SAHNE.yukseklik}`} role="img" aria-label={baslik} className="ag-sahnesi">
       <rect width={SAHNE.genislik} height={SAHNE.yukseklik} fill={RENK.levha} />
+      {y.oklar.map((o) => (
+        <g key={o.id} opacity={o.opak}>
+          <line x1={o.x1} y1={o.y1} x2={o.x2} y2={o.y2} stroke={RENK.murekkep} strokeWidth={1.6} />
+          <path d={okUcu(o)} fill="none" stroke={RENK.murekkep} strokeWidth={1.6} />
+        </g>
+      ))}
+      {y.bloklar.map((b) => (
+        <g key={b.id} opacity={b.opak}>
+          <rect
+            x={b.x}
+            y={b.y}
+            width={b.w}
+            height={b.h}
+            rx={6}
+            fill={b.renk}
+            fillOpacity={b.renk === RENK.levha ? 1 : 0.22}
+            stroke={b.vurgu ? RENK.rota : RENK.murekkep}
+            strokeWidth={b.vurgu ? 2.5 : 1.6}
+            strokeDasharray={b.kesik ? '5 4' : undefined}
+          />
+          {b.metin && (
+            <text x={b.x + b.w / 2} y={b.y + b.h / 2 + 5} textAnchor="middle" className="ag-blok">
+              {b.metin}
+            </text>
+          )}
+        </g>
+      ))}
+      {y.vektorler.map((v) => {
+        const k = vektorKutusu(v);
+        const a = vektorAdKutusu(v);
+        return (
+          <g key={v.id} opacity={v.opak}>
+            {v.v.map((x, i) => (
+              <rect key={i} x={v.dikey ? v.x : v.x + i * v.hucre} y={v.dikey ? v.y + i * v.hucre : v.y} width={v.hucre} height={v.hucre} {...vektorDolgusu(x, v.olcek)} />
+            ))}
+            <rect x={k.x} y={k.y} width={k.width} height={k.height} fill="none" stroke={v.vurgu ? RENK.rota : RENK.murekkep} strokeWidth={v.vurgu ? 2.2 : 1.2} />
+            {v.ad && (
+              <text x={v.adYeri === 'sol' ? a.x + a.width : a.x + a.width / 2} y={a.y + 12} textAnchor={v.adYeri === 'sol' ? 'end' : 'middle'} className="sahne-etiketi">
+                {v.ad}
+              </text>
+            )}
+          </g>
+        );
+      })}
       {y.kenarlar.map((k) => (
         <line
           key={k.id}

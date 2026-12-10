@@ -73,6 +73,7 @@ export type SahneTanimi =
   | { readonly tur: 'ag' }
   | { readonly tur: 'piksel' }
   | { readonly tur: 'grafik' }
+  | { readonly tur: 'bant' }
   | { readonly tur: 'carklar' }
   | { readonly tur: 'labirent'; readonly sayi: LabirentSayisi }
   | { readonly tur: 'agac' }
