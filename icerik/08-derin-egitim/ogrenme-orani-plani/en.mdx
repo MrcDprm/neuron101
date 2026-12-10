@@ -9,7 +9,7 @@ adimlar:
   vadi:
     baslik: "A noisy gradient"
     kisa: "Valley"
-    metin: "The same loss valley, but this time the gradient is noisy. In real training the gradient is computed at every step from a small group of examples, a mini-batch, instead of the whole data set, so it is slightly off. The scene imitates this by adding a random number with a standard deviation of {sigma} to each component of the gradient. The ball sits at the starting point with a loss of {L0:2}."
+    metin: "The same loss valley, but the gradient is now noisy. Real training computes the gradient at every step from a mini-batch, a small group of examples, instead of the whole data set, so it is slightly off. The scene adds a random number with standard deviation {sigma} to each gradient component. The ball starts with a loss of {L0:2}."
   gurultu:
     baslik: "The first step"
     kisa: "Noise"
@@ -92,7 +92,7 @@ cozumluSoru:
 sorular:
   - soru: "Why does the ball not settle at the bottom in a noisy descent with a constant rate?"
     secenekler:
-      - "Near the bottom the true gradient shrinks, but the push of the noise stays the same with the rate"
+      - "Near the bottom the gradient shrinks, the noise push does not"
       - "Because the rate grows at every step"
       - "Because the noise grows near the bottom"
     dogru: 0

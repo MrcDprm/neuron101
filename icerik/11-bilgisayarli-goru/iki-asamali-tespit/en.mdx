@@ -9,7 +9,7 @@ adimlar:
   tuval:
     baslik: "Two thresholds"
     kisa: "Thresholds"
-    metin: "On the left, canvas {tuval}. The first stage proposes where an object may be without knowing what it is. Here the proposals start with two thresholds: 0.3 and 0.6. On the right, red pixels pass both and blue pixels pass only 0.3. The faint edges of the stroke join the object only at the low threshold, so the two thresholds give the same digit two slightly different boxes."
+    metin: "On the left, canvas {tuval}. The first stage proposes where an object may be, without knowing what, from two thresholds: 0.3 and 0.6. On the right, red pixels pass both, blue pixels only 0.3. The faint stroke edges join the object only at the low threshold, so the two thresholds give the digit two slightly different boxes."
   bilesen:
     baslik: "Connected components"
     kisa: "Components"
@@ -156,7 +156,7 @@ sorular:
     aciklama: "The region proposal network predicts, for the anchor boxes at each position, whether there is an object and how to correct the box; it shares the map with the detection network."
   - soru: "Why are width and height learned as the logarithm of a ratio in box correction?"
     secenekler:
-      - "So the same number corrects small and large boxes by the same proportion and the width never turns negative"
+      - "So boxes of any size scale alike and the width stays positive"
       - "So training needs fewer examples"
       - "So the center shift can be computed"
     dogru: 0
