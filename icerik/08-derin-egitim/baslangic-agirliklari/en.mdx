@@ -96,7 +96,7 @@ sorular:
       - "Because the layers are twice as wide"
     dogru: 1
     aciklama: "Negative sums come out of ReLU as 0, so the variance of the next layer's sum halves. Multiplying the variance of the weights by 2 makes up for this loss."
-  - soru: "With σ = 1 and 32 inputs per tanh neuron, what happens in the forward pass?"
+  - soru: "With weights at σ = 1 and 32 inputs per tanh neuron, what happens in the forward pass?"
     secenekler:
       - "The spread holds and training starts without trouble"
       - "The sums grow very large, tanh saturates and the outputs stick to ±1"

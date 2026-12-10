@@ -9,7 +9,7 @@ adimlar:
   veri:
     baslik: "{n} days of the ice cream seller"
     kisa: "Data"
-    metin: "{n} days of the ice cream seller from unit 3: temperature and ice creams sold. PCA finds the direction in which the data spreads most and describes each day by its position along it, with fewer numbers. First the two features need one scale, since one is in degrees and the other a count; the days appear on this scale next."
+    metin: "{n} days of the ice cream seller from unit 3: temperature and ice creams sold. PCA finds the direction in which the data spreads most and describes each day by its position along it, with fewer numbers. First the two features need a common scale, since one is in degrees and the other a count; the plot's axes use it."
   standart:
     baslik: "Both features on the same scale"
     kisa: "Standardizing"
@@ -102,7 +102,7 @@ sorular:
       - "Exactly how many components should be kept"
     dogru: 1
     aciklama: "The variance of the projections along an eigenvector is that eigenvector's eigenvalue. The eigenvalues add up to the sum of the variances of the features; each eigenvalue's share of this sum is the proportion its component explains."
-  - soru: "If PC1 explains 99 percent of the variance, what is lost by describing the data with PC1 alone?"
+  - soru: "If PC1 explains 99 percent of the variance, what is lost by keeping only PC1?"
     secenekler:
       - "Half of the days"
       - "The small deviations along PC2"
