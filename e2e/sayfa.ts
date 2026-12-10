@@ -9,4 +9,8 @@ export async function ac(page: Page, adres: string): Promise<void> {
   const yanit = await page.goto(adres);
   expect(yanit?.ok(), `${adres} açılamadı, yanıt ${yanit?.status()}`).toBe(true);
   await expect(page.locator('.masa[data-hazir]'), `${adres} sayfasında oynatıcı hazır olmadı`).toBeAttached({ timeout: 15_000 });
+  // Yazı tipleri inmeden ölçülen düzen yedek yazı tipinin satır kırılmalarını görür; düzen testleri yanlış yerde düşer.
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
 }
