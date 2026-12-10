@@ -1,0 +1,130 @@
+---
+baslik: "How an encoder and a decoder translate a sentence"
+terim: "Encoder-decoder"
+karsilik: "Encoder-decoder"
+tanim: "An encoder-decoder is a pair of recurrent networks that turns one sequence into another sequence of a different length. The encoder reads the input sentence word by word and hands its last hidden state, the context vector, to the decoder. The decoder starts from this vector and writes the output word by word; the word it writes at each step is the input of the next step. Because the whole sentence has to fit into one vector, translation breaks down on long sentences."
+zorluk: orta
+sure: 9
+adimlar:
+  cumle:
+    baslik: "The sentence to translate"
+    kisa: "Sentence"
+    metin: "An encoder-decoder turns one sequence into another: here a Turkish sentence into English, with each Turkish word's meaning below it. The sentence has {trUzunluk} tokens counting the full stop, its English translation {enUzunluk}. Turkish puts the verb last, English right after the subject, so the model has to read the whole sentence first."
+  kodla:
+    baslik: "The encoder reads"
+    kisa: "Encoder"
+    metin: "The encoder is a GRU, as in the previous topic. At each step it takes the 16 dimensional vector of one word and the previous hidden state and returns a new hidden state of {gizli} numbers. The strip in the scene is the state after the first word: red cells are positive values, blue cells negative. The words are read in order and every new word is written over the same {gizli} numbers."
+  baglam:
+    baslik: "The context vector"
+    kisa: "Context"
+    metin: "The hidden state after the last word is the context vector. Whether the sentence has {trUzunluk} tokens or 4, everything that reaches the decoder is these {gizli} numbers. Sutskever and colleagues translated with this layout in 2014. A short sentence fits into the vector; in a long sentence subjects, objects and verbs are squeezed into the same numbers."
+  coz:
+    baslik: "The decoder writes"
+    kisa: "Decoder"
+    metin: "The decoder is a GRU too, and its hidden state starts as the context vector. Its first input is the English full stop, used as a start marker. At each step it gives a probability to each of the 62 words in the vocabulary; the most likely word is written and becomes the input of the next step. This is called greedy decoding. When the full stop is written the translation ends; for this sentence it took {ciktiUzunluk} steps. The number under each word is the probability of the chosen word, as a percentage."
+  adim:
+    baslik: "Step {adim} of the decoder"
+    kisa: "Step {adim}"
+    metin: "The decoder's input is the word it wrote at the previous step, or the full stop at the first step. The hidden state is updated; the strip in the scene is now the decoder state. The output layer turns this state into 62 probabilities and the chosen word gets {pAdim:2}. A probability close to one means the model is sure. A low one means several candidates are close and the chosen word often turns out wrong."
+  ogretmen:
+    baslik: "Teacher forcing"
+    kisa: "Teacher forcing"
+    metin: "During training the decoder's input is not its own prediction but the correct previous word. This is called teacher forcing: a mistake does not carry over to the next steps and training is faster. When the same model gets the correct words, the most likely word is right at {tfDogru} of {enUzunluk} steps. It misses the {tfYanlis} words in red boxes even with the correct input: their information is no longer in the context vector."
+  ogretmen-tam:
+    baslik: "Teacher forcing"
+    kisa: "Teacher forcing"
+    metin: "During training the decoder's input is not its own prediction but the correct previous word. This is called teacher forcing: a mistake does not carry over to the next steps and training is faster. When the same model gets the correct words, the most likely word is right at all {enUzunluk} steps. In use the correct word is unknown; the model takes its own output as input and one mistake can spoil the following steps."
+  dogru:
+    baslik: "The translation is right"
+    kisa: "Right"
+    metin: "The output matches the correct translation word for word. Short sentences fit into the context vector: in the test set {dSecili} percent of the sentences with {trUzunluk} tokens were translated exactly. Make the sentence longer and see what the same model does with a long one."
+  yanlis:
+    baslik: "The translation breaks"
+    kisa: "Wrong"
+    metin: "The {yanlis} words in red boxes are wrong or extra in the output, the {eksik} words in blue boxes are missing from it. The mistakes mostly appear towards the end: the decoder writes the subject and the verb correctly, then drifts to words it has seen often in the object or in the second clause. In the test set {dSecili} percent of the sentences with {trUzunluk} tokens were translated exactly."
+  uzunluk:
+    baslik: "Accuracy by length"
+    kisa: "Length"
+    metin: "The {denemeAdet} sentences of the test set were translated with this model. The bars show the share of exact translations by the length of the Turkish sentence: {d4} percent at 4 tokens, {d6} percent at 6 tokens, {d8} percent at 8 tokens; at 9 tokens and more there is no exact translation at all. The network and the data are the same, only the length of the sentence changes. The length of the selected sentence is highlighted."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "The encoder-decoder is the basic neural network layout for tasks whose input and output are sequences of different lengths: translation, summarisation, speech to text. Its weak point is the single vector. With the attention mechanism of the next topic the decoder looks at all encoder states at every step. This model has {parametre:b} parameters; real translation models are trained on millions of sentence pairs and have billions of parameters."
+hesap:
+  - "context vector {gizli} numbers, sentence {trUzunluk} tokens"
+  - "probability of the chosen word at step {adim}: {pAdim:2}"
+  - "with teacher forcing {tfDogru} of {enUzunluk} steps right"
+  - "exact translations: 4 tokens {d4} percent, 5 tokens {d5} percent, 6 tokens {d6} percent"
+  - "7 tokens {d7} percent, 8 tokens {d8} percent, 9 and more {d9} percent"
+girdiler:
+  cumle:
+    etiket: "Sentence"
+    ipucu: "From 0 to 7, short to long: 0 four tokens, 1 and 2 five, 3 and 4 six, 5 nine, 6 ten, 7 eleven tokens."
+  adim:
+    etiket: "Decoder step"
+    ipucu: "From 1 to 16. The step shown in detail; if the translation is shorter, the last step is shown."
+etiketler:
+  kodlayici: "encoder"
+  cozucu: "decoder"
+  vIlk: "state after the first word, {gizli} numbers"
+  vBaglam: "context vector: the last state, {gizli} numbers"
+  vDurum: "decoder state at step {adim}"
+  dogrusu: "reference"
+  cumle: "Turkish sentence, {trUzunluk} tokens"
+  kodla: "the encoder reads the words in order"
+  baglam: "the whole sentence is squeezed into {gizli} numbers"
+  coz: "the decoder's translation, probability below, percent"
+  adim: "the previous output is the next step's input"
+  ogretmen: "red: missed even with the correct input"
+  ogretmenTam: "with the correct input every word was right"
+  dogru: "the output matches the correct translation"
+  yanlis: "red wrong or extra, blue missing"
+  uzunlukBaslik: "share of exact translations, percent"
+  eksen: "length of the Turkish sentence, tokens with full stop"
+  ozet: "a long sentence does not fit into one vector"
+dene: "Set the sentence to 0: the 4 token sentence is translated correctly. Set it to 7 and see where the translation of the longest sentence breaks; change the step to see where the probabilities drop."
+cozumluSoru:
+  soru: "The hidden size of the encoder is 32. How many numbers does the context vector that reaches the decoder have for a sentence of 4 tokens and for one of 11 tokens? How many numbers are there per token?"
+  adimlar:
+    - "The context vector is the last hidden state of the encoder; its size does not depend on the length of the sentence, it is 32 numbers for both."
+    - "For the 4 token sentence there are 32 / 4 = 8 numbers per token."
+    - "For the 11 token sentence there are 32 / 11, about 2.9 numbers per token."
+  cevap: "32 numbers for both. That is 8 and about 2.9 numbers per token; in the long sentence the information of every word has to fit more tightly into the same numbers."
+sorular:
+  - soru: "In an encoder-decoder without attention, what does the decoder get from the encoder?"
+    secenekler:
+      - "The last hidden state of the encoder"
+      - "All hidden states of the encoder"
+      - "The Turkish words themselves"
+    dogru: 0
+    aciklama: "The last hidden state of the encoder is the context vector and becomes the initial state of the decoder. Looking at all states is what the attention mechanism does."
+  - soru: "In greedy decoding, what is the decoder's input at a step?"
+    secenekler:
+      - "The most likely word of the previous step"
+      - "The Turkish word at the same position"
+      - "The full stop at every step"
+    dogru: 0
+    aciklama: "At each step the most likely word is chosen and becomes the input of the next step; the input of the first step is the full stop."
+  - soru: "What is teacher forcing?"
+    secenekler:
+      - "Giving the decoder the correct previous word instead of its own prediction during training"
+      - "Adding a penalty term to the loss"
+      - "Letting the encoder read the sentence twice"
+    dogru: 0
+    aciklama: "A decoder fed with the correct word does not carry its mistakes to the next steps and training is faster. In use the correct word is unknown."
+  - soru: "Why is none of the sentences with 9 tokens or more translated exactly by this model?"
+    secenekler:
+      - "Because the whole sentence has to fit into a single vector of 32 numbers"
+      - "Because the words of long sentences are not in the vocabulary"
+      - "Because the decoder can write at most 8 words"
+    dogru: 0
+    aciklama: "The words are in the vocabulary and the decoder can write up to 30 steps. The bottleneck is the context vector: the information of a long sentence does not fit into it."
+kaynaklar:
+  - eser: "Sutskever, Vinyals and Le, Sequence to Sequence Learning with Neural Networks, NeurIPS, 2014"
+    baslik: "Sequence to Sequence Learning with Neural Networks"
+  - eser: "Cho and others, Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation, EMNLP, 2014"
+    baslik: "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation"
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "10"
+    baslik: "Sequence modeling: recurrent and recursive nets"
+---
