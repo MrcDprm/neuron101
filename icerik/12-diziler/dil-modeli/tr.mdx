@@ -1,0 +1,170 @@
+---
+baslik: "Dil modeli metni nasıl üretir: sıcaklık, top-k ve örnekleme"
+terim: "Dil modeli"
+karsilik: "Sıcaklık ve top-k ile örnekleme"
+tanim: "Dil modeli metni token token yazar: her adımda sonraki token için bir olasılık dağılımı çıkarır, bu dağılımdan bir token seçer ve onu dizinin sonuna ekler. Sıcaklık dağılımı sivriltir ya da düzleştirir; top-k yalnızca en olası k adayı bırakır. Seçimi tohumlu bir rastgele sayı yapar, bu yüzden aynı tohum aynı metni verir."
+zorluk: orta
+sure: 9
+adimlar:
+  baslangic:
+    baslik: "Başlangıç"
+    kisa: "Başlangıç"
+    metin: "Dil modeli bir dizinin devamını yazar. Başlangıç {basSayiTr} token: nokta ve cümlenin ilk kelimeleri. Model nokta ile başlayan cümlelerle eğitildi; nokta ona yeni bir cümlenin başladığını söyler. Model kelimeleri değil, {sozlukTr} kelimelik sözlükteki numaralarını görür. Pembe kartlar başlangıçtır; üretilen tokenlar mavi kart olarak eklenecek."
+  olasilik:
+    baslik: "Sonraki token için olasılıklar"
+    kisa: "Olasılıklar"
+    metin: "Dizi transformer'dan geçer ve son konumun çıktısı sözlükteki her kelime için bir puandır, logit. Softmax bu {sozlukTr} puanı toplamı 1 olan olasılıklara çevirir. Çubuklar en olası beş adaydır: en olası aday yüzde {enYuksekTr:0}, beşinin toplamı yüzde {besTr:0}. Bu dağılım sıcaklık 1'dedir, modelin eğitimde öğrendiği haliyle. Adayların birbirine yakın olması hata değildir: küçük dünyada bir öznenin ardından birçok devam eşit derecede doğrudur."
+  sicaklik-dusuk:
+    baslik: "Sıcaklık {sicaklik:1}: dağılım sivrilir"
+    kisa: "Sıcaklık"
+    metin: "Logitler softmax'tan önce sıcaklığa bölünür. Sıcaklık 1'den küçükse logitler arasındaki farklar büyür ve olasılık en olası adaylara toplanır: en olası aday yüzde {enYuksekTr:0} iken yüzde {enYuksekSicakTr:0} oldu, beş adayın toplamı yüzde {besSicakTr:0}. Sıcaklık 0'a yaklaştıkça örnekleme her adımda en olası tokenı seçmeye yaklaşır."
+  sicaklik-bir:
+    baslik: "Sıcaklık 1: dağılım değişmez"
+    kisa: "Sıcaklık"
+    metin: "Logitler softmax'tan önce sıcaklığa bölünür. Sıcaklık 1 iken bölme hiçbir şeyi değiştirmez; çubuklar bir önceki adımla aynıdır ve en olası aday yüzde {enYuksekSicakTr:0}. Sıcaklığı 1'den küçük yaparsan farklar büyür ve dağılım sivrilir; büyük yaparsan farklar küçülür ve dağılım düzleşir."
+  sicaklik-yuksek:
+    baslik: "Sıcaklık {sicaklik:1}: dağılım düzleşir"
+    kisa: "Sıcaklık"
+    metin: "Logitler softmax'tan önce sıcaklığa bölünür. Sıcaklık 1'den büyükse logitler arasındaki farklar küçülür ve olasılık adaylara daha eşit dağılır: en olası aday yüzde {enYuksekTr:0} iken yüzde {enYuksekSicakTr:0} oldu, beş adayın toplamı yüzde {besTr:0} iken yüzde {besSicakTr:0}. Kalan pay çubuklarda görünmeyen, modelin pek beklemediği kelimelere gider."
+  topk-yok:
+    baslik: "Top-k kapalı"
+    kisa: "Top-k"
+    metin: "Top-k 0 iken kesme yapılmaz: sözlükteki {sozlukTr} kelimenin hepsi aday kalır. Çubuklarda görünmeyen kelimelerin toplam olasılığı yüzde {kuyrukTr:0}; seçim bu kelimelere de düşebilir. Her biri küçük ama sayıca çok olan bu uçtaki adaylar, sıcaklık yükseldikçe daha sık seçilir."
+  topk-bir:
+    baslik: "Top-k 1: yalnızca en olası"
+    kisa: "Top-k"
+    metin: "Top-k 1 iken yalnızca en olası aday kalır; ötekilerin olasılığı sıfırlanır ve kalan aday yüzde 100 olur. Kesilen adayların toplam olasılığı yüzde {kesilenTr:0} idi. Seçim artık rastgele değildir: model her adımda en olası tokenı alır. Buna greedy decoding denir."
+  topk:
+    baslik: "Top-k {topk}: uçtaki adaylar kesilir"
+    kisa: "Top-k"
+    metin: "Top-k yalnızca en olası {topk} adayı bırakır; ötekilerin olasılığı sıfırlanır ve kalanlar yeniden 1'e tamamlanır. Kesilen adayların toplam olasılığı yüzde {kesilenTr:0} idi; bu pay kalan adaylara dağıldı. Tek tek olasılığı küçük ama sayıca çok olan uçtaki kelimeler böylece hiç seçilemez."
+  sec:
+    baslik: "Bir token seçilir"
+    kisa: "Seçim"
+    metin: "Tohumlu üreteç 0 ile 1 arasında bir sayı çeker: u = {u:2}. Olasılıklar sözlük sırasıyla toplanır ve toplamın u'yu ilk geçtiği token seçilir; olasılığı büyük olan token daha geniş bir aralık kaplar ve daha sık seçilir. Seçilen token olasılık sırasında {siraTr}. aday, olasılığı yüzde {secTr:0}. Aynı tohum her seferinde aynı sayıları verir; sahne bu yüzden her açılışta aynı cümleyi gösterir."
+  dongu:
+    baslik: "Döngü"
+    kisa: "Döngü"
+    metin: "Seçilen token dizinin sonuna eklenir ve bütün dizi yeniden modele girer. Model yeni son konum için yeni bir dağılım çıkarır; aynı sıcaklık ve top-k uygulanır ve u = {uIki:2} ile ikinci token seçilir: olasılık sırasında {siraIkiTr}. aday, yüzde {secIkiTr:0}. Döngü {adet} token üretilene kadar sürer. Her adımda yalnızca bir sonraki token tahmin edilir; model cümlenin bütününü önceden planlamaz."
+  cumle:
+    baslik: "Üretilen cümle"
+    kisa: "Cümle"
+    metin: "Model {adet} token üretti. Sahnede cümle ilk noktada kesilir ve {uretilenTr} token görünür; nokta hiç gelmezse {adet} tokenın hepsi görünür. Model eğitimde noktadan sonrasını hiç görmedi, noktadan sonra ürettikleri bu yüzden atılır. Kelimeler arasındaki uyum, örneğin çoğul özneden sonra çoğul fiil, eğitim metnindeki örneklerden öğrenildi; kimse modele bir dilbilgisi kuralı yazmadı."
+  tohumlar-greedy:
+    baslik: "Üç tohum, aynı cümle"
+    kisa: "Tohumlar"
+    metin: "Aynı başlangıçtan tohum {tohum}, {tohumIki} ve {tohumUc} ile üç cümle üretildi. Top-k 1 iken her adımda tek aday kalır; çekilen sayı ne olursa olsun aynı token seçilir ve üç tohum aynı cümleyi yazar. Sıcaklık da bir şey değiştirmez, çünkü en olası token her sıcaklıkta en olasıdır. Bedeli çeşitliliktir: model aynı başlangıçtan hep aynı cümleyi kurar."
+  tohumlar-soguk:
+    baslik: "Düşük sıcaklık"
+    kisa: "Tohumlar"
+    metin: "Aynı başlangıçtan üç tohumla üç cümle üretildi: {farkliTr} farklı cümle. Sıcaklık düşükken olasılık en olası adaylara toplanır ve cümleler modelin en çok beklediği kelimelerden kurulur. Yine de düşük sıcaklık aynı cümleyi garanti etmez. Küçük dünyanın cümleleri bir dilbilgisiyle rastgele kuruldu ve fiilin zamanı eşit olasılıkla seçildi: kedi eti yer ve kedi eti yedi eğitim metninde neredeyse eşit sıklıkta geçer. Model bu adaylara neredeyse eşit olasılık verir ve sıcaklık eşit olasılıkları ayıramaz. Her seferinde aynı cümle için top-k'yı 1 yap."
+  tohumlar:
+    baslik: "Üç tohum"
+    kisa: "Tohumlar"
+    metin: "Aynı başlangıçtan tohum {tohum}, {tohumIki} ve {tohumUc} ile üç cümle üretildi: {farkliTr} farklı cümle. Model her adımda olasılıklara göre seçer; olası birkaç devam arasından her tohum başka birini seçebilir. Sıcaklığı 0,1'e indir ya da top-k'yı 1 yap: cümleler birbirine benzer ya da aynı olur. Sıcaklığı 3'e çıkar ve top-k'yı 0 yap: cümleler anlamsızlaşır."
+  tohumlar-sicak:
+    baslik: "Yüksek sıcaklık"
+    kisa: "Tohumlar"
+    metin: "Aynı başlangıçtan üç tohumla üç cümle üretildi: {farkliTr} farklı cümle. Sıcaklık yükseldikçe dağılım düzleşir ve model pek beklemediği kelimeleri de seçer; cümleler dilbilgisinden kopmaya başlar. Sıcaklık 3'e yaklaştıkça anlamsız kelime dizileri çoğalır ve bazı cümleler {adet} token içinde noktaya hiç varmaz. Top-k'yı 3 yap: aynı sıcaklıkta uçtaki adaylar kesilir ve cümleler daha az bozulur."
+  tohumlar-sicak-k:
+    baslik: "Yüksek sıcaklık, top-k açık"
+    kisa: "Tohumlar"
+    metin: "Aynı başlangıçtan üç tohumla üç cümle üretildi: {farkliTr} farklı cümle. Sıcaklık yüksek ama top-k {topk}: her adımda yalnızca en olası {topk} aday kalır ve sıcaklık yalnızca onların arasındaki dağılımı düzleştirir. k küçüldükçe uçtaki adaylar daha çok kesilir: sıcaklık 3'te top-k 3, top-k kapalı olduğundakinden daha az anlamsız cümle verir. Top-k'yı 0 yap ve aynı sıcaklıkta farkı gör."
+  ozet:
+    baslik: "Metin bir döngüyle yazılır"
+    kisa: "Özet"
+    metin: "Dil modeli metni token token yazar: dizinin son konumu için bir olasılık dağılımı çıkarır, sıcaklık ve top-k bu dağılımı biçimlendirir, rastgele bir sayı bir token seçer ve token diziye eklenir. Düşük sıcaklık ve küçük top-k güvenli ama tekdüze, yüksek sıcaklık çeşitli ama hatalı metin verir. Bu model {parametreTr:b} parametreli ve 20 bin kısa cümleyle eğitildi; küçük dünya gerçek bir dil değildir. Gerçek dil modelleri milyarlarca parametreyle trilyonlarca token üzerinde eğitilir ama metni aynı döngüyle yazar."
+hesap:
+  - "sıcaklık {sicaklik:1}, top-k {topk}, tohum {tohum}"
+  - "ilk token: {siraTr}. aday, yüzde {secTr:0}"
+  - "cümle: {uretilenTr} token"
+  - "üç tohumda {farkliTr} farklı cümle"
+girdiler:
+  baslangic:
+    etiket: "Başlangıç"
+    ipucu: "0 ile 4 arası. Modelin devam ettireceği ilk kelimeler; her birinin İngilizcesi de var."
+  sicaklik:
+    etiket: "Sıcaklık"
+    ipucu: "0,1 ile 3 arası. 1'den küçükse dağılım sivrilir, büyükse düzleşir."
+  topk:
+    etiket: "Top-k"
+    ipucu: "0 ile 10 arası. Her adımda yalnızca en olası k aday kalır; 0 kesme yapmaz, 1 hep en olası tokenı seçer."
+  tohum:
+    etiket: "Tohum"
+    ipucu: "1 ile 100 arası. Rastgele sayı üretecinin başlangıcı; aynı tohum aynı cümleyi verir."
+etiketler:
+  baslangicBaslik: "başlangıç: {basSayiTr} token"
+  baslangic: "model nokta ile başlayan cümlelerle eğitildi"
+  renkler: "pembe kart başlangıç, mavi kart üretilen token"
+  olasilikBaslik: "sonraki token için olasılıklar"
+  olasilik: "logitler softmax'tan geçti, sıcaklık 1"
+  cubukHam: "en olası beş aday, sıcaklık 1"
+  cubukSicak: "aynı adaylar, sıcaklık {sicaklik:1}"
+  cubukTopk: "sıcaklık {sicaklik:1}, top-k {topk}"
+  cubukTopkYok: "sıcaklık {sicaklik:1}, top-k kapalı"
+  cubukIkinci: "ikinci token için olasılıklar"
+  sicaklikBaslik: "sıcaklık {sicaklik:1}: en olası aday yüzde {enYuksekSicakTr:0}"
+  sicaklik: "logitler sıcaklığa bölünür, sonra softmax"
+  topkBaslik: "top-k {topk}: kesilen pay yüzde {kesilenTr:0}"
+  topk: "kalan adaylar yeniden 1'e tamamlanır"
+  topkYokBaslik: "top-k kapalı: bütün sözlük aday"
+  topkYok: "çubukların dışında kalan pay yüzde {kuyrukTr:0}"
+  secBaslik: "seçilen: {siraTr}. aday, yüzde {secTr:0}"
+  cekilen: "u = {u:2}"
+  cekilenIki: "u = {uIki:2}"
+  sec: "kırmızı kart ve çubuk: seçilen token"
+  donguBaslik: "token eklendi, model yeniden çalıştı"
+  dongu: "ikinci token: {siraIkiTr}. aday, yüzde {secIkiTr:0}"
+  cumleBaslik: "üretilen cümle: {uretilenTr} token"
+  cumle: "en çok {adet} token, ilk noktada kesilir"
+  tohumlarBaslik: "aynı başlangıç, üç tohum: {farkliTr} farklı cümle"
+  tohumBir: "tohum {tohum}"
+  tohumIki: "tohum {tohumIki}"
+  tohumUc: "tohum {tohumUc}"
+  tohumlar: "sıcaklık {sicaklik:1}, top-k {topk}"
+  ozet: "her token bir olasılık dağılımından seçilir"
+dene: "Sıcaklığı 0,1 ve 3 yapıp üç tohumun cümlelerini karşılaştır. Sonra sıcaklık 3'te top-k'yı 3 yap: uçtaki adaylar kesilince cümleler daha az bozulur. Top-k 1 iken tohumu değiştir: cümle değişmez."
+cozumluSoru:
+  soru: "Üç adayın logitleri 2, 1 ve 0. Sıcaklık 1'de ve 0,5'te en olası adayın olasılığı kaçtır?"
+  adimlar:
+    - "Sıcaklık 1: e üzeri 2, 1 ve 0 sırasıyla 7,39, 2,72 ve 1; toplam 11,11. En olası aday 7,39 / 11,11 = 0,67."
+    - "Sıcaklık 0,5: logitler 0,5'e bölünür ve 4, 2 ve 0 olur. e üzeri bunlar 54,6, 7,39 ve 1; toplam 62,99."
+    - "En olası aday 54,6 / 62,99 = 0,87."
+  cevap: "Sıcaklık 1'de 0,67, sıcaklık 0,5'te 0,87: düşük sıcaklık en olası adayın payını büyütür."
+sorular:
+  - soru: "Sıcaklık 1'den büyük olunca ne olur?"
+    secenekler:
+      - "Dağılım düzleşir; modelin pek beklemediği tokenlar da seçilebilir"
+      - "Dağılım sivrilir; hep en olası token seçilir"
+      - "Model daha çok token üretir"
+    dogru: 0
+    aciklama: "Logitler sıcaklığa bölünür. Sıcaklık büyükse logitler arasındaki farklar küçülür ve olasılık adaylara daha eşit dağılır."
+  - soru: "Top-k 3 ne yapar?"
+    secenekler:
+      - "En olası 3 adayı bırakır, ötekilerin olasılığını sıfırlar ve kalanları yeniden 1'e tamamlar"
+      - "Her adımda 3 token üretir"
+      - "Sıcaklığı 3 yapar"
+    dogru: 0
+    aciklama: "Top-k uçtaki adayları keser: küçük olasılıklı kelimeler hiç seçilemez ve kesilen pay kalan adaylara dağılır."
+  - soru: "Aynı model, aynı başlangıç, aynı sıcaklık, aynı top-k ve aynı tohum ne verir?"
+    secenekler:
+      - "Her seferinde aynı metni"
+      - "Her seferinde başka bir metni"
+      - "Yalnızca ilk tokenı aynı olan metinler"
+    dogru: 0
+    aciklama: "Seçimi tohumlu üretecin çektiği sayılar yapar. Aynı tohum aynı sayıları verir, bu yüzden her adımda aynı token seçilir."
+  - soru: "Bu modelde sıcaklık 0,1 iken bile üç tohum neden farklı cümle yazabilir?"
+    secenekler:
+      - "Bazı adayların olasılıkları neredeyse eşittir ve sıcaklık eşit olasılıkları ayıramaz"
+      - "Sıcaklık 0,1'de top-k kendiliğinden kapanır"
+      - "Tohum sıcaklığı değiştirir"
+    dogru: 0
+    aciklama: "Eğitim metninde eşit sıklıkta geçen devamlar, örneğin aynı fiilin zamanları, neredeyse eşit logit alır. Sıcaklık farkları büyütür ama sıfır farkı büyütemez; her seferinde aynı cümle için top-k 1 gerekir."
+kaynaklar:
+  - eser: "Fan, Lewis ve Dauphin, Hierarchical Neural Story Generation, ACL, 2018"
+    baslik: "Hierarchical Neural Story Generation"
+  - eser: "Holtzman ve diğerleri, The Curious Case of Neural Text Degeneration, ICLR, 2020"
+    baslik: "The Curious Case of Neural Text Degeneration"
+  - eser: "Radford ve diğerleri, Language Models are Unsupervised Multitask Learners, OpenAI, 2019"
+    baslik: "Language Models are Unsupervised Multitask Learners"
+---

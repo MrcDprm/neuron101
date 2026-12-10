@@ -1,0 +1,174 @@
+---
+baslik: "Tokenization: how text is split into tokens"
+terim: "Tokenization"
+karsilik: "Tokenization and BPE"
+tanim: "Tokenization splits text into the pieces a model sees, called tokens, and gives every token a number. Splitting into words makes the vocabulary large, splitting into characters or bytes makes the sequence long. Byte level BPE, used by today's language models, merges the pieces that most often stand side by side in a text, one step at a time; in Turkish, stems and suffixes come out as separate tokens this way."
+zorluk: orta
+sure: 8
+adimlar:
+  kelime:
+    baslik: "Word level"
+    kisa: "Word"
+    metin: "The easiest way is to split the sentence into words: this sentence is {kelimeEn} tokens, the full stop included. Each word's number is its position in the vocabulary, and the model sees only these numbers. The vocabulary comes from the training text; a word that never appeared there has no number."
+  kelime-ekler:
+    baslik: "Word forms grow the vocabulary"
+    kisa: "Word forms"
+    metin: "At the word level cat and cats are two separate words and their numbers have nothing in common. The model cannot carry what it learned about cats over to cat. The small world has {sozlukIngilizce} English and {sozlukTurkce} Turkish words; the difference comes from Turkish suffixes: where English has cat and cats, Turkish has kedi, kediler, kediyi and kedileri. In real Turkish one stem has hundreds of forms and the vocabulary is never complete."
+  bayt:
+    baslik: "UTF-8 bytes"
+    kisa: "Bytes"
+    metin: "A computer stores text as bytes. In UTF-8 every English letter is one byte; the Turkish letters ç, ğ, ı, ö, ş and ü are two bytes each. This English sentence has {karakterEn} characters and {baytEn} bytes, one byte for each character. On the Turkish page the halves of the two byte letters appear as yellow cards; a half is not a letter on its own, so it is written in hexadecimal. At the byte level the vocabulary is always 256 tokens and there are no unknown words."
+  bayt-sozluk:
+    baslik: "A vocabulary of 256 tokens"
+    kisa: "Vocabulary"
+    metin: "At the byte level the vocabulary is always 256 tokens: every language, every script and every emoji is written with these bytes. The price is the length of the sequence: the sentence has {kelimeEn} words but {baytEn} bytes. Turkish letters take two bytes, so Turkish text is even longer in bytes than in characters. Since GPT-2, tokenizers start from these bytes and merge them with BPE."
+  bayt-karsilastir:
+    baslik: "Bytes in two languages"
+    kisa: "Compare"
+    metin: "At the byte level the Turkish sentence is {turkce} tokens and the English one {ingilizce}. The Turkish sentence has fewer words, but every Turkish letter takes two bytes and the gap closes. The byte level uses the same vocabulary of 256 tokens for both languages; no language is favoured, but the sequences are long."
+  karakter:
+    baslik: "Character level"
+    kisa: "Character"
+    metin: "Every character is a token, the space too; a space shows as a middle dot on the card. The number below a card is the Unicode code point of the character: a is 97, e is 101. The sentence is {karakterEn} tokens. The problem of unknown words is gone, because every word can be written with letters. On the Turkish page yellow cards mark letters that take two bytes in UTF-8."
+  karakter-sozluk:
+    baslik: "Small vocabulary, long sequence"
+    kisa: "Vocabulary"
+    metin: "Only {harfEn} different characters appear in the English training text; that is the whole vocabulary. The price is the length of the sequence: the sentence has {kelimeEn} words but {karakterEn} characters. The model handles each letter in a separate step and has to build the words out of letters itself. The cost of attention grows with the square of the sequence length; long sequences are expensive."
+  karakter-karsilastir:
+    baslik: "Characters in two languages"
+    kisa: "Compare"
+    metin: "At the character level the Turkish sentence is {turkce} tokens and the English one {ingilizce}. English gives the same information with more words: short words such as the and are, and the spaces between them, are tokens too. In Turkish this information stays inside the word as suffixes."
+  kelime-karsilastir:
+    baslik: "Words in two languages"
+    kisa: "Compare"
+    metin: "At the word level the Turkish sentence is {turkce} tokens and the English one {ingilizce}. Turkish suffixes stick to the word; English gives the same information with separate words such as the and are. The Turkish sentence therefore has fewer words, but the Turkish vocabulary is larger and a new suffixed form is not in it."
+  ilk-birlesme:
+    baslik: "The first merge"
+    kisa: "First merge"
+    metin: "BPE, byte pair encoding, counts every pair of neighbouring bytes in the training text. The most frequent pair becomes a new token: in the English text it is h and e, side by side {ilkSayiEn} times, mostly in the word the. The new token gets number 256, because 0 to 255 are the bytes themselves. Where the pair appears in the sentence it is merged too: {ilkTokenEn} tokens instead of {baytEn}. Then the pairs are counted again and the next most frequent pair is merged."
+  bpe:
+    baslik: "{ogrenilenEn} merges"
+    kisa: "BPE"
+    metin: "Training ran for {ogrenilenEn} merges; the vocabulary holds 256 bytes and {ogrenilenEn} new tokens, {sozlukBpeEn} in total. With these merges the sentence is {tokenEn} tokens: frequent pieces are single tokens, rare ones stay in small pieces. The space before a word is part of the token. The first word of the sentence has no space in front of it, so it is often split into more pieces."
+  ekler-erken:
+    baslik: "The stem is still split"
+    kisa: "Endings"
+    metin: "Forms of the same stem at this number of merges: not even the stem is one token. {parcaliEn} of the {formEn} forms are split into several pieces. Set the number of merges to 50 or more: first the stem, cat, becomes one token and the ending stays separate."
+  ekler:
+    baslik: "Endings as separate pieces"
+    kisa: "Endings"
+    metin: "The stem is now one token. Pink is the stem, yellow an ending. English has few endings, so the plural s joins the word sooner than Turkish suffixes do; {parcaliEn} of the {formEn} forms are still split. On the Turkish page kedi and ler are separate pieces at this point, and ler is the same token in köpekler. Nobody defined the suffixes; BPE found them from frequency alone."
+  ekler-tam:
+    baslik: "Frequent forms are one token"
+    kisa: "Endings"
+    metin: "With more merges frequent forms become whole words: cats is one token from 130 merges, kediler on the Turkish page from 150. Turkish has more forms and each appears less often, so more of them stay split. The small world's text is small, so training stops after {ogrenilenEn} merges in English: every word is a single token and no pair is left to merge. Real tokenizers are trained on billions of words and never reach this point."
+  karsilastir:
+    baslik: "Turkish and English"
+    kisa: "Compare"
+    metin: "The Turkish version of the sentence is {turkce} tokens, the English one {ingilizce}. Each tokenizer was trained on text in its own language with at most {birlesme} merges. Turkish words are longer but fewer; which language needs more tokens changes from sentence to sentence. In real tokenizers, for example the o200k_base vocabulary of GPT-4o, a Turkish sentence is usually split into more tokens than its English version. The next step shows why."
+  ingilizce:
+    baslik: "An English tokenizer on Turkish"
+    kisa: "Foreign text"
+    metin: "Most of the training text of real tokenizers is English, so the merges go to frequent English pieces. The same can be set up here on a small scale: the Turkish sentence is split by the tokenizer trained on English text. The sentence that is {turkce} tokens with the Turkish tokenizer becomes {ingilizceBpe} tokens. English merges do not fit Turkish suffixes and never touch the bytes of Turkish letters. More tokens mean less text in the same context window and a higher cost."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "The model sees token numbers, not text; how the text is split decides what it can learn. At the word level the vocabulary is large and new words are unknown. At the character and byte level the vocabulary is small but the sequences are long. BPE sits in between: frequent pieces are single tokens, rare words come in pieces. Real models have vocabularies of 50 to 200 thousand tokens; the few hundred tokens here are a small version of the same idea."
+hesap:
+  - "word {kelimeEn}, character {karakterEn}, byte {baytEn} tokens"
+  - "BPE, {ogrenilenEn} merges: {tokenEn} tokens"
+  - "chosen method: Turkish {turkce}, English {ingilizce} tokens"
+  - "Turkish sentence with English BPE: {ingilizceBpe} tokens"
+girdiler:
+  cumle:
+    etiket: "Sentence"
+    ipucu: "From 0 to 4. One of five short sentences of the small world, each with a Turkish version."
+  yontem:
+    etiket: "Method"
+    ipucu: "0 words, 1 characters, 2 bytes, 3 BPE."
+  birlesme:
+    etiket: "Number of merges"
+    ipucu: "From 10 to 150. The most merges BPE training will learn; used only with the BPE method."
+etiketler:
+  kelimeBaslik: "word level: {kelimeEn} tokens"
+  kelime: "the number in the vocabulary below each card"
+  kelimeEkler: "{formEn} forms of the same stem, {formEn} unrelated numbers"
+  sozluk: "vocabulary: {sozlukIngilizce} English, {sozlukTurkce} Turkish words"
+  bicimler: "forms of the same stem"
+  baytBaslik: "UTF-8 bytes: {baytEn} tokens"
+  bayt: "{karakterEn} characters, {baytEn} bytes; the byte value below"
+  baytSari: "Turkish ç or ü would take two bytes"
+  baytSozluk: "the vocabulary is always 256 bytes"
+  baytUzun: "{baytEn} tokens instead of {kelimeEn} words"
+  karakterBaslik: "character level: {karakterEn} tokens"
+  karakter: "the Unicode code point below each card"
+  karakterSari: "a middle dot marks a space"
+  karakterSozluk: "vocabulary: {harfEn} characters in the text"
+  karakterUzun: "{karakterEn} tokens instead of {kelimeEn} words"
+  ilkBaslik: "the most frequent pair merges: {ilkTokenEn} tokens"
+  ilk: "blue card: a token made by merging"
+  ciftSayi: "{ilkSayiEn} times side by side in the text"
+  bpeBaslik: "after {ogrenilenEn} merges: {tokenEn} tokens"
+  bpe: "blue card: a token made by merging"
+  bpeSozluk: "vocabulary: 256 bytes and {ogrenilenEn} merges, {sozlukBpeEn} tokens"
+  eklerBaslik: "forms of the same stem after {ogrenilenEn} merges"
+  ekler: "pink stem, yellow ending, blue form in one token"
+  eklerSayi: "{parcaliEn} of {formEn} forms in several tokens"
+  karsilastirBaslik: "the same sentence in two languages"
+  karsilastir: "each tokenizer trained on its own language"
+  yontemKarsilastir: "the same method in both languages"
+  turkceKelime: "Turkish, word level: {turkce} tokens"
+  ingilizceKelime: "English, word level: {ingilizce} tokens"
+  turkceKarakter: "Turkish, character level: {turkce} tokens"
+  ingilizceKarakter: "English, character level: {ingilizce} tokens"
+  turkceBayt: "Turkish, byte level: {turkce} tokens"
+  ingilizceBayt: "English, byte level: {ingilizce} tokens"
+  turkceBpe: "Turkish sentence, Turkish BPE: {turkce} tokens"
+  ingilizceBpeAd: "English sentence, English BPE: {ingilizce} tokens"
+  turkceIngilizceBpe: "Turkish sentence, English BPE: {ingilizceBpe} tokens"
+  ingilizceBaslik: "a tokenizer trained on English, on Turkish"
+  ingilizce: "English merges do not fit Turkish suffixes"
+  ozet: "the model sees token numbers, not text"
+dene: "Set the number of merges to 10, 50 and 150 and watch the forms of the stem: first the stem joins, then stem and ending. Set the method to 2 and compare the byte count of the Turkish sentence with its character count."
+cozumluSoru:
+  soru: "How many bytes is the Turkish word şişe in UTF-8? With byte level BPE, how many tokens is it before the two bytes of ş are merged, and how many after?"
+  adimlar:
+    - "ş is two bytes: C5 and 9F. i and e are one byte each."
+    - "şişe is 2 + 1 + 2 + 1 = 6 bytes; with no merges each byte is a token, 6 tokens."
+    - "Once C5 and 9F are merged, each ş is a single token: ş, i, ş, e."
+  cevap: "6 bytes; 6 tokens before the merge, 4 tokens once the bytes of ş are merged."
+sorular:
+  - soru: "How many bytes is the Turkish letter ç in UTF-8?"
+    secenekler:
+      - "2"
+      - "1"
+      - "4"
+    dogru: 0
+    aciklama: "Latin letters outside the English alphabet take two bytes in UTF-8: ç is written with the bytes C3 and A7."
+  - soru: "Which pair does BPE training merge at each step?"
+    secenekler:
+      - "The pair that stands side by side most often in the training text"
+      - "The pair that comes first in the alphabet"
+      - "The first two bytes of the sentence"
+    dogru: 0
+    aciklama: "In every round all neighbouring pairs are counted and the most frequent one becomes a new token. The pairs are counted again in the next round."
+  - soru: "What is the problem with word level tokenization in Turkish?"
+    secenekler:
+      - "Every suffixed form is a separate word, the vocabulary grows and unseen forms are unknown"
+      - "Turkish letters are split in two"
+      - "Sentences become very long sequences"
+    dogru: 0
+    aciklama: "kedi, kediler and kediyi get three unrelated numbers. BPE solves this by making the shared stem and the shared suffix common tokens."
+  - soru: "Why do real tokenizers split Turkish text into more tokens than English?"
+    secenekler:
+      - "Most of their training text is English, so the merges go to English pieces"
+      - "Turkish has fewer letters"
+      - "Turkish sentences always have more words"
+    dogru: 0
+    aciklama: "Merges are chosen by frequency in the training text. Turkish suffixes and letters are rare there, so Turkish words stay in small pieces."
+kaynaklar:
+  - eser: "Sennrich, Haddow and Birch, Neural Machine Translation of Rare Words with Subword Units, ACL, 2016"
+    baslik: "Neural Machine Translation of Rare Words with Subword Units"
+  - eser: "Radford et al., Language Models are Unsupervised Multitask Learners, OpenAI, 2019"
+    baslik: "Language Models are Unsupervised Multitask Learners"
+---

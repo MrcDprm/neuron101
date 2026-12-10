@@ -1,0 +1,105 @@
+---
+baslik: "RNN: a network that reads a sentence word by word"
+terim: "RNN"
+karsilik: "Recurrent neural network"
+tanim: "A recurrent neural network, RNN, reads a sequence step by step. At each step the input of that step and the hidden state of the previous step are combined with the same weights into a new hidden state. The hidden state is a summary of the sequence so far; in a language model the probabilities of the next word come out of it."
+zorluk: orta
+sure: 9
+adimlar:
+  gomme:
+    baslik: "The word vector"
+    kisa: "Embedding"
+    metin: "The model reads the sentence left to right, one word per step. The input starts with a full stop: this is how the model learned that a new sentence begins. The scene shows the word of step {ilkEn}; the strip below it is its 16-number embedding, a row of the embedding table. Red is positive, blue negative."
+  gizli:
+    baslik: "The hidden state"
+    kisa: "Hidden state"
+    metin: "The RNN cell combines two things: the word vector x of this step and the hidden state h of the previous step. Each is multiplied by its own weight matrix, they are added and passed through tanh; the result is the new hidden state, again {gizli} numbers. At the first step the previous hidden state is the zero vector. The arrow from the left carries the previous hidden state; the steps to the left of the window are inside this arrow."
+  aday:
+    baslik: "Candidates for the next word"
+    kisa: "Candidates"
+    metin: "The hidden state goes through an output layer: a score for each of the {sozlukEn} words in the vocabulary, a probability after softmax. The three most likely candidates are written below; if the right word is among them it carries a mark. In the first column the top candidate has a probability of {ilkAdayEn:2}. The model does not pick a single word, it gives every word a probability; training raises the probability of the right word."
+  acilim:
+    baslik: "The network unrolls along the sentence"
+    kisa: "Unrolling"
+    metin: "The same cell is applied to the next words and the hidden state of each step passes to the next one. This drawing is the network unrolled in time; in reality there is one cell that runs again and again in a loop. The English sentence takes {uzunlukEn} steps; the scene shows the part from step {ilkEn} to step {adimEn}. The target of one step is the input of the next."
+  agirlik:
+    baslik: "The same weights at every step"
+    kisa: "Weights"
+    metin: "All three cells use the same weights: the matrix for the word, the matrix for the previous hidden state and the bias. Whether the sentence has 4 words or 17, the number of parameters stays the same. The whole model has {paramEn} parameters, the embedding table and the output layer included. Because the same rule runs at every step, whatever the model learns about what follows a word goes into the same weights wherever in the sentence it sees it."
+  tahmin:
+    baslik: "The prediction of the chosen step"
+    kisa: "Prediction"
+    metin: "At step {adimEn} the right word has a probability of {phEn:2} and the top candidate {p1En:2}. This prediction does not come from the word of this step alone, it also comes from the earlier words carried by the hidden state. On the held-out sentences the average loss of the model is {kayipEn:2} and the right word is ranked first {dogrulukEn:0} percent of the time. Many words can follow a word, so this rate is low."
+  bellek:
+    baslik: "The hidden state carries context"
+    kisa: "Memory"
+    metin: "Given the same word at the start of a sentence, without the words before it, the candidates change; the three most likely ones for that case are below. The probability of the right word goes from {phEn:2} to {yalnizEn:2}. The difference is the information the hidden state carries from the earlier words. The hidden state is only {gizli} numbers; the distant past does not fit into them and fades over time. The next topics deal with this."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "The RNN is the network Elman introduced in 1990: a hidden state of fixed size and the same weights at every step. This lets it read a sequence of any length. In training the losses of all steps are added and the gradient flows backwards in time; the next topic shows this. The model here is a network with a few thousand parameters that only knows the sentences of the small world; real language models have billions of parameters."
+hesap:
+  - "h′ = tanh(W_ih x + b_ih + W_hh h + b_hh)"
+  - "p = softmax(W_out h′ + b_out)"
+  - "step {adimEn}: right word {phEn:2}, without the earlier words {yalnizEn:2}"
+  - "length of the hidden state |h| = {normEn:2}"
+  - "held out: loss {kayipEn:2}, accuracy {dogrulukEn:0} percent"
+  - "number of parameters: {paramEn}"
+girdiler:
+  cumle:
+    etiket: "Sentence"
+    ipucu: "From 0 to 7. One of the example sentences of the small world; the Turkish version is shorter than the English one."
+  adim:
+    etiket: "Step"
+    ipucu: "From 3 to 17. The last column of the scene is this step; if the sentence is shorter it stops at its last word."
+etiketler:
+  rnn: "RNN"
+  formul: "h′ = tanh(W_ih x + W_hh h + b)"
+  ayni: "the same W_ih, W_hh and b at every step"
+  bellek: "the same word at the start of a sentence:"
+dene: "Set the step to 3: the window goes back to the start of the sentence and the full stop shows in the first column. Set the sentence to 4 and the step to 17: the English sentence is long enough to reach it, the Turkish one stops at its last word."
+cozumluSoru:
+  soru: "In an RNN with a single number, h′ = tanh(x + 0.5 h) and the first hidden state is 0. If the inputs are 1, 0, 0, what are the hidden states of the three steps?"
+  adimlar:
+    - "Step 1: h = tanh(1 + 0.5 · 0) = tanh(1) ≈ 0.762."
+    - "Step 2: h = tanh(0 + 0.5 · 0.762) = tanh(0.381) ≈ 0.364."
+    - "Step 3: h = tanh(0 + 0.5 · 0.364) = tanh(0.182) ≈ 0.180."
+  cevap: "About 0.762, 0.364 and 0.180. The trace of the first input stays in the hidden state but roughly halves at every step; this is where the RNN's forgetting of old inputs in long sequences comes from."
+sorular:
+  - soru: "How do the weights of an RNN change from step to step?"
+    secenekler:
+      - "They do not change, every step uses the same weights"
+      - "Every step has its own weights"
+      - "They halve at every step"
+    dogru: 0
+    aciklama: "The same cell runs at every step. That is why the number of parameters does not depend on the length of the sequence."
+  - soru: "What does the hidden state carry?"
+    secenekler:
+      - "Information distilled from the words read so far"
+      - "Only the last word"
+      - "The whole vocabulary"
+    dogru: 0
+    aciklama: "At every step the hidden state is computed from the previous hidden state and the new word; the same word in a different context gives a different hidden state."
+  - soru: "What is the previous hidden state at the first step?"
+    secenekler:
+      - "The zero vector"
+      - "A random vector"
+      - "The embedding of the last word"
+    dogru: 0
+    aciklama: "PyTorch's nn.RNN also starts from zero when no initial state is given."
+  - soru: "What does an RNN produce at each step as a language model?"
+    secenekler:
+      - "A probability for every word in the vocabulary"
+      - "A single word"
+      - "A translation of the sentence"
+    dogru: 0
+    aciklama: "The output layer and softmax give a distribution over the whole vocabulary. Picking a word is a separate step; the language model topic at the end of the unit covers it."
+kaynaklar:
+  - eser: "Elman, Cognitive Science, 1990"
+    baslik: "Finding Structure in Time"
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "10"
+    baslik: "Sequence modeling: recurrent and recursive nets"
+  - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"
+    baslik: "RNNs and LSTMs"
+---

@@ -1,0 +1,170 @@
+---
+baslik: "How a language model writes text: temperature, top-k and sampling"
+terim: "Language model"
+karsilik: "Sampling with temperature and top-k"
+tanim: "A language model writes text token by token: at every step it produces a probability distribution over the next token, picks a token from that distribution and appends it to the sequence. Temperature sharpens or flattens the distribution; top-k keeps only the k most likely candidates. The pick is made by a seeded random number, so the same seed gives the same text."
+zorluk: orta
+sure: 9
+adimlar:
+  baslangic:
+    baslik: "The start"
+    kisa: "Start"
+    metin: "A language model writes the continuation of a sequence. The start is {basSayiEn} tokens: a full stop, which tells the model that a new sentence begins, and the first words. The model sees not words but their numbers in a vocabulary of {sozlukEn} words. The pink cards are the start; generated tokens are added as blue cards."
+  olasilik:
+    baslik: "Probabilities for the next token"
+    kisa: "Probabilities"
+    metin: "The sequence goes through the transformer, and the output at the last position is a score for every word in the vocabulary, a logit. Softmax turns these {sozlukEn} scores into probabilities that add up to 1. The bars are the five most likely candidates: the most likely one has {enYuksekEn:0} percent, the five together {besEn:0} percent. This distribution is at temperature 1, as the model learned it in training. Candidates being close to each other is not a mistake: in the small world many continuations after a subject are equally correct."
+  sicaklik-dusuk:
+    baslik: "Temperature {sicaklik:1}: the distribution sharpens"
+    kisa: "Temperature"
+    metin: "The logits are divided by the temperature before softmax. Below 1 the gaps between the logits grow and the probability gathers on the most likely candidates: the most likely one went from {enYuksekEn:0} to {enYuksekSicakEn:0} percent, and the five together now have {besSicakEn:0} percent. As the temperature approaches 0, sampling approaches picking the most likely token at every step."
+  sicaklik-bir:
+    baslik: "Temperature 1: the distribution stays"
+    kisa: "Temperature"
+    metin: "The logits are divided by the temperature before softmax. At temperature 1 the division changes nothing; the bars are the same as in the previous step and the most likely candidate has {enYuksekSicakEn:0} percent. Make the temperature smaller than 1 and the gaps grow, so the distribution sharpens; make it larger and the gaps shrink, so the distribution flattens."
+  sicaklik-yuksek:
+    baslik: "Temperature {sicaklik:1}: the distribution flattens"
+    kisa: "Temperature"
+    metin: "The logits are divided by the temperature before softmax. Above 1 the gaps between the logits shrink and the probability spreads more evenly over the candidates: the most likely one went from {enYuksekEn:0} to {enYuksekSicakEn:0} percent, and the five together from {besEn:0} to {besSicakEn:0} percent. The rest goes to words that are not on the bars and that the model hardly expects."
+  topk-yok:
+    baslik: "Top-k off"
+    kisa: "Top-k"
+    metin: "With top-k at 0 nothing is cut: all {sozlukEn} words of the vocabulary stay candidates. The words that are not on the bars have {kuyrukEn:0} percent together; the pick can land on them as well. These tail candidates are small one by one but many, and they are picked more often as the temperature rises."
+  topk-bir:
+    baslik: "Top-k 1: only the most likely"
+    kisa: "Top-k"
+    metin: "With top-k at 1 only the most likely candidate stays; the others are set to zero and the remaining one becomes 100 percent. The cut candidates had {kesilenEn:0} percent together. The pick is no longer random: the model takes the most likely token at every step. This is called greedy decoding."
+  topk:
+    baslik: "Top-k {topk}: the tail is cut"
+    kisa: "Top-k"
+    metin: "Top-k keeps only the {topk} most likely candidates; the others are set to zero and the rest are scaled back to add up to 1. The cut candidates had {kesilenEn:0} percent together; that share went to the remaining candidates. The tail words, each unlikely but many together, can no longer be picked at all."
+  sec:
+    baslik: "A token is picked"
+    kisa: "Pick"
+    metin: "The seeded generator draws a number between 0 and 1: u = {u:2}. The probabilities are added up in vocabulary order, and the token at which the running total first passes u is picked; a likely token covers a wider range and is picked more often. The picked token is candidate number {siraEn} by probability, with {secEn:0} percent. The same seed always gives the same numbers, so the scene shows the same sentence every time it opens."
+  dongu:
+    baslik: "The loop"
+    kisa: "Loop"
+    metin: "The picked token is appended to the sequence and the whole sequence goes through the model again. The model produces a new distribution for the new last position; the same temperature and top-k are applied, and u = {uIki:2} picks the second token: candidate number {siraIkiEn} by probability, with {secIkiEn:0} percent. The loop runs until {adet} tokens are generated. Each step predicts only the next token; the model does not plan the whole sentence ahead."
+  cumle:
+    baslik: "The generated sentence"
+    kisa: "Sentence"
+    metin: "The model generated {adet} tokens. The scene cuts the sentence at the first full stop and shows {uretilenEn} tokens; if no full stop comes, all {adet} tokens are shown. The model never saw anything after a full stop in training, so what it generates after one is dropped. Agreement between words, for example are after a plural subject, was learned from the examples in the training text; nobody wrote a grammar rule into the model."
+  tohumlar-greedy:
+    baslik: "Three seeds, one sentence"
+    kisa: "Seeds"
+    metin: "From the same start, three sentences were generated with seeds {tohum}, {tohumIki} and {tohumUc}. With top-k at 1 only one candidate stays at every step; whatever number is drawn, the same token is picked and the three seeds write the same sentence. Temperature changes nothing either, because the most likely token is the most likely at every temperature. The price is variety: the model always builds the same sentence from the same start."
+  tohumlar-soguk:
+    baslik: "Low temperature"
+    kisa: "Seeds"
+    metin: "From the same start, three seeds generated three sentences. Distinct sentences among them: {farkliEn}. At low temperature the probability gathers on the most likely candidates, and the sentences are built from the words the model expects most. Still, a low temperature does not guarantee the same sentence. The small world's sentences were built at random by a grammar, and some continuations appear about equally often in the training text, for example drinking water and drinking the water. The model gives such candidates almost equal probabilities, and temperature cannot separate equal probabilities. For the same sentence every time, set top-k to 1."
+  tohumlar:
+    baslik: "Three seeds"
+    kisa: "Seeds"
+    metin: "From the same start, three sentences were generated with seeds {tohum}, {tohumIki} and {tohumUc}. Distinct sentences among them: {farkliEn}. The model picks by probability at every step; among the few likely continuations, each seed can pick a different one. Lower the temperature to 0.1 or set top-k to 1: the sentences become similar or the same. Raise the temperature to 3 and set top-k to 0: the sentences turn into nonsense."
+  tohumlar-sicak:
+    baslik: "High temperature"
+    kisa: "Seeds"
+    metin: "From the same start, three seeds generated three sentences. Distinct sentences among them: {farkliEn}. As the temperature rises the distribution flattens and the model also picks words it hardly expects; the sentences start to break away from grammar. Near temperature 3 nonsense word sequences become more common, and some sentences never reach a full stop within {adet} tokens. Set top-k to 3: at the same temperature the tail candidates are cut and the sentences break less."
+  tohumlar-sicak-k:
+    baslik: "High temperature, top-k on"
+    kisa: "Seeds"
+    metin: "From the same start, three seeds generated three sentences. Distinct sentences among them: {farkliEn}. The temperature is high but top-k is {topk}: only the {topk} most likely candidates stay at every step, and the temperature only flattens the distribution among them. The smaller k is, the more of the tail is cut: at temperature 3, top-k 3 gives fewer nonsense sentences than top-k off. Set top-k to 0 and see the difference at the same temperature."
+  ozet:
+    baslik: "Text is written by a loop"
+    kisa: "Summary"
+    metin: "A language model writes text token by token: it produces a probability distribution for the last position of the sequence, temperature and top-k shape that distribution, a random number picks a token and the token is appended to the sequence. Low temperature and small top-k give safe but repetitive text; high temperature gives varied but faulty text. This model has {parametreEn:b} parameters and was trained on 20 thousand short sentences; the small world is not a real language. Real language models are trained with billions of parameters on trillions of tokens, but they write text with the same loop."
+hesap:
+  - "temperature {sicaklik:1}, top-k {topk}, seed {tohum}"
+  - "first token: candidate {siraEn}, {secEn:0} percent"
+  - "sentence: {uretilenEn} tokens"
+  - "distinct sentences from three seeds: {farkliEn}"
+girdiler:
+  baslangic:
+    etiket: "Start"
+    ipucu: "0 to 4. The first words the model continues; each has a Turkish version too."
+  sicaklik:
+    etiket: "Temperature"
+    ipucu: "0.1 to 3. Below 1 the distribution sharpens, above 1 it flattens."
+  topk:
+    etiket: "Top-k"
+    ipucu: "0 to 10. Only the k most likely candidates stay at every step; 0 cuts nothing, 1 always picks the most likely token."
+  tohum:
+    etiket: "Seed"
+    ipucu: "1 to 100. The starting point of the random number generator; the same seed gives the same sentence."
+etiketler:
+  baslangicBaslik: "start: {basSayiEn} tokens"
+  baslangic: "trained on sentences that begin with a full stop"
+  renkler: "pink card: start, blue card: generated token"
+  olasilikBaslik: "probabilities for the next token"
+  olasilik: "logits through softmax, temperature 1"
+  cubukHam: "five most likely candidates, temperature 1"
+  cubukSicak: "same candidates, temperature {sicaklik:1}"
+  cubukTopk: "temperature {sicaklik:1}, top-k {topk}"
+  cubukTopkYok: "temperature {sicaklik:1}, top-k off"
+  cubukIkinci: "probabilities for the second token"
+  sicaklikBaslik: "temperature {sicaklik:1}: most likely at {enYuksekSicakEn:0} percent"
+  sicaklik: "logits divided by the temperature, then softmax"
+  topkBaslik: "top-k {topk}: {kesilenEn:0} percent cut"
+  topk: "the rest are scaled back to add up to 1"
+  topkYokBaslik: "top-k off: the whole vocabulary stays"
+  topkYok: "{kuyrukEn:0} percent outside the bars"
+  secBaslik: "picked: candidate {siraEn}, {secEn:0} percent"
+  cekilen: "u = {u:2}"
+  cekilenIki: "u = {uIki:2}"
+  sec: "red card and bar: the picked token"
+  donguBaslik: "token appended, model runs again"
+  dongu: "second token: candidate {siraIkiEn}, {secIkiEn:0} percent"
+  cumleBaslik: "generated sentence: {uretilenEn} tokens"
+  cumle: "at most {adet} tokens, cut at the first full stop"
+  tohumlarBaslik: "same start, three seeds, distinct sentences: {farkliEn}"
+  tohumBir: "seed {tohum}"
+  tohumIki: "seed {tohumIki}"
+  tohumUc: "seed {tohumUc}"
+  tohumlar: "temperature {sicaklik:1}, top-k {topk}"
+  ozet: "every token is picked from a probability distribution"
+dene: "Set the temperature to 0.1 and then to 3 and compare the sentences of the three seeds. Then set top-k to 3 at temperature 3: with the tail cut, the sentences break less. With top-k at 1, change the seed: the sentence stays the same."
+cozumluSoru:
+  soru: "Three candidates have logits 2, 1 and 0. What is the probability of the most likely candidate at temperature 1 and at 0.5?"
+  adimlar:
+    - "Temperature 1: e to the power of 2, 1 and 0 is 7.39, 2.72 and 1; the sum is 11.11. The most likely candidate gets 7.39 / 11.11 = 0.67."
+    - "Temperature 0.5: the logits are divided by 0.5 and become 4, 2 and 0. e to these powers is 54.6, 7.39 and 1; the sum is 62.99."
+    - "The most likely candidate gets 54.6 / 62.99 = 0.87."
+  cevap: "0.67 at temperature 1 and 0.87 at 0.5: a low temperature grows the share of the most likely candidate."
+sorular:
+  - soru: "What happens when the temperature is above 1?"
+    secenekler:
+      - "The distribution flattens; tokens the model hardly expects can be picked too"
+      - "The distribution sharpens; the most likely token is always picked"
+      - "The model generates more tokens"
+    dogru: 0
+    aciklama: "The logits are divided by the temperature. A large temperature shrinks the gaps between the logits and spreads the probability more evenly."
+  - soru: "What does top-k 3 do?"
+    secenekler:
+      - "It keeps the 3 most likely candidates, sets the others to zero and scales the rest back to add up to 1"
+      - "It generates 3 tokens at every step"
+      - "It sets the temperature to 3"
+    dogru: 0
+    aciklama: "Top-k cuts the tail: unlikely words can no longer be picked and the cut share goes to the remaining candidates."
+  - soru: "What do the same model, the same start, temperature, top-k and seed give?"
+    secenekler:
+      - "The same text every time"
+      - "A different text every time"
+      - "Texts that only share the first token"
+    dogru: 0
+    aciklama: "The pick is made by the numbers the seeded generator draws. The same seed gives the same numbers, so the same token is picked at every step."
+  - soru: "Why can three seeds give different sentences even at temperature 0.1?"
+    secenekler:
+      - "Some candidates have almost equal probabilities"
+      - "At temperature 0.1 top-k switches itself off"
+      - "The seed changes the temperature"
+    dogru: 0
+    aciklama: "Continuations that appear about equally often in the training text get almost equal logits. Temperature grows the gaps but cannot grow a gap of zero; the same sentence every time needs top-k 1."
+kaynaklar:
+  - eser: "Fan, Lewis and Dauphin, Hierarchical Neural Story Generation, ACL, 2018"
+    baslik: "Hierarchical Neural Story Generation"
+  - eser: "Holtzman et al., The Curious Case of Neural Text Degeneration, ICLR, 2020"
+    baslik: "The Curious Case of Neural Text Degeneration"
+  - eser: "Radford et al., Language Models are Unsupervised Multitask Learners, OpenAI, 2019"
+    baslik: "Language Models are Unsupervised Multitask Learners"
+---

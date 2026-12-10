@@ -1,0 +1,113 @@
+---
+baslik: "Self-attention: how the words of a sentence look at each other"
+terim: "Self-attention"
+karsilik: "Self-attention"
+tanim: "Self-attention lets every element of a sequence look at all elements of the same sequence. Each token gets three vectors: a query, a key and a value. The dot products of the query with the keys, divided by the square root of d and passed through softmax, give the weights; the output of the token is the average of the values with these weights. In a language model a causal mask lets each token look only at itself and the tokens before it."
+zorluk: orta
+sure: 9
+adimlar:
+  sorgu:
+    baslik: "Query: Q"
+    kisa: "Query"
+    metin: "The input is the sentence with a full stop in front: {nEn} tokens. Each token is a 16-number vector: word embedding plus position code, after layer normalization. A learned matrix turns it into the 8-number query of head {bas}, one row of Q: what the token is looking for. The red frame is token {adimEn}."
+  anahtar:
+    baslik: "Key: K"
+    kisa: "Key"
+    metin: "The same vectors are multiplied by a second matrix and give the keys: K. The key is what the token offers. How much one token looks at another is the dot product of the query of the first with the key of the second: large when the two vectors point the same way, negative when they point in opposite directions. A third matrix gives the values; we will get to them shortly."
+  skor:
+    baslik: "Scores: Q Kᵀ / √8"
+    kisa: "Score"
+    metin: "All queries meet all keys in a single matrix product: Q times the transpose of K, a {nEn} × {nEn} matrix. The row is the token that looks, the column is the token looked at. The numbers are divided by the square root of 8, that is {kok:2}: dot products grow with the dimension and softmax would stick to a single cell. The framed cell is the one that will get the largest weight; its score is {skorEn:1}."
+  maske:
+    baslik: "Causal mask"
+    kisa: "Mask"
+    metin: "A language model predicts the next token at every position. If token {adimEn} could see the tokens after it, it would read the answer from the input. So the {gizliEn} cells above the diagonal are hatched: their score is set to minus infinity and after softmax their weight is zero. Every token looks only at itself and the tokens before it. The model was trained this way too."
+  maskesiz:
+    baslik: "Mask off"
+    kisa: "No mask"
+    metin: "With the mask off every token looks at the whole sentence, the later tokens included. The encoder of a translation model and models like BERT work this way. But this model was trained with the mask and without it the model is in a situation it has never seen: in row {adimEn}, {gelecekEn} percent of the weight goes to later tokens. A language model trained like this would learn to copy the next word from its input."
+  softmax:
+    baslik: "Softmax: the weights"
+    kisa: "Softmax"
+    metin: "Each row goes through softmax: the numbers fall between zero and one and the row adds up to one. The scene shows them as percentages, a dark cell is a large weight. Token {adimEn} gives {agirlikEn} percent of its weight to token {hedefEn}. In the previous topic the decoder looked at the states of the encoder; here the tokens of the same sentence look at each other, which is why it is called self-attention."
+  deger:
+    baslik: "Value: V"
+    kisa: "Value"
+    metin: "The third matrix gives the values: the information each token passes on. The query and the key only decide who looks at whom and how much; what is carried is the value. The framed row is the value of token {hedefEn}, the token that token {adimEn} looks at most."
+  cikti:
+    baslik: "Output: a weighted average"
+    kisa: "Output"
+    metin: "The weight matrix is multiplied by V. The output of each token is a weighted average of the value rows: {agirlikEn} percent of the output in row {adimEn} comes from the value of token {hedefEn}. The 8-number outputs of the two heads are placed side by side into 16 numbers, multiplied by one more matrix and returned to the block."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Self-attention lets every token take information from anywhere in the sentence in a single step. In an RNN information is carried step by step and the trace of distant tokens fades; here distance does not matter and all rows are computed at the same time. This model has 16 dimensions and a few thousand parameters. The smallest GPT-2 has 12 blocks with 12 heads each, and each head has 64 dimensions."
+hesap:
+  - "score = q · k / √8, √8 = {kok:2}"
+  - "token {adimEn}: {agirlikEn} percent to token {hedefEn}"
+  - "masked cells: {gizliEn}"
+  - "output = softmax(Q Kᵀ / √8) V"
+girdiler:
+  cumle:
+    etiket: "Sentence"
+    ipucu: "From 0 to 5. The sentences that fit the scene; 3 is the longest."
+  bas:
+    etiket: "Head"
+    ipucu: "1 or 2. Which of the two attention heads of the first block."
+  maske:
+    etiket: "Mask"
+    ipucu: "1 causal mask on, 0 off."
+  adim:
+    etiket: "Step"
+    ipucu: "From 1 to 12. The position of the token whose row is followed; past the end of the sentence, the last token."
+etiketler:
+  skor: "Q Kᵀ / √8"
+  agirlik: "softmax, percent"
+  cikti: "output, A V"
+dene: "Set the mask to 0 and the step to 4: without the mask most of the weight of the row goes to later tokens. Set the head to 2 and the same sentence shows a different pattern: each head has its own Q, K and V matrices."
+cozumluSoru:
+  soru: "In a head with two dimensions the query of a token is q = (2, 0). Two tokens have the keys k1 = (1, 1), k2 = (−1, 1) and the values v1 = (1, 0), v2 = (0, 1). What are the weights and the output?"
+  adimlar:
+    - "Dot products: q · k1 = 2, q · k2 = −2."
+    - "The dimension is 2, so we divide by the square root of 2 = 1.41: the scores are 1.41 and −1.41."
+    - "Softmax: e to the 1.41 = 4.11, e to the −1.41 = 0.24; the sum is 4.35. The weights are 4.11 / 4.35 = 0.94 and 0.06."
+    - "Output 0.94 · v1 + 0.06 · v2 = (0.94, 0.06)."
+  cevap: "The weights are 0.94 and 0.06; the output is (0.94, 0.06). The token takes almost only the value of the first token."
+sorular:
+  - soru: "Why are the scores divided by the square root of d?"
+    secenekler:
+      - "Dot products grow with the dimension and softmax sticks to one cell; dividing prevents this"
+      - "So that the weights add up to one"
+      - "So that the masked cells become zero"
+    dogru: 0
+    aciklama: "For random vectors the spread of the dot product grows with the square root of the dimension. With large undivided scores the gradient of softmax is almost zero."
+  - soru: "What does the causal mask do?"
+    secenekler:
+      - "It lets every token look only at itself and the tokens before it"
+      - "It deletes some tokens at random"
+      - "It cuts the end of the sentence"
+    dogru: 0
+    aciklama: "The scores above the diagonal are set to minus infinity and their weights become zero. This way the language model cannot copy the next token from its input."
+  - soru: "Which of query, key and value is the information a token carries into the output?"
+    secenekler:
+      - "Value"
+      - "Query"
+      - "Key"
+    dogru: 0
+    aciklama: "The query and the key only decide the weights; the output is a weighted average of the values."
+  - soru: "How is it different from the attention of the previous topic?"
+    secenekler:
+      - "The query, the key and the value come from the tokens of the same sequence"
+      - "Softmax is not used"
+      - "Only one token is computed"
+    dogru: 0
+    aciklama: "In the translation model the decoder looked at the states of the encoder. In self-attention the sentence looks at itself."
+kaynaklar:
+  - eser: "Vaswani and others, Attention Is All You Need, NeurIPS, 2017"
+    baslik: "Scaled dot-product attention"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "12"
+    baslik: "Transformers"
+  - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"
+    baslik: "Transformers"
+---

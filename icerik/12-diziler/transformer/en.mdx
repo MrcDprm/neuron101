@@ -1,0 +1,133 @@
+---
+baslik: "The transformer block: how attention, normalization and the feed-forward layer fit together"
+terim: "Transformer"
+karsilik: "Transformer block"
+tanim: "The transformer block is the building unit that language models stack on top of each other. A position code is added to the input; the block first moves information between tokens with layer normalization and multi-head attention and adds the result to its input through a residual connection; then come another normalization and a feed-forward layer that processes every token on its own, and its output is added too. The output has the same size as the input, so blocks can be stacked."
+zorluk: orta
+sure: 10
+adimlar:
+  konum:
+    baslik: "Position code"
+    kisa: "Position"
+    metin: "The input is {nEn} tokens with a full stop in front; the top strip is the last token's embedding, positive red, negative blue. Attention does not know who came first, so each position p gets a fixed pattern: sin(p / 10000^(2i/16)) on even dimensions, the cosine on odd ones. The last token is at p = {pEn}; the sum is the model's input."
+  konumsuz:
+    baslik: "Position code off"
+    kisa: "No position"
+    metin: "The input has {nEn} tokens: a full stop is added in front of the sentence. The scene follows the last token; the top strip is its embedding, 16 numbers, positive red and negative blue. The position code is off: the second strip is empty and the input of the model is the embedding itself. The model was trained with the position code; this setting is here to see what the code is for. The effect of the order is measured in the second to last step."
+  norm:
+    baslik: "Layer normalization"
+    kisa: "Normalization"
+    metin: "Block {blok} first normalizes its input: the mean of the 16 numbers is subtracted, they are divided by their spread, then multiplied by a learned scale and shifted by a learned offset. Unlike batch normalization, the mean is taken over the 16 numbers of a single token; it does not depend on the batch or the length of the sentence. As in GPT-2, the normalization sits at the front of the block. In the second block the input is the output of the first."
+  dikkat:
+    baslik: "Multi-head attention"
+    kisa: "Attention"
+    metin: "The normalized vectors go through the self-attention of the previous topic, separately in two heads. In head 1 the last token gives {bas1En} percent of its weight to token {hedef1En}, in head 2 it gives {bas2En} percent to token {hedef2En}. The 8-number outputs of the two heads are placed side by side into 16 numbers and multiplied by a 16 × 16 matrix. This is the only part of the block that moves information between tokens."
+  artik:
+    baslik: "Residual connection"
+    kisa: "Residual"
+    metin: "The output of attention is added to the input of the block. It is the same residual connection as in ResNet: attention only learns a correction, the input is carried up unchanged and the gradient flows straight back through the sum. The thin line on the left is this path."
+  ileri:
+    baslik: "Feed-forward layer"
+    kisa: "Feed-forward"
+    metin: "The sum is normalized again and every token goes on its own through a small network with two layers: from 16 numbers to 64, ReLU, then back to 16. For the last token {aktifEn} of the 64 units are above zero; ReLU cut the others. Attention mixes the tokens; this layer processes the vector of each token separately. Two thirds of the parameters of the block are in this layer, the same ratio as in GPT-2."
+  cikti:
+    baslik: "Output of the block"
+    kisa: "Output"
+    metin: "The output of the feed-forward layer is added as well: the second residual connection. This is the output of block {blok}, the same size as the input, 16 numbers. This is what lets blocks be stacked; this model has two. The output of the second block goes through a final normalization and the output layer gives every word in the vocabulary a score: the prediction of the next word."
+  sira-ilk:
+    baslik: "Order and the position code"
+    kisa: "Order"
+    metin: "Let us swap the first two words: the words and the last token stay the same. With the position code on, the output of the last token in block 1 differs between the two orders by at most {farkAcikEn:e}; with it off the difference is {farkKapaliEn:e} and the two strips are the same. Without the position code the last token cannot see the order of the words before it. This holds exactly for the last token in the first block: because of the causal mask the other tokens see a different number of tokens and their outputs change. In attention without a mask, as in BERT, changing the order only moves the output of each token to a new place."
+  sira-ikinci:
+    baslik: "Order in the second block"
+    kisa: "Order"
+    metin: "Let us swap the first two words. This time we look at block 2: the output of the last token changes by at most {farkAcikEn:e} with the position code on and by {farkKapaliEn:e} with it off. The second block looks at the first-block outputs of the other tokens, and because of the causal mask these depend on the order: token 2 sees two tokens, token 3 sees three. The mask gives a hint about the order this way; still, most real models add position information explicitly. Choose the first block and with the position code off the difference is zero."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "A transformer block does two jobs in turn: attention moves information between tokens, the feed-forward layer processes each token on its own. Normalization and residual connections make deep stacks trainable. This model has {parametreEn:b} parameters. The smallest GPT-2 uses 12 of the same blocks with 768 dimensions and has 124 million parameters; today's language models are trained with billions of parameters on trillions of tokens."
+hesap:
+  - "input = embedding + position code"
+  - "x = x + attention(norm(x)), x = x + FF(norm(x))"
+  - "FF: 16 → 64 → 16, active units {aktifEn}"
+  - "order difference: position on {farkAcikEn:e}, off {farkKapaliEn:e}"
+  - "parameters: {parametreEn:b}"
+girdiler:
+  cumle:
+    etiket: "Sentence"
+    ipucu: "From 0 to 4. The sentences whose two orders fit the scene on one line."
+  blok:
+    etiket: "Block"
+    ipucu: "1 or 2. The block whose inside is shown."
+  konum:
+    etiket: "Position code"
+    ipucu: "1 on, 0 off."
+etiketler:
+  girdiBlok: "embed + position"
+  oncekiBlok: "block 1 output"
+  normBlok: "layer norm"
+  dikkatBlok: "2-head attention"
+  artikBlok: "+ residual"
+  ffBlok: "feed-forward"
+  konumKodu: "position code, p = {pEn}"
+  konumKapali: "position code off"
+  toplam: "sum: input of the model"
+  normYazi: "first mean 0, spread 1"
+  dikkatYazi: "2 heads × 8 = 16"
+  artikYazi: "input + attention"
+  norm2Yazi: "again mean 0, spread 1"
+  ffYazi: "{aktifEn} of 64 units active"
+  ciktiYazi: "output of block {blok}"
+  siraBaslikAcik: "last token, output of block {blok}, position code on"
+  siraBaslikKapali: "last token, output of block {blok}, position code off"
+  farkAcik: "position code on: largest difference {farkAcikEn:e}"
+  farkKapali: "position code off: largest difference {farkKapaliEn:e}"
+  parametre: "this model: {parametreEn:b} parameters"
+  gpt: "smallest GPT-2: 124 million parameters"
+dene: "Set the position code to 0: in the order step the two strips become the same. Then set the block to 2: even with the position code off a difference appears, because the causal mask gives a hint about the order."
+cozumluSoru:
+  soru: "How many parameters does one block of this model have? The size is 16, there are two heads and the feed-forward layer has 64 units."
+  adimlar:
+    - "Two layer normalizations: each has 16 scales and 16 offsets, 2 × 32 = 64 in total."
+    - "Attention: the Q, K and V projections have 3 × 16 × 16 = 768 weights and 48 biases; the output matrix has 16 × 16 = 256 weights and 16 biases. 1088 in total. The number of heads does not change this, the 16 dimensions are split between the heads."
+    - "Feed-forward layer: 16 × 64 + 64 = 1088 and 64 × 16 + 16 = 1040, 2128 in total."
+    - "Block: 64 + 1088 + 2128 = 3280."
+  cevap: "3280. Two blocks make 6560; in the English model the embedding of 62 words adds 992, the final normalization 32 and the output layer 1054 parameters, 8638 in total."
+sorular:
+  - soru: "Why is a position code needed?"
+    secenekler:
+      - "The weighted average of attention does not see the order of the tokens"
+      - "To make the embedding vectors smaller"
+      - "So that softmax adds up to one"
+    dogru: 0
+    aciklama: "The order of a sum does not change its result. The position code adds a separate pattern to each position, so the same word becomes a different vector in different places."
+  - soru: "What does a residual connection do?"
+    secenekler:
+      - "It adds the input of a part to its output; the part learns a correction and the gradient flows straight through"
+      - "It resets the attention weights"
+      - "It doubles the length of the vector"
+    dogru: 0
+    aciklama: "As in ResNet: x + f(x). In deep stacks the gradient goes back through the sum without fading."
+  - soru: "Over what does layer normalization take the mean?"
+    secenekler:
+      - "Over the dimensions of the vector of a single token"
+      - "Over all examples in the batch"
+      - "Over all tokens of the sentence"
+    dogru: 0
+    aciklama: "Each token is normalized with its own 16 numbers; the result does not depend on the batch or the length of the sentence."
+  - soru: "Which part of the block moves information between tokens?"
+    secenekler:
+      - "Attention"
+      - "The feed-forward layer"
+      - "Layer normalization"
+    dogru: 0
+    aciklama: "The feed-forward layer and normalization are applied to each token separately. Tokens look at each other only in attention."
+kaynaklar:
+  - eser: "Vaswani and others, Attention Is All You Need, NeurIPS, 2017"
+    baslik: "Model architecture"
+  - eser: "Radford and others, Language Models are Unsupervised Multitask Learners, OpenAI, 2019"
+    baslik: "Model"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "12"
+    baslik: "Transformers"
+---

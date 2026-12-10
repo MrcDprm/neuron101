@@ -1,0 +1,113 @@
+---
+baslik: "Self-attention: bir cümlenin kelimeleri birbirine nasıl bakar"
+terim: "Self-attention"
+karsilik: "Öz dikkat"
+tanim: "Self-attention bir dizinin her elemanının aynı dizinin bütün elemanlarına bakmasıdır. Her token için üç vektör çıkar: sorgu, anahtar ve değer. Sorguyla anahtarların nokta çarpımı, karekök d'ye bölünüp softmax'tan geçince ağırlıkları verir; tokenın çıktısı değerlerin bu ağırlıklarla ortalamasıdır. Dil modelinde nedensel maske her tokenı yalnızca kendisine ve öncekilere baktırır."
+zorluk: orta
+sure: 9
+adimlar:
+  sorgu:
+    baslik: "Sorgu: Q"
+    kisa: "Sorgu"
+    metin: "Modelin girdisi cümlenin başına bir nokta eklenmiş halidir: {nTr} token. Her token 16 sayılık bir vektördür: kelimenin gömmesi artı konum kodu, katman normalleştirmesinden geçmiş hali. Bu vektör öğrenilmiş bir matrisle çarpılır ve {bas}. başın 8 sayılık sorgusu çıkar, Q'nun bir satırı. Sorgu, tokenın aradığı şeydir. Kırmızı çerçeve {adimTr}. token."
+  anahtar:
+    baslik: "Anahtar: K"
+    kisa: "Anahtar"
+    metin: "Aynı vektörler ikinci bir matrisle çarpılır ve anahtarlar çıkar: K. Anahtar, tokenın sunduğu şeydir. Bir tokenın başka bir tokena ne kadar bakacağı birinin sorgusuyla ötekinin anahtarının nokta çarpımıdır: iki vektör aynı yöne bakıyorsa büyük, zıt yönlere bakıyorsa eksidir. Üçüncü bir matris değerleri verir, onlara birazdan geleceğiz."
+  skor:
+    baslik: "Skorlar: Q Kᵀ / √8"
+    kisa: "Skor"
+    metin: "Bütün sorgular bütün anahtarlarla tek bir matris çarpımında karşılaşır: Q çarpı K'nın devriği, {nTr} × {nTr} bir matris. Satır bakan token, sütun bakılan tokendır. Sayılar karekök 8'e, yani {kok:2} sayısına bölünür: boyut büyüdükçe nokta çarpımı da büyür ve softmax tek bir hücreye yapışır. Çerçeveli hücre birazdan en büyük ağırlığı alacak olan, skoru {skorTr:1}."
+  maske:
+    baslik: "Nedensel maske"
+    kisa: "Maske"
+    metin: "Dil modeli her konumda sonraki tokenı tahmin eder. {adimTr}. token kendinden sonrakileri görebilseydi cevabı girdide okurdu. Bu yüzden köşegenin üstündeki {gizliTr} hücre taranır: skoru eksi sonsuz yapılır, softmax'tan sonra ağırlığı sıfır olur. Her token yalnızca kendisine ve önceki tokenlara bakar. Model eğitimde de böyle çalıştı."
+  maskesiz:
+    baslik: "Maske kapalı"
+    kisa: "Maskesiz"
+    metin: "Maske kapalıyken her token cümlenin tamamına bakar, sonraki tokenlar dahil. Çeviri modelinin kodlayıcısı ve BERT gibi modeller böyle çalışır. Ama bu model maskeyle eğitildi ve maske kalkınca hiç görmediği bir durumdadır: {adimTr}. satırda ağırlığın yüzde {gelecekTr} kadarı sonraki tokenlara gidiyor. Dil modeli böyle eğitilseydi sonraki kelimeyi girdiden kopyalamayı öğrenirdi."
+  softmax:
+    baslik: "Softmax: ağırlıklar"
+    kisa: "Softmax"
+    metin: "Her satır softmax'tan geçer: sayılar sıfırla bir arasına iner ve satırın toplamı bir olur. Sahnede yüzde olarak yazıyor, koyu hücre büyük ağırlık. {adimTr}. token ağırlığın yüzde {agirlikTr} kadarını {hedefTr}. tokena veriyor. Önceki konuda çözücü kodlayıcının durumlarına bakıyordu; burada aynı cümlenin tokenları birbirine bakar, adı bu yüzden self-attention."
+  deger:
+    baslik: "Değer: V"
+    kisa: "Değer"
+    metin: "Üçüncü matris değerleri verir: her tokenın aktaracağı bilgi. Sorgu ve anahtar yalnızca kimin kime ne kadar bakacağını belirler; taşınan şey değerdir. Çerçeveli satır, {adimTr}. tokenın en çok baktığı {hedefTr}. tokenın değeri."
+  cikti:
+    baslik: "Çıktı: ağırlıklı ortalama"
+    kisa: "Çıktı"
+    metin: "Ağırlık matrisi V ile çarpılır. Her tokenın çıktısı değer satırlarının ağırlıklı ortalamasıdır: {adimTr}. satırın çıktısının yüzde {agirlikTr} kadarı {hedefTr}. tokenın değerinden gelir. İki başın 8 sayılık çıktıları yan yana dizilip 16 sayı olur, bir matrisle daha çarpılır ve bloğa geri döner."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Self-attention her tokenın cümlenin başka bir yerindeki bilgiyi tek adımda almasını sağlar. RNN'de bilgi adım adım taşınır ve uzak tokenlardan gelen iz zayıflar; burada uzaklık fark etmez ve bütün satırlar aynı anda hesaplanır. Bu model 16 boyutlu ve birkaç bin parametreli. GPT-2'nin en küçüğünde 12 blok, her blokta 12 baş vardır ve her baş 64 boyutludur."
+hesap:
+  - "skor = q · k / √8, √8 = {kok:2}"
+  - "{adimTr}. token: yüzde {agirlikTr} ile {hedefTr}. tokena"
+  - "maskeli hücre: {gizliTr}"
+  - "çıktı = softmax(Q Kᵀ / √8) V"
+girdiler:
+  cumle:
+    etiket: "Cümle"
+    ipucu: "0 ile 5 arası. Sahneye sığan cümleler; 3 en uzunu."
+  bas:
+    etiket: "Baş"
+    ipucu: "1 ya da 2. İlk bloğun iki dikkat başından hangisi."
+  maske:
+    etiket: "Maske"
+    ipucu: "1 nedensel maske açık, 0 kapalı."
+  adim:
+    etiket: "Adım"
+    ipucu: "1 ile 12 arası. Satırı izlenen tokenın sırası; cümleden uzunsa son token."
+etiketler:
+  skor: "Q Kᵀ / √8"
+  agirlik: "softmax, yüzde"
+  cikti: "çıktı, A V"
+dene: "Maskeyi 0, adımı 4 yap: maskesiz satırda ağırlığın çoğu sonraki tokenlara gider. Başı 2 yapınca aynı cümlede farklı bir desen çıkar: her başın kendi Q, K ve V matrisleri vardır."
+cozumluSoru:
+  soru: "İki boyutlu bir başta bir tokenın sorgusu q = (2, 0). İki tokenın anahtarları k1 = (1, 1), k2 = (−1, 1), değerleri v1 = (1, 0), v2 = (0, 1). Ağırlıklar ve çıktı nedir?"
+  adimlar:
+    - "Nokta çarpımlar: q · k1 = 2, q · k2 = −2."
+    - "Boyut 2, karekök 2 = 1,41'e bölünür: skorlar 1,41 ve −1,41."
+    - "Softmax: e üzeri 1,41 = 4,11, e üzeri −1,41 = 0,24; toplam 4,35. Ağırlıklar 4,11 / 4,35 = 0,94 ve 0,06."
+    - "Çıktı 0,94 · v1 + 0,06 · v2 = (0,94, 0,06)."
+  cevap: "Ağırlıklar 0,94 ve 0,06; çıktı (0,94, 0,06). Token neredeyse yalnızca ilk tokenın değerini alır."
+sorular:
+  - soru: "Skorlar neden karekök d'ye bölünür?"
+    secenekler:
+      - "Boyut büyüdükçe nokta çarpımı büyür ve softmax tek hücreye yapışır; bölmek bunu önler"
+      - "Ağırlıkların toplamı bir olsun diye"
+      - "Maskeli hücreler sıfır olsun diye"
+    dogru: 0
+    aciklama: "Rastgele vektörlerde nokta çarpımın sapması boyutun karekökü kadar büyür. Bölünmeyen büyük skorlarda softmax'ın gradyanı neredeyse sıfır olur."
+  - soru: "Nedensel maske ne yapar?"
+    secenekler:
+      - "Her tokenın yalnızca kendisine ve önceki tokenlara bakmasını sağlar"
+      - "Rastgele bazı tokenları siler"
+      - "Cümlenin sonunu keser"
+    dogru: 0
+    aciklama: "Köşegenin üstündeki skorlar eksi sonsuz yapılır ve ağırlıkları sıfır olur. Dil modeli böylece sonraki tokenı girdiden kopyalayamaz."
+  - soru: "Sorgu, anahtar ve değerden hangisi tokenın çıktıya taşıdığı bilgidir?"
+    secenekler:
+      - "Değer"
+      - "Sorgu"
+      - "Anahtar"
+    dogru: 0
+    aciklama: "Sorgu ile anahtar yalnızca ağırlıkları belirler; çıktı değerlerin ağırlıklı ortalamasıdır."
+  - soru: "Önceki konudaki dikkatten farkı nedir?"
+    secenekler:
+      - "Sorgu, anahtar ve değer aynı dizinin tokenlarından gelir"
+      - "Softmax kullanılmaz"
+      - "Yalnızca bir token hesaplanır"
+    dogru: 0
+    aciklama: "Çeviri modelinde çözücü kodlayıcının durumlarına bakıyordu. Self-attention'da cümle kendine bakar."
+kaynaklar:
+  - eser: "Vaswani ve diğerleri, Attention Is All You Need, NeurIPS, 2017"
+    baslik: "Scaled dot-product attention"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "12"
+    baslik: "Transformers"
+  - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"
+    baslik: "Transformers"
+---

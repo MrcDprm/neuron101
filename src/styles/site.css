@@ -2707,6 +2707,33 @@ a.dugme {
   font-size: 12px;
 }
 
+/* Ağ tahtasında bir katmanı ya da bölümü gösteren kutunun adı */
+.ag-blok {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  fill: #22302b;
+}
+
+/* Dizi bandı: token kartının metni ve altındaki kimlik numarası */
+.bant-token,
+.bant-kimlik {
+  font-family: var(--font-mono);
+  fill: #22302b;
+}
+
+.bant-token {
+  font-size: 14px;
+}
+
+.bant-token.secili {
+  fill: #f4f6f1;
+}
+
+.bant-kimlik {
+  font-size: 12px;
+  fill: #4e5d55;
+}
+
 /* Görüntü işleme sahnesindeki görüntü: 64 × 64 piksel bulanıklaşmadan büyütülür. Satır içi stil sitenin içerik
    güvenliği politikasınca engellenir, kural bu yüzden burada. */
 .piksel-resmi {
@@ -2730,6 +2757,22 @@ a.dugme {
 .tezgah-sayi {
   font-family: var(--font-mono);
   font-size: 18px;
+  fill: #22302b;
+}
+
+.tezgah-sayi.kucuk {
+  font-size: 12px;
+}
+
+.tezgah-sayi.acik {
+  fill: #f4f6f1;
+}
+
+/* Isı matrisinde satır ve sütun adları: tokenlar */
+.tezgah-adi {
+  font-family: var(--font-ui);
+  font-style: italic;
+  font-size: 13px;
   fill: #22302b;
 }
 

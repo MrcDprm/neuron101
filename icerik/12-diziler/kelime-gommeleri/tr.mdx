@@ -1,0 +1,102 @@
+---
+baslik: "Kelime gömmeleri: kelimeler nasıl vektör olur"
+terim: "Kelime gömmesi"
+karsilik: "Kelime gömmeleri"
+tanim: "Kelime gömmesi her kelimeye kısa, yoğun bir vektör verir. One-hot gösterimde her kelime ötekilere eşit uzaktır; gömmeler ise metinden öğrenilir ve aynı komşularla geçen kelimeleri birbirine yaklaştırır. Benzerlik kosinüsle ölçülür; kelimeler arasındaki düzenli farklar, tekil ile çoğul gibi, vektör farkı olarak görünür."
+zorluk: orta
+sure: 8
+adimlar:
+  onehot:
+    baslik: "One-hot: herkes eşit uzakta"
+    kisa: "One-hot"
+    metin: "Model kelimeleri sözlükteki numaralarıyla görür. En basit vektör one-hot gösterimdir: {sozlukTr} kelimelik sözlükte vektör {sozlukTr} sayıdır, kelimenin sırasında 1, kalan her yerde 0. İki farklı kelimenin nokta çarpımı 0, aralarındaki uzaklık hep √2: üçgendeki gibi, kedi köpeğe sütten daha yakın değildir."
+  skipgram:
+    baslik: "Skip-gram komşulardan öğrenir"
+    kisa: "Skip-gram"
+    metin: "Skip-gram, Mikolov ve arkadaşlarının 2013'te yayımladığı word2vec yöntemlerinden biridir. Her kelime, iki yanındaki ikişer kelimeyle çift olur. Bu cümlede ortadaki kelimeden {ortaTr} çift, cümlenin tamamından {ciftTr} çift çıkar. Model her çiftte ilk kelimenin vektörüne bakıp ikinci kelimeyi tahmin etmeyi öğrenir; negatif örneklemede gerçek komşunun yanına rastgele seçilmiş 5 yanlış komşu konur. Aynı komşularla görülen kelimelerin vektörleri böylece birbirine yaklaşır."
+  duzlem:
+    baslik: "Vektörler düzleme iner"
+    kisa: "Düzlem"
+    metin: "Her kelimenin vektörü {boyut} sayıdır. 7. ünitedeki PCA, bu {kume} kelimenin vektörlerini varyansın en büyük olduğu iki yöne izdüşürür; iki bileşen varyansın yüzde {aciklananTr:0} kadarını taşır. Canlılar bir yanda, yiyecekler ve fiiller öbür yanda toplanır. Model bu grupları kimseden öğrenmedi, yalnızca hangi kelimenin hangisiyle yan yana geçtiğini gördü. Düzlemdeki uzaklıklar yaklaşıktır; asıl ölçü 16 boyuttadır."
+  komsular:
+    baslik: "En yakın komşular"
+    kisa: "Komşular"
+    metin: "Seçilen kelimeye en benzer üç kelime sözlüğün tamamında aranır. Benzerlik kosinüstür: iki vektörün nokta çarpımı, boylarının çarpımına bölünür; 1 aynı yön, 0 dik demektir. En yakın komşunun benzerliği {k1Tr:2}, üçüncününki {k3Tr:2}. One-hot'ta her çiftin benzerliği 0'dı; burada kedi ile köpeğinki {kkTr:2}, kedi ile sütünkü {ksTr:2}. Düzlemde çizilmeyen bir komşu kahverengi bir noktayla eklenir."
+  benzetme-fark:
+    baslik: "Bir farkın yönü"
+    kisa: "Fark"
+    metin: "Benzetme aritmetiği iki kelimenin farkını bir yön olarak kullanır. Ok, benzetmenin ikinci kelimesinden birincisine gider; varsayılan benzetmede kediden kedilere. Bu fark tekil ile çoğul arasındaki yöndür. Düzlemde tekil canlılar bir bantta, çoğullar başka bir bantta durur ve her canlının tekilinden çoğuluna giden fark aşağı yukarı aynı yöne bakar."
+  benzetme-ekle:
+    baslik: "Aynı farkı ekle"
+    kisa: "Ekle"
+    metin: "Aynı fark bu kez üçüncü kelimeye eklenir; varsayılan benzetmede kediler eksi kedi artı köpek. Hesap 16 boyutta yapılır; önce üç vektör birim boya getirilir, gensim'in most_similar'ı da böyle yapar. Düzlemdeki ok bu toplamın izdüşümüdür. İzdüşüm doğrusal olduğu için ikinci ok ilk okla aynı boyda ve aynı yöndedir."
+  benzetme-sonuc:
+    baslik: "En yakın kelime"
+    kisa: "Sonuç"
+    metin: "Toplam vektöre en yakın kelime, girilen üç kelime dışarıda bırakılarak aranır. Sonuç beklenen kelime, benzerliği {bTr:2}; ikinci adayınki {b2Tr:2}. Kral eksi erkek artı kadın eşittir kraliçe örneği milyarlarca kelimelik metinle eğitilmiş vektörlerde çalışır. Buradaki vektörler birkaç bin parametrelik küçük bir modelden gelir ve yalnızca küçük dünyanın cümlelerini bilir; tekil ile çoğul gibi düzenli bir farkı yine de yakalar."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Gömme, her dil modelinin ilk katmanıdır: tokenın numarası bir tablodan bir satır seçer ve o satır vektör olur. PyTorch'ta bu tablo nn.Embedding'dir. Bu ünitenin RNN'i, çeviri modeli ve transformer'ı da böyle başlar; onların gömmesi kendi göreviyle birlikte öğrenilir. Gerçek modellerde vektörler yüzlerce ya da binlerce boyutludur ve trilyonlarca tokenla eğitilir."
+hesap:
+  - "kosinüs = a · b / (|a| |b|)"
+  - "one-hot: her çiftte kosinüs 0, uzaklık √2"
+  - "kedi ile köpek {kkTr:2}, kedi ile süt {ksTr:2}"
+  - "en yakın komşu {k1Tr:2}, üçüncü komşu {k3Tr:2}"
+  - "benzetme: sonuç {bTr:2}, ikinci aday {b2Tr:2}"
+girdiler:
+  kelime:
+    etiket: "Kelime"
+    ipucu: "0 ile 17 arası. 0 kedi, 1 köpek, 2 kuş, 3 inek, 4 çocuk, 5 öğretmen; 6 ile 11 arası aynı sırayla çoğulları; 12 süt, 13 ekmek, 14 et, 15 içer, 16 yer, 17 izler."
+  benzetme:
+    etiket: "Benzetme"
+    ipucu: "0 kediler − kedi + köpek, 1 kedi − kediler + köpekler, 2 kuşlar − kuş + inek, 3 çocuklar − çocuk + öğretmen."
+etiketler:
+  esit: "üç uzaklık da √2"
+  canlilar: "canlılar"
+  yiyecekler: "yiyecekler"
+  fiiller: "fiiller"
+dene: "Kelimeyi 12 yap: sütün en yakın komşusu ekli biçimi sütü olur, çünkü ikisi aynı kelimelerin yanında geçer. Benzetmeyi 1 yapınca ok ters döner ve çoğuldan tekile gider."
+cozumluSoru:
+  soru: "a = (1, 2, 0) ve b = (2, 1, 2) vektörlerinin kosinüs benzerliği kaçtır? Aynı iki kelimenin one-hot vektörlerininki kaçtır?"
+  adimlar:
+    - "Nokta çarpım: 1 · 2 + 2 · 1 + 0 · 2 = 4."
+    - "Boylar: |a| = √(1 + 4 + 0) = √5 ≈ 2,236; |b| = √(4 + 1 + 4) = 3."
+    - "Kosinüs: 4 / (2,236 · 3) ≈ 0,596."
+    - "One-hot vektörlerde 1'ler farklı yerdedir; nokta çarpım 0, kosinüs de 0."
+  cevap: "Yoğun vektörlerde yaklaşık 0,60; one-hot vektörlerde 0. Yoğun vektör bir benzerlik derecesi taşır, one-hot taşımaz."
+sorular:
+  - soru: "One-hot gösterimde iki farklı kelimenin kosinüs benzerliği kaçtır?"
+    secenekler:
+      - "0"
+      - "1"
+      - "Kelimelerin anlamına göre değişir"
+    dogru: 0
+    aciklama: "İki farklı one-hot vektörün 1'i farklı yerdedir, nokta çarpımları 0 olur. Bu gösterim kelimeler arasında hiçbir benzerlik taşımaz."
+  - soru: "Skip-gram bir kelimenin vektörünü neyle öğrenir?"
+    secenekler:
+      - "Yanında geçen kelimeleri tahmin ederek"
+      - "Harflerini sayarak"
+      - "Elle yazılmış anlamlarından"
+    dogru: 0
+    aciklama: "Her kelime pencere içindeki komşularıyla çift olur. Aynı komşularla geçen kelimeler benzer vektörler alır."
+  - soru: "Kediler eksi kedi artı köpek hesabı neden köpekleri bulur?"
+    secenekler:
+      - "Tekilden çoğula giden fark iki hayvanda da aşağı yukarı aynı yöndedir"
+      - "Model benzetme örnekleriyle eğitildi"
+      - "Köpekler sözlükte köpekten hemen sonra gelir"
+    dogru: 0
+    aciklama: "Model yalnızca komşu kelimeleri tahmin etti. Düzenli bir fark vektör uzayında sabit bir yön olarak kendiliğinden ortaya çıktı."
+  - soru: "Düzlemdeki uzaklıklar neden yalnızca yaklaşıktır?"
+    secenekler:
+      - "16 boyutun yalnızca iki yönü gösterilir"
+      - "PCA uzaklıkları rastgele değiştirir"
+      - "Kosinüs düzlemde tanımlı değildir"
+    dogru: 0
+    aciklama: "PCA varyansın en büyük olduğu iki yönü seçer; öteki yönlerdeki farklar düzlemde görünmez. Komşular bu yüzden 16 boyutta aranır."
+kaynaklar:
+  - eser: "Mikolov ve diğerleri, NeurIPS, 2013"
+    baslik: "Distributed Representations of Words and Phrases and their Compositionality"
+  - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"
+    baslik: "Vector semantics and embeddings"
+---

@@ -6,6 +6,7 @@ import type { UiMetni } from '@/i18n/ui.ts';
 import AgacSahnesi from './AgacSahnesi.tsx';
 import AgSahnesi from './AgSahnesi.tsx';
 import AraziSahnesi from './AraziSahnesi.tsx';
+import BantSahnesi from './BantSahnesi.tsx';
 import DuzlemSahnesi, { duzlemYerlesimi, type Etiket } from './DuzlemSahnesi.tsx';
 import CarkSahnesi from './CarkSahnesi.tsx';
 import GrafikSahnesi from './GrafikSahnesi.tsx';
@@ -90,6 +91,7 @@ export default function Sahne({ sahne, frame, baslik, etiketler, degerler, dil, 
   if (sahne.tur === 'harita') return <HaritaSahnesi frame={frame} baslik={baslik} etiketler={etiketler} dar={dar} kalem={kalem} onBoya={onBoya} />;
   if (sahne.tur === 'carklar') return <CarkSahnesi frame={frame} baslik={baslik} etiketler={etiketler} degerler={degerler} dil={dil} />;
   if (sahne.tur === 'yuzey') return <YuzeySahnesi yuzey={sahne.yuzey} frame={frame} baslik={baslik} etiketler={etiketler} degerler={degerler} dil={dil} />;
+  if (sahne.tur === 'bant') return <BantSahnesi frame={frame} baslik={baslik} etiketler={etiketler} degerler={degerler} dil={dil} />;
   if (sahne.tur === 'grafik') return <GrafikSahnesi frame={frame} baslik={baslik} etiketler={etiketler} degerler={degerler} dil={dil} />;
   return <DuzlemSahnesi duzlem={sahne.duzlem} frame={frame} baslik={baslik} etiketler={etiketler} degerler={degerler} dil={dil} dar={dar} tutamaclar={tutamaclar} onceki={onceki} />;
 }

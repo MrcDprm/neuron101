@@ -1,0 +1,130 @@
+---
+baslik: "Kodlayıcı ve çözücü bir cümleyi nasıl çevirir"
+terim: "Encoder-decoder"
+karsilik: "Kodlayıcı ve çözücü"
+tanim: "Kodlayıcı ve çözücü, bir diziyi uzunluğu farklı başka bir diziye çeviren iki yinelemeli ağdır. Kodlayıcı girdi cümlesini kelime kelime okur ve son gizli durumunu, bağlam vektörünü, çözücüye verir. Çözücü bu vektörle başlar ve çıktıyı kelime kelime yazar; her adımda yazdığı kelime sonraki adımın girdisi olur. Bütün cümle tek bir vektöre sığmak zorunda olduğu için uzun cümlelerde çeviri bozulur."
+zorluk: orta
+sure: 9
+adimlar:
+  cumle:
+    baslik: "Çevrilecek cümle"
+    kisa: "Cümle"
+    metin: "Kodlayıcı ve çözücü bir diziyi başka bir diziye çevirir: burada Türkçe bir cümleyi İngilizceye. Cümle nokta dahil {trUzunluk} token, doğru İngilizcesi {enUzunluk} token. Türkçede fiil sondadır, İngilizcede öznenin hemen arkasındadır; kelime kelime karşılık yazmak işe yaramaz, model önce cümlenin tamamını okumalıdır."
+  kodla:
+    baslik: "Kodlayıcı okur"
+    kisa: "Kodlayıcı"
+    metin: "Kodlayıcı bir GRU'dur, önceki konudaki gibi. Her adımda bir kelimenin 16 boyutlu vektörünü ve önceki gizli durumu alır, {gizli} sayılık yeni bir gizli durum verir. Sahnedeki şerit ilk kelimeden sonraki durumdur: kırmızı hücreler artı, mavi hücreler eksi değerlerdir. Kelimeler sırayla okunur ve her yeni kelime aynı {gizli} sayının üstüne yazılır."
+  baglam:
+    baslik: "Bağlam vektörü"
+    kisa: "Bağlam"
+    metin: "Son kelimeden sonraki gizli durum bağlam vektörüdür. Cümle {trUzunluk} token da olsa 4 token da olsa çözücüye giden bilginin tamamı bu {gizli} sayıdır. Sutskever ve arkadaşları 2014'te çeviriyi bu düzenle yaptı. Kısa bir cümle bu vektöre sığar; uzun cümlede özneler, nesneler ve fiiller aynı sayılara sıkışır."
+  coz:
+    baslik: "Çözücü yazar"
+    kisa: "Çözücü"
+    metin: "Çözücü de bir GRU'dur ve gizli durumu bağlam vektörüyle başlar. İlk girdisi İngilizce noktadır, cümle başı işareti gibi. Her adımda sözlüğün 62 kelimesine birer olasılık verir; en olası kelime yazılır ve sonraki adımın girdisi olur. Buna açgözlü çözme denir. Nokta yazılınca çeviri biter; bu cümlede {ciktiUzunluk} adım sürdü. Kelimelerin altındaki sayı seçilen kelimenin olasılığıdır, yüzde olarak."
+  adim:
+    baslik: "Çözücünün {adim}. adımı"
+    kisa: "Adım {adim}"
+    metin: "Çözücünün girdisi bir önceki adımda yazdığı kelimedir, ilk adımda nokta. Gizli durum güncellenir; sahnedeki şerit artık çözücünün durumudur. Çıkış katmanı bu durumdan 62 olasılık çıkarır ve seçilen kelimenin olasılığı {pAdim:2} olur. Olasılık bire yakınsa model emindir. Düşükse birkaç aday birbirine yakındır ve seçilen kelime sık sık yanlış çıkar."
+  ogretmen:
+    baslik: "Öğretmen zorlaması"
+    kisa: "Öğretmen"
+    metin: "Eğitimde çözücünün girdisi kendi tahmini değil, doğru önceki kelimedir. Buna öğretmen zorlaması, İngilizcesiyle teacher forcing, denir: bir hata sonraki adımlara taşınmaz ve eğitim hızlanır. Aynı modele doğru kelimeleri verince {enUzunluk} adımın {tfDogru} tanesinde en olası kelime doğru çıkıyor. Kırmızı kutulu {tfYanlis} kelimeyi doğru girdiyle bile bilemiyor: bu kelimelerin bilgisi bağlam vektöründe kalmamış."
+  ogretmen-tam:
+    baslik: "Öğretmen zorlaması"
+    kisa: "Öğretmen"
+    metin: "Eğitimde çözücünün girdisi kendi tahmini değil, doğru önceki kelimedir. Buna öğretmen zorlaması, İngilizcesiyle teacher forcing, denir: bir hata sonraki adımlara taşınmaz ve eğitim hızlanır. Aynı modele doğru kelimeleri verince {enUzunluk} adımın hepsinde en olası kelime doğru çıkıyor. Kullanımda doğru kelime bilinmez; model kendi çıktısını girdi olarak alır ve bir hata sonraki adımları da bozabilir."
+  dogru:
+    baslik: "Çeviri doğru"
+    kisa: "Doğru"
+    metin: "Çıktı doğru çeviriyle kelimesi kelimesine aynı. Kısa cümleler bağlam vektörüne sığar: deneme kümesinde {trUzunluk} tokenlık cümlelerin yüzde {dSecili} tanesi tam doğru çevrildi. Cümleyi büyütüp aynı modelin uzun bir cümlede ne yaptığına bak."
+  yanlis:
+    baslik: "Çeviri bozuk"
+    kisa: "Yanlış"
+    metin: "Kırmızı kutulu {yanlis} kelime çıktıda yanlış ya da fazla, mavi kutulu {eksik} kelime çeviride eksik. Hata çoğunlukla cümlenin sonlarına doğru çıkar: çözücü özneyi ve fiili doğru yazar, sonra nesnede ya da ikinci yan cümlede sık gördüğü kelimelere kayar. Deneme kümesinde {trUzunluk} tokenlık cümlelerin yüzde {dSecili} tanesi tam doğru çevrildi."
+  uzunluk:
+    baslik: "Uzunluğa göre doğruluk"
+    kisa: "Uzunluk"
+    metin: "Deneme kümesinin {denemeAdet} cümlesi bu modelle çevrildi. Çubuklar Türkçe cümlenin uzunluğuna göre tam doğru çeviri oranıdır: 4 tokenda yüzde {d4}, 6 tokenda yüzde {d6}, 8 tokenda yüzde {d8}; 9 token ve üstünde hiç tam doğru çeviri yok. Ağ ve veri aynı, değişen yalnızca cümlenin uzunluğu. Seçili cümlenin uzunluğu vurgulu."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Kodlayıcı ve çözücü, girdisi ve çıktısı farklı uzunlukta diziler olan işler için kurulan temel sinir ağı düzenidir: çeviri, özetleme, konuşmayı yazıya dökme. Zayıf yanı tek vektördür. Sonraki konudaki dikkat mekanizmasıyla çözücü her adımda kodlayıcının bütün durumlarına bakar. Buradaki modelin {parametre:b} parametresi var; gerçek çeviri modelleri milyonlarca cümle çiftiyle ve milyarlarca parametreyle eğitilir."
+hesap:
+  - "bağlam vektörü {gizli} sayı, cümle {trUzunluk} token"
+  - "{adim}. adımda seçilen kelimenin olasılığı {pAdim:2}"
+  - "öğretmen zorlamasıyla {enUzunluk} adımın {tfDogru} tanesi doğru"
+  - "tam doğru çeviri: 4 token yüzde {d4}, 5 token yüzde {d5}, 6 token yüzde {d6}"
+  - "7 token yüzde {d7}, 8 token yüzde {d8}, 9 ve üstü yüzde {d9}"
+girdiler:
+  cumle:
+    etiket: "Cümle"
+    ipucu: "0 ile 7 arası, kısadan uzuna: 0 dört token, 1 ve 2 beş, 3 ve 4 altı, 5 dokuz, 6 on, 7 on bir token."
+  adim:
+    etiket: "Çözücü adımı"
+    ipucu: "1 ile 16 arası. Ayrıntısı gösterilen adım; çeviri daha kısaysa son adım gösterilir."
+etiketler:
+  kodlayici: "kodlayıcı"
+  cozucu: "çözücü"
+  vIlk: "ilk kelimeden sonraki durum, {gizli} sayı"
+  vBaglam: "bağlam vektörü: son durum, {gizli} sayı"
+  vDurum: "çözücünün {adim}. adımdaki durumu"
+  dogrusu: "doğrusu"
+  cumle: "Türkçe cümle, {trUzunluk} token"
+  kodla: "kodlayıcı kelimeleri sırayla okur"
+  baglam: "cümlenin tamamı {gizli} sayıya sıkışır"
+  coz: "çözücünün çevirisi, altında olasılık, yüzde"
+  adim: "bir önceki çıktı sonraki adımın girdisi"
+  ogretmen: "kırmızı: doğru girdiyle de bilinmeyen kelime"
+  ogretmenTam: "doğru girdiyle her kelime bilindi"
+  dogru: "çıktı doğru çeviriyle aynı"
+  yanlis: "kırmızı yanlış ya da fazla, mavi eksik"
+  uzunlukBaslik: "tam doğru çeviri oranı, yüzde"
+  eksen: "Türkçe cümlenin uzunluğu, nokta dahil token"
+  ozet: "uzun cümle tek vektöre sığmıyor"
+dene: "Cümleyi 0 yap: 4 tokenlık cümle doğru çevrilir. 7 yapıp en uzun cümlede çevirinin nerede bozulduğuna bak; adımı değiştirerek olasılıkların nerede düştüğünü gör."
+cozumluSoru:
+  soru: "Kodlayıcının gizli boyutu 32. 4 tokenlık ve 11 tokenlık iki cümle için çözücüye giden bağlam vektörü kaç sayıdır? Token başına kaç sayı düşer?"
+  adimlar:
+    - "Bağlam vektörü kodlayıcının son gizli durumudur; boyutu cümlenin uzunluğuna bağlı değildir, iki cümlede de 32 sayıdır."
+    - "4 tokenlık cümlede token başına 32 / 4 = 8 sayı düşer."
+    - "11 tokenlık cümlede token başına 32 / 11, yaklaşık 2,9 sayı düşer."
+  cevap: "İkisinde de 32 sayı. Token başına 8 ve yaklaşık 2,9 sayı; uzun cümlede her kelimenin bilgisi aynı sayılara daha sıkı sığmak zorundadır."
+sorular:
+  - soru: "Dikkatsiz kodlayıcı ve çözücüde çözücü kodlayıcıdan ne alır?"
+    secenekler:
+      - "Kodlayıcının son gizli durumunu"
+      - "Kodlayıcının bütün gizli durumlarını"
+      - "Türkçe kelimelerin kendisini"
+    dogru: 0
+    aciklama: "Kodlayıcının son gizli durumu bağlam vektörüdür ve çözücünün başlangıç durumu olur. Bütün durumlara bakmak dikkat mekanizmasının işidir."
+  - soru: "Açgözlü çözmede çözücünün bir adımdaki girdisi nedir?"
+    secenekler:
+      - "Bir önceki adımda en olası bulunan kelime"
+      - "Türkçe cümlenin aynı sıradaki kelimesi"
+      - "Her adımda nokta"
+    dogru: 0
+    aciklama: "Her adımda en olası kelime seçilir ve sonraki adımın girdisi olur; ilk adımın girdisi noktadır."
+  - soru: "Öğretmen zorlaması nedir?"
+    secenekler:
+      - "Eğitimde çözücüye kendi tahmini yerine doğru önceki kelimenin verilmesi"
+      - "Kayba bir ceza teriminin eklenmesi"
+      - "Kodlayıcının cümleyi iki kez okuması"
+    dogru: 0
+    aciklama: "Doğru kelimeyle beslenen çözücünün hatası sonraki adımlara taşınmaz ve eğitim hızlanır. Kullanımda ise doğru kelime bilinmez."
+  - soru: "Bu modelde 9 token ve üstündeki cümlelerin neden hiçbiri tam doğru çevrilemiyor?"
+    secenekler:
+      - "Bütün cümle 32 sayılık tek bir vektöre sığmak zorunda olduğu için"
+      - "Sözlükte uzun cümlelerin kelimeleri olmadığı için"
+      - "Çözücü en çok 8 kelime yazabildiği için"
+    dogru: 0
+    aciklama: "Kelimeler sözlükte var ve çözücü 30 adıma kadar yazabilir. Darboğaz bağlam vektörüdür: uzun cümlenin bilgisi ona sığmaz."
+kaynaklar:
+  - eser: "Sutskever, Vinyals ve Le, Sequence to Sequence Learning with Neural Networks, NeurIPS, 2014"
+    baslik: "Sequence to Sequence Learning with Neural Networks"
+  - eser: "Cho ve diğerleri, Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation, EMNLP, 2014"
+    baslik: "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation"
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "10"
+    baslik: "Sequence modeling: recurrent and recursive nets"
+---

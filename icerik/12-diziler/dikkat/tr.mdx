@@ -1,0 +1,103 @@
+---
+baslik: "Dikkat mekanizması çeviride hangi kelimeye bakılacağını nasıl seçer"
+terim: "Attention mechanism"
+karsilik: "Dikkat mekanizması"
+tanim: "Dikkat mekanizmasında çözücü yalnızca kodlayıcının son gizli durumunu değil, bütün gizli durumlarını görür. Her adımda her duruma bir skor verir, softmax bu skorları toplamı 1 olan ağırlıklara çevirir ve durumların ağırlıklı ortalaması o adımın bağlam vektörü olur. Böylece çözücü her kelimeyi yazarken girdinin ilgili kısmına bakar ve uzun cümleler de tek bir vektöre sıkışmaz."
+zorluk: orta
+sure: 9
+adimlar:
+  cumle:
+    baslik: "Aynı çeviri, dikkatle"
+    kisa: "Cümle"
+    metin: "Önceki konudaki çeviri bu kez dikkatli modelle yapılır. Kodlayıcı aynı GRU'dur, ama çözücü yalnızca son gizli durumu değil, {trUzunluk} durumun hepsini görür: her Türkçe token için bir tane. Isı haritasının sütunları bu Türkçe tokenlar, satırları çözücünün yazdığı {enUzunluk} İngilizce token. Her satır bir çözücü adımıdır ve harita satır satır dolar."
+  skor:
+    baslik: "Skor ve softmax"
+    kisa: "Skor"
+    metin: "İlk adımda çözücü kodlayıcının her durumu için bir skor hesaplar: e = v · tanh(W s + U h + b). Burada s çözücünün durumu, h kodlayıcının bir durumu; W, U, b ve v öğrenilen ağırlıklardır. Bahdanau ve arkadaşları buna toplamalı dikkat dedi, çünkü iki durum çarpılmaz, dönüştürülüp toplanır. Softmax skorları toplamı 1 olan ağırlıklara çevirir; hücrelerde 100 ile çarpılmış hali yazar. İlk satırda en büyük ağırlık yüzde {ilkEnCok:0}."
+  baglam:
+    baslik: "Her adımda yeni bağlam"
+    kisa: "Bağlam"
+    metin: "Ağırlıklarla kodlayıcı durumlarının ağırlıklı ortalaması alınır: c = Σ a·h, {gizli} sayılık bağlam vektörü. Dikkatsiz modelde bağlam vektörü tek ve sabitti; burada her çözücü adımında yeniden hesaplanır. Çözücünün GRU'su önceki kelimenin vektörünü ve c'yi birlikte alır, çıkış katmanı da kendi durumuyla c'yi birlikte görür."
+  adim:
+    baslik: "Çözücünün {adim}. adımı"
+    kisa: "Adım {adim}"
+    metin: "{adim}. satırda en büyük ağırlık yüzde {adimEnCok:0} ile Türkçe cümlenin {adimSutun}. tokenında. Sahnenin sağında o adımda yazılan İngilizce kelime ve en çok baktığı Türkçe kelime yazar. Model bu eşleşmeyi kimse göstermeden öğrendi: eğitim verisinde yalnızca cümle çiftleri vardı, hangi kelimenin hangisine karşılık geldiği yoktu."
+  tum:
+    baslik: "Haritanın tamamı"
+    kisa: "Harita"
+    metin: "Bütün satırlar dolunca desen görünür. Çoğu özne ve sıfat satırında ağırlığın neredeyse hepsi tek bir hücrededir: İngilizce kelime Türkçe karşılığına bakar. Bazı satırlarda ağırlık karşılığın hemen sağına kayar, çünkü kodlayıcı tek yönlüdür ve sonraki durum önceki kelimeyi de bilir. the gibi tanımlıkların Türkçede karşılığı yoktur; bu satırlarda ağırlık dağılır. Desen köşegen değildir, çünkü iki dilin kelime sırası farklıdır."
+  tum-zaman:
+    baslik: "Haritanın tamamı"
+    kisa: "Harita"
+    metin: "Bütün satırlar dolunca desen görünür. Özne satırında ağırlığın neredeyse hepsi tek bir hücrededir: İngilizce kelime Türkçe karşılığına bakar. Bazı satırlarda ağırlık karşılığın sağına kayar, çünkü kodlayıcı tek yönlüdür ve sonraki durumlar önceki kelimeleri de bilir. the gibi tanımlıkların Türkçede karşılığı yoktur; bu satırlarda ağırlık dağılır. Zaman sözcüğü Türkçede başta, İngilizcede sondadır: sondan bir önceki satır ilk sütuna döner ve desen çaprazlanır."
+  fiil:
+    baslik: "Fiil cümlenin sonuna bakar"
+    kisa: "Fiil"
+    metin: "Türkçede fiil sonda, İngilizcede özneden hemen sonra gelir. {fiilSatir}. satırdaki fiil yazılırken ağırlığın yüzde {fiilAgirlik:0} kadarı Türkçe fiile ve hemen sağındaki tokena düşer. Bu her cümlede böyle mi? Deneme kümesindeki {fiilAdet} İngilizce fiilin yüzde {fiilYuzde} tanesinde en büyük ağırlık ya Türkçe fiilde, yüzde {fiildeYuzde}, ya da hemen sağındaki ve bağlacında ya da noktada, yüzde {sagdaYuzde}. Tek yan cümlede bu cümlenin sonudur; iki yan cümlede ilk fiil cümlenin ortasındadır. Ağırlığın bir sağa kaymasının nedeni kodlayıcının tek yönlü olmasıdır: fiilden sonraki durum fiili de bilir."
+  dogruluk:
+    baslik: "Uzunluğa göre doğruluk"
+    kisa: "Doğruluk"
+    metin: "Tablo iki modelin deneme kümesindeki tam doğru çeviri oranıdır, Türkçe cümlenin uzunluğuna göre. Dikkatsiz model 6 tokenda yüzde {d6Siz}, 9 tokenda yüzde {d9Siz} doğru. Dikkatli model 9 tokenda yüzde {d9Li}, 13 tokenda yüzde {d13Li} doğru. İki modelin gizli boyutu aynı, {gizli}; fark bilginin yolundadır: çözücü uzun cümlenin her kelimesine yeniden bakabilir."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Dikkatle çözücü her adımda girdinin hangi kısmına bakacağını kendisi seçer. Bu, tek vektörün darboğazını kaldırır ve hangi çıktının hangi girdiye baktığını gösterdiği için modeli incelemeyi kolaylaştırır. Transformer bu fikri ileri taşır: yinelemeli ağı bırakır ve her kelime cümlenin bütün kelimelerine dikkatle bakar; sonraki konu bu self-attention'dır. Buradaki küçük dünya gerçek bir dil değildir ve modelin {parametre:b} parametresi var; gerçek çeviri modelleri milyarlarca parametreyle eğitilir."
+hesap:
+  - "skor e = v · tanh(W s + U h + b), a = softmax(e)"
+  - "{adim}. satır: en büyük ağırlık yüzde {adimEnCok:0}, satır toplamı 100"
+  - "fiil satırında fiile ve sağındaki tokena düşen: yüzde {fiilAgirlik:0}"
+  - "tam doğru çeviri, 9 token: dikkatsiz yüzde {d9Siz}, dikkatli yüzde {d9Li}"
+  - "13 token: dikkatsiz yüzde {d13Siz}, dikkatli yüzde {d13Li}"
+girdiler:
+  cumle:
+    etiket: "Cümle"
+    ipucu: "0 ile 4 arası, kısadan uzuna: 0 dört token, 1 ve 2 beş, 3 ve 4 altı token. Daha uzun cümlelerin haritası tezgaha sığmaz."
+  adim:
+    etiket: "Çözücü adımı"
+    ipucu: "1 ile 8 arası. Vurgulanan satır; çeviri daha kısaysa son satır."
+etiketler:
+  dikkat: "dikkat ağırlıkları, yüzde"
+  tablo: "tam doğru çeviri oranı, yüzde; sütunlar token sayısı"
+dene: "Cümleyi 3 yap: dün Türkçede başta, yesterday İngilizcede sonda ve satırı ilk sütuna döner. Adımı değiştirip her satırda en büyük ağırlığın nereye düştüğüne bak."
+cozumluSoru:
+  soru: "Bir çözücü adımında üç kodlayıcı durumunun skorları 2, 0 ve 0. Ağırlıklar ne olur? Durumlar tek sayı olsaydı ve 1, 4 ve 7 olsaydı bağlam ne olurdu?"
+  adimlar:
+    - "Softmax: e² ≈ 7,389 ve e⁰ = 1; toplam 7,389 + 1 + 1 = 9,389."
+    - "Ağırlıklar 7,389 / 9,389 ≈ 0,787, 1 / 9,389 ≈ 0,107 ve 0,107; toplamları 1."
+    - "Bağlam ağırlıklı ortalamadır: 0,787 · 1 + 0,107 · 4 + 0,107 · 7 ≈ 1,96."
+  cevap: "Ağırlıklar yaklaşık 0,787, 0,107 ve 0,107; bağlam yaklaşık 1,96. Skoru en büyük durum bağlamı kendine çeker."
+sorular:
+  - soru: "Dikkatli çözücü her adımda kodlayıcıdan ne alır?"
+    secenekler:
+      - "Bütün gizli durumların ağırlıklı ortalamasını"
+      - "Yalnızca son gizli durumu"
+      - "Türkçe cümlenin bir sonraki kelimesini"
+    dogru: 0
+    aciklama: "Ağırlıklar her adımda yeniden hesaplanır; bağlam vektörü bütün kodlayıcı durumlarının bu ağırlıklarla ortalamasıdır."
+  - soru: "Isı haritasının bir satırındaki değerlerin toplamı nedir?"
+    secenekler:
+      - "100, çünkü ağırlıklar softmax'tan çıkar ve 100 ile çarpılır"
+      - "Satırdaki Türkçe token sayısı"
+      - "Her satırda farklı"
+    dogru: 0
+    aciklama: "Softmax'ın çıktısının toplamı 1'dir; hücrelerde 100 ile çarpılmış hali yazar. Yuvarlama yüzünden yazılan sayıların toplamı 99 ya da 101 görünebilir."
+  - soru: "Fiil satırında ağırlık neden sık sık Türkçe fiilin hemen sağındaki tokena düşer?"
+    secenekler:
+      - "Kodlayıcı tek yönlü olduğu için o tokenın durumu fiili de içerir"
+      - "Softmax en sağdaki tokena fazladan ağırlık verdiği için"
+      - "Her cümlenin sonunda nokta olduğu için"
+    dogru: 0
+    aciklama: "Kodlayıcının bir tokendaki durumu o tokena kadar okunan bütün kelimeleri özetler. Fiilden sonraki ve bağlacının ya da noktanın durumu fiili de taşır."
+  - soru: "Bahdanau dikkatine neden toplamalı dikkat denir?"
+    secenekler:
+      - "Skor, iki durumun dönüşümlerinin toplamıyla bulunduğu için"
+      - "Ağırlıkların toplamı 1 olduğu için"
+      - "Çözücü her adımda bir kelime eklediği için"
+    dogru: 0
+    aciklama: "Skor v · tanh(W s + U h + b) ile hesaplanır. Transformer'daki dikkat ise iki vektörün iç çarpımını kullanır."
+kaynaklar:
+  - eser: "Bahdanau, Cho ve Bengio, Neural Machine Translation by Jointly Learning to Align and Translate, ICLR, 2015"
+    baslik: "Neural Machine Translation by Jointly Learning to Align and Translate"
+  - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"
+    baslik: "RNNs and LSTMs"
+---

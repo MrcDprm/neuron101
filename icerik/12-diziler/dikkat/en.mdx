@@ -1,0 +1,103 @@
+---
+baslik: "How the attention mechanism chooses which word to look at in translation"
+terim: "Attention mechanism"
+karsilik: "Attention mechanism"
+tanim: "With the attention mechanism the decoder sees not only the last hidden state of the encoder but all of its hidden states. At every step it gives each state a score, softmax turns the scores into weights that add up to 1, and the weighted average of the states becomes the context vector of that step. The decoder looks at the relevant part of the input for every word it writes, and long sentences no longer have to be squeezed into one vector."
+zorluk: orta
+sure: 9
+adimlar:
+  cumle:
+    baslik: "The same translation, with attention"
+    kisa: "Sentence"
+    metin: "The translation of the previous topic, now with the attention model. The encoder is the same GRU, but the decoder sees all {trUzunluk} of its states, one per Turkish token, not only the last. The columns of the heat map are these tokens with their English meanings, the rows the {enUzunluk} English tokens the decoder writes; the map fills row by row."
+  skor:
+    baslik: "Score and softmax"
+    kisa: "Score"
+    metin: "At the first step the decoder computes a score for each encoder state: e = v · tanh(W s + U h + b). Here s is the decoder state, h one encoder state; W, U, b and v are learned weights. Bahdanau and colleagues called this additive attention, because the two states are not multiplied but transformed and added. Softmax turns the scores into weights that add up to 1; the cells show them multiplied by 100. The largest weight in the first row is {ilkEnCok:0} percent."
+  baglam:
+    baslik: "A new context at every step"
+    kisa: "Context"
+    metin: "The weights give a weighted average of the encoder states: c = Σ a·h, a context vector of {gizli} numbers. In the model without attention there was one fixed context vector; here it is computed again at every decoder step. The decoder's GRU takes the vector of the previous word together with c, and the output layer sees its own state together with c."
+  adim:
+    baslik: "Step {adim} of the decoder"
+    kisa: "Step {adim}"
+    metin: "In row {adim} the largest weight, {adimEnCok:0} percent, is on token {adimSutun} of the Turkish sentence. On the right of the scene are the English word written at this step and the Turkish word it looks at most. The model learned this alignment without being shown it: the training data had only sentence pairs, not which word matches which."
+  tum:
+    baslik: "The whole map"
+    kisa: "Map"
+    metin: "Once all rows are filled the pattern shows. In most subject and adjective rows nearly all of the weight is in one cell: the English word looks at its Turkish counterpart. In some rows the weight shifts just to the right of the counterpart, because the encoder runs in one direction and the next state also knows the earlier word. Articles like the have no Turkish counterpart; in their rows the weight is spread out. The pattern is not a diagonal, because the two languages order their words differently."
+  tum-zaman:
+    baslik: "The whole map"
+    kisa: "Map"
+    metin: "Once all rows are filled the pattern shows. In the subject row nearly all of the weight is in one cell: the English word looks at its Turkish counterpart. In some rows the weight shifts to the right of the counterpart, because the encoder runs in one direction and later states also know the earlier words. Articles like the have no Turkish counterpart; in their rows the weight is spread out. The time word comes first in Turkish and last in English: the second to last row goes back to the first column and the pattern crosses."
+  fiil:
+    baslik: "The verb looks at the end of the sentence"
+    kisa: "Verb"
+    metin: "In Turkish the verb comes last, in English right after the subject. While the verb in row {fiilSatir} is written, {fiilAgirlik:0} percent of the weight falls on the Turkish verb and the token right after it. Is it like this in every sentence? For {fiilYuzde} percent of the {fiilAdet} English verbs in the test set the largest weight is either on the Turkish verb, {fiildeYuzde} percent, or on the token right after it, the conjunction ve or the full stop, {sagdaYuzde} percent. In a single clause this is the end of the sentence; in two clauses the first verb is in the middle of the sentence. The weight shifts one to the right because the encoder runs in one direction: the state after the verb also knows the verb."
+  dogruluk:
+    baslik: "Accuracy by length"
+    kisa: "Accuracy"
+    metin: "The table shows the share of exact translations of both models on the test set, by the length of the Turkish sentence. The model without attention is right on {d6Siz} percent at 6 tokens and {d9Siz} percent at 9 tokens. The attention model is right on {d9Li} percent at 9 tokens and {d13Li} percent at 13 tokens. Both models have the same hidden size, {gizli}; the difference is the path of the information: the decoder can look again at every word of a long sentence."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "With attention the decoder itself chooses which part of the input to look at in every step. This removes the bottleneck of the single vector and, because it shows which output looks at which input, makes the model easier to inspect. The transformer takes this idea further: it drops the recurrent network and every word looks at all words of the sentence with attention; the next topic is this self-attention. The small world here is not a real language and the model has {parametre:b} parameters; real translation models are trained with billions of parameters."
+hesap:
+  - "score e = v · tanh(W s + U h + b), a = softmax(e)"
+  - "row {adim}: largest weight {adimEnCok:0} percent, row sum 100"
+  - "on the verb and the token after it in the verb row: {fiilAgirlik:0} percent"
+  - "exact translations, 9 tokens: without attention {d9Siz} percent, with attention {d9Li} percent"
+  - "13 tokens: without attention {d13Siz} percent, with attention {d13Li} percent"
+girdiler:
+  cumle:
+    etiket: "Sentence"
+    ipucu: "From 0 to 4, short to long: 0 four tokens, 1 and 2 five, 3 and 4 six tokens. The map of longer sentences does not fit on the bench."
+  adim:
+    etiket: "Decoder step"
+    ipucu: "From 1 to 8. The highlighted row; if the translation is shorter, the last row."
+etiketler:
+  dikkat: "attention weights, percent"
+  tablo: "share of exact translations, percent; columns are token counts"
+dene: "Set the sentence to 3: dün comes first in Turkish, yesterday last in English, and its row goes back to the first column. Change the step and see where the largest weight falls in each row."
+cozumluSoru:
+  soru: "At one decoder step the scores of three encoder states are 2, 0 and 0. What are the weights? If the states were single numbers, 1, 4 and 7, what would the context be?"
+  adimlar:
+    - "Softmax: e² ≈ 7.389 and e⁰ = 1; the sum is 7.389 + 1 + 1 = 9.389."
+    - "The weights are 7.389 / 9.389 ≈ 0.787, 1 / 9.389 ≈ 0.107 and 0.107; they add up to 1."
+    - "The context is the weighted average: 0.787 · 1 + 0.107 · 4 + 0.107 · 7 ≈ 1.96."
+  cevap: "The weights are about 0.787, 0.107 and 0.107; the context is about 1.96. The state with the largest score pulls the context towards itself."
+sorular:
+  - soru: "What does the attention decoder get from the encoder at every step?"
+    secenekler:
+      - "A weighted average of all hidden states"
+      - "Only the last hidden state"
+      - "The next word of the Turkish sentence"
+    dogru: 0
+    aciklama: "The weights are computed again at every step; the context vector is the average of all encoder states with these weights."
+  - soru: "What do the values in one row of the heat map add up to?"
+    secenekler:
+      - "100, because the weights come from softmax and are multiplied by 100"
+      - "The number of Turkish tokens in the row"
+      - "Something different in every row"
+    dogru: 0
+    aciklama: "The output of softmax adds up to 1; the cells show it multiplied by 100. Because of rounding the written numbers may add up to 99 or 101."
+  - soru: "Why does the weight in a verb row often fall on the token right after the Turkish verb?"
+    secenekler:
+      - "The encoder runs in one direction, so that token's state also holds the verb"
+      - "Because softmax gives extra weight to the rightmost token"
+      - "Because every sentence ends with a full stop"
+    dogru: 0
+    aciklama: "The encoder state at a token summarises all words read up to that token. The state of the conjunction or the full stop after the verb also carries the verb."
+  - soru: "Why is Bahdanau's attention called additive attention?"
+    secenekler:
+      - "The score adds the two transformed states and passes them through tanh"
+      - "Because the weights add up to 1"
+      - "Because the decoder adds one word at every step"
+    dogru: 0
+    aciklama: "The score is v · tanh(W s + U h + b). The attention in the transformer uses the dot product of two vectors instead."
+kaynaklar:
+  - eser: "Bahdanau, Cho and Bengio, Neural Machine Translation by Jointly Learning to Align and Translate, ICLR, 2015"
+    baslik: "Neural Machine Translation by Jointly Learning to Align and Translate"
+  - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"
+    baslik: "RNNs and LSTMs"
+---

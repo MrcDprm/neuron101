@@ -1,0 +1,150 @@
+---
+baslik: "What backpropagation through time is and why the gradient vanishes in an RNN"
+terim: "Backpropagation through time"
+karsilik: "Backpropagation through time"
+tanim: "Backpropagation through time is ordinary backpropagation in an RNN unrolled over its steps. The loss appears at the last step; on its way back the gradient passes through the same recurrent weight matrix and the derivative of the activation at every step. This product usually fades and the share of the early steps approaches zero; for some weights it grows step by step. A growing gradient is limited by clipping."
+zorluk: zor
+sure: 9
+adimlar:
+  gorev:
+    baslik: "The recall task"
+    kisa: "Task"
+    metin: "The network gets {n} steps. The first brings one of four symbols, here A: a 1 in the first of five input channels. Then {gecikme} steps of random noise arrive on the first four channels, and at the last step the fifth channel asks which symbol came first. The loss is computed only on this answer; the steps in between have no target."
+  ileri-dogru:
+    baslik: "Forward pass: the answer is right"
+    kisa: "Forward"
+    metin: "Each column is the hidden state of one step: {gizli} units, red for plus, blue for minus. The network was trained with a delay of {egitim} steps and answers correctly here: p(A) = {pHedef:2}. During the noise steps the units have a mean size of {hOrt:2}. The limit of tanh is 1; as this number approaches 1 the hidden state saturates. Saturation keeps the information safe from the noise; what it does to the gradient shows up in the backward pass."
+  ileri-tek:
+    baslik: "Forward pass: the answer is wrong"
+    kisa: "Forward"
+    metin: "The network was trained with a delay of {egitim} steps and is always wrong when the delay is odd: p(A) = {pHedef:e}. The reason is visible in the hidden state: the units have a mean size of {hOrt:2}, nearly all of them change sign at every step, and the information is kept in this oscillation. Training always used a delay of 4, so with an odd delay the question meets the oscillation in the opposite phase. With a wrong answer the loss is large."
+  ileri-yanlis:
+    baslik: "Forward pass: the answer is wrong"
+    kisa: "Forward"
+    metin: "The network was trained with a delay of {egitim} steps and a scale of 1. With W_hh multiplied by {olcek} it no longer runs on the weights it learned and gets the answer wrong: p(A) = {pHedef:e}. During the noise steps the units have a mean size of {hOrt:2}. With a wrong answer the loss is large, and so is the gradient at the last step."
+  kayip:
+    baslik: "The loss at the last step"
+    kisa: "Loss"
+    metin: "The loss is −log p(A) = {kayip:e} and appears only at the last step. The gradient starts there: the derivative of the loss with respect to the last hidden state is the transpose of the output layer times p minus the one-hot of the target. Its norm is {gSon:e}; the bar on the right shows it. The bars use a logarithmic scale: one decade lower means ten times smaller."
+  bir-adim:
+    baslik: "One step back"
+    kisa: "One step"
+    metin: "Going one step back, the gradient passes through two things: first it is multiplied unit by unit by the tanh derivative 1 − h², then by the transpose of W_hh. At the last step the mean of 1 − h² is {turevSon:e}. The gradient norm of {gSon:e} becomes {gOnceki:e} one step earlier. The same W_hh is used at every step, so this product is repeated at every step."
+  akis-sondu:
+    baslik: "The gradient fades"
+    kisa: "Fades"
+    metin: "The product repeats at every step. The gradient that reaches the first step has a norm of {gIlk:e}, {oran:e} times the one at the end. The gradient of the weights is the sum of the shares of all steps. When the share from the first symbol is this small, the last steps decide the sum and the network cannot learn the link between A and the answer. This is why RNNs find long dependencies hard to learn."
+  akis-buyudu:
+    baslik: "The gradient grew"
+    kisa: "Grew"
+    metin: "This time the gradient grew on its way back: {gIlk:e} at the first step, {oran:e} times the one at the end. When the hidden state is not saturated, the tanh derivative is close to 1; if W_hh can also stretch vectors, the factor per step exceeds 1. The next steps show at which scale this happens."
+  secili:
+    baslik: "Step {t}"
+    kisa: "Chosen step"
+    metin: "At step {t} the gradient has a norm of {gSecili:e}. In the hidden state of this step the mean of 1 − h² is {turevSecili:e}. Passing from here to the step before, the norm is multiplied by {oranSecili:e}. In a saturated unit h is close to plus or minus 1, its derivative is close to zero and almost nothing flows back through it."
+  secili-ilk:
+    baslik: "The first step"
+    kisa: "First step"
+    metin: "At the first step the gradient has a norm of {gSecili:e} and the mean tanh derivative is {turevSecili:e}. The input of this step is the one-hot of A. The share of the weight gradient that comes from the moment the network saw A can be at most this large. The network has to learn to remember A from this share."
+  olcek-bir:
+    baslik: "Making the weights larger"
+    kisa: "Scale"
+    metin: "The largest singular value of a matrix is the most it can stretch a vector. According to Pascanu and colleagues, if this value is below 1 for W_hh, the gradient of a tanh RNN surely fades; if it is above 1, the gradient may explode. Here it is {svMax:2}, and still the gradient fades: tanh is saturated, and during the noise steps the mean of 1 − h² is {turevOrt:e}. Multiplying W_hh by 2 makes the gradient at the first step {gIlkIki:e}; it does not explode but shrinks further, because larger weights saturate tanh even more. In this model the gradient grows only around a scale of 0.3: for this delay the gradient at the first step is {oranUc:e} times the one at the end, for a delay of 24 steps {oranUc24:e} times."
+  olcek-kuculdu:
+    baslik: "Scale {olcek}"
+    kisa: "Scale"
+    metin: "W_hh was multiplied by {olcek}. The gradient at the first step is {gIlk:e}, against {gIlkBir:e} at scale 1: smaller. As the scale grows the hidden state saturates more, and during the noise steps the mean of 1 − h² becomes {turevOrt:e}. The largest singular value of the scaled matrix is {kazanc:2}, but no gradient passes through a saturated unit. In this network larger weights do not make the gradient explode; they make it fade faster."
+  olcek-buyudu:
+    baslik: "Scale {olcek}"
+    kisa: "Scale"
+    metin: "W_hh was multiplied by {olcek}. The gradient at the first step is {gIlk:e}, against {gIlkBir:e} at scale 1: larger. As the scale shrinks the hidden state leaves saturation, during the noise steps the mean of 1 − h² becomes {turevOrt:e} and more gradient flows back. The largest singular value of the scaled matrix is {kazanc:2}; if it drops below 1, the gradient surely fades again."
+  patlama:
+    baslik: "The gradient exploded"
+    kisa: "Explosion"
+    metin: "With W_hh multiplied by {olcek}, the gradient grew on its way back: {gIlk:e} at the first step, {oran:e} times the one at the end. The largest singular value of the scaled matrix is {kazanc:2}, above 1, and the hidden state is not saturated: the mean of 1 − h² is {turevOrt:e}. When the two factors together exceed 1, the gradient multiplies step by step. In this model this happens only around a scale of 0.3. Here the network sits on the border between two behaviours; Pascanu and colleagues describe explosions as most common at such borders."
+  kirpma-var:
+    baslik: "Gradient clipping"
+    kisa: "Clipping"
+    metin: "The common remedy for an exploding gradient is clipping: the gradients of all parameters are treated as one vector, and if its norm exceeds the threshold, the vector is shrunk down to the threshold. The direction stays the same; only the size of the step is limited. Here the norm is {gTop:e} and the threshold {esik}: the gradient is multiplied by {kirpCarpan:e} and its norm becomes {kirpilmis:2}. The recall networks on this site were also trained with clipping at this threshold."
+  kirpma-yok:
+    baslik: "Gradient clipping"
+    kisa: "Clipping"
+    metin: "The common remedy for an exploding gradient is clipping: the gradients of all parameters are treated as one vector, and if its norm exceeds the threshold, the vector is shrunk down to the threshold. Here the norm is {gTop:e} and the threshold {esik}: clipping changes nothing. Clipping is no remedy for a vanishing gradient; it does not enlarge a small gradient. That needs a different network structure: LSTM and GRU in the next topic."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Backpropagation through time is ordinary backpropagation in the unrolled network: the loss appears at the last step and at every step the gradient passes through the same W_hh and the tanh derivative. The product usually fades and the network cannot learn a long dependency: an RNN of the same size trained from scratch with a delay of 8 steps reaches an accuracy of {rnn8} percent, and chance with four symbols is 25 percent. The network here can remember because it was trained with 4 steps; the problem is not keeping the information but learning to keep it. An exploding gradient is limited by clipping; LSTM and GRU were developed for the fading one."
+hesap:
+  - "h_t = tanh(W_ih x_t + {olcek} · W_hh h_t−1 + b)"
+  - "δh_T = W_outᵀ (p − y), ‖δh_T‖ = {gSon:e}"
+  - "δh_t−1 = {olcek} · W_hhᵀ ((1 − h_t²) ⊙ δh_t)"
+  - "‖δh_1‖ = {gIlk:e}, ‖δh_1‖ / ‖δh_T‖ = {oran:e}"
+  - "clipping: g ← g · min(1, {esik} / ‖g‖), ‖g‖ = {gTop:e}"
+girdiler:
+  gecikme:
+    etiket: "Delay"
+    ipucu: "From 2 to 32. The number of noise steps between the first symbol and the question."
+  olcek:
+    etiket: "Weight scale"
+    ipucu: "From 0.25 to 2. W_hh is multiplied by this number; 1 means the trained weights."
+  adim:
+    etiket: "Step"
+    ipucu: "From 1 to 34. The step shown in detail; if the sequence is shorter, the last step is chosen."
+etiketler:
+  baslik: "RNN, delay of {gecikme} steps, W_hh × {olcek}"
+  gorev: "A at the first step, then {gecikme} noise steps, a question"
+  kayip: "loss only at the last step: −log p(A) = {kayip:e}"
+  birAdim: "one step back: ‖δh‖ {gSon:e} → {gOnceki:e}"
+  akis: "first step ‖δh‖ = {gIlk:e}, {oran:e} times the last"
+  secili: "step {t}: ‖δh‖ = {gSecili:e}, mean 1 − h² {turevSecili:e}"
+  seciliIlk: "step 1: ‖δh‖ = {gSecili:e}, the gradient A receives"
+  olcek: "scale {olcek}: first step {gIlk:e}, at scale 1 {gIlkBir:e}"
+  kirpmaVar: "‖g‖ = {gTop:e}, threshold {esik}: multiplied by {kirpCarpan:e}"
+  kirpmaYok: "‖g‖ = {gTop:e}, threshold {esik}: clipping changes nothing"
+  ozet: "the loss appears at the end, the gradient fades going back"
+dene: "Set the scale to 2: the gradient does not explode, it fades faster. Then set the scale to 0.3 and the delay to 24: the gradient grows hundreds of times on its way back and clipping takes effect. With a delay of 9 you see that the network trained with 4 steps is wrong for odd delays."
+cozumluSoru:
+  soru: "In an RNN the gradient is multiplied by about 0.05 at every step. If the gradient norm at the last step is 1e−4, what is the norm 10 steps back? With a clipping threshold of 1, does clipping change it?"
+  adimlar:
+    - "Over 10 steps the factor is 0.05¹⁰ ≈ 9.8e−14."
+    - "1e−4 · 9.8e−14 ≈ 9.8e−18."
+    - "Clipping only shrinks a gradient whose norm exceeds the threshold; it does not touch a gradient this small."
+  cevap: "About 1e−17. Clipping changes nothing, because it does not enlarge a vanishing gradient."
+sorular:
+  - soru: "At which step is the loss computed in the recall task?"
+    secenekler:
+      - "Only at the last step"
+      - "At every step"
+      - "Only at the first step"
+    dogru: 0
+    aciklama: "The answer is asked only at the question step. The effect of the first step on the weights is measured by the gradient flowing back from the last step to it."
+  - soru: "Going one step back, the gradient is multiplied by which two things?"
+    secenekler:
+      - "The tanh derivative 1 − h² and the transpose of W_hh"
+      - "The learning rate and the loss"
+      - "The input and output weights"
+    dogru: 0
+    aciklama: "δh_t−1 = W_hhᵀ ((1 − h_t²) ⊙ δh_t). Both are applied again at every step; if the factor is below 1 the gradient fades, if above it grows."
+  - soru: "In the RNN of this topic, what does multiplying W_hh by 2 do to the gradient?"
+    secenekler:
+      - "It fades faster because tanh saturates more"
+      - "It explodes"
+      - "Nothing changes"
+    dogru: 0
+    aciklama: "Larger weights push the hidden state to plus or minus 1; 1 − h² approaches zero, and this factor shrinks faster than the matrix grows. An explosion only happens when the network is not saturated."
+  - soru: "What does gradient clipping do?"
+    secenekler:
+      - "It shrinks a gradient whose norm exceeds the threshold down to the threshold, keeping its direction"
+      - "It enlarges small gradients"
+      - "It flips the sign of the gradient"
+    dogru: 0
+    aciklama: "Clipping only limits the size of the step. It does not fix a vanishing gradient; that needs structures such as LSTM and GRU."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "10"
+    baslik: "Sequence modeling: recurrent and recursive nets"
+  - eser: "Bengio, Simard and Frasconi, IEEE Transactions on Neural Networks, 1994"
+    baslik: "Learning Long-Term Dependencies with Gradient Descent is Difficult"
+  - eser: "Pascanu, Mikolov and Bengio, ICML, 2013"
+    baslik: "On the Difficulty of Training Recurrent Neural Networks"
+---
