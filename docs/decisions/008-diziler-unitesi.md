@@ -144,3 +144,56 @@ Tek branch, `feat/sequences`. İçinde tek konulu commit'ler:
 - bu kaydın Uygulamada bölümü.
 
 Bağımsız tarama PR hazır olunca bir kez yapılır.
+
+## Uygulamada
+
+Eğitim betiğinin sonuçları:
+- **Gömmeler:** İki dilde de tekil ve çoğul benzetmeleri doğru çıkıyor: kediler eksi kedi artı köpek köpekleri, cats eksi cat artı dog dogs verir. Konuda seçilebilen dört benzetme iki dilde ölçüldü. Nesne ve fiil benzetmeleri tutmadığı için alınmadı.
+- **RNN dil modeli:** Türkçede deneme kaybı 1,93, sonraki kelime doğruluğu 0,31; İngilizcede 1,36 ve 0,51. Parametre sayısı 3547 ve 2590.
+- **Transformer dil modeli:** Türkçede kayıp 1,81, doğruluk 0,38; İngilizcede 1,28 ve 0,51. Parametre sayısı 9595 ve 8638.
+- **Hatırlama ağları:** Gizli boyut 16. Deneme doğruluğu:
+
+  | Gecikme | RNN | LSTM | GRU |
+  |---|---|---|---|
+  | 1, 2 ve 4 | 1,00 | 1,00 | 1,00 |
+  | 8 ve 16 | yaklaşık 0,25 | 1,00 | 1,00 |
+  | 32 | yaklaşık 0,25 | 0,26 | 1,00 |
+
+  Parametre sayıları RNN 436, LSTM 1540, GRU 1172.
+- **Çeviri modelleri:** Gizli boyut 32. Dikkatsiz modelin açgözlü çevirisi nokta dahil 4 tokenlık cümlelerde yüzde 94 tam doğru; uzunluk arttıkça düşüyor, 8 tokende yüzde 3, 9 ve üstünde hiç doğru yok. Dikkatli model her uzunlukta tam doğru.
+
+Plandan farklar:
+- **Hatırlama görevi:** Dolgu sembolleri yerine ilk adımdan sonra aynı dört kanala sigma 0,5 Gauss gürültüsü gelir, soru beşinci kanaldadır. Her tür ve her gecikme için ayrı model eğitilir.
+  - Sembol dolgusunda düz RNN de görevi çözdü, unutma görünmedi. Gürültü bunu değiştirdi.
+  - Sahnede gösterilen ağırlıklar RNN için 4, LSTM ve GRU için 16 adımla eğitilen modeldir.
+- **Çeviri gizli boyutu:** 16 yerine 32. Bu boyutta dikkatsiz model kısa cümleleri büyük oranda doğru çevirir ve bozulmanın uzunlukla geldiği tabloda görünür.
+- **Gradyan patlaması:** Bu modelde yinelemeli ağırlığı büyütmek gradyanı patlatmıyor, daha hızlı söndürüyor: tanh doyuma girer, türevi sıfıra yaklaşır. Gecikme 8, ölçek 2'de ilk adımın gradyanı son adımınkinin 8,6e−28 katı; ölçek 1'de 5,8e−14 katı. Patlama yalnızca ölçek 0,3 civarında, 11 adımdan uzun gecikmede çıkıyor: 24 adımda yaklaşık 760 kat. Konu bunu böyle anlatır; gradyan kırpma tek adımda anlatılır. `tests/dizi.test.ts` sönmeyi denetler.
+- **Sahnedeki RNN'in bir tuhaflığı:** 4 adımla eğitilen RNN çift gecikmelerde doğru, tek gecikmelerde yanlış cevap verir; gizli durumu her adımda işaret değiştirir. Metin bunu söyler.
+- **LSTM ve GRU'nun uzun gecikmesi:** 16 adımla eğitilen LSTM ve GRU, sahnenin gürültüsüyle 32 adımda da doğru cevap verir; 32 adımla baştan eğitilen LSTM ise yüzde 26'da kaldı. Metin bunu bilgiyi saklayabilmek ile saklamayı öğrenmek arasındaki fark olarak anlatır. Kütüphane panelinde `nn.LSTM` yerine `nn.LSTMCell` kullanılır: `nn.LSTM`'in döndürdüğü hücre durumu bir kopyadır ve her adımın gradyanı onunla alınamaz.
+- **Dikkat ve fiil:** Kayıt fiilde ağırlığın cümlenin sonuna kaydığını söylüyordu. Deneme kümesinin 2000 cümlesindeki 2768 İngilizce fiilin yüzde 56'sında en büyük ağırlık Türkçe fiilin kendisinde, yüzde 44'ünde hemen sağındaki ve bağlacında ya da noktada. Bir kelime kayma, kodlayıcının tek yönlü olmasından gelir; Bahdanau çift yönlü kodlayıcı kullanmıştı. Metin ölçülen hali anlatır.
+- **Konum kodlaması:** Kayıt konum kodu kapalıyken aynı kelimelerin iki sırasının aynı çıktıyı verdiğini söylüyordu. Nedensel maskeli bu modelde bu yalnızca ilk bloğun son kelimesi için doğru; ikinci blokta fark 0,05 ile 0,55 arası. Maskesiz dikkatte çıktılar yalnızca yer değiştirir. Sahne ilk blokta farkın sıfır, ikinci blokta açık olduğunu gösterir.
+- **Tokenizasyon:** Kendi tek dilli BPE'lerimizde hangi dilin cümleyi daha çok tokena böldüğü cümleye göre değişiyor. Konu bunun yerine Türkçe cümlenin İngilizce metinle eğitilmiş BPE ile bölündüğü bir adım gösterir, örneğin 8 yerine 21 token. Gerçek tokenizer'ların sözlükleri indirilmediği için o200k_base yalnızca metinde ve kütüphane panelinde, beklenen çıktısız geçer. BPE tarayıcıda her girdi değişiminde iki dilde baştan eğitilir; birleştirme sayısının üst sınırı 150, en uzun süre 65 ms.
+- **Dil modeli ve sıcaklık:** Düşük sıcaklık bu modelde hep aynı cümleyi vermez: küçük dünyanın dilbilgisi fiilin zamanını eşit olasılıkla seçtiği için model yedi ile yer gibi adaylara neredeyse eşit olasılık verir. Kesin aynı cümle top-k 1 ile çıkar. Sıcaklık 3'te 500 cümlenin 8 token içinde noktayla bitenleri top-k kapalıyken Türkçede 310, top-k 3'te 421. Metin bu ölçümleri anlatır.
+- **Kelime gömmeleri:** Grup adları komşu noktalarıyla çakıştığı için komşular adımından sonra kaldırılır; gruplar renkleriyle ayrılır.
+
+İki dil:
+- `uret` dilden bağımsızdır; Türkçe ve İngilizce sayfa aynı adımları oynatır. Dile göre değişen her varlık `dil` alanıyla iki kez yazılır, sahne yalnızca kendi dilininkini çizer. Yazısı değişen tek varlık `metinTr` ve `metinEn` taşır. Bu kurallar `src/lib/sahne-dili.ts`'te; bant, ağ, tezgah ve düzlem sahneleri kullanır.
+- Dile göre değişen sayılar `Tr` ve `En` ekli ayrı anahtarlarla gelir; her metin kendi dilininkini kullanır.
+- Her sayfa iki dilin durumunu birlikte hesapladığı için transformer'ın iki dili tek dosyadadır. Çeviri ağırlıkları model başına ayrıdır: `dizi-ceviri-dikkatsiz.json`, `dizi-ceviri-dikkatli.json`; doğruluk tablosu `dizi-ceviri.json`'da.
+
+Sahne ayrıntıları:
+- Tezgahın ısı boyaması toprak tonlarıyladır; koyu hücrede sayı açık renk yazılır. Sütun adları matrisin üstünde dik yazılır, matrisin adı o zaman alta iner. Hücre anahtarı on ve üstü satır için `v1_12` biçimindedir, eski konular `v12` biçimini kullanmaya devam eder.
+- Isı haritası ve self-attention matrisleri sahneye sığan cümlelerle sınırlıdır: dikkatte beş, self-attention'da altı, transformer'da beş cümle. Listeyi konular yerleşimi hesaplayarak kendisi seçer.
+
+Varsayılan girdiler:
+- **Dizi verisi:** sıcaklık serisi, pencere 7, adım 1, ufuk 1. Karışık ayrımda test hedeflerinin hepsi eğitimde görülür. Metin modunda akış her dilde ilk 16 tokendır; adımın üst sınırı 5, böylece her ayarda en az iki pencere çıkar. Karışık ayrım tohumdan bağımsız olsun diye her beşinci pencere teste gider.
+- **Tokenizasyon:** ilk cümle, BPE, 100 birleştirme: kedi ve ler ayrı kart, ü iki bayt olarak görünür.
+- **Kelime gömmeleri:** kedi, ilk benzetme. Kedi ile köpeğin benzerliği 0,84, kedi ile sütün 0,23.
+- **RNN:** ikinci cümle, 5. adım. Türkçede doğru sonraki kelimenin olasılığı bağlamla 0,70, aynı kelime tek başına verilince 0,006.
+- **Zamanda geri yayılım:** gecikme 8, ölçek 1, adım 5. 8, RNN'in şans düzeyine düştüğü ilk gecikmedir.
+- **LSTM ve GRU:** LSTM, gecikme 16, adım 9.
+- **Kodlayıcı ve çözücü:** 9 tokenlık bir cümle, 8. adım. Dikkatsiz model bu cümleyi yanlış çevirir; teacher forcing ile de 12 adımın yalnızca 8'ini bilir.
+- **Dikkat:** küçük kuş büyük inekleri izler, 4. adım: watches satırında ağırlığın yüzde 92'si izler'de.
+- **Self-attention:** sığan en uzun cümle, 1. baş, maske açık, 7. adım; ağırlığın çoğu tek bir kelimeye gider.
+- **Transformer:** yaşlı öğretmen elma yedi, 1. blok, konum kodu açık; iki sıranın farkı iki dilde de görünür büyüklükte.
+- **Dil modeli:** küçük köpek, sıcaklık 1, top-k 3, tohum 12. İlk token ikinci aday olur; üç tohum üç farklı ama düzgün cümle yazar.
