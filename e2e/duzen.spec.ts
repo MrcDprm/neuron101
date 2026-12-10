@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
+import { konuAdresi } from '../src/lib/yol.ts';
 import { ac } from './sayfa.ts';
 
 // Yazılmış konuların Türkçe adresleri, konu.ts dosyalarındaki ünite ve slug alanlarından.
@@ -16,6 +17,12 @@ const konular = readdirSync(kok, { withFileTypes: true })
         return `/${unite}/${slug}/`;
       }),
   );
+// Aynı konuların İngilizce adresleri. İngilizce metin daha uzun olabildiği için düzen iki dilde de denenir.
+const ingilizce = konular.map((a) => {
+  const en = konuAdresi(a.slice(1, -1), 'en');
+  if (!en) throw new Error(`${a} yol haritasında yok`);
+  return `${en}/`;
+});
 
 // Tarayıcı hataları, konsol hataları ve CSP ihlalleri sayfa açılmadan dinlenmeye başlanır.
 function hatalariTopla(page: Page): string[] {
@@ -48,7 +55,7 @@ async function gorunur(page: Page, secici: string) {
   return !!kutu && !!vp && kutu.y >= 0 && kutu.x >= 0 && kutu.y + kutu.height <= vp.height + 1 && kutu.x + kutu.width <= vp.width + 1 && kutu.height > 0;
 }
 
-for (const adres of konular) {
+for (const adres of [...konular, ...ingilizce]) {
   test(`${adres} kaymıyor, sahne geniş, hata yok`, async ({ page }, info) => {
     const hatalar = hatalariTopla(page);
     await ac(page, adres);
