@@ -1,0 +1,133 @@
+---
+baslik: "Transformer bloğu: dikkat, normalleştirme ve ileri beslemeli katman nasıl birleşir"
+terim: "Transformer"
+karsilik: "Transformer bloğu"
+tanim: "Transformer bloğu, dil modellerinin üst üste dizilen yapı taşıdır. Girdiye konum kodu eklenir; blok önce katman normalleştirmesi ve çok başlı dikkatle tokenlar arasında bilgi taşır, sonucu artık bağlantıyla girdiye ekler; sonra yine normalleştirme ve her tokenı ayrı işleyen ileri beslemeli katman gelir, onun çıktısı da eklenir. Çıktı girdiyle aynı boyda olduğu için bloklar üst üste konabilir."
+zorluk: orta
+sure: 10
+adimlar:
+  konum:
+    baslik: "Konum kodu"
+    kisa: "Konum"
+    metin: "Girdi, başına nokta eklenmiş {nTr} token; üstteki şerit son tokenın gömmesidir, artı kırmızı, eksi mavi. Dikkat kimin önce geldiğini bilmez, bu yüzden her konuma sabit bir desen eklenir: p konumunda çift boyutlara sin(p / 10000^(2i/16)), tek boyutlara kosinüs. Son token p = {pTr}; toplam modelin girdisidir."
+  konumsuz:
+    baslik: "Konum kodu kapalı"
+    kisa: "Konumsuz"
+    metin: "Girdi {nTr} token: cümlenin başına bir nokta eklenir. Sahne son tokenı izler; üstteki şerit onun gömmesidir, 16 sayı, artı kırmızı, eksi mavi. Konum kodu kapalı: ikinci şerit boş ve modelin girdisi gömmenin kendisi. Model konum koduyla eğitildi; bu ayar konum kodunun ne işe yaradığını görmek için. Sıranın etkisi sondan bir önceki adımda ölçülür."
+  norm:
+    baslik: "Katman normalleştirmesi"
+    kisa: "Normalleştirme"
+    metin: "{blok}. blok girdiyi önce normalleştirir: 16 sayının ortalaması çıkarılır, sapmasına bölünür, sonra öğrenilmiş bir ölçekle çarpılıp bir kayma eklenir. Batch normalization'dan farkı, ortalamanın tek bir tokenın kendi 16 sayısı üstünden alınmasıdır; batch'e ve cümle uzunluğuna bağlı değildir. GPT-2'deki gibi normalleştirme bloğun önündedir. İkinci blokta girdi birinci bloğun çıktısıdır."
+  dikkat:
+    baslik: "Çok başlı dikkat"
+    kisa: "Dikkat"
+    metin: "Normalleştirilmiş vektörler önceki konudaki self-attention'dan geçer, iki başta ayrı ayrı. Son token 1. başta ağırlığın yüzde {bas1Tr} kadarını {hedef1Tr}. tokena, 2. başta yüzde {bas2Tr} kadarını {hedef2Tr}. tokena veriyor. İki başın 8 sayılık çıktıları yan yana 16 sayı olur ve 16 × 16 bir matrisle çarpılır. Bloğun tokenlar arasında bilgi taşıyan tek parçası budur."
+  artik:
+    baslik: "Artık bağlantı"
+    kisa: "Artık"
+    metin: "Dikkatin çıktısı bloğun girdisine eklenir. ResNet'teki artık bağlantının aynısıdır: dikkat yalnızca bir düzeltme öğrenir, girdi olduğu gibi yukarı taşınır ve gradyan toplamanın üstünden doğrudan geri akar. Soldaki ince hat bu yoldur."
+  ileri:
+    baslik: "İleri beslemeli katman"
+    kisa: "İleri besleme"
+    metin: "Toplam yine normalleştirilir ve her token kendi başına iki katmanlı küçük bir ağdan geçer: 16 sayıdan 64'e, ReLU, sonra yeniden 16'ya. Son tokenda 64 birimin {aktifTr} tanesi sıfırdan büyük, ötekileri ReLU kesti. Dikkat tokenları karıştırır; bu katman her tokenın vektörünü ayrı işler. Bloğun parametrelerinin üçte ikisi bu katmandadır, GPT-2'de de oran aynıdır."
+  cikti:
+    baslik: "Bloğun çıktısı"
+    kisa: "Çıktı"
+    metin: "İleri beslemeli katmanın çıktısı da eklenir: ikinci artık bağlantı. Bu {blok}. bloğun çıktısıdır ve girdiyle aynı boyda, 16 sayı. Bloklar bu sayede üst üste konabilir; bu modelde iki blok var. İkinci bloğun çıktısı son bir normalleştirmeden geçer ve çıktı katmanı sözlükteki her kelimeye bir skor verir: sonraki kelimenin tahmini."
+  sira-ilk:
+    baslik: "Sıra ve konum kodu"
+    kisa: "Sıra"
+    metin: "İlk iki kelimenin yerini değiştirelim: kelimeler ve son token aynı. Konum kodu açıkken son tokenın 1. blok çıktısı iki sırada en çok {farkAcikTr:e} kadar ayrılır; kapalıyken fark {farkKapaliTr:e} ve iki şerit aynı. Konum kodu olmadan son token önündeki kelimelerin sırasını göremez. Bu, son token ve birinci blok için tam doğrudur: öteki tokenlar nedensel maske yüzünden farklı sayıda token görür ve çıktıları değişir. Maskesiz dikkatte, BERT'teki gibi, sıra değişince her tokenın çıktısı yalnızca yer değiştirir."
+  sira-ikinci:
+    baslik: "İkinci blokta sıra"
+    kisa: "Sıra"
+    metin: "İlk iki kelimenin yerini değiştirelim. Bu kez 2. bloğa bakıyoruz: son tokenın çıktısı konum kodu açıkken en çok {farkAcikTr:e}, kapalıyken de {farkKapaliTr:e} kadar değişiyor. İkinci blok öteki tokenların birinci blok çıktılarına bakar ve nedensel maske yüzünden onlar sıraya bağlıdır: 2. token iki, 3. token üç token görür. Maske böylece sıra hakkında bir ipucu verir; yine de çoğu gerçek model konum bilgisini açıkça ekler. Birinci bloğu seçince konum kodu kapalıyken fark sıfır olur."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Transformer bloğu iki işi sırayla yapar: dikkat tokenlar arasında bilgi taşır, ileri beslemeli katman her tokenı ayrı işler. Normalleştirme ve artık bağlantılar derin yığınların eğitilebilmesini sağlar. Bu modelin {parametreTr:b} parametresi var. GPT-2'nin en küçüğü aynı bloktan 12 tane, 768 boyutla kullanır ve 124 milyon parametredir; bugünün dil modelleri milyarlarca parametreyle ve trilyonlarca tokenla eğitilir."
+hesap:
+  - "girdi = gömme + konum kodu"
+  - "x = x + dikkat(norm(x)), x = x + FF(norm(x))"
+  - "FF: 16 → 64 → 16, açık birim {aktifTr}"
+  - "sıra farkı: konum açık {farkAcikTr:e}, kapalı {farkKapaliTr:e}"
+  - "parametre: {parametreTr:b}"
+girdiler:
+  cumle:
+    etiket: "Cümle"
+    ipucu: "0 ile 4 arası. İki sırası sahneye tek satırda sığan cümleler."
+  blok:
+    etiket: "Blok"
+    ipucu: "1 ya da 2. İçi gösterilen blok."
+  konum:
+    etiket: "Konum kodu"
+    ipucu: "1 açık, 0 kapalı."
+etiketler:
+  girdiBlok: "gömme + konum"
+  oncekiBlok: "1. blok çıktısı"
+  normBlok: "katman norm"
+  dikkatBlok: "iki başlı dikkat"
+  artikBlok: "+ artık"
+  ffBlok: "ileri besleme"
+  konumKodu: "konum kodu, p = {pTr}"
+  konumKapali: "konum kodu kapalı"
+  toplam: "toplam: modelin girdisi"
+  normYazi: "önce ortalama 0, sapma 1"
+  dikkatYazi: "2 baş × 8 = 16"
+  artikYazi: "girdi + dikkat"
+  norm2Yazi: "yine ortalama 0, sapma 1"
+  ffYazi: "64 birimin {aktifTr} tanesi açık"
+  ciktiYazi: "{blok}. blok çıktısı"
+  siraBaslikAcik: "son tokenın {blok}. blok çıktısı, konum kodu açık"
+  siraBaslikKapali: "son tokenın {blok}. blok çıktısı, konum kodu kapalı"
+  farkAcik: "konum kodu açık: en büyük fark {farkAcikTr:e}"
+  farkKapali: "konum kodu kapalı: en büyük fark {farkKapaliTr:e}"
+  parametre: "bu model: {parametreTr:b} parametre"
+  gpt: "GPT-2'nin en küçüğü: 124 milyon parametre"
+dene: "Konum kodunu 0 yap: sıra adımında iki şerit aynı olur. Sonra bloğu 2 yap: konum kodu kapalıyken bile fark çıkar, çünkü nedensel maske sıra hakkında bir ipucu verir."
+cozumluSoru:
+  soru: "Bu modelde bir bloğun kaç parametresi var? Boyut 16, iki baş, ileri beslemeli katman 64 birim."
+  adimlar:
+    - "İki katman normalleştirmesi: her biri 16 ölçek ve 16 kayma, toplam 2 × 32 = 64."
+    - "Dikkat: Q, K ve V izdüşümleri 3 × 16 × 16 = 768 ağırlık ve 48 sabit; çıktı matrisi 16 × 16 = 256 ağırlık ve 16 sabit. Toplam 1088. Baş sayısı bu sayıyı değiştirmez, 16 boyut başlara bölünür."
+    - "İleri beslemeli katman: 16 × 64 + 64 = 1088 ve 64 × 16 + 16 = 1040, toplam 2128."
+    - "Blok: 64 + 1088 + 2128 = 3280."
+  cevap: "3280. İki blok 6560 eder; Türkçe modelde 91 kelimelik gömme 1456, son normalleştirme 32 ve çıktı katmanı 1547 parametre ekler, toplam 9595."
+sorular:
+  - soru: "Konum kodu neden gerekir?"
+    secenekler:
+      - "Dikkatin ağırlıklı ortalaması tokenların sırasını görmez"
+      - "Gömme vektörlerini küçültmek için"
+      - "Softmax'ın toplamı bir olsun diye"
+    dogru: 0
+    aciklama: "Toplamanın sırası sonucu değiştirmez. Konum kodu her konuma ayrı bir desen ekler ve aynı kelime farklı yerlerde farklı vektör olur."
+  - soru: "Artık bağlantı ne yapar?"
+    secenekler:
+      - "Bir parçanın girdisini çıktısına ekler; parça bir düzeltme öğrenir ve gradyan doğrudan akar"
+      - "Dikkat ağırlıklarını sıfırlar"
+      - "Vektörün boyunu iki katına çıkarır"
+    dogru: 0
+    aciklama: "ResNet'teki gibi: x + f(x). Derin yığınlarda gradyan toplamanın üstünden kaybolmadan geri gider."
+  - soru: "Katman normalleştirmesi neyi ortalar?"
+    secenekler:
+      - "Tek bir tokenın vektörünün boyutlarını"
+      - "Batch'teki bütün örnekleri"
+      - "Cümlenin bütün tokenlarını"
+    dogru: 0
+    aciklama: "Her token kendi 16 sayısıyla normalleştirilir; sonuç batch'e ve cümle uzunluğuna bağlı değildir."
+  - soru: "Bloğun hangi parçası tokenlar arasında bilgi taşır?"
+    secenekler:
+      - "Dikkat"
+      - "İleri beslemeli katman"
+      - "Katman normalleştirmesi"
+    dogru: 0
+    aciklama: "İleri beslemeli katman ve normalleştirme her tokena ayrı uygulanır. Tokenlar yalnızca dikkatte birbirine bakar."
+kaynaklar:
+  - eser: "Vaswani ve diğerleri, Attention Is All You Need, NeurIPS, 2017"
+    baslik: "Model architecture"
+  - eser: "Radford ve diğerleri, Language Models are Unsupervised Multitask Learners, OpenAI, 2019"
+    baslik: "Model"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "12"
+    baslik: "Transformers"
+---
