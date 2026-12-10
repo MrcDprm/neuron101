@@ -1,0 +1,148 @@
+---
+baslik: "What sequence data is and how a sliding window turns it into examples"
+terim: "Sliding window"
+karsilik: "Sequence data and the sliding window"
+tanim: "In sequence data the order carries meaning: daily temperatures, the words of a sentence, the notes of a song. A sliding window turns a sequence into training examples: the values inside the window are the input, the ones right after it are the target, the window moves one step and a new example appears. Training and test data are split by time; a shuffled split lets the test targets leak into training."
+zorluk: kolay
+sure: 7
+adimlar:
+  seri:
+    baslik: "Daily temperature"
+    kisa: "Series"
+    metin: "A two year temperature series of {gun} days: it rises in summer, falls in winter and moves a little from day to day. The first value is {ilk:1} degrees. In earlier units the order of the examples did not matter; here a value depends on the days before it. Today's temperature is one of the best predictors of tomorrow's."
+  pencere:
+    baslik: "The first window"
+    kisa: "Window"
+    metin: "To get a training example from the series we pick a window: the first {boy} days are the input, the next {ufuk} days are the target. This is one example, just like one row of a table: an input of {boy} numbers and a label of {ufuk} numbers. The model learns to predict the target from the days in the window. The thin frames on the series show the same days."
+  kaydir:
+    baslik: "The window slides"
+    kisa: "Slide"
+    metin: "The window moves {adim} days and the second example appears: it starts on day {ikinci}. When the step is shorter than the window, neighbouring windows share most of their days; the value of one day can be an input in one window and the target in the next. A larger step gives fewer examples that are less alike."
+  adet:
+    baslik: "{adet} examples"
+    kisa: "Example count"
+    metin: "The window slides to the end of the series. The window covers {pencereUzunluk} days and the step is {adim}: ({gun} − {pencereUzunluk}) / {adim} + 1, rounded down, gives {adet} examples. The inputs are stacked into a matrix, one window per row, and so are the targets. This makes the sequence look like the table data of the earlier units."
+  zaman:
+    baslik: "Splitting by time"
+    kisa: "By time"
+    metin: "Test data should come from a period the model has never seen, because in use the model will also predict the future. The series is cut on day {kesim}, the last 20 percent in blue: the {egitim} windows that end before that day go to training, the {test} windows that start on or after it go to the test set. The {atilan} windows that cross the cut are dropped, or test days would end up in training."
+  karisik:
+    baslik: "Shuffle and the future leaks"
+    kisa: "Shuffled"
+    metin: "If the windows were shuffled and split, for example every fifth window into the test set, the target day of a test window would lie inside a neighbouring training window. In the scene the red frame is a training window and the yellow frame is the target of a test window. Of {karisik} test windows, {sizan} have a target that was seen in training; the model knows tomorrow by heart and the test error looks better than it really is."
+  karisik-temiz:
+    baslik: "The shuffled split is clean this time"
+    kisa: "Shuffled"
+    metin: "When the step is longer than the window, windows no longer share days: even with every fifth window in the test set, no test target is seen in training. The shuffled split is still misleading: neighbouring days are very similar and the season is the same. The model is not tested on a period it does not know. Sequence data is always split by time."
+  metin:
+    baslik: "Text is a sequence too"
+    kisa: "Text"
+    metin: "A few sentences of the small world one after another, the first {akis} tokens. Each card is a word or a full stop, with its number in the vocabulary below it: the model sees these numbers, not the words. The end of a sentence is a token too. Language models also join documents one after another and cut the stream into pieces of fixed length."
+  metin-pencere:
+    baslik: "A window over words"
+    kisa: "Window"
+    metin: "The same window over words: the first {boy} words are the input, the next {ufuk} words are the target. For temperature the target was a number and the error of a prediction was a difference; here the target is a word and the prediction is a classification: a probability for every word in the vocabulary. The loss is cross entropy again."
+  metin-kaydir:
+    baslik: "The window slides"
+    kisa: "Slide"
+    metin: "The window moves {adim} words and the second example appears. A word is the target in one window and the last input word in the next. The end of a sentence does not stop the window: the full stop and the first word of the next sentence can fall into the same window. This way the model also learns that a sentence ends with a full stop and how a new one begins."
+  metin-adet:
+    baslik: "{metinAdet} examples"
+    kisa: "Example count"
+    metin: "The window slides to the end of the stream: ({akis} − {pencereUzunluk}) / {adim} + 1, rounded down, gives {metinAdet} examples. In a real language model the stream has trillions of tokens and the window is a few thousand tokens long; there are almost as many examples as tokens."
+  sonraki-kelime:
+    baslik: "The next word"
+    kisa: "Next word"
+    metin: "With a horizon of 1 every window asks one question: what comes after these words? This is exactly how language models are trained. A text gives millions of examples without anyone writing labels, because the label is in the text itself. The language model at the end of this unit was trained on such examples."
+  birkac-kelime:
+    baslik: "Several words at once"
+    kisa: "Several words"
+    metin: "With a horizon of {ufuk} the window asks for the next {ufuk} words at once. Language models do not work this way: they always predict one word, append the chosen word to the input and continue. For temperature, predicting several days at once is common: the coming week, for example."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Every model that works with ordered data starts with this step: the series or the text is cut into windows and inputs and targets come out. The next topics of the unit feed this window to different networks: first how text is split into tokens, then RNN, LSTM and the transformer. The split is always made by time; otherwise the test result misleads."
+hesap:
+  - "examples = (length − size − horizon) / step + 1"
+  - "series: {adet} examples, text: {metinAdet} examples"
+  - "by time: training {egitim}, test {test}, dropped {atilan}"
+  - "shuffled: {sizan} of {karisik} test targets seen in training"
+girdiler:
+  kaynak:
+    etiket: "Source"
+    ipucu: "0 temperature series, 1 text stream."
+  boy:
+    etiket: "Window size"
+    ipucu: "From 2 to 8. How many days or words are taken as input."
+  adim:
+    etiket: "Step"
+    ipucu: "From 1 to 5. How many days or words the window moves each time."
+  ufuk:
+    etiket: "Horizon"
+    ipucu: "From 1 to 3. How many days or words after the window are predicted."
+etiketler:
+  seriBaslik: "temperature over {gun} days, degrees"
+  metinBaslik: "text of the small world, first {akis} tokens"
+  girdi: "input"
+  hedef: "target"
+  seri: "each point is the mean of one day"
+  pencere: "{boy} days of input, the next {ufuk} as target"
+  kaydir: "the window moves {adim}, a new example appears"
+  adet: "last window: {adet} examples in total"
+  boyut: "inputs {adet} × {boy}, targets {adet} × {ufuk}"
+  zaman: "80 percent training, the last 20 percent test"
+  zamanSayi: "training {egitim}, test {test}, dropped {atilan} windows"
+  karisik: "if every fifth window went to the test set"
+  karisikSayi: "{sizan} of {karisik} test targets seen in training"
+  ozet: "the window turns a sequence into table data"
+  metin: "the number in the vocabulary below each card"
+  metinPencere: "{boy} words of input, the next {ufuk} as target"
+  metinAdet: "last window: {metinAdet} examples in total"
+  metinBoyut: "inputs {metinAdet} × {boy} numbers"
+  sonraki: "each window: what comes after these words"
+  birkac: "{ufuk} words are predicted at once"
+dene: "Set the step to 5 and the window size to 2: windows no longer share days and the leak in the shuffled split disappears. Set the source to 1 and watch the same window slide over words."
+cozumluSoru:
+  soru: "A series has 100 days, the window size is 10, the horizon 2 and the step 4. How many examples are there? If the first 80 days are for training, how many windows go to training?"
+  adimlar:
+    - "A window covers 10 + 2 = 12 days; the first starts on day 0, the last on day 88 at the latest."
+    - "The starts are 0, 4, 8, ... 88: (100 − 12) / 4 + 1 = 23 examples."
+    - "A training window must end before day 80: start + 12 ≤ 80, so the start is at most 68."
+    - "From 0 to 68 in steps of 4: 68 / 4 + 1 = 18 windows."
+  cevap: "23 examples; 18 of them go to training. The 3 windows that start on day 80 or later go to the test set and the 2 windows that cross the cut are dropped."
+sorular:
+  - soru: "Why are training and test data split by time for sequences?"
+    secenekler:
+      - "Because in use the model will also predict a future it does not know"
+      - "So that training finishes faster"
+      - "Because shuffling changes the mean of the series"
+    dogru: 0
+    aciklama: "The test set should imitate how the model will be used. In a shuffled split the test targets lie inside neighbouring training windows and the test error looks better than it is."
+  - soru: "With a window size of 7, a horizon of 1 and a step of 1, how many days do two neighbouring windows share?"
+    secenekler:
+      - "7"
+      - "1"
+      - "8"
+    dogru: 0
+    aciklama: "A window covers 8 days; after moving one day, 7 days are shared."
+  - soru: "What is the target in the training examples of a language model?"
+    secenekler:
+      - "The word that comes after the words in the window"
+      - "The topic of the sentence"
+      - "A label written by hand"
+    dogru: 0
+    aciklama: "With a horizon of 1 the target is the next token; the label comes from the text itself."
+  - soru: "What happens when the step grows?"
+    secenekler:
+      - "There are fewer examples and windows share fewer days"
+      - "The window gets longer"
+      - "The target points to a later day"
+    dogru: 0
+    aciklama: "The step is only the distance between the starts of the windows; it does not change the window size or the horizon."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "10"
+    baslik: "Sequence modeling: recurrent and recursive nets"
+  - eser: "Hyndman and Athanasopoulos, Forecasting: Principles and Practice, 3rd edition, OTexts, 2021"
+    baslik: "Evaluating forecast accuracy"
+---

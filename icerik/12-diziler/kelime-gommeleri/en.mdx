@@ -1,0 +1,102 @@
+---
+baslik: "Word embeddings: how words become vectors"
+terim: "Word embedding"
+karsilik: "Word embeddings"
+tanim: "A word embedding gives every word a short, dense vector. In one-hot encoding every word is equally far from all the others; embeddings are learned from text and bring together words that appear with the same neighbours. Similarity is measured with the cosine; regular differences between words, such as singular and plural, show up as vector differences."
+zorluk: orta
+sure: 8
+adimlar:
+  onehot:
+    baslik: "One-hot: everyone equally far"
+    kisa: "One-hot"
+    metin: "The model sees words as their numbers in the vocabulary. The simplest vector is one-hot encoding: with {sozlukEn} words the vector has {sozlukEn} entries, 1 at the position of the word and 0 everywhere else. Two different words have a dot product of 0 and are always √2 apart: as in the triangle, cat is no closer to dog than to milk."
+  skipgram:
+    baslik: "Skip-gram learns from neighbours"
+    kisa: "Skip-gram"
+    metin: "Skip-gram is one of the word2vec methods published by Mikolov and colleagues in 2013. Every word is paired with the two words on each side of it. In this sentence the middle word gives {ortaEn} pairs and the whole sentence gives {ciftEn}. For each pair the model looks at the vector of the first word and learns to predict the second; with negative sampling 5 random words are added next to the real neighbour as wrong neighbours. Words seen with the same neighbours end up with vectors that are close."
+  duzlem:
+    baslik: "The vectors come down to a plane"
+    kisa: "Plane"
+    metin: "Every word vector has {boyut} numbers. PCA from unit 7 projects the vectors of these {kume} words onto the two directions with the largest variance; the two components carry {aciklananEn:0} percent of the variance. Animals and people gather on one side, food and verbs on the other. Nobody told the model about these groups; it only saw which word appears next to which. Distances in the plane are approximate; the real measure is in 16 dimensions."
+  komsular:
+    baslik: "Nearest neighbours"
+    kisa: "Neighbours"
+    metin: "The three words most similar to the chosen word are searched in the whole vocabulary. Similarity is the cosine: the dot product of two vectors divided by the product of their lengths; 1 means the same direction, 0 means perpendicular. The nearest neighbour has a similarity of {k1En:2}, the third one {k3En:2}. In one-hot encoding every pair had 0; here cat and dog have {kkEn:2}, cat and milk {ksEn:2}. A neighbour that is not drawn in the plane is added as a brown point."
+  benzetme-fark:
+    baslik: "The direction of a difference"
+    kisa: "Difference"
+    metin: "Analogy arithmetic uses the difference between two words as a direction. The arrow goes from the second word of the analogy to the first; in the default analogy from cat to cats. This difference is the direction between singular and plural. In the plane the singular animals and people lie in one band and the plurals in another, and the difference from singular to plural points roughly the same way for each of them."
+  benzetme-ekle:
+    baslik: "Add the same difference"
+    kisa: "Add"
+    metin: "The same difference is now added to the third word; in the default analogy cats minus cat plus dog. The sum is computed in 16 dimensions; the three vectors are first scaled to unit length, as gensim's most_similar does. The arrow in the plane is the projection of this sum. Because the projection is linear, the second arrow has the same length and direction as the first."
+  benzetme-sonuc:
+    baslik: "The nearest word"
+    kisa: "Result"
+    metin: "The word nearest to the sum is searched with the three input words left out. The result is the expected word with a similarity of {bEn:2}; the runner-up has {b2En:2}. The famous example king minus man plus woman equals queen works with vectors trained on billions of words. These vectors come from a small model with a few thousand parameters that only knows the sentences of the small world; it still captures a regular difference such as singular and plural."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "The embedding is the first layer of every language model: the number of a token selects a row from a table and that row becomes the vector. In PyTorch this table is nn.Embedding. The RNN, the translation model and the transformer of this unit start the same way; their embeddings are learned together with their own task. In real models the vectors have hundreds or thousands of dimensions and are trained on trillions of tokens."
+hesap:
+  - "cosine = a · b / (|a| |b|)"
+  - "one-hot: cosine 0 and distance √2 for every pair"
+  - "cat and dog {kkEn:2}, cat and milk {ksEn:2}"
+  - "nearest neighbour {k1En:2}, third neighbour {k3En:2}"
+  - "analogy: result {bEn:2}, runner-up {b2En:2}"
+girdiler:
+  kelime:
+    etiket: "Word"
+    ipucu: "From 0 to 17. 0 cat, 1 dog, 2 bird, 3 cow, 4 child, 5 teacher; 6 to 11 their plurals in the same order; 12 milk, 13 bread, 14 meat, 15 drinks, 16 eats, 17 watches."
+  benzetme:
+    etiket: "Analogy"
+    ipucu: "0 cats − cat + dog, 1 cat − cats + dogs, 2 birds − bird + cow, 3 children − child + teacher."
+etiketler:
+  esit: "all three distances are √2"
+  canlilar: "animals and people"
+  yiyecekler: "food"
+  fiiller: "verbs"
+dene: "Set the word to 15: the nearest neighbours of drinks are its other forms, drank and drinking, because they appear next to the same words. Set the analogy to 1 and the arrow turns around and goes from plural to singular."
+cozumluSoru:
+  soru: "What is the cosine similarity of a = (1, 2, 0) and b = (2, 1, 2)? What is it for the one-hot vectors of the same two words?"
+  adimlar:
+    - "Dot product: 1 · 2 + 2 · 1 + 0 · 2 = 4."
+    - "Lengths: |a| = √(1 + 4 + 0) = √5 ≈ 2.236; |b| = √(4 + 1 + 4) = 3."
+    - "Cosine: 4 / (2.236 · 3) ≈ 0.596."
+    - "In one-hot vectors the 1s are in different places; the dot product is 0 and so is the cosine."
+  cevap: "About 0.60 for the dense vectors and 0 for the one-hot vectors. A dense vector carries a degree of similarity, a one-hot vector does not."
+sorular:
+  - soru: "What is the cosine similarity of two different words in one-hot encoding?"
+    secenekler:
+      - "0"
+      - "1"
+      - "It depends on the meaning of the words"
+    dogru: 0
+    aciklama: "Two different one-hot vectors have their 1 in different places, so their dot product is 0. This encoding carries no similarity between words."
+  - soru: "How does skip-gram learn the vector of a word?"
+    secenekler:
+      - "By predicting the words that appear next to it"
+      - "By counting its letters"
+      - "From meanings written by hand"
+    dogru: 0
+    aciklama: "Every word is paired with its neighbours inside the window. Words that appear with the same neighbours get similar vectors."
+  - soru: "Why does cats minus cat plus dog find dogs?"
+    secenekler:
+      - "The difference from singular to plural points roughly the same way for both animals"
+      - "The model was trained on analogy examples"
+      - "Dogs comes right after dog in the vocabulary"
+    dogru: 0
+    aciklama: "The model only predicted neighbouring words. A regular difference appeared by itself as a fixed direction in the vector space."
+  - soru: "Why are distances in the plane only approximate?"
+    secenekler:
+      - "Only two of the 16 directions are shown"
+      - "PCA changes distances at random"
+      - "The cosine is not defined in a plane"
+    dogru: 0
+    aciklama: "PCA picks the two directions with the largest variance; differences along the other directions do not show in the plane. That is why neighbours are searched in 16 dimensions."
+kaynaklar:
+  - eser: "Mikolov and others, NeurIPS, 2013"
+    baslik: "Distributed Representations of Words and Phrases and their Compositionality"
+  - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"
+    baslik: "Vector semantics and embeddings"
+---

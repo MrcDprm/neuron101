@@ -1,0 +1,174 @@
+---
+baslik: "Tokenizasyon: metin nasıl tokenlara bölünür"
+terim: "Tokenizasyon"
+karsilik: "Tokenizasyon ve BPE"
+tanim: "Tokenizasyon metni modelin göreceği parçalara, tokenlara böler ve her tokena bir numara verir. Kelimelere bölmek sözlüğü büyütür, karakterlere ya da baytlara bölmek diziyi uzatır. Bugünkü dil modellerinin kullandığı bayt düzeyinde BPE, metinde en sık yan yana duran parçaları adım adım birleştirir; Türkçede kökler ve ekler bu yolla ayrı tokenlar olarak ortaya çıkar."
+zorluk: orta
+sure: 8
+adimlar:
+  kelime:
+    baslik: "Kelime düzeyi"
+    kisa: "Kelime"
+    metin: "En kolay yol cümleyi kelimelere bölmektir: bu cümle {kelimeTr} token, nokta da bir token. Her kelimenin numarası sözlükteki sırasıdır ve model yalnızca bu numaraları görür. Sözlük eğitim metninde geçen kelimelerden kurulur. Metinde hiç geçmemiş bir kelimenin numarası yoktur; model onu tanımaz."
+  kelime-ekler:
+    baslik: "Ekler sözlüğü büyütür"
+    kisa: "Ekler"
+    metin: "Kelime düzeyinde kedi, kediler, kediyi ve kedileri dört ayrı kelimedir ve numaraları arasında hiçbir bağ yoktur. Model kediler hakkında öğrendiğini kediyi'ye aktaramaz. Küçük dünyanın Türkçe sözlüğü {sozlukTurkce}, İngilizce sözlüğü {sozlukIngilizce} kelimedir; fark eklerden gelir. Gerçek Türkçede bir kökten yüzlerce biçim türer ve sözlük hiçbir zaman tamamlanmaz."
+  bayt:
+    baslik: "UTF-8 baytları"
+    kisa: "Bayt"
+    metin: "Bilgisayar metni bayt olarak saklar. UTF-8'de İngilizce harflerin her biri bir bayttır; ç, ğ, ı, ö, ş ve ü ise ikişer bayttır. Bu cümle {karakterTr} karakter ama {baytTr} bayt, çünkü {ikiBaytTr} harf iki bayt tutar. Sarı kartlar bu harflerin yarılarıdır ve tek başına bir harf değildir; bu yüzden onaltılık yazılır. Bayt düzeyinde sözlük her zaman 256 tokendır ve bilinmeyen kelime olmaz."
+  bayt-sozluk:
+    baslik: "256 tokenlık sözlük"
+    kisa: "Sözlük"
+    metin: "Bayt düzeyinde sözlük her zaman 256 tokendır: her dil, her yazı ve her emoji bu baytlarla yazılır. Bedeli dizinin uzunluğudur: cümle {kelimeTr} kelime ama {baytTr} bayt. Türkçe harfler iki bayt tuttuğu için Türkçe metin bayt düzeyinde karakter sayısından da uzundur. GPT-2'den beri tokenizer'lar bu baytlardan başlar ve onları BPE ile birleştirir."
+  bayt-karsilastir:
+    baslik: "İki dilde bayt sayısı"
+    kisa: "Karşılaştır"
+    metin: "Bayt düzeyinde Türkçe cümle {turkce}, İngilizcesi {ingilizce} token. Türkçe cümle daha az kelimedir ama her Türkçe harf iki bayt tuttuğu için fark kapanır. Bayt düzeyi iki dilde de aynı 256 tokenlık sözlüğü kullanır; hiçbir dil kayırılmaz ama diziler uzundur."
+  karakter:
+    baslik: "Karakter düzeyi"
+    kisa: "Karakter"
+    metin: "Her karakter bir tokendır, boşluk da; boşluk kartta orta nokta olarak görünür. Kartın altındaki sayı karakterin Unicode numarasıdır: ü 252, ç 231. Cümle {karakterTr} token. Bilinmeyen kelime sorunu kalkar, çünkü her kelime harflerden yazılabilir. Sarı kartlar UTF-8'de iki bayt tutan harflerdir."
+  karakter-sozluk:
+    baslik: "Küçük sözlük, uzun dizi"
+    kisa: "Sözlük"
+    metin: "Türkçe eğitim metninde yalnızca {harfTr} farklı karakter geçer; sözlük bu kadardır. Bedeli dizinin uzunluğudur: cümle {kelimeTr} kelime ama {karakterTr} karakter. Model her harfi ayrı bir adımda işler ve kelimeleri harflerden kendisi kurmak zorundadır. Dikkatin maliyeti dizinin uzunluğunun karesiyle büyür; uzun diziler pahalıdır."
+  karakter-karsilastir:
+    baslik: "İki dilde karakter sayısı"
+    kisa: "Karşılaştır"
+    metin: "Karakter düzeyinde Türkçe cümle {turkce}, İngilizcesi {ingilizce} token. İngilizce aynı bilgiyi daha çok kelimeyle verir: the ve are gibi kısa kelimeler ve aralarındaki boşluklar da token sayılır. Türkçede bu bilgi eklerle kelimenin içinde kalır."
+  kelime-karsilastir:
+    baslik: "İki dilde kelime sayısı"
+    kisa: "Karşılaştır"
+    metin: "Kelime düzeyinde Türkçe cümle {turkce}, İngilizcesi {ingilizce} token. Türkçe ekler kelimeye yapışır; İngilizce aynı bilgiyi the ve are gibi ayrı kelimelerle verir. Türkçe cümle bu yüzden daha az kelimedir ama Türkçe sözlük daha büyüktür ve yeni bir ekli biçim sözlükte bulunmaz."
+  ilk-birlesme:
+    baslik: "İlk birleştirme"
+    kisa: "İlk birleştirme"
+    metin: "BPE, byte pair encoding, eğitim metnindeki bütün yan yana bayt çiftlerini sayar. En sık çift yeni bir token olur: Türkçe metinde e ve r, {ilkSayiTr} kez yan yana. Yeni tokenın numarası 256'dır, çünkü 0 ile 255 baytların kendisidir. Bu çift cümlede geçiyorsa orada da birleşir: cümle {baytTr} yerine {ilkTokenTr} token. Sonra sayım yeniden yapılır ve bir sonraki en sık çift birleşir."
+  bpe:
+    baslik: "{ogrenilenTr} birleştirme"
+    kisa: "BPE"
+    metin: "Eğitim {ogrenilenTr} birleştirme sürdü; sözlük 256 bayt ve {ogrenilenTr} yeni tokendan, toplam {sozlukBpeTr} tokendan oluşur. Cümle bu birleştirmelerle {tokenTr} token olur: sık geçen parçalar tek token, seyrek olanlar küçük parçalar halinde kalır. Kelimenin önündeki boşluk tokenın parçasıdır. Cümlenin ilk kelimesinin önünde boşluk yoktur; o kelime bu yüzden çoğu zaman daha çok parçaya bölünür."
+  ekler-erken:
+    baslik: "Kök henüz parçalı"
+    kisa: "Ekler"
+    metin: "Aynı kökün biçimleri bu birleştirme sayısında: kök bile tek token değildir. {formTr} biçimin {parcaliTr} tanesi birden çok parçaya bölünür. Birleştirme sayısını 50 ya da daha çok yap: önce kök, kedi, tek token olur ve ekler ayrı kalır."
+  ekler:
+    baslik: "Ekler ayrı parça"
+    kisa: "Ekler"
+    metin: "Kök tek token oldu, ekler ayrı kaldı: kedi ve ler. Pembe kart kök, sarı kartlar ektir. Model kedileri gördüğünde kedi tokenını da görür ve kedi hakkında öğrendiği kediler'e de geçer. ler tokenı köpekler'de de aynı tokendır. Kimse ekleri tanımlamadı; BPE onları yalnızca sıklıktan buldu."
+  ekler-tam:
+    baslik: "Sık biçimler tek token"
+    kisa: "Ekler"
+    metin: "Birleştirme arttıkça sık biçimler bütün kelime olur: İngilizcede cats 130 birleştirmede, Türkçede kediler 150'de tek token olur. Türkçede {formTr} biçimin {parcaliTr} tanesi hala bölünür, çünkü Türkçede biçim çoktur ve her biri metinde daha seyrek geçer. Küçük dünyanın metni küçük olduğu için eğitim bir noktada biter: her kelime tek token olunca birleştirecek çift kalmaz. İngilizce eğitim {ogrenilenIngilizce} birleştirmede bitti; Türkçede biçim daha çok olduğu için Türkçe eğitim daha uzun sürer. Gerçek tokenizer'lar milyarlarca kelimelik metinle eğitilir ve bu noktaya hiç varmaz."
+  karsilastir:
+    baslik: "Türkçe ve İngilizce"
+    kisa: "Karşılaştır"
+    metin: "Aynı cümlenin Türkçesi {turkce}, İngilizcesi {ingilizce} token. İki tokenizer da kendi dilinin metniyle ve en çok {birlesme} birleştirmeyle eğitildi. Türkçe kelimeler daha uzun ama sayıca azdır; hangi dilin daha çok token tuttuğu cümleden cümleye değişir. Gerçek tokenizer'larda, örneğin GPT-4o'nun o200k_base sözlüğünde, Türkçe cümle İngilizcesinden genelde daha çok tokena bölünür. Nedeni bir sonraki adımda."
+  ingilizce:
+    baslik: "İngilizce tokenizer Türkçede"
+    kisa: "Yabancı metin"
+    metin: "Gerçek tokenizer'ların eğitim metninin çoğu İngilizcedir ve birleştirmeler İngilizcenin sık parçalarına gider. Aynı durum burada küçük ölçekte kurulabilir: Türkçe cümle İngilizce metinle eğitilen tokenizer'la bölünür. Türkçe tokenizer'la {turkce} token olan cümle {ingilizceBpe} token olur. İngilizce birleştirmeler Türkçe eklere uymaz ve Türkçe harflerin baytlarına hiç dokunmaz. Daha çok token, aynı bağlam penceresine daha az metin ve daha yüksek maliyet demektir."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Model metni değil token numaralarını görür; metnin nasıl bölündüğü neyi öğrenebileceğini belirler. Kelime düzeyinde sözlük büyük olur ve yeni kelime tanınmaz. Karakter ve bayt düzeyinde sözlük küçüktür ama diziler uzundur. BPE ikisinin arasındadır: sık parçalar tek token, seyrek kelimeler parça parça. Gerçek modellerin sözlüğü 50 bin ile 200 bin token arasındadır; buradaki birkaç yüz token aynı fikrin küçük halidir."
+hesap:
+  - "kelime {kelimeTr}, karakter {karakterTr}, bayt {baytTr} token"
+  - "BPE, {ogrenilenTr} birleştirme: {tokenTr} token"
+  - "seçilen yöntemle Türkçe {turkce}, İngilizce {ingilizce} token"
+  - "Türkçe cümle İngilizce BPE ile {ingilizceBpe} token"
+girdiler:
+  cumle:
+    etiket: "Cümle"
+    ipucu: "0 ile 4 arası. Küçük dünyanın beş kısa cümlesinden biri; her birinin İngilizcesi de var."
+  yontem:
+    etiket: "Yöntem"
+    ipucu: "0 kelime, 1 karakter, 2 bayt, 3 BPE."
+  birlesme:
+    etiket: "Birleştirme sayısı"
+    ipucu: "10 ile 150 arası. BPE eğitiminin en çok kaç birleştirme öğreneceği; yalnızca BPE yönteminde kullanılır."
+etiketler:
+  kelimeBaslik: "kelime düzeyi: {kelimeTr} token"
+  kelime: "kartın altında sözlükteki numarası"
+  kelimeEkler: "aynı kökün {formTr} biçimi, {formTr} ayrı numara"
+  sozluk: "sözlük: Türkçe {sozlukTurkce}, İngilizce {sozlukIngilizce} kelime"
+  bicimler: "aynı kökün biçimleri"
+  baytBaslik: "UTF-8 baytları: {baytTr} token"
+  bayt: "{karakterTr} karakter, {baytTr} bayt; altında baytın değeri"
+  baytSari: "sarı kart: iki baytlık harfin yarısı, onaltılık"
+  baytSozluk: "sözlük her zaman 256 bayt"
+  baytUzun: "{kelimeTr} kelime yerine {baytTr} token"
+  karakterBaslik: "karakter düzeyi: {karakterTr} token"
+  karakter: "kartın altında Unicode numarası"
+  karakterSari: "sarı kart: UTF-8'de iki bayt tutan harf"
+  karakterSozluk: "sözlük: metinde geçen {harfTr} karakter"
+  karakterUzun: "{kelimeTr} kelime yerine {karakterTr} token"
+  ilkBaslik: "en sık çift birleşir: {ilkTokenTr} token"
+  ilk: "mavi kart: birleştirmeyle doğan token"
+  ciftSayi: "metinde {ilkSayiTr} kez yan yana"
+  bpeBaslik: "{ogrenilenTr} birleştirmeden sonra: {tokenTr} token"
+  bpe: "mavi kart: birleştirmeyle doğan token"
+  bpeSozluk: "sözlük: 256 bayt ve {ogrenilenTr} birleştirme, {sozlukBpeTr} token"
+  eklerBaslik: "aynı kökün biçimleri, {ogrenilenTr} birleştirmede"
+  ekler: "pembe kök, sarı ek, mavi tek tokenlık biçim"
+  eklerSayi: "{formTr} biçimin {parcaliTr} tanesi birden çok token"
+  karsilastirBaslik: "aynı cümle iki dilde"
+  karsilastir: "iki tokenizer da kendi dilinin metniyle eğitildi"
+  yontemKarsilastir: "iki dilde aynı yöntem"
+  turkceKelime: "Türkçe, kelime düzeyi: {turkce} token"
+  ingilizceKelime: "İngilizce, kelime düzeyi: {ingilizce} token"
+  turkceKarakter: "Türkçe, karakter düzeyi: {turkce} token"
+  ingilizceKarakter: "İngilizce, karakter düzeyi: {ingilizce} token"
+  turkceBayt: "Türkçe, bayt düzeyi: {turkce} token"
+  ingilizceBayt: "İngilizce, bayt düzeyi: {ingilizce} token"
+  turkceBpe: "Türkçe cümle, Türkçe BPE: {turkce} token"
+  ingilizceBpeAd: "İngilizce cümle, İngilizce BPE: {ingilizce} token"
+  turkceIngilizceBpe: "Türkçe cümle, İngilizce BPE: {ingilizceBpe} token"
+  ingilizceBaslik: "İngilizce metinle eğitilen tokenizer Türkçede"
+  ingilizce: "İngilizce birleştirmeler Türkçe eklere uymaz"
+  ozet: "model metni değil token numaralarını görür"
+dene: "Birleştirme sayısını 10, 50 ve 150 yap ve kökün biçimlerine bak: önce kök, sonra kökle ek birleşir. Yöntemi 2 yapıp Türkçe harflerin iki bayta bölündüğünü gör."
+cozumluSoru:
+  soru: "şişe kelimesi UTF-8'de kaç bayttır? Bayt düzeyinde BPE'de ş'nin iki baytı birleşmeden önce bu kelime kaç tokendır, birleştikten sonra kaç?"
+  adimlar:
+    - "ş iki bayttır: C5 ve 9F. i ve e birer bayttır."
+    - "şişe 2 + 1 + 2 + 1 = 6 bayt; hiç birleştirme yokken her bayt bir token, 6 token."
+    - "C5 ve 9F birleşince her ş tek token olur: ş, i, ş, e."
+  cevap: "6 bayt; birleştirmeden önce 6 token, ş'nin baytları birleşince 4 token."
+sorular:
+  - soru: "Türkçe ç harfi UTF-8'de kaç bayttır?"
+    secenekler:
+      - "2"
+      - "1"
+      - "4"
+    dogru: 0
+    aciklama: "İngilizce alfabenin dışındaki Latin harfleri UTF-8'de iki bayttır: ç, C3 ve A7 baytlarıyla yazılır."
+  - soru: "BPE eğitimi her adımda hangi çifti birleştirir?"
+    secenekler:
+      - "Eğitim metninde en sık yan yana duran çifti"
+      - "Alfabede ilk gelen çifti"
+      - "Cümlenin ilk iki baytını"
+    dogru: 0
+    aciklama: "Her turda bütün yan yana çiftler sayılır ve en sık olanı yeni bir token olur. Sayım bir sonraki turda yeniden yapılır."
+  - soru: "Kelime düzeyinde tokenizasyonun Türkçedeki sorunu nedir?"
+    secenekler:
+      - "Her ekli biçim ayrı kelime olur, sözlük büyür ve görülmemiş biçimler tanınmaz"
+      - "Türkçe harfler ikiye bölünür"
+      - "Cümleler çok uzun diziler olur"
+    dogru: 0
+    aciklama: "kedi, kediler ve kediyi üç ayrı numara alır ve aralarında bağ yoktur. BPE aynı kökü ve aynı eki ortak token yaparak bunu çözer."
+  - soru: "Gerçek tokenizer'lar Türkçe metni neden İngilizceden daha çok tokena böler?"
+    secenekler:
+      - "Eğitim metinlerinin çoğu İngilizce olduğu için birleştirmeler İngilizce parçalara gider"
+      - "Türkçede daha az harf olduğu için"
+      - "Türkçe cümleler her zaman daha çok kelime olduğu için"
+    dogru: 0
+    aciklama: "Birleştirmeler eğitim metnindeki sıklığa göre seçilir. Türkçe ekler ve harfler o metinde seyrek olduğu için Türkçe kelimeler küçük parçalarda kalır."
+kaynaklar:
+  - eser: "Sennrich, Haddow ve Birch, Neural Machine Translation of Rare Words with Subword Units, ACL, 2016"
+    baslik: "Neural Machine Translation of Rare Words with Subword Units"
+  - eser: "Radford ve diğerleri, Language Models are Unsupervised Multitask Learners, OpenAI, 2019"
+    baslik: "Language Models are Unsupervised Multitask Learners"
+---

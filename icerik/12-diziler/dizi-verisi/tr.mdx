@@ -1,0 +1,148 @@
+---
+baslik: "Dizi verisi nedir, kayan pencereyle nasıl örneğe çevrilir"
+terim: "Kayan pencere"
+karsilik: "Dizi verisi ve kayan pencere"
+tanim: "Dizi verisinde sıra anlam taşır: günlük sıcaklık, bir cümlenin kelimeleri, bir şarkının notaları. Kayan pencere diziyi öğrenme örneklerine çevirir: penceredeki değerler girdi, hemen sonrakiler hedef olur, pencere bir adım kayar ve yeni bir örnek çıkar. Eğitim ve test zamana göre ayrılır; karıştırılarak ayrılırsa test hedefleri eğitimde görülmüş olur."
+zorluk: kolay
+sure: 7
+adimlar:
+  seri:
+    baslik: "Günlük sıcaklık"
+    kisa: "Seri"
+    metin: "İki yıllık, {gun} günlük bir sıcaklık serisi: yazın yükselir, kışın düşer, günden güne biraz oynar. Serinin ilk değeri {ilk:1} derece. Önceki ünitelerdeki örneklerin sırası önemsizdi; burada bir değer, önceki günlerin değerlerine bağlıdır. Bugünün sıcaklığı yarınınkini en iyi tahmin eden şeylerden biridir."
+  pencere:
+    baslik: "İlk pencere"
+    kisa: "Pencere"
+    metin: "Seriden öğrenme örneği çıkarmak için bir pencere seçilir: ilk {boy} gün girdi, sonraki {ufuk} gün hedef. Bu bir örnektir, tıpkı bir tablonun bir satırı gibi: girdi {boy} sayı, etiket {ufuk} sayı. Model penceredeki günlere bakıp hedefi tahmin etmeyi öğrenir. Seri üstündeki ince çerçeveler aynı günleri gösterir."
+  kaydir:
+    baslik: "Pencere kayar"
+    kisa: "Kaydır"
+    metin: "Pencere {adim} gün kayar ve ikinci örnek çıkar: {ikinci}. günden başlar. Adım pencereden kısaysa komşu pencereler günlerinin çoğunu paylaşır; bir günün değeri bir pencerede girdi, sonrakinde hedef olabilir. Adım büyüdükçe örnek sayısı azalır, örnekler birbirine daha az benzer."
+  adet:
+    baslik: "{adet} örnek"
+    kisa: "Örnek sayısı"
+    metin: "Pencere serinin sonuna kadar kayar. Pencerenin uzunluğu {pencereUzunluk} gün, adım {adim}: ({gun} − {pencereUzunluk}) / {adim} + 1 ile, aşağı yuvarlanarak, {adet} örnek çıkar. Girdiler bir matrise dizilir, her satır bir pencere; hedefler de öyle. Dizi bu sayede önceki ünitelerin tablo verisine benzer."
+  zaman:
+    baslik: "Zamana göre ayrım"
+    kisa: "Zamana göre"
+    metin: "Test verisi modelin hiç görmediği bir dönemden gelmelidir, çünkü model gerçekte de geleceği tahmin edecek. Seri {kesim}. günden ikiye ayrılır, son yüzde 20 mavi: o güne kadar biten {egitim} pencere eğitime, o gün ya da sonra başlayan {test} pencere teste gider. Sınırı aşan {atilan} pencere atılır, yoksa test günleri eğitime girerdi."
+  karisik:
+    baslik: "Karıştırırsan gelecek sızar"
+    kisa: "Karışık"
+    metin: "Pencereler karıştırılıp ayrılsaydı, örneğin her beşinci pencere teste gitseydi, test penceresinin hedef günü komşu bir eğitim penceresinin içinde kalırdı. Sahnede kırmızı çerçeve bir eğitim penceresi, sarı çerçeve bir test penceresinin hedefi. {karisik} test penceresinden {sizan} tanesinin hedefi eğitimde görülmüş; model yarını ezberden bilir ve test hatası gerçekte olduğundan iyi çıkar."
+  karisik-temiz:
+    baslik: "Karışık ayrım bu kez temiz"
+    kisa: "Karışık"
+    metin: "Adım pencereden uzun olunca pencereler artık gün paylaşmaz: her beşinci pencere teste gitse de test hedeflerinin hiçbiri eğitimde görülmez. Yine de karışık ayrım yanıltıcıdır: komşu günler birbirine çok benzer, mevsim de aynıdır. Model test için bilmediği bir dönemi tahmin etmez. Dizi verisinde ayrım her zaman zamana göre yapılır."
+  metin:
+    baslik: "Metin de bir dizidir"
+    kisa: "Metin"
+    metin: "Küçük dünyanın birkaç cümlesi arka arkaya, ilk {akis} token. Her kart bir kelime ya da noktadır, altında sözlükteki numarası: model kelimeleri değil bu numaraları görür. Cümle sonu da bir tokendir. Dil modelleri de belgeleri arka arkaya ekler ve akışı sabit boylu parçalara böler."
+  metin-pencere:
+    baslik: "Kelimelerde pencere"
+    kisa: "Pencere"
+    metin: "Aynı pencere kelimeler üstünde: ilk {boy} kelime girdi, sonraki {ufuk} kelime hedef. Sıcaklıkta hedef bir sayıydı ve tahminin hatası farkla ölçülürdü; burada hedef bir kelimedir ve tahmin bir sınıflandırmadır: sözlükteki her kelimeye bir olasılık. Kayıp yine çapraz entropidir."
+  metin-kaydir:
+    baslik: "Pencere kayar"
+    kisa: "Kaydır"
+    metin: "Pencere {adim} kelime kayar ve ikinci örnek çıkar. Bir kelime bir pencerede hedef, sonrakinde girdinin son kelimesidir. Cümle sınırı pencereyi durdurmaz: nokta ile sonraki cümlenin ilk kelimesi aynı pencereye düşebilir. Model böylece cümlenin noktayla bittiğini ve yenisinin nasıl başladığını da öğrenir."
+  metin-adet:
+    baslik: "{metinAdet} örnek"
+    kisa: "Örnek sayısı"
+    metin: "Pencere akışın sonuna kadar kayar: ({akis} − {pencereUzunluk}) / {adim} + 1 ile, aşağı yuvarlanarak, {metinAdet} örnek. Gerçek bir dil modelinde akış trilyonlarca tokendir ve pencere birkaç bin token uzunluğundadır; örnek sayısı neredeyse token sayısı kadardır."
+  sonraki-kelime:
+    baslik: "Sonraki kelime"
+    kisa: "Sonraki kelime"
+    metin: "Ufuk 1 iken her pencere bir soru sorar: bu kelimelerden sonra ne gelir? Dil modellerinin eğitimi tam olarak budur. Bir metinden etiket yazmadan milyonlarca örnek çıkar, çünkü etiket metnin kendisindedir. Ünitenin sonundaki dil modeli bu örneklerle eğitildi."
+  birkac-kelime:
+    baslik: "Birkaç kelime birden"
+    kisa: "Birkaç kelime"
+    metin: "Ufuk {ufuk} iken pencere sonraki {ufuk} kelimeyi birden ister. Dil modelleri bunu böyle yapmaz: hep tek kelime tahmin eder, seçtiği kelimeyi girdinin sonuna ekler ve devam eder. Sıcaklıkta ise birkaç günü birden tahmin etmek yaygındır: önümüzdeki hafta gibi."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Sıralı veriyle çalışan her model bu adımla başlar: seri ya da metin pencerelere bölünür, girdi ve hedef çıkar. Ünitenin sonraki konuları bu pencereyi farklı ağlara verir: önce metnin tokenlara nasıl bölündüğü, sonra RNN, LSTM ve transformer. Ayrım her zaman zamana göre yapılır; yoksa test sonucu yanıltır."
+hesap:
+  - "örnek = (uzunluk − boy − ufuk) / adım + 1"
+  - "seri: {adet} örnek, metin: {metinAdet} örnek"
+  - "zamana göre: eğitim {egitim}, test {test}, atılan {atilan}"
+  - "karışık: {karisik} testin {sizan} tanesinde hedef eğitimde"
+girdiler:
+  kaynak:
+    etiket: "Kaynak"
+    ipucu: "0 sıcaklık serisi, 1 metin akışı."
+  boy:
+    etiket: "Pencere boyu"
+    ipucu: "2 ile 8 arası. Girdi olarak kaç gün ya da kelime alınacağı."
+  adim:
+    etiket: "Adım"
+    ipucu: "1 ile 5 arası. Pencerenin her seferinde kaç gün ya da kelime kaydığı."
+  ufuk:
+    etiket: "Ufuk"
+    ipucu: "1 ile 3 arası. Pencereden sonra kaç gün ya da kelimenin tahmin edileceği."
+etiketler:
+  seriBaslik: "{gun} günlük sıcaklık, derece"
+  metinBaslik: "küçük dünyanın metni, ilk {akis} token"
+  girdi: "girdi"
+  hedef: "hedef"
+  seri: "her nokta bir günün ortalaması"
+  pencere: "{boy} gün girdi, sonraki {ufuk} gün hedef"
+  kaydir: "pencere {adim} kayar, yeni bir örnek çıkar"
+  adet: "son pencere: toplam {adet} örnek"
+  boyut: "girdiler {adet} × {boy}, hedefler {adet} × {ufuk}"
+  zaman: "yüzde 80 eğitim, son yüzde 20 test"
+  zamanSayi: "eğitim {egitim}, test {test}, atılan {atilan} pencere"
+  karisik: "her beşinci pencere teste gitseydi"
+  karisikSayi: "{karisik} testin {sizan} tanesinin hedefi eğitimde"
+  ozet: "pencere diziyi tablo verisine çevirir"
+  metin: "kartın altında sözlükteki numarası"
+  metinPencere: "{boy} kelime girdi, sonraki {ufuk} kelime hedef"
+  metinAdet: "son pencere: toplam {metinAdet} örnek"
+  metinBoyut: "girdiler {metinAdet} × {boy} numara"
+  sonraki: "her pencere: bu kelimelerden sonra ne gelir"
+  birkac: "{ufuk} kelime birden tahmin ediliyor"
+dene: "Adımı 5, pencere boyunu 2 yap: pencereler artık gün paylaşmaz ve karışık ayrımda sızıntı kalkar. Kaynağı 1 yapıp aynı pencerenin kelimeler üstünde nasıl kaydığına bak."
+cozumluSoru:
+  soru: "100 günlük bir seride pencere boyu 10, ufuk 2, adım 4. Kaç örnek çıkar? İlk 80 gün eğitimse kaç pencere eğitime girer?"
+  adimlar:
+    - "Bir pencere 10 + 2 = 12 gün kaplar; ilk pencere 0. günden, sonuncusu en geç 88. günden başlar."
+    - "Başlangıçlar 0, 4, 8, ... 88: (100 − 12) / 4 + 1 = 23 örnek."
+    - "Eğitim penceresi 80. günden önce bitmeli: başlangıç + 12 ≤ 80, yani başlangıç en çok 68."
+    - "0'dan 68'e 4'er adımla 68 / 4 + 1 = 18 pencere."
+  cevap: "23 örnek; bunların 18'i eğitime girer. 80. günden başlayan 3 pencere teste gider, sınırı aşan 2 pencere atılır."
+sorular:
+  - soru: "Dizi verisinde eğitim ve test neden zamana göre ayrılır?"
+    secenekler:
+      - "Model gerçekte de bilmediği bir geleceği tahmin edeceği için"
+      - "Böylece eğitim daha hızlı biter"
+      - "Karıştırmak serinin ortalamasını değiştirdiği için"
+    dogru: 0
+    aciklama: "Test, modelin kullanılacağı durumu taklit etmeli. Karışık ayrımda test hedefleri komşu eğitim pencerelerinin içinde kalır ve test hatası gerçekte olduğundan iyi çıkar."
+  - soru: "Pencere boyu 7, ufuk 1, adım 1 iken komşu iki pencere kaç günü paylaşır?"
+    secenekler:
+      - "7"
+      - "1"
+      - "8"
+    dogru: 0
+    aciklama: "Bir pencere 8 gün kaplar; bir gün kayınca 7 gün ortak kalır."
+  - soru: "Dil modelinin eğitim örneklerinde hedef nedir?"
+    secenekler:
+      - "Penceredeki kelimelerden sonra gelen kelime"
+      - "Cümlenin konusu"
+      - "Elle yazılmış bir etiket"
+    dogru: 0
+    aciklama: "Ufuk 1 iken hedef sonraki tokendir; etiket metnin kendisinden gelir."
+  - soru: "Adım büyüyünce ne olur?"
+    secenekler:
+      - "Örnek sayısı azalır, pencereler daha az gün paylaşır"
+      - "Pencere uzar"
+      - "Hedef daha uzak bir günü gösterir"
+    dogru: 0
+    aciklama: "Adım yalnızca pencerelerin başlangıçları arasındaki farktır; pencerenin boyunu ve ufku değiştirmez."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "10"
+    baslik: "Sequence modeling: recurrent and recursive nets"
+  - eser: "Hyndman ve Athanasopoulos, Forecasting: Principles and Practice, 3. baskı, OTexts, 2021"
+    baslik: "Evaluating forecast accuracy"
+---
