@@ -15,7 +15,7 @@ adimlar:
     kisa: "Generator"
     metin: "The generator passes z through 64 ReLU units and out to 256 pixels, with a sigmoid in the last layer. It drew the digit in the middle. The generator never saw a real digit; it learned what to draw only from the gradients the discriminator gave it."
   ayirici-sahte:
-    baslik: "The discriminator's verdict: generated"
+    baslik: "Discriminator says: generated"
     kisa: "Fake"
     metin: "The discriminator passes the 256 pixels through 64 LeakyReLU units down to a single number; a sigmoid turns that number into a probability: the probability that this digit is real. For the generated digit, D = {dSahte:2}. The whole structure is the logistic regression of unit 4 with a hidden layer added."
   ayirici-gercek:

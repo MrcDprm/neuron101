@@ -97,7 +97,7 @@ export default function Tutamaclar({ donusum, tutamaclar, secili, dar, onSec, on
   // bu durumda halkalar soluk durur.
   const kalabalik = tutamaclar.length > KALABALIK;
   return (
-    <svg ref={katman} className="tutamac-katmani" viewBox={`0 0 ${donusum.genislik} ${donusum.yukseklik}`} aria-hidden={tutamaclar.length === 0}>
+    <svg ref={katman} className="tutamac-katmani" viewBox={`0 0 ${donusum.genislik} ${donusum.yukseklik}`}>
       {tutamaclar.map((t) => {
         const sinif = ['tutamac', `yon-${t.yon}`, secili === t.id ? 'secili' : '', tutulan === t.id ? 'tutuluyor' : ''].filter(Boolean).join(' ');
         return (

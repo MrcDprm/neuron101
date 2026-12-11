@@ -4,7 +4,8 @@ import { RENK } from '@neuron101/cizim';
 import { doldur } from '@/lib/bicim.ts';
 import type { LabirentSayisi } from '@/lib/konu.ts';
 import type { SecimBilgisi } from '@/lib/secim.ts';
-import type { UiMetni } from '@/i18n/ui.ts';
+import { UI, type UiMetni } from '@/i18n/ui.ts';
+import { useIzgaraKlavyesi } from './izgaraKlavyesi.ts';
 
 // Labirent: duvarlar mürekkep blokları, çamur toprak tonu. Açılan hücreler toprakla dolar, sınırdaki hücrelerde
 // göl mavisi bir halka durur, bulunan yol kırmızı bir rota çizgisidir. Arkada çizgi ya da kare deseni yoktur.
@@ -28,6 +29,8 @@ interface Props {
   // Kalem seçiliyse dokunulan ve üstünden geçilen hücreler boyanır; seçim yerine onBoya çağrılır.
   readonly kalem?: string | null;
   readonly onBoya?: ((id: string) => void) | undefined;
+  // Klavye ipucu ve imlecin hücresinin duyurusu bu dilde yazılır.
+  readonly dil?: 'tr' | 'en';
 }
 
 // Seçili hücrenin kartta görünen bilgisi: türü, aramadaki durumu ve konunun sayısı.
@@ -49,7 +52,7 @@ export function labirentSecimi(frame: SceneState, secim: string, sayi: LabirentS
   return { baslik, satirlar };
 }
 
-export default function LabirentSahnesi({ frame, baslik, dar = false, secim = null, onSec, kalem = null, onBoya }: Props) {
+export default function LabirentSahnesi({ frame, baslik, dil = 'tr', dar = false, secim = null, onSec, kalem = null, onBoya }: Props) {
   const harita = haritaOku(frame);
   const sutun = harita[0]?.length ?? 0;
   // Bir çizgi boyunca en son boyanan hücre: aynı hücre art arda boyanmaz.
@@ -63,6 +66,20 @@ export default function LabirentSahnesi({ frame, baslik, dar = false, secim = nu
     .map((p) => p.split(',').map(Number) as [number, number]);
   const simdi = frame['simdi'];
   const [secR, secC] = secim ? secim.split(',').map(Number) : [];
+  // Klavyeyle: kalem seçiliyse Enter hücreyi boyar, değilse fareyle tıklamak gibi hücreyi seçer ya da bırakır.
+  const dokunulur = Boolean((kalem && onBoya) || onSec);
+  const klavye = useIzgaraKlavyesi(harita.length, sutun, (r, c) => {
+    const id = `${r},${c}`;
+    if (kalem && onBoya) onBoya(id);
+    else onSec?.(id === secim ? null : id);
+  });
+  // İmlecin hücresi ekran okuyucuya duyurulur: yeri ve türü, örneğin Satır 2, sütun 3, duvar.
+  const ui = UI[dil];
+  const tur: Readonly<Record<string, string>> = { '#': ui.kalemler.duvar, '~': ui.kalemler.camur, S: ui.kalemler.baslangic, G: ui.kalemler.hedef };
+  const imlecHarfi = harita[klavye.imlec[0]]?.[klavye.imlec[1]] ?? '.';
+  const duyuru = klavye.gorunur
+    ? `${doldur(ui.labirent.hucre, { r: klavye.imlec[0] + 1, c: klavye.imlec[1] + 1 }, dil)}, ${(tur[imlecHarfi] ?? ui.kalemler.duz).toLocaleLowerCase(dil)}`
+    : '';
 
   // Ekrandaki noktanın SVG koordinatından hücreyi bulur.
   function hucre(e: MouseEvent<SVGSVGElement> | PointerEvent<SVGSVGElement>): string | null {
@@ -112,8 +129,9 @@ export default function LabirentSahnesi({ frame, baslik, dar = false, secim = nu
   return (
     <svg
       viewBox={`0 0 ${SAHNE.genislik} ${SAHNE.yukseklik}`}
-      role="img"
-      aria-label={baslik}
+      role={dokunulur ? 'application' : 'img'}
+      aria-label={dokunulur ? `${baslik}. ${ui.izgaraKlavye}` : baslik}
+      {...(dokunulur ? klavye.svg : {})}
       className={kalem ? 'labirent-sahnesi boyanir' : onSec ? 'labirent-sahnesi secilebilir' : 'labirent-sahnesi'}
       onClick={tikla}
       onPointerDown={bas}
@@ -228,6 +246,25 @@ export default function LabirentSahnesi({ frame, baslik, dar = false, secim = nu
           }
           return null;
         }),
+      )}
+      {dokunulur && klavye.gorunur && (
+        <rect
+          x={x(klavye.imlec[1]) - 2}
+          y={y(klavye.imlec[0]) - 2}
+          width={HUCRE + 4}
+          height={HUCRE + 4}
+          rx={7}
+          fill="none"
+          stroke={RENK.pirinc}
+          strokeWidth={3.5}
+          className="klavye-imleci"
+        />
+      )}
+      {/* Görünmeyen duyuru: sahnenin dışında, ekran okuyucu imlecin hücresini buradan okur. */}
+      {dokunulur && (
+        <text x={-1000} y={-1000} aria-live="polite">
+          {duyuru}
+        </text>
       )}
       {/* Ajan konusunda o anki hücrede, S ve bayrağın da üstünde, ajanın baktığı yönü gösteren üçgen */}
       {simdi && typeof simdi['yon'] === 'number' && (

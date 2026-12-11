@@ -19,7 +19,7 @@ adimlar:
     kisa: "Detections"
     metin: "This frame has only {tespit} detections: the 2 is behind the 7 and the detector missed it. With occlusion on, a digit is not detected when the box of the digit in front overlaps it by more than 0.15; in the video this happens in frames {ortmeIlk} and {ortmeSon}. The centers of the remaining detections were shifted by noise of σ = {sigma:1} pixels."
   tahmin:
-    baslik: "Kalman prediction, the ellipse grows"
+    baslik: "Kalman predicts, ellipse grows"
     kisa: "Prediction"
     metin: "Every track has a Kalman filter. The state is four numbers: the x and y of the center and the velocity in each direction. Under the constant velocity assumption the position moves by the velocity in one frame: x⁻ = F x. The uncertainty grows too: P⁻ = F P Fᵀ + Q. Q is the process noise, here q = {q:1}; it says the velocity can change from frame to frame. On the right the dots are the earlier positions of a track, the ring is the prediction, the dashed ellipse the two standard deviation uncertainty and the dashed box the predicted box. The semi-major axis of the ellipse of track {odak} grew from {e0:1} to {e1:1} pixels. Since x and y are modeled with the same noise, the ellipse is a circle here."
   eslesme:
@@ -47,7 +47,7 @@ adimlar:
     kisa: "Occlusion"
     metin: "Occlusion is off: the detector also finds the digit behind, and every digit is measured in every frame it is in view. In real videos objects often occlude each other; that is why a tracker has to bridge frames without measurements with its prediction. Turn occlusion on and look at frame {ortmeIlk}."
   kalmansiz-karisir:
-    baslik: "Without Kalman the identities get mixed"
+    baslik: "Without Kalman, IDs get mixed"
     kisa: "No Kalman"
     metin: "On the right is the same tracking without Kalman: the prediction is just the last measured position. When the 2 goes behind the 7, its track waits at the old place. The 7 passes there, overlaps that box more and takes the identity of the 2; when the 2 reappears it is matched to the idle track of the 7. In the video there are {degisimKapali} identity switches without Kalman and {degisim} with it. The filter knows the velocity and predicts that the 2 keeps walking during the occlusion."
   kalmansiz-ikisi:

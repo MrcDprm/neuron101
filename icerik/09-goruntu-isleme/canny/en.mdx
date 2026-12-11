@@ -23,11 +23,11 @@ adimlar:
     kisa: "Suppression"
     metin: "Around an edge the gradient magnitude forms a ridge a few pixels wide. At each pixel the gradient direction is rounded to one of four groups: horizontal, vertical and the two diagonals. If the pixel is not larger than its two neighbors in that direction, it is suppressed. Only the crest of the ridge remains and the thick line becomes one pixel thin."
   iki-esik:
-    baslik: "4. Two thresholds: strong and weak"
+    baslik: "4. Strong and weak thresholds"
     kisa: "Two thresholds"
     metin: "The thin candidates are split by two thresholds. The {guclu} pixels whose magnitude is above the high threshold {ust} are strong and drawn dark. The {zayif} pixels between the low threshold {alt} and the high threshold are weak and drawn gray. Those below the low threshold are not candidates at all."
   histerezis:
-    baslik: "Hysteresis: a weak edge stays if it is connected"
+    baslik: "Hysteresis: connected edges stay"
     kisa: "Hysteresis"
     metin: "Strong pixels are certain edges. A weak pixel stays only if it is connected to a strong pixel: through the eight neighbors, directly or through other weak pixels. The computation is like a search that starts from the strong pixels. In the magnifier dark cells are strong and gray cells weak candidates; the numbers are gradient magnitudes. The cell with the yellow frame is a weak candidate that cannot reach any strong pixel."
   baglanti:

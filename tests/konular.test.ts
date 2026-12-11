@@ -44,6 +44,15 @@ describe.each(YAZILMIS.map((y) => [y.yol, y] as const))('%s', (_, { klasor, yol,
     if (en.karsilik === metin.karsilik && en.karsilik !== en.terim) expect(ORTAK_AD).toContain(en.karsilik);
   });
 
+  // Türkçe metinde yüzde işareti yerine yüzde yazılır. Yer tutucuya ek getirilmez: değer değişince ek yanlış
+  // okunur, örneğin {a0}'dan değer 2 olunca 2'dan olur.
+  it('Türkçe metinde yüzde işareti ve yer tutucudan sonra ek yok', () => {
+    const ham = readFileSync(new URL(`../icerik/${klasor}/tr.mdx`, import.meta.url), 'utf8');
+    const on = /^---\r?\n([\s\S]*?)\r?\n---/.exec(ham)?.[1] ?? '';
+    expect(on.match(/.{0,30}%.{0,10}/g) ?? []).toEqual([]);
+    expect(on.match(/\{[A-Za-z0-9_]+(?::[a-z0-9]+)?\}['’]\p{L}+/gu) ?? []).toEqual([]);
+  });
+
   it('yolda kayıtlı, ünite sırası tutuyor; ön koşul ve ilgili konular yolda var', () => {
     expect(konuBul(yol)?.sira).toBe(konu.sira);
     for (const b of [...konu.onKosul, ...konu.ilgili]) expect(YOL).toContain(b);

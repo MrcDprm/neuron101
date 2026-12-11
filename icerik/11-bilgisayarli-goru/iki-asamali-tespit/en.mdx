@@ -23,7 +23,7 @@ adimlar:
     kisa: "Grouping"
     metin: "This canvas has a single digit: each threshold gives one component and there is no second region to merge. The proposals are just the components, {oneriSayisi} proposals. With several regions, the two closest are merged and the box around both becomes a new proposal. Real selective search merges regions by similarity of color, texture, size and fill, and gives thousands of proposals for a photo; on these canvases there are between 2 and 10 proposals."
   kirpinti:
-    baslik: "Cutting a proposal with its surroundings"
+    baslik: "Cropping a proposal with context"
     kisa: "Crop"
     metin: "The second stage looks at each proposal separately. The selected proposal is {oneri}: top-left corner {x1}, {y1}, size {en} × {boy} pixels. The piece that is cut is not the proposal itself but the faint dashed box, enlarged by {px} and {py} pixels on each side: about a quarter of its width and height. The part outside the canvas counts as paper. This way the network sees whether the digit spills out of the box and can correct the box in the right direction. The piece is resized to 16 × 16 with bilinear interpolation; the aspect ratio is not kept. R-CNN also takes a 16 pixel margin around a proposal and stretches it to 227 × 227."
   sinif-nesne:
@@ -67,11 +67,11 @@ adimlar:
     kisa: "R-CNN"
     metin: "In this approach the network runs from scratch for each proposal: {oneriSayisi} proposals, {oneriSayisi} forward passes. The strip on the right is one of them: a 16 × 16 crop, two convolutions, one pooling and an 11-class layer. R-CNN stretches about 2000 proposals of a photo to 227 × 227 and passes each through a large convolutional network. Overlapping proposals process the same pixels again and again, and a photo takes seconds."
   fast:
-    baslik: "Fast R-CNN: the network looks once"
+    baslik: "Fast R-CNN: one look per image"
     kisa: "Fast R-CNN"
     metin: "Fast R-CNN applies the convolutional layers to the image once. Proposals are cut not from the image but from the map of the last convolution: in this small network the 48 × 48 canvas becomes a 21 × 21 map and a proposal box shrinks to about half its size. RoI pooling divides each proposal piece into a 5 × 5 grid and takes the largest value in each cell; proposals of different sizes give the same 400 numbers. Class and box correction are learned together in one network. The strip shows how this network would look in the Fast R-CNN layout; the detections in the scene were made the R-CNN way."
   faster:
-    baslik: "Faster R-CNN: a network gives the proposals too"
+    baslik: "Faster R-CNN: learned proposals"
     kisa: "Faster R-CNN"
     metin: "In Fast R-CNN the slowest step was the proposals: selective search runs on the CPU and takes about 2 seconds for a photo. Faster R-CNN produces the proposals with a region proposal network. This network looks at 9 anchor boxes at each position of the same convolutional map, from 3 sizes and 3 aspect ratios; for each anchor it predicts whether there is an object and how to correct the box. Since the two networks share the same map, the proposals come at almost no extra cost."
   ozet:

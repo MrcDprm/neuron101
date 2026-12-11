@@ -1,0 +1,22 @@
+---
+import Temel from '@/layouts/Temel.astro';
+
+// Yanlış bir adres bu sayfaya düşer. Adresin dili bilinmediği için sayfa iki dilde de konuşur ve iki ana sayfaya
+// da bağlantı verir. Vercel statik çıktıdaki 404.html'i bulunamayan her adres için kendiliğinden kullanır.
+---
+
+<Temel title="Sayfa bulunamadı | Page not found | Neuron 101" description="Bu adreste bir sayfa yok. There is no page at this address." diger={{ tr: '/', en: '/en' }} dizinlenmez>
+  <main class="bulunamadi">
+    <p class="bulunamadi-kod" aria-hidden="true">404</p>
+    <section>
+      <h1>Sayfa bulunamadı</h1>
+      <p>Bu adreste bir sayfa yok. Adres yanlış yazılmış ya da sayfa taşınmış olabilir.</p>
+      <p><a href="/">Ana sayfaya ve konu haritasına dön</a></p>
+    </section>
+    <section lang="en">
+      <h2>Page not found</h2>
+      <p>There is no page at this address. The link may be mistyped or the page may have moved.</p>
+      <p><a href="/en">Back to the home page and the topic map</a></p>
+    </section>
+  </main>
+</Temel>

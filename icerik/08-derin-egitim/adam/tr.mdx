@@ -19,7 +19,7 @@ adimlar:
     kisa: "Momentum"
     metin: "Momentum, β = 0,9: hız yatık yönde birikiyor ve top taban boyunca hızlanıyor. Hız yavaş söndüğü için top dibi geçip geri dönüyor. 40 adımda kayıp {Lm:e}."
   rmsprop-olcek:
-    baslik: "RMSProp: gradyanı kendi büyüklüğüne bölmek"
+    baslik: "RMSProp: gradyan bölü ölçeği"
     kisa: "Ölçek"
     metin: "RMSProp her ağırlık için gradyan karelerinin hareketli ortalamasını tutar: s = ρ s + (1 − ρ) g², burada ρ = 0,9. Adım gradyanın √s'ye bölünmüşüdür: w = w − η g / √s. İlk adımda s₁ = {s1:3}, s₂ = {s2:2}; gradyanları 9 kattan fazla farklı iki ağırlık {r1:2} ve {r2:2} kadar ilerledi. Dik yönde adım küçüldü, yatık yönde büyüdü."
   rmsprop:
@@ -27,7 +27,7 @@ adimlar:
     kisa: "RMSProp"
     metin: "İki yönde benzer boyda adımlar attığı için RMSProp vadiye çapraz, dibe doğru iniyor. Dibe yaklaştıkça gradyan küçülür; s geçmiş gradyanları hatırladığı için adım da birkaç adım gecikmeyle küçülür. 40 adımda kayıp {Lr:e}."
   adam-duzeltme:
-    baslik: "Adam: momentum, ölçek ve başlangıç düzeltmesi"
+    baslik: "Adam: momentum artı ölçek"
     kisa: "Düzeltme"
     metin: "Adam iki ortalama tutar: m gradyanın, v gradyan karesinin ortalaması; β₁ = 0,9 ve β₂ = 0,999. İkisi de sıfırdan başladığı için ilk adımlarda küçüktür: ilk adımda w₁ için m = {m1:3}, v = {v1:e}. Adam bunları 1 − βᵗ ile böler; buna başlangıç düzeltmesi denir. Düzeltmeyle ilk adım iki ağırlıkta da η kadar: {ad1:3} ve {ad2:3}. Düzeltme olmasaydı w₁'in adımı {duzsuz:2} olurdu."
   adam:

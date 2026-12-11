@@ -19,7 +19,7 @@ adimlar:
     kisa: "Momentum"
     metin: "Momentum with β = 0.9: the velocity builds up in the flat direction and the ball speeds up along the floor. Because the velocity dies down slowly, the ball overshoots the bottom and comes back. After 40 steps the loss is {Lm:e}."
   rmsprop-olcek:
-    baslik: "RMSProp: dividing the gradient by its own size"
+    baslik: "RMSProp: gradient over its size"
     kisa: "Scale"
     metin: "RMSProp keeps a moving average of the squared gradients for each weight: s = ρ s + (1 − ρ) g², with ρ = 0.9. The step is the gradient divided by √s: w = w − η g / √s. After the first step s₁ = {s1:3} and s₂ = {s2:2}; the two weights, whose gradients differ by more than a factor of 9, moved by {r1:2} and {r2:2}. The step shrank in the steep direction and grew in the flat one."
   rmsprop:
@@ -27,7 +27,7 @@ adimlar:
     kisa: "RMSProp"
     metin: "Because it takes steps of similar size in both directions, RMSProp cuts across the valley toward the bottom. Near the bottom the gradient shrinks; since s remembers past gradients, the step shrinks too, a few steps later. After 40 steps the loss is {Lr:e}."
   adam-duzeltme:
-    baslik: "Adam: momentum, scaling and bias correction"
+    baslik: "Adam: momentum plus scaling"
     kisa: "Correction"
     metin: "Adam keeps two averages: m of the gradient and v of the squared gradient, with β₁ = 0.9 and β₂ = 0.999. Both start at zero, so they are small in the first steps: after the first step m = {m1:3} and v = {v1:e} for w₁. Adam divides them by 1 − βᵗ; this is called bias correction. With the correction the first step is exactly η for both weights: {ad1:3} and {ad2:3}. Without it, the step of w₁ would have been {duzsuz:2}."
   adam:

@@ -27,7 +27,7 @@ adimlar:
     kisa: "Pozitifler"
     metin: "Testi pozitif çıkan biri ya kırmızı ya da mavi alandadır. Artık yalnızca bu iki alana bakıyoruz."
   bayes:
-    baslik: Pozitif çıkan biri gerçekten hasta mı
+    baslik: Pozitif çıkan biri hasta mı
     kisa: "Bayes"
     metin: "Olasılık kırmızı alanın iki alanın toplamına oranı: {dogru} / ({dogru} + {yanlis}) = {sonsal}."
   ozet:
@@ -57,12 +57,12 @@ etiketler:
   dp: doğru pozitif
   yp: yanlış pozitif
 cozumluSoru:
-  soru: Bir hastalık nüfusun %1'inde var. Test hastaların %90'ını yakalıyor, sağlıklıların %5'ine yanlışlıkla pozitif diyor. Testi pozitif çıkan birinin hasta olma olasılığı nedir?
+  soru: Bir hastalık nüfusun yüzde 1'inde var. Test hastaların yüzde 90'ını yakalıyor, sağlıklıların yüzde 5'ine yanlışlıkla pozitif diyor. Testi pozitif çıkan birinin hasta olma olasılığı nedir?
   adimlar:
     - Doğru pozitif 0,01 · 0,9 = 0,009.
     - Yanlış pozitif 0,99 · 0,05 = 0,0495.
     - P(hasta | pozitif) = 0,009 / (0,009 + 0,0495) ≈ 0,154.
-  cevap: Yaklaşık %15. Test iyi görünse de hastalık nadir olduğu için çoğu pozitif yanlıştır.
+  cevap: Yaklaşık yüzde 15. Test iyi görünse de hastalık nadir olduğu için çoğu pozitif yanlıştır.
 sorular:
   - soru: Bayes teoreminde P(A) neyi gösterir?
     secenekler:

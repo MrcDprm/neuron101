@@ -17,9 +17,11 @@ interface Props {
   tekEkran?: boolean;
   // Konu sayfasında üst şeritte yazan konum: ünite ve konu adı.
   konum?: { unite: string; konu: string };
+  // Bulunamayan sayfa gibi arama motorunda görünmemesi gereken sayfalar: canonical ve hreflang yazılmaz.
+  dizinlenmez?: boolean;
 }
 
-const { title, description, lang = 'tr', diger, masa = false, tekEkran = false, konum } = Astro.props;
+const { title, description, lang = 'tr', diger, masa = false, tekEkran = false, konum, dizinlenmez = false } = Astro.props;
 const ui = UI[lang];
 const site = Astro.site ?? new URL('https://neuron101.miracdeprem.com');
 const tam = (yol: string) => new URL(yol, site).href;
@@ -34,15 +36,23 @@ const DIL_ADI = { tr: 'Türkçe', en: 'English' } as const;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={tam(diger[lang])} />
-    <link rel="alternate" hreflang="tr" href={tam(diger.tr)} />
-    <link rel="alternate" hreflang="en" href={tam(diger.en)} />
-    <link rel="alternate" hreflang="x-default" href={tam(diger.tr)} />
+    {
+      dizinlenmez ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={tam(diger[lang])} />
+          <link rel="alternate" hreflang="tr" href={tam(diger.tr)} />
+          <link rel="alternate" hreflang="en" href={tam(diger.en)} />
+          <link rel="alternate" hreflang="x-default" href={tam(diger.tr)} />
+        </>
+      )
+    }
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Neuron 101" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={tam(diger[lang])} />
+    {!dizinlenmez && <meta property="og:url" content={tam(diger[lang])} />}
     <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

@@ -19,7 +19,7 @@ adimlar:
     kisa: "Rebuild"
     metin: "The same weights also work in the other direction: p(v_i = 1 | h) = sigmoid(b_i + Σ_j W_ji h_j). Going down from the hidden probabilities to the visible ones rebuilds the digit; the squared error per pixel is {hata:3}, the test average {ortHata:3}. Unlike an autoencoder, the encoder and decoder share the same W, and the model is a probability distribution."
   cd:
-    baslik: "Training with contrastive divergence"
+    baslik: "Contrastive divergence training"
     kisa: "CD-1"
     metin: "The gradient of the probability has two terms: the units that switch on together in the data, and those that switch on together in samples the model makes itself. The second is expensive; Hinton proposed a one-step shortcut in 2002. Hidden units are sampled, and an image is sampled from them: the negative sample on the right differs from the input in {degisen} pixels. The weights move to strengthen what is seen in the data and weaken what the model makes up."
   enerji:

@@ -84,9 +84,13 @@ function useDar(ref: { current: HTMLElement | null }): boolean {
   return dar;
 }
 
+// Sekmelerin alttan açılan panel olduğu dar düzen; site.css'teki max-width: 759px kuralıyla aynı sınır.
+const ALT_PANEL = '(max-width: 759px)';
+const altPanelMi = () => typeof window !== 'undefined' && window.matchMedia(ALT_PANEL).matches;
+
 // Bir konunun çalışma masası, açık bir atlas gibi: solda levha sayfası, yani künye, levha ve adım rotası; sağda
-// metin sayfası, yani adım metni ve sekmeler. Sayfa hiçbir ekranda kaymaz. Telefonda levha üstte, adım metni
-// altında durur; sekmeler alttan açılan bir paneldir.
+// metin sayfası, yani adım metni ve sekmeler. Sayfa yalnızca yatay telefon gibi alçak ekranlarda kayar. Telefonda
+// levha üstte, adım metni altında durur; sekmeler alttan açılan bir paneldir.
 export default function KonuOynatici(props: Props) {
   const { ust, konuKlasoru, dil, sahneBasligi, sahne, girdiler, kod, metin, colab } = props;
   const ui = UI[dil];
@@ -103,7 +107,8 @@ export default function KonuOynatici(props: Props) {
   const [taslak, setTaslak] = useState<Record<string, string>>(
     Object.fromEntries(girdiler.map((g) => [g.id, String(g.varsayilan)])),
   );
-  const [hata, setHata] = useState<string | null>(null);
+  // Yazı kutusunun hatası, hangi girdide olduğuyla: yalnızca o kutu hatalı işaretlenir.
+  const [hata, setHata] = useState<{ id: string; mesaj: string } | null>(null);
   // Konunun adımları. Değer değişince adımlar yeniden hesaplanır ve oynatıcı başa döner; hedefAdim, oynatıcının
   // geri gideceği adımın sırasıdır. Adımlarla aynı durumda tutulur: sürüklerken değişiklikler art arda gelir ve her
   // yeni adım listesi kendi hedefini taşır, biri ötekinin hedefini silemez. onceki, değer değişmeden hemen önce o
@@ -185,38 +190,57 @@ export default function KonuOynatici(props: Props) {
     if (panelAcik) panel.current?.focus({ preventScroll: true });
   }, [panelAcik]);
 
+  // Panel yalnızca dar düzende açılır. Ekran genişleyince kapanır; yoksa yeniden daralınca kendiliğinden açılırdı.
+  useEffect(() => {
+    const sorgu = window.matchMedia(ALT_PANEL);
+    const degisti = () => {
+      if (!sorgu.matches) setPanelAcik(false);
+    };
+    sorgu.addEventListener('change', degisti);
+    return () => sorgu.removeEventListener('change', degisti);
+  }, []);
+
   async function konuyuYukle(): Promise<Konu | null> {
     const yukle = konuYukleyicileri[`../../../icerik/${konuKlasoru}/konu.ts`];
     return yukle ? (await yukle()).default : null;
   }
 
   // Değişen girdileri sınırlara uydurur, adımları yeniden hesaplar ve aynı adımda kalır. Sürükleme, kaydırıcı,
-  // yazı kutusu ve ok tuşları hep buradan geçer; sınırın dışına çıkan değer sınırda durur.
-  async function uygula(degisen: Readonly<Record<string, number>>) {
+  // yazı kutusu ve ok tuşları hep buradan geçer; sınırın dışına çıkan değer sınırda durur. Konunun modülü
+  // yüklenemezse false döner; değer değişmese de, örneğin adıma yuvarlanıp eskisine eşit çıksa da true döner.
+  async function uygula(degisen: Readonly<Record<string, number>>): Promise<boolean> {
     const k = konu ?? (await konuyuYukle());
-    if (!k) return;
+    if (!k) return false;
     const eski = sonGirdi.current;
     const uydurulan = girdiUygula(girdiler, eski, degisen);
     const yeni = k.uyarla ? girdiUygula(girdiler, eski, k.uyarla(eski, uydurulan)) : uydurulan;
-    if (girdiler.every((g) => yeni[g.id] === eski[g.id])) return;
+    if (girdiler.every((g) => yeni[g.id] === eski[g.id])) return true;
     sonGirdi.current = yeni;
-    setHata(null);
+    // Yalnızca değişen girdilerin hatası ve kutusu güncellenir; başka kutudaki hata ve yazılmakta olan metin kalır.
+    const degisenler = girdiler.filter((g) => yeni[g.id] !== eski[g.id]);
+    setHata((h) => (h && degisenler.some((g) => g.id === h.id) ? null : h));
     setGirdi(yeni);
-    setTaslak(Object.fromEntries(girdiler.map((g) => [g.id, String(yeni[g.id])])));
+    setTaslak((t) => ({ ...t, ...Object.fromEntries(degisenler.map((g) => [g.id, String(yeni[g.id])])) }));
     if (sahne.tur === 'labirent') setSecim(null);
     // Ekrandaki etiketler, bu çizimin girdileriyle; bir sonraki çizimde her etiket önceki yuvasında kalmaya çalışır.
     const ekrandaki = sahneEtiketleri(sahne, frame, metin.etiketler, doldurulan, dil, dar, tutamaclar, oncekiEtiketler);
     setUretim({ ...k.uret(yeni), hedefAdim: player.step, onceki: ekrandaki && { adim: player.step, etiketler: ekrandaki } });
+    return true;
   }
 
   // Yazı kutusundaki değer, kutudan çıkınca ya da Enter'a basınca uygulanır; sınırın dışındaysa uyarı çıkar.
   function yaziyiUygula(g: Girdi) {
     const v = Number((taslak[g.id] ?? '').replace(',', '.'));
     if ((taslak[g.id] ?? '').trim() === '' || !Number.isFinite(v) || v < g.min || v > g.max) {
-      setHata(doldur(ui.girdiHatasi, { etiket: metin.girdiler[g.id]?.etiket ?? g.id, min: g.min, max: g.max }, dil));
+      setHata({ id: g.id, mesaj: doldur(ui.girdiHatasi, { etiket: metin.girdiler[g.id]?.etiket ?? g.id, min: g.min, max: g.max }, dil) });
       return;
     }
-    void uygula({ [g.id]: v });
+    // Değer adıma yuvarlanıp eskisine eşit çıkarsa kutu yine uygulanan değeri göstermeli. Modül yüklenemediyse ya
+    // da yüklenirken kutuya yeniden yazıldıysa yazılan metin olduğu gibi kalır.
+    const yazilan = taslak[g.id];
+    void uygula({ [g.id]: v }).then((uygulandi) => {
+      if (uygulandi) setTaslak((t) => (t[g.id] === yazilan ? { ...t, [g.id]: String(sonGirdi.current[g.id]) } : t));
+    });
   }
 
   const aletler = konu?.aletler ?? [];
@@ -237,7 +261,7 @@ export default function KonuOynatici(props: Props) {
     setSekme('dene');
     const a = aletler.find((x) => x.id === id);
     if (a?.yon === 'yok') {
-      setPanelAcik(true);
+      if (altPanelMi()) setPanelAcik(true);
       odaklanacak.current = a.girdiler[0] ?? null;
     }
   }
@@ -300,8 +324,9 @@ export default function KonuOynatici(props: Props) {
     if (!yon) return;
     e.preventDefault();
     const yeni = SEKMELER[(i + yon + SEKMELER.length) % SEKMELER.length] ?? 'kod';
+    // Ok tuşu yalnızca sekmeyi değiştirir; odak yeni sekmede kalır ki ok tuşlarıyla gezmek sürsün. Paneli dar düzende
+    // tıklama ya da Enter açar.
     setSekme(yeni);
-    setPanelAcik(true);
     document.getElementById(`${kimlik}-sekme-${yeni}`)?.focus();
   }
 
@@ -425,7 +450,7 @@ export default function KonuOynatici(props: Props) {
                   ))}
                 </div>
               )}
-              {!secilebilir ? null : secimBilgi && !kalem ? (
+              {secilebilir && secimBilgi && !kalem && (
                 <>
                   <div className="secim-ust">
                     <span className="secim-etiketi">{ui.secim}</span>
@@ -440,8 +465,6 @@ export default function KonuOynatici(props: Props) {
                     ))}
                   </ul>
                 </>
-              ) : (
-                kalemler.length < 2 && <p className="secim-ipucu">{ui.secimIpucu}</p>
               )}
             </div>
           )}
@@ -493,7 +516,7 @@ export default function KonuOynatici(props: Props) {
                   tabIndex={sekme === s ? 0 : -1}
                   onClick={() => {
                     setSekme(s);
-                    setPanelAcik(true);
+                    if (altPanelMi()) setPanelAcik(true);
                   }}
                   onKeyDown={(e) => sekmeTusu(e, s)}
                   title={sekmeAdi[s]}
@@ -547,12 +570,12 @@ export default function KonuOynatici(props: Props) {
                           type="text"
                           inputMode="decimal"
                           value={deger}
-                          aria-describedby={`${kimlik}-${g.id}-ipucu`}
-                          aria-invalid={hata !== null}
+                          aria-describedby={hata?.id === g.id ? `${kimlik}-${g.id}-ipucu ${kimlik}-hata` : `${kimlik}-${g.id}-ipucu`}
+                          aria-invalid={hata?.id === g.id}
                           onFocus={() => setAletSecim(alet?.id ?? null)}
                           onChange={(e) => {
                             setTaslak({ ...taslak, [g.id]: e.target.value });
-                            setHata(null);
+                            setHata((h) => (h?.id === g.id ? null : h));
                           }}
                           onBlur={() => yaziyiUygula(g)}
                           onKeyDown={(e) => {
@@ -571,8 +594,8 @@ export default function KonuOynatici(props: Props) {
                   );
                 })}
                 {hata && (
-                  <p className="hata" role="alert">
-                    {hata}
+                  <p id={`${kimlik}-hata`} className="hata" role="alert">
+                    {hata.mesaj}
                   </p>
                 )}
                 <div className="dene-dugmeleri">
@@ -589,7 +612,12 @@ export default function KonuOynatici(props: Props) {
                     type="button"
                     onClick={() => {
                       setAletSecim(null);
-                      void uygula(Object.fromEntries(girdiler.map((g) => [g.id, g.varsayilan])));
+                      // Varsayılana dönüş bütün kutuları ve hatayı da temizler, değeri zaten varsayılan olanları da.
+                      void uygula(Object.fromEntries(girdiler.map((g) => [g.id, g.varsayilan]))).then((uygulandi) => {
+                        if (!uygulandi) return;
+                        setHata(null);
+                        setTaslak(Object.fromEntries(girdiler.map((g) => [g.id, String(sonGirdi.current[g.id])])));
+                      });
                     }}
                   >
                     {ui.varsayilan}

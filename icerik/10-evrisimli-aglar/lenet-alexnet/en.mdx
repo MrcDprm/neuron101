@@ -35,7 +35,7 @@ adimlar:
     kisa: "Fully connected"
     metin: "AlexNet's last three fully connected layers carry {fcParametre:b} parameters, {fcOran:1} percent of the network. Convolution layers share their weights across the image; fc6 instead connects each of the 256 × 6 × 6 = 9216 numbers to each of 4096 neurons. Most of the computation is in the convolutions, most of the memory in the fully connected layers. Later networks shrank these layers."
   fikirler:
-    baslik: "Three ideas that made AlexNet trainable"
+    baslik: "Three ideas behind AlexNet"
     kisa: "Ideas"
     metin: "ReLU: sigmoid and tanh saturate at large values and the gradient shrinks; ReLU's derivative on the positive side is 1, and the network learned several times faster. Dropout: in fc6 and fc7 half of the neurons were switched off at random during training, so that 60 million parameters would not memorize. Data augmentation: random 224 × 224 crops from 256 × 256 photos and horizontal flips multiplied the training set. Training took five to six days on two GPUs."
   ozet:

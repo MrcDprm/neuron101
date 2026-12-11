@@ -1,5 +1,6 @@
 ---
 import Temel from '@/layouts/Temel.astro';
+import { doldur } from '@/lib/bicim.ts';
 import { YAZILMIS, yazildiMi } from '@/lib/katalog.ts';
 import { konuAdresi, TOPLAM_KONU, UNITELER, type Dil } from '@/lib/yol.ts';
 
@@ -53,7 +54,6 @@ const hazir = YAZILMIS.length;
 const ilk = YAZILMIS[0];
 const ilkAdres = ilk ? konuAdresi(ilk.yol, dil) : null;
 const iki = (n: number) => String(n).padStart(2, '0');
-const doldur = (s: string, d: Record<string, number>) => s.replace(/\{(\w+)\}/g, (_, a: string) => String(d[a] ?? ''));
 
 // Levha numarası, yani konunun yoldaki sırası, ünitenin ilk konusundan devam eder.
 let sayac = 0;
@@ -140,7 +140,7 @@ const esyukselti = [...tepe(260, 300, 300, 200, 7, 0.3), ...tepe(980, 160, 330, 
       <div class="pafta-eylem">
         {ilkAdres && <a class="basla" href={ilkAdres}>{METIN.basla}</a>}
         <div class="pafta-ilerleme">
-          <span>{doldur(METIN.hazir, { n: hazir, toplam: TOPLAM_KONU })}</span>
+          <span>{doldur(METIN.hazir, { n: hazir, toplam: TOPLAM_KONU }, dil)}</span>
           <progress max={TOPLAM_KONU} value={hazir}>{hazir}</progress>
         </div>
         <p class="lejant" aria-hidden="true">

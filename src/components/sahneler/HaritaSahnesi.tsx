@@ -1,6 +1,7 @@
 import type { SceneState, Value } from '@root101/cekirdek';
 import { RENK } from '@neuron101/cizim';
 import { BOLGELER, KOMSULAR, type Bolge } from '@/lib/kisit.ts';
+import { dugmeTusu } from './izgaraKlavyesi.ts';
 
 // Kısıt grafı: Avustralya'nın bölgeleri yaklaşık yerlerinde daireler, komşular çizgiyle bağlı.
 // Atanan renk dairenin dolgusudur. Sağda atama sırası durur: geri dönüşte o satırın rengi silinir.
@@ -40,7 +41,7 @@ export default function HaritaSahnesi({ frame, baslik, etiketler, dar = false, k
   const dokunur = Boolean(kalem && onBoya);
   const ek = dar ? ' dar' : '';
   return (
-    <svg viewBox={`0 0 ${SAHNE.genislik} ${SAHNE.yukseklik}`} role="img" aria-label={baslik} className="harita-sahnesi">
+    <svg viewBox={`0 0 ${SAHNE.genislik} ${SAHNE.yukseklik}`} role={dokunur ? 'group' : 'img'} aria-label={baslik} className="harita-sahnesi">
       <rect width={SAHNE.genislik} height={SAHNE.yukseklik} fill={RENK.levha} />
       {KOMSULAR.map(([a, b]) => {
         const d = yaziOf(frame[`k-${a}-${b}`]?.['d']);
@@ -64,7 +65,12 @@ export default function HaritaSahnesi({ frame, baslik, etiketler, dar = false, k
         const d = yaziOf(e?.['d']);
         const { x, y } = YER[b];
         return (
-          <g key={b} className={dokunur ? 'harita-bolgesi dokunur' : 'harita-bolgesi'} onClick={dokunur ? () => onBoya?.(b) : undefined}>
+          <g
+            key={b}
+            className={dokunur ? 'harita-bolgesi dokunur' : 'harita-bolgesi'}
+            onClick={dokunur ? () => onBoya?.(b) : undefined}
+            {...(dokunur ? { role: 'button', tabIndex: 0, 'aria-label': b, onKeyDown: dugmeTusu(() => onBoya?.(b)) } : {})}
+          >
             {(d === 'simdi' || d === 'catisma') && (
               <circle cx={x} cy={y} r={YARICAP + 6} fill="none" stroke={RENK.rota} strokeWidth={2.5} strokeDasharray={d === 'catisma' ? '4 3' : undefined} />
             )}

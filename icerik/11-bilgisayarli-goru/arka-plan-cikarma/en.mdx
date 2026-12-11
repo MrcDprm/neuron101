@@ -11,7 +11,7 @@ adimlar:
     kisa: "Video"
     metin: "24 frames of 48 × 32 pixels from a fixed camera, with two letters and a ground line in the background. Three digits pass: 2 walks left to right, 7 right to left; 4 enters from the right and stands still from frame {durIlk} to {durSon}. On the left is frame {kare}, on the right the previous frame. Only the digits, the light and the noise change."
   kare-farki:
-    baslik: "The simplest way: frame difference"
+    baslik: "Simplest way: frame difference"
     kisa: "Frame diff"
     metin: "If the camera is fixed, the pixels that change are the things that move. The simplest way is to subtract each frame from the previous one pixel by pixel and threshold the difference: in this frame {farkHam} pixels pass the threshold, the ones painted red. Scattered dots on the ground, if any, are noise; they are cleaned up shortly. The method has a flaw: an object standing still is the same in both frames and vanishes from the difference. That is why a background model is kept instead of the previous frame."
   arka:
@@ -19,7 +19,7 @@ adimlar:
     kisa: "Background"
     metin: "The background model is an average updated from frame to frame: bg ← (1 − α) · bg + α · frame. The first background is the first frame. α is the learning rate, here {hiz:2}. Each new frame enters the background with this weight and older frames are forgotten exponentially. If a pixel changes for good, the background learns half of the change in about {yari:1} frames. The image on the right is the background before frame {kare} arrives; walking digits leave faint trails in it."
   fark:
-    baslik: "Subtract the background from the frame"
+    baslik: "Frame minus background"
     kisa: "Difference"
     metin: "The background is subtracted from the frame pixel by pixel and the absolute value is taken: |frame − bg|. Pixels that match the background are close to zero and look light. Pixels of a digit that is not in the background give a large difference and look dark. Because of noise the ground also shows differences of a few levels."
   esik:
@@ -35,7 +35,7 @@ adimlar:
     kisa: "Standing digit"
     metin: "Digit 4 has stood in place for {dur} frames. The background learns it a little more each frame: its share at that spot is 1 − (1 − α)^{dur} = {pay:2}. The difference is still above the threshold; {yuzde4} percent of the ink pixels of 4 are in the mask. Follow the mask of 4 from frame to frame in the strip. If 4 stands longer or the learning rate grows, it blends into the background."
   karisti:
-    baslik: "The standing 4 blended into the background"
+    baslik: "The idle 4 became background"
     kisa: "Standing digit"
     metin: "Digit 4 has stood in place for {dur} frames and the background has learned it: its share at that spot is 1 − (1 − α)^{dur} = {pay:2}. The difference between frame and background dropped below the threshold; only {yuzde4} percent of the ink pixels of 4 are in the mask. The strip shows 4 fading out frame by frame. A running average counts everything that does not move as background in time: a parked car also disappears from the mask after a few minutes. A smaller learning rate makes this happen later."
   hayalet:
@@ -47,7 +47,7 @@ adimlar:
     kisa: "Old place"
     metin: "Digit 4 started walking after frame {durSon}. Its trace in the background no longer passes the threshold: its share there is about {kalan:2}, and the framed region has {hayalet} foreground pixels. The background either never fully learned it or has forgotten the old place enough. Look at an earlier frame or a larger learning rate and a ghost appears in the old place."
   isik:
-    baslik: "Slow light changes join the background"
+    baslik: "Slow light joins the background"
     kisa: "Light"
     metin: "The light dims slowly over the video and the paper turns grey. The mean of the ground pixels, which no digit ever crossed, is {zemin0:1} in the first frame and {zeminT:1} in this one; 0 is blank paper, 255 is pen. The running average learns this change too: the ground of the background is {zeminArka:1}, following the light {gecikme:1} levels behind. Threshold {esik} and the median cover this lag and the noise; after the median {zeminTemiz} of the {zeminSay} ground pixels are foreground. Slow change goes into the background, fast change into the foreground."
   isik-sizdi:
