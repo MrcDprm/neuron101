@@ -57,7 +57,11 @@ export default function KodPaneli({ kod, girdi, anahtar, degerler, colab, ui, di
               onKeyDown={(e) => {
                 if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
                   e.stopPropagation();
-                  setSekme(s === 'sifirdan' ? 'kutuphane' : 'sifirdan');
+                  e.preventDefault();
+                  const yeni = s === 'sifirdan' ? 'kutuphane' : 'sifirdan';
+                  setSekme(yeni);
+                  // Odak yeni sekmeye geçer; eski düğme tabIndex -1 olduğu için odak orada kalırsa ikinci basış boşa gider.
+                  document.getElementById(`${kimlik}-${yeni}`)?.focus();
                 }
               }}
             >
