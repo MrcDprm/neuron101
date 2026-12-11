@@ -38,9 +38,12 @@ const TUSLAR: Readonly<Record<string, readonly [number, number]>> = {
 // bir komşunun yanına bırakılan nokta bir daha tutulamaz, parmak hep komşuyu yakalar.
 export default function Tutamaclar({ donusum, tutamaclar, secili, dar, onSec, onSurukle, onTus }: Props) {
   const katman = useRef<SVGSVGElement | null>(null);
+  // Görünüm için tutulan tutamaç; sürüklemenin kendisi aşağıdaki ref'tedir.
   const [tutulan, setTutulan] = useState<string | null>(null);
-  // Parmağın tutulduğu yer ile çapa arasındaki fark: parça tutulduğu yerden kaymadan sürüklenir.
-  const fark = useRef({ x: 0, y: 0 });
+  // Süren sürükleme: tutulan parça, onu tutan parmak ya da fare, parmağın tutulduğu yer ile çapa arasındaki fark.
+  // Fark sayesinde parça tutulduğu yerden kaymadan sürüklenir. Aynı anda tek sürükleme olur; ikinci parmak yok
+  // sayılır, yoksa iki parmak aynı parçayı çekiştirirdi.
+  const surukleme = useRef<{ id: string; isaretci: number; fark: { x: number; y: number } } | null>(null);
   // Telefonda sahne küçüldüğü için dokunma alanı büyür.
   const alan = dar ? 34 : 20;
   const halka = halkaOf(dar);
@@ -50,19 +53,33 @@ export default function Tutamaclar({ donusum, tutamaclar, secili, dar, onSec, on
     return m ? new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()) : null;
   }
 
-  // Basılan noktaya en yakın tutamaç. İki nokta aynı yerdeyse, örneğin biri ızgarada ötekinin üstüne
-  // bırakıldıysa, seçili olan, yani az önce taşınan tutulur.
-  function enYakin(e: PointerEvent<SVGGElement>, alan: Tutamac): Tutamac {
+  // Basılan noktayı dokunma alanında tutan tutamaçlar arasından merkezi en yakın olanı. Olayı alan tutamaç her
+  // zaman adaydır. İki nokta aynı yerdeyse, örneğin biri ızgarada ötekinin üstüne bırakıldıysa, seçili olan tutulur.
+  function enYakin(e: PointerEvent<SVGGElement>, hedef: Tutamac): Tutamac {
     const p = pikselNoktasi(e);
-    if (!p) return alan;
+    if (!p) return hedef;
+    const icinde = (t: Tutamac) =>
+      t.genislik !== undefined && t.yukseklik !== undefined
+        ? Math.abs(p.x - t.x) <= t.genislik / 2 && Math.abs(p.y - t.y) <= t.yukseklik / 2
+        : (t.x - p.x) ** 2 + (t.y - p.y) ** 2 <= alan ** 2;
     const uzaklik = (t: Tutamac) => (t.x - p.x) ** 2 + (t.y - p.y) ** 2;
     const dahaIyi = (t: Tutamac, en: Tutamac) => uzaklik(t) < uzaklik(en) || (uzaklik(t) === uzaklik(en) && t.id === secili);
-    return tutamaclar.reduce((en, t) => (dahaIyi(t, en) ? t : en), alan);
+    return tutamaclar.filter(icinde).reduce((en, t) => (dahaIyi(t, en) ? t : en), hedef);
   }
 
-  function bas(e: PointerEvent<SVGGElement>, alan: Tutamac) {
-    if (e.button !== 0) return;
-    const t = enYakin(e, alan);
+  // Başka bir parmak hala bir tutamağı sürüklüyor mu? Kayıt kalmış ama hiçbir tutamak o parmağı tutmuyorsa
+  // sürükleme bitmiştir; kayıt silinir, yoksa yeni sürükleme hiç başlayamazdı.
+  function baskaSurukleme(isaretci: number): boolean {
+    const s = surukleme.current;
+    if (!s || s.isaretci === isaretci) return false;
+    const suruyor = [...(katman.current?.querySelectorAll<SVGGElement>('.tutamac') ?? [])].some((g) => g.hasPointerCapture(s.isaretci));
+    if (!suruyor) surukleme.current = null;
+    return suruyor;
+  }
+
+  function bas(e: PointerEvent<SVGGElement>, hedef: Tutamac) {
+    if (e.button !== 0 || baskaSurukleme(e.pointerId)) return;
+    const t = enYakin(e, hedef);
     // Sürüklenmeyen parça yalnızca seçilir; değeri sağ panelde açılır.
     if (t.yon === 'yok') {
       e.preventDefault();
@@ -75,23 +92,27 @@ export default function Tutamaclar({ donusum, tutamaclar, secili, dar, onSec, on
     katman.current?.querySelector<SVGGElement>(`[data-tutamac="${CSS.escape(t.id)}"]`)?.focus({ preventScroll: true });
     e.currentTarget.setPointerCapture(e.pointerId);
     const p = pikselNoktasi(e);
-    fark.current = p ? { x: p.x - t.cx, y: p.y - t.cy } : { x: 0, y: 0 };
+    surukleme.current = { id: t.id, isaretci: e.pointerId, fark: p ? { x: p.x - t.cx, y: p.y - t.cy } : { x: 0, y: 0 } };
     setTutulan(t.id);
     onSec(t.id);
   }
 
-  // Hareket, basılan öğeden gelir; taşınan parça o öğe değil, tutulan tutamaçtır.
+  // Hareket, basılan öğeden gelir; taşınan parça o öğe değil, tutulan tutamaçtır. Yalnızca sürüklemeyi başlatan
+  // parmağın hareketi sayılır.
   function tasi(e: PointerEvent<SVGGElement>) {
-    const id = tutulan;
-    if (id === null || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    const s = surukleme.current;
+    if (!s || e.pointerId !== s.isaretci) return;
     const p = pikselNoktasi(e);
     if (!p) return;
-    const x = Math.min(donusum.genislik, Math.max(0, p.x - fark.current.x));
-    const y = Math.min(donusum.yukseklik, Math.max(0, p.y - fark.current.y));
-    onSurukle(id, donusum.geri(x, y));
+    const x = Math.min(donusum.genislik, Math.max(0, p.x - s.fark.x));
+    const y = Math.min(donusum.yukseklik, Math.max(0, p.y - s.fark.y));
+    onSurukle(s.id, donusum.geri(x, y));
   }
 
+  // Parmak kalkınca, tarayıcı sürüklemeyi kesince ya da olayı tutan öğe ekrandan kalkınca sürükleme biter.
   function birak(e: PointerEvent<SVGGElement>) {
+    if (surukleme.current?.isaretci !== e.pointerId) return;
+    surukleme.current = null;
     if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
     setTutulan(null);
   }
@@ -132,6 +153,7 @@ export default function Tutamaclar({ donusum, tutamaclar, secili, dar, onSec, on
             onPointerMove={tasi}
             onPointerUp={birak}
             onPointerCancel={birak}
+            onLostPointerCapture={birak}
             onKeyDown={(e) => tus(e, t)}
           >
             {t.genislik !== undefined && t.yukseklik !== undefined ? (
