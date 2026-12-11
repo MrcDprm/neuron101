@@ -29,7 +29,7 @@ adimlar:
   filtreler:
     baslik: "Öğrenilen filtreler"
     kisa: "Filtreler"
-    metin: "Solda 64 gizli birimin her birinin 256 ağırlığı 16 × 16 görüntü olarak çizildi; koyu yerler pozitif ağırlık. Birçoğu bir kalem darbesine benzer: bir eğri, bir dik çizgi, bir halka parçası. Bunlar etiket görmeden öğrenildi. RBM'in gizli olasılıklarıyla eğitilen lojistik regresyon deneme rakamlarının yüzde {ozellik:1} kadarını doğru sınıflandırır; ham piksellerle yüzde {ham:1}."
+    metin: "Solda 64 gizli birimin her birinin 256 ağırlığı 16 × 16 görüntü olarak çizildi; koyu yerler pozitif ağırlık. Birçoğu bir kalem darbesine benzer: bir eğri, bir dik çizgi, bir halka parçası. Bunlar etiket görmeden öğrenildi. RBM'in gizli olasılıklarıyla eğitilen lojistik regresyon deneme rakamlarının yüzde {ozellik:1} kadarını doğru sınıflandırır; ham piksellerle yüzde {ham:1}. Veri basit olduğu için ham pikseller zaten neredeyse tam sonuç verir; 64 özellik 4 kat az girdiyle aynı düzeye yaklaşır."
   gibbs:
     baslik: "Gürültüden Gibbs zinciri"
     kisa: "Gibbs"
@@ -62,7 +62,7 @@ etiketler:
   enerji: "F(rakam) = {serbest:1}, F(gürültü) = {serbestGurultu:1}"
   filtreler: "64 gizli birimin ağırlıkları"
   zincir: "gürültüden Gibbs zinciri"
-dene: "Tohumu değiştir ve zincirin hangi rakama vardığına bak; bazı tohumlarda zincir iki rakam arasında gidip gelir. Rakamı 1 yap: 1'in mürekkebi az olduğu için serbest enerjisi daha yüksektir ama gürültüden yine çok düşüktür. Filtrelerde 0'ın halkasına ve 1'in dik çizgisine benzeyenleri bul."
+dene: "Tohumu değiştir ve zincirin hangi rakama vardığına bak; bazı tohumlarda zincir iki rakam arasında gidip gelir. Rakamı 1 yap: serbest enerjisi 3'ünkünden de düşük çıkar, model 1'i daha olası bulur. Aynı sayıda mürekkepli pikselden kurulan gürültünün enerjisi ise yine çok yüksektir. Filtrelerde 0'ın halkasına ve 1'in dik çizgisine benzeyenleri bul."
 cozumluSoru:
   soru: "Bir RBM'de iki görüntünün serbest enerjisi F(a) = −90 ve F(b) = −85. Model a'yı b'den kaç kat olası bulur?"
   adimlar:

@@ -25,7 +25,7 @@ adimlar:
   egitim:
     baslik: "Training layer by layer"
     kisa: "Training"
-    metin: "The two RBMs were trained separately. First the bottom RBM was trained on the digits with CD-1 and its weights were frozen. Then for each training digit the hidden units of the bottom RBM were sampled, the label of the digit was appended, and the top RBM was trained on these 74-unit vectors. {parametre:b} parameters in total. Hinton, Osindero and Teh showed in 2006 that this greedy method improves a bound on the model's probability each time a layer is added."
+    metin: "The two RBMs were trained separately. First the bottom RBM was trained on the digits with CD-1 and its weights were frozen. Then for each training digit the hidden units of the bottom RBM were sampled, the label of the digit was appended, and the top RBM was trained on these 74-unit vectors. {parametre:b} parameters in total. Hinton, Osindero and Teh showed in 2006 that this greedy method improves a bound on the model's probability each time a layer is added. The wake-sleep fine-tuning of the same paper, a second stage that adjusts the layers together, is not done here."
   zincir:
     baslik: "The chain step by step"
     kisa: "Steps"

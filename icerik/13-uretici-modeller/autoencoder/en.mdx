@@ -25,7 +25,7 @@ adimlar:
   pca:
     baslik: "PCA of the same size"
     kisa: "PCA"
-    metin: "The PCA of unit 7 also reduces data to a few dimensions and rebuilds it, but only linearly: the digit is a weighted sum of {darbogaz} components. On the right is the same digit rebuilt from {darbogaz} components, with error {hataPca:3}. The encoder and decoder of an autoencoder are not linear; thanks to the ReLUs, a code of the same size carries more."
+    metin: "The PCA of unit 7 also reduces data to a few dimensions and rebuilds it, but only linearly: the digit is a weighted sum of {darbogaz} components. On the right is the same digit rebuilt from {darbogaz} components, with error {hataPca:3}. The encoder and decoder of an autoencoder are not linear; thanks to the ReLUs, a code of the same size carries more on average: the mean error over the test digits is smaller for the autoencoder, but for some single digits PCA can be ahead."
   ortalama:
     baslik: "Over all test digits"
     kisa: "Average"

@@ -33,7 +33,7 @@ adimlar:
   wgan:
     baslik: "WGAN"
     kisa: "WGAN"
-    metin: "WGAN, the 2017 method of Arjovsky and colleagues, turns the discriminator into a critic: its output is not a probability but an unbounded score. Its loss is the mean score of the generated points minus that of the real ones; a gradient penalty keeps the critic's slope close to 1. On the left is the probability of the standard discriminator, on the right the critic's score. The critic's score changes smoothly across the plane, and the generator finds a direction from everywhere. The code in the panel shows the standard loss; in WGAN the loss lines change by this difference."
+    metin: "WGAN, the 2017 method of Arjovsky and colleagues, turns the discriminator into a critic: its output is not a probability but an unbounded score. Its loss is the mean score of the generated points minus that of the real ones. The original WGAN clipped the critic's weights; here WGAN-GP, proposed by Gulrajani and colleagues in the same year, is used: a gradient penalty keeps the critic's slope close to 1. On the left is the probability of the standard discriminator, on the right the critic's score. The critic's score changes smoothly across the plane, and the generator finds a direction from everywhere. The code in the panel shows the standard loss; in WGAN the loss lines change by this difference."
   ozet:
     baslik: "Why it matters"
     kisa: "Summary"

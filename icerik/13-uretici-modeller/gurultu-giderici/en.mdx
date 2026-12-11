@@ -21,7 +21,7 @@ adimlar:
   giderici:
     baslik: "Denoiser"
     kisa: "Denoiser"
-    metin: "A second model with the same structure was trained on noisy inputs. Its error is {hataGiderici:3}; the digit on the right is very close to the clean one. The only difference between the two models is the training data: the number of weights, the bottleneck and the loss are the same."
+    metin: "A second model with the same structure was trained on noisy inputs. Its error is {hataGiderici:3}; compare the digit on the right with the one in the middle. The only difference between the two models is the training data: the number of weights, the bottleneck and the loss are the same."
   egitim:
     baslik: "In training the input is damaged, the target clean"
     kisa: "Training"
@@ -29,7 +29,7 @@ adimlar:
   ortalama:
     baslik: "Over all test digits"
     kisa: "Average"
-    metin: "At this type and level, the mean error over 1000 test digits is {ortGurultu:3} for the noisy input, {ortDuz:3} for the plain model and {ortGiderici:3} for the denoiser. The denoiser makes {kat:1} times less error than the plain model. The gap grows with the level; at level 0.1 the two models are almost equal, because the noise is small anyway."
+    metin: "At this type and level, the mean error over 1000 test digits is {ortGurultu:3} for the noisy input, {ortDuz:3} for the plain model and {ortGiderici:3} for the denoiser. The denoiser makes {kat:1} times less error than the plain model. The gap grows with the level; at level 0.1 the two models are almost equal, because the noise is small anyway. With Gaussian noise at 0.1 both models make the input slightly worse: the error of the noisy input is smaller than either of theirs."
   ozet:
     baslik: "Why it matters"
     kisa: "Summary"

@@ -29,7 +29,7 @@ adimlar:
   filtreler:
     baslik: "Learned filters"
     kisa: "Filters"
-    metin: "On the left, the 256 weights of each of the 64 hidden units are drawn as a 16 × 16 image; dark areas are positive weights. Many look like a pen stroke: a curve, an upright line, part of a ring. They were learned without seeing a label. Logistic regression trained on the hidden probabilities of the RBM classifies {ozellik:1} percent of the test digits correctly; with raw pixels {ham:1} percent."
+    metin: "On the left, the 256 weights of each of the 64 hidden units are drawn as a 16 × 16 image; dark areas are positive weights. Many look like a pen stroke: a curve, an upright line, part of a ring. They were learned without seeing a label. Logistic regression trained on the hidden probabilities of the RBM classifies {ozellik:1} percent of the test digits correctly; with raw pixels {ham:1} percent. The data is simple, so raw pixels already give a nearly perfect result; the 64 features come close to the same level with 4 times fewer inputs."
   gibbs:
     baslik: "Gibbs chain from noise"
     kisa: "Gibbs"
@@ -62,7 +62,7 @@ etiketler:
   enerji: "F(digit) = {serbest:1}, F(noise) = {serbestGurultu:1}"
   filtreler: "weights of 64 hidden units"
   zincir: "Gibbs chain from noise"
-dene: "Change the seed and see which digit the chain reaches; for some seeds the chain moves back and forth between two digits. Set the digit to 1: a 1 has little ink, so its free energy is higher, but still far below the noise. In the filters, find the ones that look like the ring of a 0 and the upright stroke of a 1."
+dene: "Change the seed and see which digit the chain reaches; for some seeds the chain moves back and forth between two digits. Set the digit to 1: its free energy comes out even lower than that of the 3, so the model finds the 1 more probable. The energy of noise built from the same number of inked pixels is still far higher. In the filters, find the ones that look like the ring of a 0 and the upright stroke of a 1."
 cozumluSoru:
   soru: "In an RBM, the free energies of two images are F(a) = −90 and F(b) = −85. How many times more probable does the model find a than b?"
   adimlar:
