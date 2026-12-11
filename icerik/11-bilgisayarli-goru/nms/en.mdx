@@ -2,6 +2,7 @@
 baslik: "How non-maximum suppression removes extra boxes on the same object"
 terim: "NMS"
 karsilik: "Non-maximum suppression"
+aciklama: "Non-maximum suppression keeps the most confident box around an object and removes the boxes that overlap it above an IoU threshold."
 tanim: "Detection networks usually give several boxes around one object. NMS sorts the boxes by confidence, keeps the most confident box and removes the boxes whose IoU with it is above a threshold; then it repeats the same work with the remaining boxes. In the end most objects are left with a single box."
 zorluk: orta
 sure: 8
