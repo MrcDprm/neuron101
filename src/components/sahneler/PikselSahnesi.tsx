@@ -2,6 +2,7 @@ import type { SceneState, Value } from '@root101/cekirdek';
 import { useRef, type PointerEvent } from 'react';
 import { RENK } from '@neuron101/cizim';
 import { doldur, sabitSayi, sayi } from '@/lib/bicim.ts';
+import { useIzgaraKlavyesi } from './izgaraKlavyesi.ts';
 
 // Piksel tahtası: rakam çizilen ızgara, gizli katmanın küçük ızgarası, bir nöronun ağırlık haritası ve on
 // olasılık çubuğu. Izgaralar üç biçimde boyanır: ikili, dolu hücre mürekkep; gri, değer kadar koyu; ısı, artı
@@ -300,6 +301,8 @@ interface Props {
   readonly dil: 'tr' | 'en';
   readonly kalem?: string | null;
   readonly onBoya?: ((id: string) => void) | undefined;
+  // Izgara dokunulabilirken ekran okuyucuya söylenen klavye kullanımı.
+  readonly klavyeIpucu?: string;
 }
 
 function hucreRengi(z: Izgara, v: number): { fill: string; opacity: number } {
@@ -312,11 +315,16 @@ function hucreRengi(z: Izgara, v: number): { fill: string; opacity: number } {
 // Katman türlerinin rengi: evrişim rota kırmızısı, pooling göl mavisi, tam bağlı pirinç, artık blok koyu toprak.
 const TENSOR_RENGI: Readonly<Record<TensorTuru, string>> = { girdi: RENK.murekkep, conv: RENK.rota, pool: RENK.gol, fc: RENK.pirinc, artik: RENK.toprak[5] };
 
-export default function PikselSahnesi({ frame, baslik, etiketler, degerler, dil, kalem = null, onBoya }: Props) {
+export default function PikselSahnesi({ frame, baslik, etiketler, degerler, dil, kalem = null, onBoya, klavyeIpucu = '' }: Props) {
   const y = pikselYerlesimi(frame, etiketler, degerler, dil);
   // Bir çizgi boyunca en son boyanan hücre: ızgara ve hücre sırası. Aynı hücre art arda boyanmaz.
   const son = useRef<{ z: string; r: number; c: number } | null>(null);
   const dokunulur = y.izgaralar.filter((z) => z.dokun);
+  // Klavyeyle ilk dokunulabilen ızgarada çizilir; konularda dokunulabilen ızgara tektir.
+  const klavyeIzgarasi = kalem && onBoya ? dokunulur[0] : undefined;
+  const klavye = useIzgaraKlavyesi(klavyeIzgarasi?.m ?? 0, klavyeIzgarasi?.n ?? 0, (r, c) => {
+    if (klavyeIzgarasi) onBoya?.(`${klavyeIzgarasi.dokun}${r * klavyeIzgarasi.n + c}`);
+  });
 
   function hucre(e: PointerEvent<SVGSVGElement>) {
     const m = e.currentTarget.getScreenCTM();
@@ -360,8 +368,9 @@ export default function PikselSahnesi({ frame, baslik, etiketler, degerler, dil,
   return (
     <svg
       viewBox={`0 0 ${SAHNE.genislik} ${SAHNE.yukseklik}`}
-      role="img"
-      aria-label={baslik}
+      role={klavyeIzgarasi ? 'application' : 'img'}
+      aria-label={klavyeIzgarasi ? `${baslik}. ${klavyeIpucu}` : baslik}
+      {...(klavyeIzgarasi ? klavye.svg : {})}
       className={kalem && dokunulur.length > 0 ? 'piksel-sahnesi boyanir' : 'piksel-sahnesi'}
       onPointerDown={bas}
       onPointerMove={(e) => {
@@ -545,6 +554,18 @@ export default function PikselSahnesi({ frame, baslik, etiketler, degerler, dil,
           {t.metin}
         </text>
       ))}
+      {klavyeIzgarasi && klavye.odakta && (
+        <rect
+          x={klavyeIzgarasi.x + klavye.imlec[1] * klavyeIzgarasi.h - 1.5}
+          y={klavyeIzgarasi.y + klavye.imlec[0] * klavyeIzgarasi.h - 1.5}
+          width={klavyeIzgarasi.h + 3}
+          height={klavyeIzgarasi.h + 3}
+          fill="none"
+          stroke={RENK.pirinc}
+          strokeWidth={2.5}
+          className="klavye-imleci"
+        />
+      )}
     </svg>
   );
 }

@@ -5,6 +5,8 @@ import type { TutamacYeri } from '@/lib/donusum.ts';
 import type { VeriTanimi } from '@/lib/konu.ts';
 import { KUME_RENK } from '@/lib/kumeleme.ts';
 import { AKTIVASYON } from '@/lib/sinir.ts';
+import { UI } from '@/i18n/ui.ts';
+import { dugmeTusu } from './izgaraKlavyesi.ts';
 import {
   ayir,
   capaUzakligi,
@@ -408,7 +410,7 @@ export default function VeriSahnesi({ veri, frame, baslik, etiketler, degerler, 
   // Sabit yazının sınıfı; tutamaç halkasının altında kalan yazı soluk çizilir.
   const sinif = (ad: string, soluk: boolean) => `${ad}${ek}${soluk ? ' halka-altinda' : ''}`;
   return (
-    <svg viewBox={`0 0 ${SAHNE.genislik} ${SAHNE.yukseklik}`} role="img" aria-label={baslik} className="veri-sahnesi">
+    <svg viewBox={`0 0 ${SAHNE.genislik} ${SAHNE.yukseklik}`} role={dokunur ? 'group' : 'img'} aria-label={baslik} className="veri-sahnesi">
       <rect width={SAHNE.genislik} height={SAHNE.yukseklik} fill={RENK.levha} />
 
       {y.tablo && (
@@ -547,8 +549,13 @@ export default function VeriSahnesi({ veri, frame, baslik, etiketler, degerler, 
       {y.egriler.map((c) => (
         <path key={c.id} d={c.yol} fill="none" stroke={c.renk} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" opacity={c.opak} />
       ))}
-      {y.noktalar.map((n) => (
-        <g key={n.id} className={dokunur ? 'veri-noktasi dokunur' : undefined} onClick={dokunur ? () => onBoya?.(n.id) : undefined}>
+      {y.noktalar.map((n, i) => (
+        <g
+          key={n.id}
+          className={dokunur ? 'veri-noktasi dokunur' : undefined}
+          onClick={dokunur ? () => onBoya?.(n.id) : undefined}
+          {...(dokunur ? { role: 'button', tabIndex: 0, 'aria-label': doldur(UI[dil].nokta, { n: i + 1 }, dil), onKeyDown: dugmeTusu(() => onBoya?.(n.id)) } : {})}
+        >
           {/* Dokunma alanı noktadan geniş: parmakla da tutturulur. */}
           {dokunur && <circle cx={n.x} cy={n.y} r={dar ? 26 : 16} fill="transparent" />}
           {n.kare ? (
