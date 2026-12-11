@@ -52,7 +52,7 @@ const DIL_ADI = { tr: 'Türkçe', en: 'English' } as const;
     <meta property="og:site_name" content="Neuron 101" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={tam(diger[lang])} />
+    {!dizinlenmez && <meta property="og:url" content={tam(diger[lang])} />}
     <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

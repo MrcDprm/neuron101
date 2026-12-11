@@ -17,6 +17,8 @@
   --murekkep: #22302b;
   --levha-soluk: #4e5d55;
   --levha-rota: #b5452f;
+  /* Levha karanlık temada da açık kalır; üstündeki odak işareti de koyu kalır. */
+  --levha-odak: #2f5f80;
   --toprak-0: #ede6cf;
   --toprak-1: #d8c9a1;
   --toprak-2: #c5ae80;
@@ -1919,6 +1921,19 @@ body.masa-sayfasi .ust .nasil-dugmesi + .dil {
 .piksel-sahnesi.boyanir {
   cursor: crosshair;
   touch-action: none;
+}
+
+/* Harita bölgeleri ve veri noktaları düğmedir. SVG grubunun çevresine çizilen odak çizgisi tarayıcıdan tarayıcıya
+   değişir; odak, bölgenin dairesinde ve noktanın dokunma halkasında odak renginde gösterilir. */
+.harita-bolgesi.dokunur:focus-visible,
+.veri-noktasi.dokunur:focus-visible {
+  outline: none;
+}
+
+.harita-bolgesi.dokunur:focus-visible > circle:last-of-type,
+.veri-noktasi.dokunur:focus-visible > circle[fill='transparent'] {
+  stroke: var(--levha-odak);
+  stroke-width: 4px;
 }
 
 /* Klavyeyle çizilen sahnelerde odak çizgisi levhanın içine çekilir; levha kutusu taşanı kırpar. */
