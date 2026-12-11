@@ -2,6 +2,7 @@
 import Temel from '@/layouts/Temel.astro';
 import { doldur } from '@/lib/bicim.ts';
 import { YAZILMIS, yazildiMi } from '@/lib/katalog.ts';
+import { anaSayfaVerisi } from '@/lib/yapisalVeri.ts';
 import { konuAdresi, TOPLAM_KONU, UNITELER, type Dil } from '@/lib/yol.ts';
 
 interface Props {
@@ -128,7 +129,14 @@ function tepe(cx: number, cy: number, rx: number, ry: number, katman: number, fa
 const esyukselti = [...tepe(260, 300, 300, 200, 7, 0.3), ...tepe(980, 160, 330, 230, 8, 1.7), ...tepe(700, 560, 260, 150, 5, 2.6)];
 ---
 
-<Temel title={METIN.title} description={METIN.description} lang={dil} diger={{ tr: '/', en: '/en' }} tekEkran>
+<Temel
+  title={METIN.title}
+  description={METIN.description}
+  lang={dil}
+  diger={{ tr: '/', en: '/en' }}
+  yapisal={anaSayfaVerisi(dil, METIN.title, METIN.description)}
+  tekEkran
+>
   <main class="pafta">
     <section class="pafta-giris">
       <div class="pafta-yazi">

@@ -4,6 +4,7 @@ import '@fontsource-variable/schibsted-grotesk/wght-italic.css';
 import '@fontsource-variable/martian-mono';
 import '@/styles/site.css';
 import { UI } from '@/i18n/ui.ts';
+import { ldJson } from '@/lib/yapisalVeri.ts';
 
 interface Props {
   title: string;
@@ -19,9 +20,11 @@ interface Props {
   konum?: { unite: string; konu: string };
   // Bulunamayan sayfa gibi arama motorunda görünmemesi gereken sayfalar: canonical ve hreflang yazılmaz.
   dizinlenmez?: boolean;
+  // Arama motorları için JSON-LD: ana sayfada site ve kurs, konu sayfasında ders ve yolu.
+  yapisal?: readonly object[];
 }
 
-const { title, description, lang = 'tr', diger, masa = false, tekEkran = false, konum, dizinlenmez = false } = Astro.props;
+const { title, description, lang = 'tr', diger, masa = false, tekEkran = false, konum, dizinlenmez = false, yapisal = [] } = Astro.props;
 const ui = UI[lang];
 const site = Astro.site ?? new URL('https://neuron101.miracdeprem.com');
 const tam = (yol: string) => new URL(yol, site).href;
@@ -54,6 +57,13 @@ const DIL_ADI = { tr: 'Türkçe', en: 'English' } as const;
     <meta property="og:description" content={description} />
     {!dizinlenmez && <meta property="og:url" content={tam(diger[lang])} />}
     <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'tr' ? 'en_US' : 'tr_TR'} />
+    <meta property="og:image" content={tam(`/paylasim-${lang}.png`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ui.paylasimGorseli} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {yapisal.map((v) => <script type="application/ld+json" is:inline set:html={ldJson(v)} />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#eaeee6" media="(prefers-color-scheme: light)" />
