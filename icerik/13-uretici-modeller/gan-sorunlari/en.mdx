@@ -1,0 +1,121 @@
+---
+baslik: "Problems of GAN training: mode collapse, vanishing gradients and WGAN"
+terim: "Mode collapse"
+karsilik: "Mode collapse"
+tanim: "GAN training depends on a balance between two networks, and that balance breaks easily. The two best-known problems are mode collapse and vanishing gradients: the generator starts producing only a few kinds of data, or the discriminator gets too good and no gradient reaches the generator. Methods such as the Wasserstein GAN reduce these problems by changing the loss."
+zorluk: zor
+sure: 10
+adimlar:
+  veri:
+    baslik: "8 clusters on a circle"
+    kisa: "Data"
+    metin: "To see the problems, a simpler dataset than digits: 8 small clusters on a circle of radius 2 in the plane. Each point is 2 numbers, so everything the generator produces can be seen in a single picture. A good generator should put points into all 8 clusters."
+  uretilen:
+    baslik: "Generated points"
+    kisa: "Generated"
+    metin: "The generator passes 2 numbers of noise through two hidden layers of 32 LeakyReLU units each and turns them into a point in the plane. On the right, 1000 noise vectors passed through the generator at step {adim:b} are red, the real data is faint. A cluster counts as caught if at least 10 points fall closer than 0.2 to its center: {kume} clusters. The share of points that fall near a cluster is {oran:0} percent."
+  ayirici:
+    baslik: "How the discriminator sees the plane"
+    kisa: "Discriminator"
+    metin: "The shading in the background is the discriminator's verdict for every place in the plane: dark places count as real, light places as generated. The generator pushes its points toward the dark regions. Because the discriminator is trained again at every step, the dark regions move too; the generator chases a moving target. In WGAN the shading is not a probability but an unbounded score."
+  zaman:
+    baslik: "Over training"
+    kisa: "Time"
+    metin: "Steps 0, 500, 1000, 2000, 4000 and 8000 of the same training, with the number of caught clusters below them. At first the generator puts all its points on a short line near the center. In balanced training the points first spread over the whole disk, then settle on the circle and grow denser around the clusters. The clusters do not fill at the same speed; at the last step some clusters get fewer than 10 points."
+  cokus:
+    baslik: "Mode collapse"
+    kisa: "Collapse"
+    metin: "The three trainings started with the same networks, the same data and the same seed; at step {adim:b} the numbers of caught clusters are {kume0}, {kume1} and {kume2}. In unbalanced training the generator takes 5 steps for every discriminator step. It finds the discriminator's current weak spot and piles all its points there; when the discriminator closes that spot, it moves them all somewhere else. This is called mode collapse: the generator produces not the whole data but the single kind that fools the discriminator best at that moment."
+  sonme:
+    baslik: "Vanishing gradients"
+    kisa: "Vanishing"
+    metin: "At the other extreme the discriminator is too good. Before the generator was trained at all, the discriminator was trained for {sonmeAdim:b} steps; the mean probability it gives the generated points is {sonmeD:5}. In this state the original loss log(1 − D) sends the generator a gradient of size {doyan:4}, while the non-saturating loss −log D sends {doymayan:2}: a difference of about {oranSonme:b} times. With the saturating loss, the derivative is near zero while D is near zero; the generator cannot learn. That is why the non-saturating loss of the previous topic is used."
+  wgan:
+    baslik: "WGAN"
+    kisa: "WGAN"
+    metin: "WGAN, the 2017 method of Arjovsky and colleagues, turns the discriminator into a critic: its output is not a probability but an unbounded score. Its loss is the mean score of the generated points minus that of the real ones. The original WGAN clipped the critic's weights; here WGAN-GP, proposed by Gulrajani and colleagues in the same year, is used: a gradient penalty keeps the critic's slope close to 1. On the left is the probability of the standard discriminator, on the right the critic's score. The critic's score changes smoothly across the plane, and the generator finds a direction from everywhere. The code in the panel shows the standard loss; in WGAN the loss lines change by this difference."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "The weak point of GANs is training: learning rates, the step ratio of the two networks and the choice of loss change the result a lot. Methods such as WGAN, spectral normalization and a moving average of the weights made training more robust. In later years diffusion models largely took the place of GANs in image generation; their training is not a two-network game but the minimization of a single loss."
+hesap:
+  - "x̃ = G(z), z ~ N(0, I), 2 numbers"
+  - "step {adim:b}: {kume} clusters, {oran:0} percent near"
+  - "standard: max log D(x) + log(1 − D(x̃))"
+  - "WGAN: max mean f(x) − mean f(x̃) − 10 (‖∇f‖ − 1)²"
+  - "saturating gradient {doyan:4}, non-saturating {doymayan:2}"
+girdiler:
+  yontem:
+    etiket: "Training"
+    ipucu: "0 balanced, 1 unbalanced, 2 WGAN."
+  an:
+    etiket: "Training moment"
+    ipucu: "0 to 5: steps 0, 500, 1000, 2000, 4000 and 8000."
+etiketler:
+  veri: "real data: 8 clusters"
+  uretilen0: "balanced, step {adim:b}"
+  uretilen1: "unbalanced, step {adim:b}"
+  uretilen2: "WGAN, step {adim:b}"
+  kume: "{kume} clusters caught"
+  puan0: "discriminator output"
+  puan1: "discriminator output"
+  puan2: "critic score"
+  zaman0: "over balanced training"
+  zaman1: "over unbalanced training"
+  zaman2: "over WGAN training"
+  zk0: "{k0} of 8"
+  zk1: "{k1} of 8"
+  zk2: "{k2} of 8"
+  zk3: "{k3} of 8"
+  zk4: "{k4} of 8"
+  zk5: "{k5} of 8"
+  dengeli: "balanced"
+  dengesiz: "unbalanced"
+  wgan: "WGAN"
+  uk0: "{kume0} clusters"
+  uk1: "{kume1} clusters"
+  uk2: "{kume2} clusters"
+  sonme: "size of the generator's gradient"
+  doyan: "saturating: {doyan:3}"
+  doymayan: "non-saturating: {doymayan:2}"
+  ayirici: "discriminator"
+  elestirmen: "WGAN critic"
+dene: "Set training to 1 and slide the moment from 1 to 5: see the points jump together from one place to another. Set training to 2, look at the same moments and compare how the clusters fill. Set the moment to 0 to see the points of the untrained generator."
+cozumluSoru:
+  soru: "The discriminator gives a generated point D = 0.01. Given that the derivative of D with respect to l is D(1 − D) when D = sigmoid(l), what are the derivatives of the saturating loss log(1 − D) and the non-saturating loss −log D with respect to l?"
+  adimlar:
+    - "For log(1 − D): −D(1 − D) / (1 − D) = −D = −0.01."
+    - "For −log D: −D(1 − D) / D = −(1 − D) = −0.99."
+  cevap: "−0.01 and −0.99. The gradient of the non-saturating loss is 99 times larger; the surer the discriminator, the wider the gap."
+sorular:
+  - soru: "What is mode collapse?"
+    secenekler:
+      - "The generator producing only one or a few kinds of the data"
+      - "The discriminator's loss dropping to zero"
+      - "The generator's weights growing very large"
+    dogru: 0
+    aciklama: "A collapsed generator loses variety: every noise vector goes to the same or a few similar samples."
+  - soru: "If the discriminator always gives generated samples D ≈ 0, which generator loss gives the larger gradient?"
+    secenekler:
+      - "The non-saturating loss −log D"
+      - "The saturating loss log(1 − D)"
+      - "Both give the same gradient"
+    dogru: 0
+    aciklama: "The derivative of the saturating loss is −D and vanishes while D is near zero; that of the non-saturating loss is −(1 − D) and stays near −1."
+  - soru: "What does the WGAN critic output?"
+    secenekler:
+      - "An unbounded score"
+      - "A probability between 0 and 1"
+      - "A class label"
+    dogru: 0
+    aciklama: "The critic has no sigmoid in its last layer; the loss is the difference of scores."
+kaynaklar:
+  - eser: "Arjovsky and Bottou, ICLR, 2017"
+    baslik: "Towards Principled Methods for Training Generative Adversarial Networks"
+  - eser: "Arjovsky, Chintala and Bottou, ICML, 2017"
+    baslik: "Wasserstein Generative Adversarial Networks"
+  - eser: "Gulrajani and colleagues, NeurIPS, 2017"
+    baslik: "Improved Training of Wasserstein GANs"
+  - eser: "Metz and colleagues, ICLR, 2017"
+    baslik: "Unrolled Generative Adversarial Networks"
+---

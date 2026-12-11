@@ -1,0 +1,119 @@
+---
+baslik: "Variational autoencoder: a latent space without gaps"
+terim: "Variational autoencoder, VAE"
+karsilik: "Variational autoencoder"
+tanim: "A variational autoencoder, VAE for short, is an autoencoder whose encoder gives a probability distribution instead of a single code. The code is sampled from that distribution, and a term that pulls the distribution toward a standard normal is added to the loss. The latent space then has no gaps, and a random point taken from it can be decoded into a new example."
+zorluk: zor
+sure: 10
+adimlar:
+  girdi:
+    baslik: "Input"
+    kisa: "Input"
+    metin: "The input is again a 16 × 16 digit: a {rakam} from the test set. The structure is like the earlier autoencoder, with a 2-dimensional bottleneck. The difference is in what the encoder says about this digit."
+  dagilim:
+    baslik: "The encoder gives a distribution"
+    kisa: "Distribution"
+    metin: "The encoder has two outputs: the mean μ and the log variance. The digit is not sent to a single point but to a normal distribution centered at μ = ({mu1:2}, {mu2:2}) with standard deviation σ = ({sigma1:2}, {sigma2:2}). What the encoder really says is: the code of this digit is somewhere around here. Learning the log variance instead of σ itself keeps σ always positive."
+  ornekleme:
+    baslik: "Reparameterization"
+    kisa: "Sampling"
+    metin: "The code is sampled from the distribution: z = μ + σ · ε, where ε is two numbers from a standard normal, here ({eps1:1}, {eps2:1}). The result is z = ({z1:2}, {z2:2}); the decoder turns it into a digit. Writing the sampling this way helps: the randomness sits only in ε, z becomes a differentiable function of μ and σ, and backpropagation reaches the encoder."
+  kayip:
+    baslik: "A loss with two terms"
+    kisa: "Loss"
+    metin: "The first term of the loss is reconstruction: the sum of the binary cross entropy over pixels, here {yeniden:1}. The second is the KL divergence: how far the distribution is from a standard normal, here {kl:2}. KL pulls μ toward zero and σ toward one; the reconstruction term wants to keep the digits apart. Training finds the balance between the two. Over 1000 test digits the averages are {ortYeniden:1} and {ortKl:2}."
+  gizli-uzay:
+    baslik: "The latent space tightens"
+    kisa: "Latent space"
+    metin: "On the left are the μ values of 300 test digits; those of digit {rakam} are red. In the autoencoder the codes were spread roughly between −10 and 10; here nearly all of them lie between −2.5 and 2.5, and the clusters touch each other. The KL term gathers the codes inside the standard normal; no empty space is left between them."
+  izgara:
+    baslik: "Every place in the space is a digit"
+    kisa: "Grid"
+    metin: "On the right, 8 × 8 evenly spaced points of the latent space between −2.5 and 2.5 are decoded. There are smooth transitions from one digit to the next: 0s in one corner, 1s in another, and shapes that look like both in between. Making a new digit with a VAE is easy: draw a z from a standard normal and give it to the decoder."
+  nokta:
+    baslik: "Decode any point you like"
+    kisa: "Point"
+    metin: "The red box is the point ({zx:2}, {zy:2}); its decoded version is on the right. Unlike the autoencoder, it is not a broken blot but a shape that looks like a digit. There is a price too: VAE outputs are blurrier than those of an autoencoder, because some detail is lost while the KL term pulls the codes together."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "With the VAE, Kingma and Welling showed in 2013 how to train a probabilistic model with a neural network and backpropagation. The reparameterization trick is still used in many models today. Image generators such as Stable Diffusion first compress the image into a small latent space with a VAE and do the generation there."
+hesap:
+  - "μ = ({mu1:2}, {mu2:2}), σ = exp(log variance / 2) = ({sigma1:2}, {sigma2:2})"
+  - "z = μ + σ · ε = ({z1:2}, {z2:2})"
+  - "reconstruction = −Σ [x log p + (1 − x) log(1 − p)] = {yeniden:1}"
+  - "KL = −½ Σ (1 + log σ² − μ² − σ²) = {kl:2}"
+  - "loss = {toplam:1}, squared error per pixel {hata:3}"
+girdiler:
+  rakam:
+    etiket: "Digit"
+    ipucu: "0 to 9. The first example of that digit from the test set."
+  eps1:
+    etiket: "ε₁"
+    ipucu: "−2 to 2. First standard normal number used in sampling."
+  eps2:
+    etiket: "ε₂"
+    ipucu: "−2 to 2. Second standard normal number used in sampling."
+  zx:
+    etiket: "Latent point x"
+    ipucu: "−3 to 3. First number of the decoded point."
+  zy:
+    etiket: "Latent point y"
+    ipucu: "−3 to 3. Second number of the decoded point."
+etiketler:
+  girdi: "input"
+  dagilim: "μ and σ"
+  z: "z = ({z1:2}, {z2:2})"
+  cikti: "decoded"
+  hata: "error {hata:3}"
+  kayip: "reconstruction {yeniden:1} + KL {kl:2} = {toplam:1}"
+  uzay: "latent space of μ"
+  izgara: "decoded from −2.5 to 2.5"
+  nokta: "the boxed point decoded"
+dene: "Set both ε to 0: z is exactly μ and the output is at its sharpest. Raise ε to 2: z moves to the edge of the distribution and the digit starts to break up; since σ is small, it is still recognizable. Move the latent point from one end of the space to the other and watch one digit slowly turn into another."
+cozumluSoru:
+  soru: "For two dimensions, a VAE encoder gives μ = (1, 0) and log variance = (0, 0). What is the KL term?"
+  adimlar:
+    - "If the log variance is 0, σ² = 1."
+    - "First dimension: 1 + 0 − 1² − 1 = −1. Second dimension: 1 + 0 − 0² − 1 = 0."
+    - "KL = −½ × (−1 + 0) = 0.5."
+  cevap: "0.5. Since the variance is already 1, the penalty comes only from the mean being away from zero: half of μ²."
+sorular:
+  - soru: "What does the encoder of a VAE give?"
+    secenekler:
+      - "The mean and log variance of a normal distribution"
+      - "A single code"
+      - "The label of the digit"
+    dogru: 0
+    aciklama: "The code is sampled from that distribution; the same digit goes to a slightly different code every time."
+  - soru: "Why is reparameterization needed?"
+    secenekler:
+      - "So backpropagation can pass through the sampling step"
+      - "So the code gets smaller"
+      - "So there is more training data"
+    dogru: 0
+    aciklama: "Writing z = μ + σ · ε keeps the randomness in ε; z becomes differentiable with respect to μ and σ."
+  - soru: "What would happen without the KL term?"
+    secenekler:
+      - "The model would act like a plain autoencoder and gaps would remain in the latent space"
+      - "The model could not learn at all"
+      - "The outputs would be blurrier"
+    dogru: 0
+    aciklama: "With reconstruction alone, σ would shrink and the codes would drift apart; KL gathers them into the standard normal."
+  - soru: "How is a new digit produced with a VAE?"
+    secenekler:
+      - "A z is drawn from a standard normal and given to the decoder"
+      - "Random noise is given to the encoder"
+      - "The pixels of two digits are averaged"
+    dogru: 0
+    aciklama: "Training pulls the codes toward a standard normal, so a point drawn from it lands somewhere meaningful."
+kaynaklar:
+  - eser: "Kingma and Welling, ICLR, 2014"
+    baslik: "Auto-Encoding Variational Bayes"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "17"
+    baslik: "Variational autoencoders"
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "20.10.3"
+    baslik: "Variational Autoencoders"
+---

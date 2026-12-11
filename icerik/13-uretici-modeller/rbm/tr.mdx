@@ -1,0 +1,103 @@
+---
+baslik: "Kısıtlı Boltzmann makinesi: enerjiyle öğrenen olasılık modeli"
+terim: "Restricted Boltzmann machine, RBM"
+karsilik: "Kısıtlı Boltzmann makinesi"
+tanim: "Kısıtlı Boltzmann makinesi, kısaca RBM, görünür ve gizli ikili birimlerden oluşan, iki katman arasında simetrik ağırlıkları olan bir olasılık modelidir. Her görüntüye bir enerji verir; düşük enerjili görüntüler daha olasıdır. Kısıt, aynı katmandaki birimlerin birbirine bağlı olmamasıdır; bu sayede bir katman bilinince öteki kolayca örneklenir."
+zorluk: zor
+sure: 10
+adimlar:
+  girdi:
+    baslik: "İkili girdi"
+    kisa: "Girdi"
+    metin: "RBM'in görünür birimleri 0 ya da 1 olur, bu yüzden rakam 0,5'ten eşiklenir: 256 piksel, her biri mürekkepli ya da boş. Görünür birimler v, gizli birimler h ile gösterilir; burada 64 gizli birim var."
+  gizli:
+    baslik: "Gizli birimlerin olasılığı"
+    kisa: "Gizli"
+    metin: "Görünür birimler bilinince her gizli birim ötekilerden bağımsızdır: p(h_j = 1 | v) = sigmoid(c_j + W_j · v). Ortadaki 8 × 8 ızgara 64 olasılığı gösterir; koyu olanlar bu rakamda açılan birimler. {aktif} birimin olasılığı 0,5'in üstünde. Her gizli birim belirli bir çizgi parçasını arar."
+  yeniden:
+    baslik: "Geri dönüş: yeniden kurma"
+    kisa: "Yeniden"
+    metin: "Aynı ağırlıklar ters yönde de çalışır: p(v_i = 1 | h) = sigmoid(b_i + Σ_j W_ji h_j). Gizli olasılıklardan görünür olasılıklara inince rakam yeniden kurulur; piksel başına kare hata {hata:3}, deneme ortalaması {ortHata:3}. Autoencoder'dan farkı, kodlayıcı ve çözücünün aynı W'yi paylaşması ve modelin bir olasılık dağılımı olmasıdır."
+  cd:
+    baslik: "Contrastive divergence ile eğitim"
+    kisa: "CD-1"
+    metin: "Olasılığın gradyanı iki terimdir: veride görülen birlikte açılmalar ile modelin kendi ürettiği örneklerdeki birlikte açılmalar. İkincisi pahalıdır; Hinton 2002'de tek adımlık bir kısayol önerdi. Gizli birimler örneklenir, onlardan bir görüntü örneklenir: sağdaki negatif örnek, girdiden {degisen} pikselde farklı. Ağırlık veride görüleni güçlendirecek, modelin uydurduğunu zayıflatacak yönde değişir."
+  enerji:
+    baslik: "Serbest enerji"
+    kisa: "Enerji"
+    metin: "Gizli birimler toplanınca her görüntünün bir serbest enerjisi olur: F(v) = −b · v − Σ_j log(1 + exp(c_j + W_j · v)). Olasılık exp(−F) ile orantılıdır. Bu rakamın serbest enerjisi {serbest:1}; aynı sayıda mürekkepli pikseli rastgele dağıtılmış bir görüntününki {serbestGurultu:1}. Fark üstel olduğu için model rakamı gürültüden kat kat daha olası bulur."
+  filtreler:
+    baslik: "Öğrenilen filtreler"
+    kisa: "Filtreler"
+    metin: "Solda 64 gizli birimin her birinin 256 ağırlığı 16 × 16 görüntü olarak çizildi; koyu yerler pozitif ağırlık. Birçoğu bir kalem darbesine benzer: bir eğri, bir dik çizgi, bir halka parçası. Bunlar etiket görmeden öğrenildi. RBM'in gizli olasılıklarıyla eğitilen lojistik regresyon deneme rakamlarının yüzde {ozellik:1} kadarını doğru sınıflandırır; ham piksellerle yüzde {ham:1}. Veri basit olduğu için ham pikseller zaten neredeyse tam sonuç verir; 64 özellik 4 kat az girdiyle aynı düzeye yaklaşır."
+  gibbs:
+    baslik: "Gürültüden Gibbs zinciri"
+    kisa: "Gibbs"
+    metin: "RBM üretken bir modeldir: gürültülü bir görüntüden başlayıp sırayla h ve v örneklenirse zincir modelin dağılımına yaklaşır. Sağda soldan sağa ve yukarıdan aşağıya 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40 ve 50. adımlar var. İlk adımlarda gürültü hızla temizlenir ve bir rakam belirir. Zincir o rakamda kalmak zorunda değildir; bazen bir rakamdan ötekine geçer, çünkü model ikisini de olası bulur. Tohumu değiştirince zincir başka rakamlardan geçer."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "RBM'ler 2006 civarında derin öğrenmenin yeniden canlanmasını başlatan modeldi: katman katman eğitilip üst üste konuldular ve derin ağların başlangıç ağırlıkları oldular. Bugün ReLU, iyi başlangıç ve Adam bu ön eğitimi gereksiz kıldı; ama enerjiye dayalı modeller ve Gibbs örneklemesi fikri difüzyon modellerine kadar uzanır."
+hesap:
+  - "E(v, h) = −b · v − c · h − h · W v, p(v, h) ∝ exp(−E)"
+  - "p(h_j = 1 | v) = sigmoid(c_j + W_j · v): {aktif} birim 0,5'in üstünde"
+  - "yeniden kurma hatası {hata:3}"
+  - "CD-1: ΔW = p(h | v₀) v₀ᵀ − p(h | v₁) v₁ᵀ, |ΔW| = {normW:2}"
+  - "F(rakam) = {serbest:1}, F(gürültü) = {serbestGurultu:1}"
+girdiler:
+  rakam:
+    etiket: "Rakam"
+    ipucu: "0 ile 9 arası. Deneme kümesinden o rakamın ilk örneği."
+  tohum:
+    etiket: "Tohum"
+    ipucu: "1 ile 9 arası. CD-1 örneklemesini, gürültü görüntüsünü ve Gibbs zincirini değiştirir."
+etiketler:
+  girdi: "ikili girdi"
+  gizli: "64 gizli birim"
+  yeniden: "yeniden kurulan"
+  hata: "hata {hata:3}"
+  negatif: "negatif örnek"
+  degisen: "fark: {degisen}"
+  cd: "ΔW = p(h | v₀) v₀ᵀ − p(h | v₁) v₁ᵀ"
+  enerji: "F(rakam) = {serbest:1}, F(gürültü) = {serbestGurultu:1}"
+  filtreler: "64 gizli birimin ağırlıkları"
+  zincir: "gürültüden Gibbs zinciri"
+dene: "Tohumu değiştir ve zincirin hangi rakama vardığına bak; bazı tohumlarda zincir iki rakam arasında gidip gelir. Rakamı 1 yap: serbest enerjisi 3'ünkünden de düşük çıkar, model 1'i daha olası bulur. Aynı sayıda mürekkepli pikselden kurulan gürültünün enerjisi ise yine çok yüksektir. Filtrelerde 0'ın halkasına ve 1'in dik çizgisine benzeyenleri bul."
+cozumluSoru:
+  soru: "Bir RBM'de iki görüntünün serbest enerjisi F(a) = −90 ve F(b) = −85. Model a'yı b'den kaç kat olası bulur?"
+  adimlar:
+    - "p(v) ∝ exp(−F(v)), bölme sabiti iki görüntü için aynıdır."
+    - "p(a) / p(b) = exp(−F(a) + F(b)) = exp(90 − 85) = exp(5)."
+    - "exp(5) ≈ 148."
+  cevap: "Yaklaşık 148 kat. Bölme sabitini hesaplamak imkansıza yakındır, ama oranlar için gerekmez; serbest enerji farkı yeter."
+sorular:
+  - soru: "RBM'deki kısıt nedir?"
+    secenekler:
+      - "Aynı katmandaki birimler birbirine bağlı değildir"
+      - "Ağırlıklar yalnızca pozitif olabilir"
+      - "Yalnızca bir gizli birim açık olabilir"
+    dogru: 0
+    aciklama: "Bu kısıt sayesinde görünür birimler bilinince gizli birimler birbirinden bağımsızdır ve hepsi aynı anda örneklenir."
+  - soru: "Contrastive divergence neyin yerine geçer?"
+    secenekler:
+      - "Modelin kendi dağılımından uzun bir zincirle örnek almanın"
+      - "Geri yayılımın zincir kuralının"
+      - "Etiketli verinin"
+    dogru: 0
+    aciklama: "Gradyanın ikinci terimi model dağılımından örnek ister; CD-1 bunu veriden başlayan tek adımlık bir zincirle yaklaştırır."
+  - soru: "Serbest enerjisi düşük bir görüntü için ne söylenebilir?"
+    secenekler:
+      - "Model ona yüksek olasılık verir"
+      - "Model onu hiç görmemiştir"
+      - "Görüntüde mürekkep yoktur"
+    dogru: 0
+    aciklama: "Olasılık exp(−F) ile orantılıdır; enerji düştükçe olasılık artar."
+kaynaklar:
+  - eser: "Hinton, Neural Computation, 2002"
+    baslik: "Training Products of Experts by Minimizing Contrastive Divergence"
+  - eser: "Hinton, Neural Networks: Tricks of the Trade, Springer, 2012"
+    baslik: "A Practical Guide to Training Restricted Boltzmann Machines"
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "20.2"
+    baslik: "Restricted Boltzmann Machines"
+---

@@ -1,0 +1,101 @@
+---
+baslik: "Denoising autoencoder: rebuilding a clean digit from a damaged one"
+terim: "Denoising autoencoder"
+karsilik: "Denoising autoencoder"
+tanim: "A denoising autoencoder is an autoencoder whose input is deliberately corrupted with noise while its target is the clean input. The network cannot copy the noise; it has to learn the structure of a digit and fix the damaged pixels according to that structure."
+zorluk: orta
+sure: 7
+adimlar:
+  temiz:
+    baslik: "Clean digit"
+    kisa: "Clean"
+    metin: "On the left is a clean {rakam} from the test set. In real life only the damaged version is at hand: a stain on a scanned page, grain in a photo taken in low light, missing pixels. Here we know the clean version, so we can add the noise ourselves and measure how much of it is undone."
+  gurultu:
+    baslik: "Noise is added"
+    kisa: "Noise"
+    metin: "Gaussian noise adds to each pixel a number with mean 0 and standard deviation {duzey:1}, and the result is clipped between 0 and 1. Masking noise erases each pixel with probability {yuzde} percent. The mean squared difference per pixel between the noisy digit and the clean one is {hataGurultu:3}."
+  duz:
+    baslik: "Plain autoencoder"
+    kisa: "Plain model"
+    metin: "The model with a bottleneck of 16 from the previous topic was trained on clean digits only. Given the noisy digit, its error is {hataDuz:3}. The bottleneck filters out part of the noise, but since the model never saw noise, it treats it as part of the digit and tries to rebuild it."
+  giderici:
+    baslik: "Denoiser"
+    kisa: "Denoiser"
+    metin: "A second model with the same structure was trained on noisy inputs. Its error is {hataGiderici:3}; compare the digit on the right with the one in the middle. The only difference between the two models is the training data: the number of weights, the bottleneck and the loss are the same."
+  egitim:
+    baslik: "In training the input is damaged, the target clean"
+    kisa: "Training"
+    metin: "At each step the denoiser takes a batch of clean digits, adds to each one noise of a random type and a random level between 0 and 0.5, and feeds them to the network. The loss is measured between the output and the clean digit. The network learns which clean digit a noisy one could have come from. Vincent and colleagues showed in 2008 that this teaches good features."
+  ortalama:
+    baslik: "Over all test digits"
+    kisa: "Average"
+    metin: "At this type and level, the mean error over 1000 test digits is {ortGurultu:3} for the noisy input, {ortDuz:3} for the plain model and {ortGiderici:3} for the denoiser. The denoiser makes {kat:1} times less error than the plain model. The gap grows with the level; at level 0.1 the two models are almost equal, because the noise is small anyway. With Gaussian noise at 0.1 both models make the input slightly worse: the error of the noisy input is smaller than either of theirs."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Corrupting the input on purpose is a regularization that keeps the network from memorizing; masking noise resembles dropout on the input. The same idea is alive today: BERT is trained by masking some words of a sentence and predicting them, and diffusion models by undoing noise added to an image step by step."
+hesap:
+  - "x̃ = clip(x + {duzey:1} · n) or x̃ = x · m, n normal, m is 0 with probability {yuzde} percent"
+  - "loss = BCE(net(x̃), x): damaged input, clean target"
+  - "error: noisy {hataGurultu:3}, plain {hataDuz:3}, denoiser {hataGiderici:3}"
+  - "test average: {ortGurultu:3}, {ortDuz:3}, {ortGiderici:3}"
+girdiler:
+  rakam:
+    etiket: "Digit"
+    ipucu: "0 to 9. The first example of that digit from the test set."
+  tur:
+    etiket: "Noise type"
+    ipucu: "0 Gaussian noise, 1 masking noise."
+  duzey:
+    etiket: "Level"
+    ipucu: "0.1, 0.3 or 0.5. Standard deviation for Gaussian noise, erase probability for masking."
+  tohum:
+    etiket: "Seed"
+    ipucu: "1 to 9. The same seed gives the same noise."
+etiketler:
+  temiz: "clean"
+  gauss: "Gaussian noise"
+  maske: "masking noise"
+  duz: "plain model"
+  giderici: "denoiser"
+  hataGurultu: "error {hataGurultu:3}"
+  hataDuz: "error {hataDuz:3}"
+  hataGiderici: "error {hataGiderici:3}"
+  hedef: "training target"
+  ortalama: "test average: {ortGurultu:3}, {ortDuz:3}, {ortGiderici:3}"
+dene: "Change the seed: the noise changes, but the denoiser rebuilds something close to the same clean digit every time. Switch to masking noise and set the level to 0.5: even with half the pixels erased, the denoiser completes the missing strokes. Lower the level to 0.1 and see the gap between the two models almost vanish."
+cozumluSoru:
+  soru: "In a 256-pixel digit, masking noise erases each pixel with probability 0.3. 80 pixels of the digit are inked and the rest are blank. On average, how many inked pixels are erased, and what happens to the blank ones?"
+  adimlar:
+    - "Each inked pixel is erased with probability 0.3: 80 × 0.3 = 24."
+    - "Blank pixels are already 0; erasing them changes nothing."
+  cevap: "On average 24 inked pixels are erased; blank pixels stay the same. This is why masking noise only punches holes in the strokes, while Gaussian noise also adds grain to the blank background."
+sorular:
+  - soru: "While a denoising autoencoder is trained, what is the loss measured against?"
+    secenekler:
+      - "The output against the clean digit"
+      - "The output against the noisy digit"
+      - "The noise against zero"
+    dogru: 0
+    aciklama: "The input is noisy but the target is the clean digit; this is how the network learns to drop the noise."
+  - soru: "Why is the plain autoencoder worse on noisy input?"
+    secenekler:
+      - "It never saw noise in training, so it treats it as part of the digit"
+      - "Because its bottleneck is smaller"
+      - "Because it was trained with a different loss"
+    dogru: 0
+    aciklama: "Both models have the same structure and loss; the only difference is whether they saw noise in training."
+  - soru: "Which technique does masking noise resemble?"
+    secenekler:
+      - "Dropout on the input layer"
+      - "Batch normalization"
+      - "A learning rate schedule"
+    dogru: 0
+    aciklama: "Like dropout, it zeroes units at random; here the zeroed units are input pixels, and the target is the complete digit."
+kaynaklar:
+  - eser: "Vincent, Larochelle, Bengio and Manzagol, ICML, 2008"
+    baslik: "Extracting and Composing Robust Features with Denoising Autoencoders"
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "14.5"
+    baslik: "Denoising Autoencoders"
+---

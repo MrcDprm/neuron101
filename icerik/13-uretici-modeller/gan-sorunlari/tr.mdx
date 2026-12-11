@@ -1,0 +1,121 @@
+---
+baslik: "GAN eğitiminin sorunları: mod çöküşü, sönen gradyan ve WGAN"
+terim: "Mode collapse"
+karsilik: "Mod çöküşü"
+tanim: "GAN eğitimi iki ağın dengesine bağlıdır ve bu denge kolay bozulur. En bilinen iki sorun mod çöküşü ve sönen gradyandır: üretici verinin yalnızca birkaç türünü üretmeye başlar ya da ayırıcı fazla iyi olunca üreticiye gradyan ulaşmaz. Wasserstein GAN gibi yöntemler kaybı değiştirerek bu sorunları azaltır."
+zorluk: zor
+sure: 10
+adimlar:
+  veri:
+    baslik: "Çember üstünde 8 küme"
+    kisa: "Veri"
+    metin: "Sorunları görmek için rakamlardan daha basit bir veri: düzlemde, yarıçapı 2 olan bir çemberin üstünde 8 küçük küme. Her nokta 2 sayıdır, böylece üreticinin ürettiği her şey tek bir resimde görülür. İyi bir üretici 8 kümenin hepsine nokta düşürmelidir."
+  uretilen:
+    baslik: "Üretilen noktalar"
+    kisa: "Üretilen"
+    metin: "Üretici 2 sayılık gürültüyü 32'şer LeakyReLU birimli iki gizli katmandan geçirip düzlemde bir noktaya çevirir. Sağda 1000 gürültünün {adim:b}. adımdaki üreticiden geçmiş hali kırmızı, gerçek veri soluk. Bir kümenin merkezine 0,2'den yakın en az 10 nokta düşerse küme yakalanmış sayılır: {kume} küme. Bir kümeye yakın düşen noktaların payı yüzde {oran:0}."
+  ayirici:
+    baslik: "Ayırıcının düzleme bakışı"
+    kisa: "Ayırıcı"
+    metin: "Arka plandaki koyuluk ayırıcının düzlemin her yerine verdiği karardır: koyu yerler gerçek, açık yerler üretilmiş sayılır. Üretici noktalarını koyu bölgelere doğru iter. Ayırıcı her adımda yeniden eğitildiği için koyu bölgeler de kayar; üretici hareketli bir hedefi kovalar. WGAN'da koyuluk bir olasılık değil, sınırsız bir puandır."
+  zaman:
+    baslik: "Eğitim boyunca"
+    kisa: "Zaman"
+    metin: "Aynı eğitimin 0, 500, 1000, 2000, 4000 ve 8000. adımları, altlarında yakalanan küme sayısı. Başta üretici bütün noktalarını merkeze yakın kısa bir çizgiye koyar. Dengeli eğitimde noktalar önce bütün daireye dağılır, sonra çembere oturur ve kümelerin çevresinde sıklaşır. Kümeler aynı hızda dolmaz; son adımda bazı kümelere 10'dan az nokta düşer."
+  cokus:
+    baslik: "Mod çöküşü"
+    kisa: "Çöküş"
+    metin: "Üç eğitim aynı ağlarla, aynı veriyle ve aynı tohumla başladı; {adim:b}. adımda yakalanan küme sayıları {kume0}, {kume1} ve {kume2}. Dengesiz eğitimde üretici her ayırıcı adımına 5 adım atar. Ayırıcının o anki zayıf noktasını bulur ve bütün noktalarını oraya yığar; ayırıcı orayı kapatınca hepsini başka bir yere taşır. Buna mod çöküşü denir: üretici verinin bütününü değil, ayırıcıyı o an en iyi kandıran tek bir türünü üretir."
+  sonme:
+    baslik: "Sönen gradyan"
+    kisa: "Sönme"
+    metin: "Öteki uçta ayırıcı fazla iyidir. Üretici hiç eğitilmeden ayırıcı {sonmeAdim:b} adım eğitildi; üretilen noktalara verdiği ortalama olasılık {sonmeD:5}. Bu durumda asıl kayıp log(1 − D) üreticiye boyu {doyan:4} olan bir gradyan gönderir, doymayan kayıp −log D ise {doymayan:2}: fark yaklaşık {oranSonme:b} kat. Doyan kayıpta D sıfıra yakınken türev de sıfıra yakındır; üretici öğrenemez. Önceki konudaki doymayan kayıp bu yüzden kullanılır."
+  wgan:
+    baslik: "WGAN"
+    kisa: "WGAN"
+    metin: "WGAN, Arjovsky ve arkadaşlarının 2017 yöntemi, ayırıcıyı bir eleştirmene çevirir: çıktısı olasılık değil, sınırsız bir puandır. Kaybı, üretilenlerin puan ortalamasından gerçeklerinkinin çıkarılmasıdır. Asıl WGAN eleştirmenin ağırlıklarını kırpıyordu; burada Gulrajani ve arkadaşlarının aynı yıl önerdiği WGAN-GP kullanıldı: gradyan cezası eleştirmenin eğimini 1'e yakın tutar. Solda standart ayırıcının olasılığı, sağda eleştirmenin puanı. Eleştirmenin puanı düzlem boyunca düzgünce değişir ve üretici her yerden bir yön bulur. Paneldeki kod standart kaybı gösterir; WGAN'da kayıp satırları bu farkla değişir."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "GAN'ların zayıf noktası eğitimdir: öğrenme oranları, iki ağın adım oranı ve kayıp seçimi sonucu çok değiştirir. WGAN, spektral normalizasyon ve ağırlıkların hareketli ortalaması gibi yöntemler eğitimi sağlamlaştırdı. Sonraki yıllarda difüzyon modelleri görüntü üretiminde GAN'ların yerini büyük ölçüde aldı; onların eğitimi iki ağlı bir oyun değil, tek bir kaybın küçültülmesidir."
+hesap:
+  - "x̃ = G(z), z ~ N(0, I), 2 sayı"
+  - "{adim:b}. adım: {kume} küme, yakın düşen yüzde {oran:0}"
+  - "standart: max log D(x) + log(1 − D(x̃))"
+  - "WGAN: max ort f(x) − ort f(x̃) − 10 (‖∇f‖ − 1)²"
+  - "doyan gradyan {doyan:4}, doymayan {doymayan:2}"
+girdiler:
+  yontem:
+    etiket: "Eğitim"
+    ipucu: "0 dengeli, 1 dengesiz, 2 WGAN."
+  an:
+    etiket: "Eğitim anı"
+    ipucu: "0 ile 5 arası: 0, 500, 1000, 2000, 4000 ve 8000. adım."
+etiketler:
+  veri: "gerçek veri: 8 küme"
+  uretilen0: "dengeli, {adim:b}. adım"
+  uretilen1: "dengesiz, {adim:b}. adım"
+  uretilen2: "WGAN, {adim:b}. adım"
+  kume: "{kume} küme yakalandı"
+  puan0: "ayırıcının olasılığı"
+  puan1: "ayırıcının olasılığı"
+  puan2: "eleştirmenin puanı"
+  zaman0: "dengeli eğitim boyunca"
+  zaman1: "dengesiz eğitim boyunca"
+  zaman2: "WGAN eğitimi boyunca"
+  zk0: "{k0} küme"
+  zk1: "{k1} küme"
+  zk2: "{k2} küme"
+  zk3: "{k3} küme"
+  zk4: "{k4} küme"
+  zk5: "{k5} küme"
+  dengeli: "dengeli"
+  dengesiz: "dengesiz"
+  wgan: "WGAN"
+  uk0: "{kume0} küme"
+  uk1: "{kume1} küme"
+  uk2: "{kume2} küme"
+  sonme: "üreticiye gelen gradyanın boyu"
+  doyan: "doyan: {doyan:3}"
+  doymayan: "doymayan: {doymayan:2}"
+  ayirici: "ayırıcı: olasılık"
+  elestirmen: "WGAN eleştirmeni: puan"
+dene: "Eğitimi 1 yap ve anı 1'den 5'e kaydır: noktaların topluca bir yerden başka bir yere atladığını gör. Eğitimi 2 yapıp aynı anlara bak ve kümelerin nasıl dolduğunu karşılaştır. Anı 0 yaparak eğitilmemiş üreticinin noktalarını gör."
+cozumluSoru:
+  soru: "Ayırıcı üretilen bir noktaya D = 0,01 veriyor. D = sigmoid(l) iken D'nin l'ye göre türevi D(1 − D) olduğuna göre, doyan kayıp log(1 − D) ile doymayan kayıp −log D'nin l'ye göre türevleri nedir?"
+  adimlar:
+    - "log(1 − D) için: −D(1 − D) / (1 − D) = −D = −0,01."
+    - "−log D için: −D(1 − D) / D = −(1 − D) = −0,99."
+  cevap: "−0,01 ve −0,99. Doymayan kaybın gradyanı 99 kat büyük; ayırıcı ne kadar eminse fark o kadar açılır."
+sorular:
+  - soru: "Mod çöküşü nedir?"
+    secenekler:
+      - "Üreticinin verinin yalnızca bir ya da birkaç türünü üretmesi"
+      - "Ayırıcının kaybının sıfıra inmesi"
+      - "Üreticinin ağırlıklarının çok büyümesi"
+    dogru: 0
+    aciklama: "Çöken üretici çeşitliliği kaybeder: her gürültü aynı ya da birkaç benzer örneğe gider."
+  - soru: "Ayırıcı üretilen örneklere hep D ≈ 0 veriyorsa hangi üretici kaybı daha büyük gradyan verir?"
+    secenekler:
+      - "Doymayan kayıp −log D"
+      - "Doyan kayıp log(1 − D)"
+      - "İkisi aynı gradyanı verir"
+    dogru: 0
+    aciklama: "Doyan kaybın türevi −D'dir ve D sıfıra yakınken söner; doymayanınki −(1 − D)'dir ve −1'e yakın kalır."
+  - soru: "WGAN'ın eleştirmeni çıktı olarak ne verir?"
+    secenekler:
+      - "Sınırsız bir puan"
+      - "0 ile 1 arası bir olasılık"
+      - "Bir sınıf etiketi"
+    dogru: 0
+    aciklama: "Eleştirmenin son katmanında sigmoid yoktur; kayıp puanların farkıdır."
+kaynaklar:
+  - eser: "Arjovsky ve Bottou, ICLR, 2017"
+    baslik: "Towards Principled Methods for Training Generative Adversarial Networks"
+  - eser: "Arjovsky, Chintala ve Bottou, ICML, 2017"
+    baslik: "Wasserstein Generative Adversarial Networks"
+  - eser: "Gulrajani ve arkadaşları, NeurIPS, 2017"
+    baslik: "Improved Training of Wasserstein GANs"
+  - eser: "Metz ve arkadaşları, ICLR, 2017"
+    baslik: "Unrolled Generative Adversarial Networks"
+---
