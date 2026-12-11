@@ -158,4 +158,14 @@ Sönen gradyan ayrı bir ölçümle gösterilir: üretici hiç eğitilmeden ayı
 
 **Girdiler planlanandan sade.** Ara değerleme ne VAE'de ne GAN'da girdi oldu; VAE'de düzlemde nokta seçmek, GAN'da tohum aynı şeyi gösteriyor. RBM'de Gibbs zinciri 50 adıma kadar 16 anda gösterilir, 1000 adım yerine; zincir bu sürede rakamdan rakama geçebildiği için yeterli. RBM'de 16 yerine 64 gizli birimin hepsinin ağırlığı çizilir.
 
+**Plandan çıkarılanlar.** Şunlar yapılmadı:
+- **Kendi rakamını çizmek:** Kendin dene bölümlerinde 10. ünitenin çizim aracı kullanılmadı. Her konunun sahnesi zaten birkaç girdiyle dolu; çizim aracı her konuda ayrı bir yerleşim ve test gerektirecekti. Kullanıcı rakamı girdi çubuğuyla seçer.
+- **Gauss yumuşatma karşılaştırması:** gürültü giderici konusunda 9. ünitenin yumuşatması yanına konmadı; sahnede düz model ile gidericinin karşılaştırması tek başına yeterli oldu.
+- **RBM'nin gizli birim ve Gibbs adımı girdileri:** gizli birimlerin hepsi ve zincirin 16 anı aynı anda çizildiği için ayrı girdiye gerek kalmadı; girdiler rakam ve tohum.
+- **GAN'ın epok girdisi:** turlara göre örnekler tek bir görüntüde yan yana durduğu için girdi olmadı; girdiler tohum ve gerçek rakam.
+- **DBN'de Pipeline ve LogisticRegression:** kütüphane paneli iki BernoulliRBM ile etiketi sabitlenmiş zinciri ve elle yazılan aşağı geçişi gösterir. Lojistik regresyon karşılaştırması RBM konusuna taşındığı için DBN panelinde yer almadı.
+- **Uyanma ve uyku ince ayarı:** yapılmadı; DBN'in eğitim adımı bunu söyler.
+
+RBM'nin kütüphane panelinde `partial_fit`'in üstündeki yorum, BernoulliRBM'in CD-1 değil kalıcı CD kullandığını söyler.
+
 **Defterler.** Sitenin tohumlu üreteci, mulberry32 ve Box-Muller, defterlerin ilk hücresinde saf Python olarak yeniden yazıldı; aynı tohum defterde de aynı gürültüyü verir ve beklenen hücresi sitedeki sayılarla karşılaştırılabilir. Kütüphane hücreleri PyTorch ve scikit-learn kullanır: PCA ve BernoulliRBM'in eğitilmiş öznitelikleri elle doldurulur. scikit-learn'ün RBM'sinde görünür birimlerin ortalamasını veren hazır bir yöntem olmadığı için DBN'nin aşağı geçişi defterde elle yazıldı.
