@@ -1117,6 +1117,15 @@ body.pafta-sayfasi {
     border-radius: 12px 12px 0 0;
     background: var(--kagit);
     box-shadow: 0 -8px 24px rgb(0 0 0 / 0.2);
+    /* Panelin sonuna gelen kaydırma arkadaki sayfaya geçmez */
+    overscroll-behavior: contain;
+  }
+
+  /* Panel açıkken arkadaki sayfa kaymaz. iOS Safari kaydırılacak bir şey yokken bütün sayfayı esnetip geri
+     bırakır; panel açılmamış gibi görünür. overscroll-behavior: none bu esnemeyi de kapatır. */
+  html:has(.pafta-unite:target) {
+    overflow: hidden;
+    overscroll-behavior: none;
   }
 
   .pafta-unite:target .pafta-kapat {
@@ -1158,6 +1167,8 @@ body.pafta-sayfasi {
     inset: 0;
     z-index: 29;
     background: rgb(0 0 0 / 0.35);
+    /* Perdeye dokunmak paneli kapatır. Kaydırmayı sayfa kilidi durdurur; iki parmakla yakınlaştırma açık kalır. */
+    touch-action: pinch-zoom;
   }
 }
 

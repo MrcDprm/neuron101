@@ -169,6 +169,51 @@ test('telefonda kutucuk yazıları üst üste binmez', async ({ page }, info) =>
   expect(await kutucuklarBinmiyor(page)).toEqual([]);
 });
 
+// Ünite paneli açıkken kaydırma arkadaki sayfaya geçmez. Yatay telefonda sayfa ekrandan uzundur; panelin sonuna
+// gelen kaydırma eskiden sayfayı da kaydırıyordu. Dikey telefonda iOS sayfayı esnetir; bunu kapatan kural da denetlenir.
+test('telefonda ünite paneli açıkken arkadaki sayfa kaymaz', async ({ page }, info) => {
+  test.skip(info.project.name !== 'telefon', 'yalnızca telefon');
+  await page.setViewportSize({ width: 667, height: 375 });
+  await page.goto('/');
+  expect(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight), 'sayfa ekrandan uzun').toBe(true);
+  await page.locator('.pafta-kutular a[href="#u-1"]').click();
+  const panel = page.locator('#u-1');
+  await expect(panel).toBeVisible();
+  const kutu = (await panel.boundingBox())!;
+  await page.mouse.move(kutu.x + kutu.width / 2, kutu.y + kutu.height / 2);
+  // Panel sonuna gelene kadar kaydırılır; sabit bekleme yerine panelin gerçekten kaydığı beklenir.
+  await expect
+    .poll(async () => {
+      await page.mouse.wheel(0, 300);
+      return panel.evaluate((e) => e.scrollTop + e.clientHeight >= e.scrollHeight - 1);
+    }, { message: 'panel sonuna kadar kaydı' })
+    .toBe(true);
+  // Sondan sonra gelen kaydırma eskiden sayfaya geçiyordu. Sayfa geç kayabilir; yarım saniye boyunca en büyük
+  // kayma ölçülür.
+  await page.mouse.wheel(0, 300);
+  await page.mouse.wheel(0, 300);
+  const enBuyukKayma = await page.evaluate(
+    () =>
+      new Promise<number>((bitti) => {
+        const bas = performance.now();
+        let enBuyuk = scrollY;
+        const olc = () => {
+          enBuyuk = Math.max(enBuyuk, scrollY);
+          if (performance.now() - bas < 500) requestAnimationFrame(olc);
+          else bitti(enBuyuk);
+        };
+        requestAnimationFrame(olc);
+      }),
+  );
+  expect(enBuyukKayma, 'arkadaki sayfa').toBe(0);
+  expect(
+    await page.evaluate(() => {
+      const s = getComputedStyle(document.documentElement);
+      return [s.overflowY, s.overscrollBehaviorY];
+    }),
+  ).toEqual(['hidden', 'none']);
+});
+
 test('hazır bir konuya tıklanınca konu sayfası açılır', async ({ page }, info) => {
   await page.goto('/');
   if (info.project.name === 'telefon') await page.locator('.pafta-kutular a').first().click();
