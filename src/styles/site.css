@@ -2196,12 +2196,15 @@ a.dugme {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  /* Tarayıcılar touch-action'ı SVG'nin içindeki öğelerde okumaz, yalnızca dış svg'de ve onun üstündeki kutularda.
+     Kural tutamaçta kalırsa tarayıcı parmak hareketini kaydırma sanar, birkaç adımda pointercancel gönderir ve
+     sürükleme yarıda kesilir. Katman tıklamaları geçirdiği için sahnenin boş yerinde sayfa yine kayar. */
+  touch-action: none;
 }
 
 .tutamac {
   pointer-events: all;
   cursor: grab;
-  touch-action: none;
   outline: none;
 }
 

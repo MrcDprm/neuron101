@@ -32,6 +32,10 @@ const TUSLAR: Readonly<Record<string, readonly [number, number]>> = {
 // Sahnenin üstünde, onunla aynı boyutta duran tutamaç katmanı. Tutamaçlar kesik kırmızı halkadır; tutulup
 // sürüklenir, tıklanınca sağ panelde o parçanın değerleri açılır, ok tuşlarıyla da adım adım taşınır.
 // Katmanın kendisi tıklamaları sahneye geçirir, yalnızca halkalar tutulur.
+//
+// Dokunma alanları halkadan büyüktür ve yakın noktalarda üst üste biner; tarayıcı olayı DOM'da sonra gelen
+// tutamağa verir. Bu yüzden basılan yerde hangi alan üstte olursa olsun parmağa en yakın tutamaç tutulur. Yoksa
+// bir komşunun yanına bırakılan nokta bir daha tutulamaz, parmak hep komşuyu yakalar.
 export default function Tutamaclar({ donusum, tutamaclar, secili, dar, onSec, onSurukle, onTus }: Props) {
   const katman = useRef<SVGSVGElement | null>(null);
   const [tutulan, setTutulan] = useState<string | null>(null);
@@ -46,8 +50,19 @@ export default function Tutamaclar({ donusum, tutamaclar, secili, dar, onSec, on
     return m ? new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()) : null;
   }
 
-  function bas(e: PointerEvent<SVGGElement>, t: Tutamac) {
+  // Basılan noktaya en yakın tutamaç. İki nokta aynı yerdeyse, örneğin biri ızgarada ötekinin üstüne
+  // bırakıldıysa, seçili olan, yani az önce taşınan tutulur.
+  function enYakin(e: PointerEvent<SVGGElement>, alan: Tutamac): Tutamac {
+    const p = pikselNoktasi(e);
+    if (!p) return alan;
+    const uzaklik = (t: Tutamac) => (t.x - p.x) ** 2 + (t.y - p.y) ** 2;
+    const dahaIyi = (t: Tutamac, en: Tutamac) => uzaklik(t) < uzaklik(en) || (uzaklik(t) === uzaklik(en) && t.id === secili);
+    return tutamaclar.reduce((en, t) => (dahaIyi(t, en) ? t : en), alan);
+  }
+
+  function bas(e: PointerEvent<SVGGElement>, alan: Tutamac) {
     if (e.button !== 0) return;
+    const t = enYakin(e, alan);
     // Sürüklenmeyen parça yalnızca seçilir; değeri sağ panelde açılır.
     if (t.yon === 'yok') {
       e.preventDefault();
@@ -55,8 +70,9 @@ export default function Tutamaclar({ donusum, tutamaclar, secili, dar, onSec, on
       return;
     }
     // Varsayılan davranış kapatıldığı için odak kendiliğinden gelmez: ok tuşları bu parçayı taşısın diye verilir.
+    // Olay komşu tutamaçtan gelmiş olabilir; odak tutulan tutamağa gider, işaretçi olayı alan öğede kalır.
     e.preventDefault();
-    e.currentTarget.focus({ preventScroll: true });
+    katman.current?.querySelector<SVGGElement>(`[data-tutamac="${CSS.escape(t.id)}"]`)?.focus({ preventScroll: true });
     e.currentTarget.setPointerCapture(e.pointerId);
     const p = pikselNoktasi(e);
     fark.current = p ? { x: p.x - t.cx, y: p.y - t.cy } : { x: 0, y: 0 };
@@ -64,8 +80,10 @@ export default function Tutamaclar({ donusum, tutamaclar, secili, dar, onSec, on
     onSec(t.id);
   }
 
-  function tasi(e: PointerEvent<SVGGElement>, id: string) {
-    if (tutulan !== id) return;
+  // Hareket, basılan öğeden gelir; taşınan parça o öğe değil, tutulan tutamaçtır.
+  function tasi(e: PointerEvent<SVGGElement>) {
+    const id = tutulan;
+    if (id === null || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
     const p = pikselNoktasi(e);
     if (!p) return;
     const x = Math.min(donusum.genislik, Math.max(0, p.x - fark.current.x));
@@ -103,6 +121,7 @@ export default function Tutamaclar({ donusum, tutamaclar, secili, dar, onSec, on
         return (
           <g
             key={t.id}
+            data-tutamac={t.id}
             className={sinif}
             transform={`translate(${t.x.toFixed(1)} ${t.y.toFixed(1)})`}
             role="button"
@@ -110,7 +129,7 @@ export default function Tutamaclar({ donusum, tutamaclar, secili, dar, onSec, on
             aria-label={t.ad}
             aria-pressed={secili === t.id}
             onPointerDown={(e) => bas(e, t)}
-            onPointerMove={(e) => tasi(e, t.id)}
+            onPointerMove={tasi}
             onPointerUp={birak}
             onPointerCancel={birak}
             onKeyDown={(e) => tus(e, t)}

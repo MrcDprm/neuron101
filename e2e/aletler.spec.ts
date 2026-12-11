@@ -231,3 +231,35 @@ test('en küçük karelerde bir gün sürüklenince eğim yeniden hesaplanır', 
   await expect(metin).not.toContainText('= 1,59');
   await expect(page.locator('.adim-karti h2')).toHaveText('Eğim formülü');
 });
+
+// k-means'teki 25 nokta sık durur; dokunma alanları üst üste biner. Bir nokta sürüklenip geri sürüklenince ilk
+// yerine dönmeli. Eskiden ikinci sürükleme komşu noktayı yakalıyordu; telefonda tarayıcı da sürüklemeyi birkaç
+// adımda kaydırma sanıp kesiyordu. Telefonda gerçek dokunma olaylarıyla, masaüstünde fareyle denenir.
+test('sık noktalarda sürüklenen nokta geri sürüklenince ilk yerine döner', async ({ page }, info) => {
+  await ac(page, '/etiketsiz/k-means/');
+  const nokta = page.locator('.tutamac[aria-label="mx0, my0"]');
+  await expect(nokta).toBeVisible();
+  const ilk = await nokta.getAttribute('transform');
+  const telefon = info.project.name === 'telefon';
+  const cdp = telefon ? await page.context().newCDPSession(page) : null;
+
+  async function surukle(dx: number, dy: number) {
+    const p = await merkez(page, '.tutamac[aria-label="mx0, my0"]');
+    const adimlar = Array.from({ length: 8 }, (_, i) => ({ x: p.x + (dx * (i + 1)) / 8, y: p.y + (dy * (i + 1)) / 8 }));
+    if (cdp) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...p, id: 1 }] });
+      for (const a of adimlar) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ ...a, id: 1 }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } else {
+      await page.mouse.move(p.x, p.y);
+      await page.mouse.down();
+      for (const a of adimlar) await page.mouse.move(a.x, a.y);
+      await page.mouse.up();
+    }
+  }
+
+  await surukle(60, -40);
+  await expect(nokta).not.toHaveAttribute('transform', ilk ?? '');
+  await surukle(-60, 40);
+  await expect(nokta).toHaveAttribute('transform', ilk ?? '');
+});
