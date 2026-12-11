@@ -1167,8 +1167,8 @@ body.pafta-sayfasi {
     inset: 0;
     z-index: 29;
     background: rgb(0 0 0 / 0.35);
-    /* Perdeye dokunup sürüklemek sayfayı kaydırmaz; dokunmak paneli kapatır */
-    touch-action: none;
+    /* Perdeye dokunmak paneli kapatır. Kaydırmayı sayfa kilidi durdurur; iki parmakla yakınlaştırma açık kalır. */
+    touch-action: pinch-zoom;
   }
 }
 

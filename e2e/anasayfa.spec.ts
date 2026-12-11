@@ -181,12 +181,31 @@ test('telefonda ünite paneli açıkken arkadaki sayfa kaymaz', async ({ page },
   await expect(panel).toBeVisible();
   const kutu = (await panel.boundingBox())!;
   await page.mouse.move(kutu.x + kutu.width / 2, kutu.y + kutu.height / 2);
-  for (let i = 0; i < 6; i++) {
-    await page.mouse.wheel(0, 300);
-    await page.waitForTimeout(100);
-  }
-  expect(await panel.evaluate((e) => e.scrollTop), 'panel kaydı').toBeGreaterThan(0);
-  expect(await page.evaluate(() => scrollY), 'arkadaki sayfa').toBe(0);
+  // Panel sonuna gelene kadar kaydırılır; sabit bekleme yerine panelin gerçekten kaydığı beklenir.
+  await expect
+    .poll(async () => {
+      await page.mouse.wheel(0, 300);
+      return panel.evaluate((e) => e.scrollTop + e.clientHeight >= e.scrollHeight - 1);
+    }, { message: 'panel sonuna kadar kaydı' })
+    .toBe(true);
+  // Sondan sonra gelen kaydırma eskiden sayfaya geçiyordu. Sayfa geç kayabilir; yarım saniye boyunca en büyük
+  // kayma ölçülür.
+  await page.mouse.wheel(0, 300);
+  await page.mouse.wheel(0, 300);
+  const enBuyukKayma = await page.evaluate(
+    () =>
+      new Promise<number>((bitti) => {
+        const bas = performance.now();
+        let enBuyuk = scrollY;
+        const olc = () => {
+          enBuyuk = Math.max(enBuyuk, scrollY);
+          if (performance.now() - bas < 500) requestAnimationFrame(olc);
+          else bitti(enBuyuk);
+        };
+        requestAnimationFrame(olc);
+      }),
+  );
+  expect(enBuyukKayma, 'arkadaki sayfa').toBe(0);
   expect(
     await page.evaluate(() => {
       const s = getComputedStyle(document.documentElement);
