@@ -128,3 +128,34 @@ Tek branch, `feat/generative-models`. İçinde tek konulu commit'ler:
 - bu kaydın Uygulamada bölümü.
 
 Bağımsız tarama PR hazır olunca bir kez yapılır.
+
+## Uygulamada
+
+**Sahneler hepsi piksel tahtasında.** Planda nokta düzlemi, ağ sahnesi ve grafik tahtası da vardı. Uygulamada yedi konunun hepsi piksel tahtasında kaldı:
+- gizli uzaylar, 8 kümenin noktaları ve ayırıcının düzlemdeki puanı `sacilimAdres` ile tek bir raster görüntü olarak çizilir; ayırıcının puanı görüntünün zeminine boyanır;
+- planlanan `boyama-` varlığı bu yüzden yazılmadı, nokta düzlemine dokunulmadı; PR'daki boyama commit'i de yok;
+- GAN'ın kayıp eğrileri piksel tahtasının histogram varlığındaki iki eğriyle çizilir;
+- dört görüntüyü yan yana koyan konular `uretici-sahnesi.ts`'teki ortak `DORTLU` düzenini kullanır.
+
+Bedeli: düzlemdeki noktalar sürüklenemez; VAE ve autoencoder'da nokta girdi çubuklarıyla seçilir.
+
+**Veri.** Rakamlar 10. ünitenin kalem şablonlarından çizildi. `scripts/evrisimli_egit.py`'deki `ciz`'e `ortala` seçeneği eklendi: şekil ızgaranın ortasına konur. Seçenek kapalıyken eski davranış ve rastgele sayı sırası aynı kalır, 10. ünitenin verisi değişmez.
+
+**Ölçülen sonuçlar,** deneme rakamlarında, piksel başına ortalama kare hatayla:
+- **Autoencoder:** darboğaz 2'de hata 0,023, aynı boyutta PCA 0,031; darboğaz 16'da 0,0054 ve 0,0095.
+- **Gürültü giderici:** eğitimde her örneğin gürültü düzeyi 0 ile 0,5 arasında rastgele çekildi; planlanan sabit düzeyler yerine bu, sahnedeki üç düzeyin hepsinde iyi sonuç verdi. Gauss gürültüsü 0,5'te gürültülü rakamın hatası 0,115, düz autoencoder 0,062, gürültü giderici 0,017. Maske gürültüsü 0,5'te 0,045, 0,043 ve 0,018.
+- **VAE:** deneme ortalaması yeniden kurma 39,3, KL 3,84, hata 0,021.
+- **RBM:** yeniden kurma hatası 0,014. 64 gizli birimin olasılıkları üstünde eğitilen lojistik regresyon deneme rakamlarında 0,997 doğruluk, ham piksellerde 0,999; bu karşılaştırma planda DBN'deydi, RBM konusuna taşındı.
+- **GAN:** 200 tur. Deneme rakamlarında ayırıcının ortalaması 0,64, üretilenlerde 0,30; son turun kayıpları 1,02 ve 1,05. Sahnedeki üretici, ağırlıkların 0,999 katsayılı hareketli ortalamasıdır; tek adımlık ağırlıklarla üretilen rakamlar belirgin biçimde kirliydi. Turlara göre örnekler ortalamasız üreticiden alındı, metin bunu söyler.
+- **Düzlem GAN'ları:** 1000 gürültüden en az 10'u bir kümenin merkezine 0,2'den yakın düşerse küme yakalanmış sayılır. 8000. adımda dengeli eğitim 6 ya da 7, dengesiz eğitim 0, WGAN 8 küme yakalar. Sitedeki sayılar sitenin tohumlu gürültüsüyle ölçülür, betiğinkinden bir iki küme farklı olabilir.
+
+**GAN eğitim sorunları planlanandan farklı kuruldu.** Üç kayıp yerine üç eğitim düzeni karşılaştırılır; doyan kayıp ayrı bir ölçümle gösterilir. Böylece mod çöküşü, dengeli bir eğitimle aynı kayıp kullanılırken görülür:
+- **dengeli:** her turda bir ayırıcı, bir üretici adımı, doymayan kayıp;
+- **dengesiz:** bir ayırıcı adımına beş üretici adımı; mod çöküşü bunda açıkça görünür, noktalar topluca yer değiştirir;
+- **WGAN-GP:** bir üretici adımına beş eleştirmen adımı.
+
+Sönen gradyan ayrı bir ölçümle gösterilir: üretici hiç eğitilmeden ayırıcı 2000 adım eğitildi, ayırıcının üretilenlere verdiği ortalama olasılık 0,00007. O anda doyan kaybın üreticiye gönderdiği gradyanın boyu 0,0010, doymayanınki 4,29. Planda anlar epoklarla sayılıyordu; düzlemde 0, 500, 1000, 2000, 4000 ve 8000. adım kaydedildi. FID anlatılmadı; küme sayısı aynı işi bu veride doğrudan görür.
+
+**Girdiler planlanandan sade.** Ara değerleme ne VAE'de ne GAN'da girdi oldu; VAE'de düzlemde nokta seçmek, GAN'da tohum aynı şeyi gösteriyor. RBM'de Gibbs zinciri 50 adıma kadar 16 anda gösterilir, 1000 adım yerine; zincir bu sürede rakamdan rakama geçebildiği için yeterli. RBM'de 16 yerine 64 gizli birimin hepsinin ağırlığı çizilir.
+
+**Defterler.** Sitenin tohumlu üreteci, mulberry32 ve Box-Muller, defterlerin ilk hücresinde saf Python olarak yeniden yazıldı; aynı tohum defterde de aynı gürültüyü verir ve beklenen hücresi sitedeki sayılarla karşılaştırılabilir. Kütüphane hücreleri PyTorch ve scikit-learn kullanır: PCA ve BernoulliRBM'in eğitilmiş öznitelikleri elle doldurulur. scikit-learn'ün RBM'sinde görünür birimlerin ortalamasını veren hazır bir yöntem olmadığı için DBN'nin aşağı geçişi defterde elle yazıldı.
