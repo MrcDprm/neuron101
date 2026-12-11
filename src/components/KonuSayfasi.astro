@@ -55,11 +55,14 @@ const ust = {
   kunye: [ui.zorluk[m.zorluk], doldur(ui.dakika, { n: m.sure }), doldur(ui.adimSayisi, { n: uretim.timeline.steps.length })],
 };
 
-// JavaScript kapalıyken her adım metin ve çizim olarak okunur.
+// JavaScript kapalıyken her adım metin olarak okunur; çizim yalnızca son adımda, konunun vardığı yeri gösterir.
+// Her adımın çizimi koyulduğunda büyük sahneli sayfalar 4 MB'ı geçiyordu ve JavaScript'i açık her ziyaretçi de
+// bu bloğu indiriyordu.
 const statikAdimlar = uretim.timeline.steps.map((adim, i) => {
   const d = { ...durumlar[i]?.['deger'], ...durumlar[i]?.['hesap'] };
   const yazi = m.adimlar[adimAnahtari(adim.id)];
-  return { durum: durumlar[i] ?? {}, degerler: d, baslik: doldur(yazi?.baslik ?? '', d, dil), metin: doldur(yazi?.metin ?? '', d, dil) };
+  const son = i === uretim.timeline.steps.length - 1;
+  return { durum: son ? (durumlar[i] ?? {}) : null, degerler: d, baslik: doldur(yazi?.baslik ?? '', d, dil), metin: doldur(yazi?.metin ?? '', d, dil) };
 });
 ---
 
@@ -106,11 +109,13 @@ const statikAdimlar = uretim.timeline.steps.map((adim, i) => {
               statikAdimlar.map((a) => (
                 <li>
                   <h3>{a.baslik}</h3>
-                  <div class="levha">
-                    <div class="ic">
-                      <Sahne sahne={sahne} frame={a.durum} baslik={a.baslik} etiketler={m.etiketler} degerler={a.degerler} dil={dil} />
+                  {a.durum && (
+                    <div class="levha">
+                      <div class="ic">
+                        <Sahne sahne={sahne} frame={a.durum} baslik={a.baslik} etiketler={m.etiketler} degerler={a.degerler} dil={dil} />
+                      </div>
                     </div>
-                  </div>
+                  )}
                   <p>{a.metin}</p>
                 </li>
               ))
