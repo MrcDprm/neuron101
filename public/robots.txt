@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://neuron101.miracdeprem.com/sitemap.xml

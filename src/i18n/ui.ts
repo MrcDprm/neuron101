@@ -47,6 +47,8 @@ export const UI = {
     sonrakiKonu: 'Sonraki konu',
     levha: 'Levha {n}',
     zorluk: { kolay: 'Kolay', orta: 'Orta', zor: 'Zor' },
+    // Yapılandırılmış verideki öğrenen düzeyi; zorluğun arama motoru için karşılığı.
+    duzey: { kolay: 'Başlangıç', orta: 'Orta', zor: 'İleri' },
     dakika: '{n} dk',
     adimSayisi: '{n} adım',
     unite: 'Ünite {n}',
@@ -152,6 +154,7 @@ export const UI = {
     sonrakiKonu: 'Next topic',
     levha: 'Plate {n}',
     zorluk: { kolay: 'Easy', orta: 'Medium', zor: 'Hard' },
+    duzey: { kolay: 'Beginner', orta: 'Intermediate', zor: 'Advanced' },
     dakika: '{n} min',
     adimSayisi: '{n} steps',
     unite: 'Unit {n}',

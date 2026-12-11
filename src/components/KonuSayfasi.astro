@@ -12,6 +12,7 @@ import { yazildiMi, type YazilmisKonu } from '@/lib/katalog.ts';
 import { sahneVerisi } from '@/lib/sahne.ts';
 import { adimAnahtari, varsayilanGirdi } from '@/lib/konu.ts';
 import { konuAdi, konuAdresi, konuBul, YOL, type Dil } from '@/lib/yol.ts';
+import { siteAdresi } from '@/lib/adres.ts';
 import { konuVerisi } from '@/lib/yapisalVeri.ts';
 
 interface Props {
@@ -67,12 +68,15 @@ const statikAdimlar = uretim.timeline.steps.map((adim, i) => {
 });
 
 const adresler = { tr: konuAdresi(y.yol, 'tr') ?? '/', en: konuAdresi(y.yol, 'en') ?? '/en' };
-const yapisal = konuVerisi({
+// Arama sonucunda görünen açıklama: konunun kısa açıklaması varsa o, yoksa tanımı. İkisi de konunun adını ilk
+// cümlesinde taşır; bunu testler denetler.
+const aciklama = m.aciklama ?? m.tanim;
+const yapisal = konuVerisi(siteAdresi(Astro.site), {
   dil,
   adres: adresler[dil],
   ad: m.karsilik,
-  tanim: m.tanim,
-  zorluk: ui.zorluk[m.zorluk],
+  aciklama,
+  duzey: ui.duzey[m.zorluk],
   dakika: m.sure,
   uniteNo: yer.unite.no,
   uniteAdi: dil === 'tr' ? yer.unite.ad : yer.unite.adEn,
@@ -81,7 +85,7 @@ const yapisal = konuVerisi({
 
 <Temel
   title={`${m.baslik} | Neuron 101`}
-  description={m.tanim}
+  description={aciklama}
   lang={dil}
   diger={adresler}
   yapisal={yapisal}

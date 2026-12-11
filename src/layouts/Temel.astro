@@ -4,6 +4,7 @@ import '@fontsource-variable/schibsted-grotesk/wght-italic.css';
 import '@fontsource-variable/martian-mono';
 import '@/styles/site.css';
 import { UI } from '@/i18n/ui.ts';
+import { siteAdresi, tamAdres } from '@/lib/adres.ts';
 import { ldJson } from '@/lib/yapisalVeri.ts';
 
 interface Props {
@@ -26,8 +27,8 @@ interface Props {
 
 const { title, description, lang = 'tr', diger, masa = false, tekEkran = false, konum, dizinlenmez = false, yapisal = [] } = Astro.props;
 const ui = UI[lang];
-const site = Astro.site ?? new URL('https://neuron101.miracdeprem.com');
-const tam = (yol: string) => new URL(yol, site).href;
+const site = siteAdresi(Astro.site);
+const tam = (yol: string) => tamAdres(site, yol);
 const oteki = lang === 'tr' ? 'en' : 'tr';
 const DIL_ADI = { tr: 'Türkçe', en: 'English' } as const;
 ---
@@ -63,6 +64,7 @@ const DIL_ADI = { tr: 'Türkçe', en: 'English' } as const;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ui.paylasimGorseli} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content={ui.paylasimGorseli} />
     {yapisal.map((v) => <script type="application/ld+json" is:inline set:html={ldJson(v)} />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
