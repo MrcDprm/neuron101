@@ -259,10 +259,6 @@ input[type='range'] {
   font-size: 1.12rem;
 }
 
-.oynatici:focus-visible {
-  outline-offset: 6px;
-}
-
 .sahne-basligi {
   font-family: var(--font-ui);
   font-weight: 700;
@@ -295,13 +291,6 @@ input[type='range'] {
   font-style: italic;
   font-size: 13px;
   fill: #4e5d55;
-}
-
-.oynatici .aciklama {
-  margin: 14px 0 10px;
-  min-height: 3.2em;
-  max-width: 70ch;
-  font-size: 1.05rem;
 }
 
 .sayac {
@@ -1891,11 +1880,6 @@ body.masa-sayfasi .ust .nasil-dugmesi + .dil {
   padding-left: 1.1em;
 }
 
-.secim-ipucu {
-  margin: 0;
-  color: var(--soluk);
-}
-
 /* Labirentin kalemleri: küçük, tek satırda; seçili kalem mürekkeple dolu */
 .kalemler {
   display: flex;
@@ -1935,6 +1919,12 @@ body.masa-sayfasi .ust .nasil-dugmesi + .dil {
 .piksel-sahnesi.boyanir {
   cursor: crosshair;
   touch-action: none;
+}
+
+/* Klavyeyle çizilen sahnelerde odak çizgisi levhanın içine çekilir; levha kutusu taşanı kırpar. */
+.labirent-sahnesi:focus-visible,
+.piksel-sahnesi:focus-visible {
+  outline-offset: -3px;
 }
 
 .adim-dugmeleri {
@@ -2907,4 +2897,44 @@ a.dugme {
 .harita-sira.dar {
   font-size: 18px;
   font-weight: 600;
+}
+
+/* Bulunamayan sayfa: iki dilde kısa bir not ve ana sayfaya dönüş bağlantısı */
+.bulunamadi {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+
+.bulunamadi-kod {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 3rem;
+  color: var(--rota);
+}
+
+.bulunamadi section + section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--cizgi);
+}
+
+/* Yatay tutulan telefon gibi alçak ekranlarda masa ekrana sığmaz; sayfa kayar ki hiçbir parça kırpılmasın.
+   Geniş düzen 560 piksel yükseklikte bir ekrana göre dizilir; dar düzende parçalar kendi boylarını alır. */
+@media (max-height: 500px) {
+  body.masa-sayfasi {
+    height: max(100vh, 560px);
+    height: max(100dvh, 560px);
+  }
+
+  body.masa-sayfasi:has(astro-island:not([ssr])) {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 759px) and (max-height: 500px) {
+  body.masa-sayfasi {
+    height: auto;
+    min-height: 100dvh;
+  }
 }
