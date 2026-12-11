@@ -27,7 +27,7 @@ adimlar:
     kisa: "Answer"
     metin: "The band shows the cell state again. The LSTM answers the question correctly: p(A) = {pHedef:2}. The model was trained with a delay of {egitim} steps and answers correctly on this noise sequence for every delay from 1 to 32. The output layer reads the answer from the last hidden state, which comes out of the cell state."
   gradyan:
-    baslik: "The gradient flows along the cell path"
+    baslik: "Gradient flows on the cell path"
     kisa: "Gradient"
     metin: "The bars show, at every step, the norm of the gradient of the loss with respect to the cell state, on a logarithmic scale. In backpropagation this gradient arrives by two paths: through the hidden state and directly from the next cell state. On the second path it is only multiplied by the forget gate: δc_t−1 = δc_t ⊙ f_t. The gradient that reaches the first cell state is {gC1:e}, {oranC:e} times the one at the last hidden state. With the same delay, in the RNN the gradient reaching the first step was {oranRnn:e} times the one at the end."
   gru-bant:

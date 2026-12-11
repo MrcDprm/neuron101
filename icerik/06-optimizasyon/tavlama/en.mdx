@@ -15,7 +15,7 @@ adimlar:
     kisa: "Proposal"
     metin: "A random point near the current one is proposed: x = {oneri}, with fitness {fOneri}. The difference is {fark:3}. A red marker means a better proposal, a blue one a worse proposal."
   iyi:
-    baslik: A better proposal is always accepted
+    baslik: A better proposal always wins
     kisa: "Accept"
     metin: "The proposal is higher and the ball moved there: x = {x}, fitness {fx}. This part is the same as hill climbing."
   ayni:
@@ -39,7 +39,7 @@ adimlar:
     kisa: "Round {tur}"
     metin: "The temperature is now {sicaklik:3}. The ball is at x = {x}, fitness {fx}. The best point so far is x = {enIyi}, fitness {fEnIyi}. As the temperature falls, worse steps become rare and the search starts to look like hill climbing."
   zirve:
-    baslik: The search reached the global peak
+    baslik: Search at the global peak
     kisa: "Summit"
     metin: "After 80 rounds the temperature is {sicaklik:3}. The best point found is x = {enIyi}, fitness {fEnIyi}: on the global peak. The worse steps accepted early on took the ball off the local peak, then cooling kept it on the highest one."
   takildi:

@@ -23,7 +23,7 @@ adimlar:
     kisa: "Denoiser"
     metin: "A second model with the same structure was trained on noisy inputs. Its error is {hataGiderici:3}; compare the digit on the right with the one in the middle. The only difference between the two models is the training data: the number of weights, the bottleneck and the loss are the same."
   egitim:
-    baslik: "In training the input is damaged, the target clean"
+    baslik: "Damaged input, clean target"
     kisa: "Training"
     metin: "At each step the denoiser takes a batch of clean digits, adds to each one noise of a random type and a random level between 0 and 0.5, and feeds them to the network. The loss is measured between the output and the clean digit. The network learns which clean digit a noisy one could have come from. Vincent and colleagues showed in 2008 that this teaches good features."
   ortalama:

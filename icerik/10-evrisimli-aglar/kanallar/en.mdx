@@ -31,7 +31,7 @@ adimlar:
     kisa: "Filter"
     metin: "The filter of the selected output channel is 3 × 3 × 3: a separate 3 × 3 table for each channel, each table under its own channel. The filters in this topic were not trained; we chose them by hand so that what they look for is easy to read. This filter gives the same table to all three channels: +1 on the top row, −1 on the bottom row. It looks at brightness, not color, and is positive on horizontal edges that are light above and dark below, like the horizontal edge kernels in unit 9. Bias 0."
   carpim:
-    baslik: "Each channel is multiplied separately"
+    baslik: "Each channel on its own"
     kisa: "Products"
     metin: "Each channel of the window was multiplied by the filter's table for that channel and summed; the numbers under the tables are these three sums: red {s0:2}, green {s1:2}, blue {s2:2}. This is the computation from the convolutional layer topic done three times, once for each channel."
   toplam:

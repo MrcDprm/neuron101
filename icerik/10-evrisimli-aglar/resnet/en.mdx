@@ -11,7 +11,7 @@ adimlar:
     kisa: "Residual block"
     metin: "In a residual block two 3 × 3 convolutions compute a correction to the input, F(x); the output is relu(x + F(x)). The dashed shortcut on top carries the input to the addition without passing through any layer. If F(x) is zero the block passes its input through unchanged, so adding a block at worst leaves the network as it was."
   ag-duz:
-    baslik: "The plain network in the experiment"
+    baslik: "The plain network we test"
     kisa: "Plain net"
     metin: "The plain network in the experiment: an input convolution, {derinlik} 3 × 3 convolutions, each with 8 channels and padding, then average pooling and a fully connected layer for 10 classes. {parametre:b} parameters in total. The layers are stacked one after another, with no shortcut. The script trained this network on 4000 digits for 600 steps: Adam, learning rate 0.001, batches of 32, no batch norm."
   ag-artik:
@@ -35,7 +35,7 @@ adimlar:
     kisa: "Depth"
     metin: "The final loss at four depths; the vertical line is the selected depth. The plain network ends at {duz6:2} with 6 layers and {duz12:2} with 12: up to here depth helps. With 20 layers it falls back to {duz20:2}, and with 40 layers it learns nothing, {duz40:2}. The residual network ends at {artik6:2} with 6 layers and at {artik12:2}, {artik20:2} and {artik40:2} with 12, 20 and 40 layers: it learns at every depth. At 6 layers neither network has finished in 600 steps. This is the degradation He and colleagues showed in the ResNet paper: the deeper plain network keeps a higher training loss than the shallower one, so the problem is not memorizing but training itself."
   gradyan:
-    baslik: "How the gradient reaches the layers"
+    baslik: "How the gradient gets back"
     kisa: "Gradient"
     metin: "The size of each layer's weight gradient at the first training step, on a logarithmic axis; the layer next to the input is on the left. At {derinlik} layers the first layer's gradient is {duzIlk:e} in the plain network and {artikIlk:e} in the residual network. In the 40-layer plain network every layer's gradient is below 0.002: the signal fades as it passes through 40 layers and learning never starts. At the same depth the residual network's first-layer gradient is {artikIlk40:e}, about {oran40:0} times larger. This is one cure for the vanishing gradients of unit 8: the shortcut gives the signal and the gradient a path around the layers. The residual curve zigzags because the gradient reaching the first convolution of each block passes through the second convolution, which was scaled down by 0.1. Gradient size does not explain everything: at 20 layers the two first-layer gradients are close, {duzIlk20:e} and {artikIlk20:e}, yet the plain network still falls behind."
   ozet:

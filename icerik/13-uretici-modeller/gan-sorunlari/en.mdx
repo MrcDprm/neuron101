@@ -15,7 +15,7 @@ adimlar:
     kisa: "Generated"
     metin: "The generator passes 2 numbers of noise through two hidden layers of 32 LeakyReLU units each and turns them into a point in the plane. On the right, 1000 noise vectors passed through the generator at step {adim:b} are red, the real data is faint. A cluster counts as caught if at least 10 points fall closer than 0.2 to its center: {kume} clusters. The share of points that fall near a cluster is {oran:0} percent."
   ayirici:
-    baslik: "How the discriminator sees the plane"
+    baslik: "What the discriminator sees"
     kisa: "Discriminator"
     metin: "The shading in the background is the discriminator's verdict for every place in the plane: dark places count as real, light places as generated. The generator pushes its points toward the dark regions. Because the discriminator is trained again at every step, the dark regions move too; the generator chases a moving target. In WGAN the shading is not a probability but an unbounded score."
   zaman:

@@ -19,7 +19,7 @@ adimlar:
     kisa: "Candidates"
     metin: "The hidden state goes through an output layer: a score for each of the {sozlukEn} words in the vocabulary, a probability after softmax. The three most likely candidates are written below; if the right word is among them it carries a mark. In the first column the top candidate has a probability of {ilkAdayEn:2}. The model does not pick a single word, it gives every word a probability; training raises the probability of the right word."
   acilim:
-    baslik: "The network unrolls along the sentence"
+    baslik: "The network unrolled in time"
     kisa: "Unrolling"
     metin: "The same cell is applied to the next words and the hidden state of each step passes to the next one. This drawing is the network unrolled in time; in reality there is one cell that runs again and again in a loop. The English sentence takes {uzunlukEn} steps; the scene shows the part from step {ilkEn} to step {adimEn}. The target of one step is the input of the next."
   agirlik:

@@ -19,7 +19,7 @@ adimlar:
     kisa: "k-means++"
     metin: "The first centre is a random customer. Each next centre was picked with probability proportional to its squared distance from the centres already picked; distant customers got a bigger chance. This way the centres start in different parts of the data."
   ata:
-    baslik: "Each customer to the nearest centre"
+    baslik: "Each customer to nearest centre"
     kisa: "Assign"
     metin: "Each customer took the colour of its nearest centre. The background shows which centre every place on the chart is closest to. Adding up the squared distances of customers to their centres gives {kareler:1}; k-means tries to make this sum small."
   guncelle:
@@ -31,7 +31,7 @@ adimlar:
     kisa: "Round {tur}"
     metin: "Assignment and update were repeated. {degisen} customers changed cluster in this round, and the centres moved to the new means. The sum is {kareler:1}."
   iyi:
-    baslik: "No assignment changed, k-means stopped"
+    baslik: "No change, k-means stopped"
     kisa: "Done"
     metin: "After {turSayisi} rounds no customer changed cluster and the algorithm stopped. The sum is {kareler:1}; 20 separate k-means++ starts found no smaller sum. A new customer can be put into a cluster by looking at the nearest centre."
   yerel:

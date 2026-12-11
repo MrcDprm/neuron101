@@ -51,7 +51,7 @@ adimlar:
     kisa: "Comparison"
     metin: "On the left the prediction with skip connections, on the right without. On this canvas the digit IoU is {rakamA:2} and {rakamB:2}, the letter IoU {harfA:2} and {harfB:2}; wrong pixels {hataA} and {hataB}. On the 300 test canvases held out from training the difference points the same way: pixel accuracy {dDogruA:3} and {dDogruB:3}, digit IoU {dRakamA:2} and {dRakamB:2}. Pixel accuracy barely separates the two networks, IoU clearly does. The canvases are generated and look alike; on real photos these numbers would be lower."
   ornek:
-    baslik: "Semantic and instance segmentation"
+    baslik: "Semantic and instance masks"
     kisa: "Objects"
     metin: "Semantic segmentation only tells the class: all digits fall into the same digit mask, and two digits side by side can look like a single blob. Instance segmentation gives each object of the same class its own mask; the boxes on the right mark each digit on this canvas as a separate object. Models like Mask R-CNN first detect the object, then cut out its mask inside the box."
   ozet:
