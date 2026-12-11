@@ -4,6 +4,8 @@ English | [Türkçe](README.tr.md)
 
 Neuron 101 is an open-source site that teaches artificial intelligence and machine learning from the ground up with step-by-step animations. It follows one path from mathematics through search, machine learning, neural networks, image processing, convolutional networks and transformers to generative models. Every topic is one page: you watch the mechanism step by step, the code of that step runs beside it, then you change the input and try it yourself. The site is in Turkish and English.
 
+I built it as a computer engineering graduate, drawing on the courses I took: introduction to artificial intelligence, probability and statistics, machine learning, image processing and deep learning. It is meant for students who want to learn these topics by watching and trying them.
+
 Live: [neuron101.miracdeprem.com](https://neuron101.miracdeprem.com)
 
 ## Features
@@ -81,6 +83,10 @@ Folders:
 - **Page weight:** The fallback for visitors without JavaScript drew every step and made some pages over 4 MB. Drawing only the last step brought the largest page to about 1.2 MB without losing any text.
 - **Security headers on a static site:** The CSP allows scripts only by their hashes, so I removed inline styles and kept fonts as separate files. I also pinned the CORS header to the site's own address.
 - **SEO:** A sitemap with both languages, canonical and hreflang tags, JSON-LD and share images. The site address comes from a single setting, so every absolute URL changes together.
+
+## Contributing
+
+Anyone with a new topic, a correction or a translation is welcome to contribute. You can reach me at mrcdprmm@hotmail.com or open a pull request.
 
 ## License
 

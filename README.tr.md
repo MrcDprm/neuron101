@@ -4,6 +4,8 @@
 
 Neuron 101, yapay zekayı ve makine öğrenmesini en temelden adım adım animasyonla anlatan açık kaynak bir site. Matematikten başlayıp arama, makine öğrenmesi, sinir ağları, görüntü işleme, evrişimli ağlar ve transformer üzerinden üretici modellere kadar tek bir yol izler. Her konu bir sayfa: mekanizmayı adım adım izlersin, yanında o adımın kodu çalışır, sonra girdiyi değiştirip kendin denersin. Site Türkçe ve İngilizcedir.
 
+Bilgisayar mühendisliğinde aldığım yapay zekaya giriş, olasılık ve istatistik, makine öğrenmesi, görüntü işleme ve derin öğrenme derslerinden yola çıkarak, öğrencilerin bu konuları izleyip deneyerek öğrenebileceği bir site olarak yaptım.
+
 Canlı: [neuron101.miracdeprem.com](https://neuron101.miracdeprem.com)
 
 ## Özellikler
@@ -81,6 +83,10 @@ Klasörler:
 - **Sayfa ağırlığı:** JavaScript'i kapalı ziyaretçiler için yedek içerik her adımı çiziyordu ve bazı sayfalar 4 MB'ı geçiyordu. Yalnızca son adımı çizmek, hiçbir metni kaybetmeden en büyük sayfayı 1,2 MB civarına indirdi.
 - **Statik sitede güvenlik başlıkları:** CSP script'lere yalnızca özetleriyle izin veriyor; bu yüzden satır içi stilleri kaldırdım ve yazı tiplerini ayrı dosya olarak bıraktım. CORS başlığını da sitenin kendi adresine sabitledim.
 - **SEO:** İki dili kapsayan site haritası, canonical ve hreflang etiketleri, JSON-LD ve paylaşım görselleri. Site adresi tek bir ayardan geliyor; bütün tam adresler birlikte değişiyor.
+
+## Katkıda Bulunma
+
+Yeni bir konu, bir düzeltme ya da çeviri önerisi olan herkes katkıda bulunabilir. Bana mrcdprmm@hotmail.com adresinden ulaşabilir ya da bir pull request açabilirsin.
 
 ## Lisans
 
