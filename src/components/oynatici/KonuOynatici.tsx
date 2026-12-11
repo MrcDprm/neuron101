@@ -89,8 +89,8 @@ const ALT_PANEL = '(max-width: 759px)';
 const altPanelMi = () => typeof window !== 'undefined' && window.matchMedia(ALT_PANEL).matches;
 
 // Bir konunun çalışma masası, açık bir atlas gibi: solda levha sayfası, yani künye, levha ve adım rotası; sağda
-// metin sayfası, yani adım metni ve sekmeler. Sayfa hiçbir ekranda kaymaz. Telefonda levha üstte, adım metni
-// altında durur; sekmeler alttan açılan bir paneldir.
+// metin sayfası, yani adım metni ve sekmeler. Sayfa yalnızca yatay telefon gibi alçak ekranlarda kayar. Telefonda
+// levha üstte, adım metni altında durur; sekmeler alttan açılan bir paneldir.
 export default function KonuOynatici(props: Props) {
   const { ust, konuKlasoru, dil, sahneBasligi, sahne, girdiler, kod, metin, colab } = props;
   const ui = UI[dil];
@@ -206,22 +206,26 @@ export default function KonuOynatici(props: Props) {
   }
 
   // Değişen girdileri sınırlara uydurur, adımları yeniden hesaplar ve aynı adımda kalır. Sürükleme, kaydırıcı,
-  // yazı kutusu ve ok tuşları hep buradan geçer; sınırın dışına çıkan değer sınırda durur.
-  async function uygula(degisen: Readonly<Record<string, number>>) {
+  // yazı kutusu ve ok tuşları hep buradan geçer; sınırın dışına çıkan değer sınırda durur. Konunun modülü
+  // yüklenemezse false döner; değer değişmese de, örneğin adıma yuvarlanıp eskisine eşit çıksa da true döner.
+  async function uygula(degisen: Readonly<Record<string, number>>): Promise<boolean> {
     const k = konu ?? (await konuyuYukle());
-    if (!k) return;
+    if (!k) return false;
     const eski = sonGirdi.current;
     const uydurulan = girdiUygula(girdiler, eski, degisen);
     const yeni = k.uyarla ? girdiUygula(girdiler, eski, k.uyarla(eski, uydurulan)) : uydurulan;
-    if (girdiler.every((g) => yeni[g.id] === eski[g.id])) return;
+    if (girdiler.every((g) => yeni[g.id] === eski[g.id])) return true;
     sonGirdi.current = yeni;
-    setHata(null);
+    // Yalnızca değişen girdilerin hatası ve kutusu güncellenir; başka kutudaki hata ve yazılmakta olan metin kalır.
+    const degisenler = girdiler.filter((g) => yeni[g.id] !== eski[g.id]);
+    setHata((h) => (h && degisenler.some((g) => g.id === h.id) ? null : h));
     setGirdi(yeni);
-    setTaslak(Object.fromEntries(girdiler.map((g) => [g.id, String(yeni[g.id])])));
+    setTaslak((t) => ({ ...t, ...Object.fromEntries(degisenler.map((g) => [g.id, String(yeni[g.id])])) }));
     if (sahne.tur === 'labirent') setSecim(null);
     // Ekrandaki etiketler, bu çizimin girdileriyle; bir sonraki çizimde her etiket önceki yuvasında kalmaya çalışır.
     const ekrandaki = sahneEtiketleri(sahne, frame, metin.etiketler, doldurulan, dil, dar, tutamaclar, oncekiEtiketler);
     setUretim({ ...k.uret(yeni), hedefAdim: player.step, onceki: ekrandaki && { adim: player.step, etiketler: ekrandaki } });
+    return true;
   }
 
   // Yazı kutusundaki değer, kutudan çıkınca ya da Enter'a basınca uygulanır; sınırın dışındaysa uyarı çıkar.
@@ -231,8 +235,12 @@ export default function KonuOynatici(props: Props) {
       setHata({ id: g.id, mesaj: doldur(ui.girdiHatasi, { etiket: metin.girdiler[g.id]?.etiket ?? g.id, min: g.min, max: g.max }, dil) });
       return;
     }
-    // Değer adıma yuvarlanıp eskisine eşit çıkarsa uygula erken döner; kutu yine uygulanan değeri göstermeli.
-    void uygula({ [g.id]: v }).then(() => setTaslak((t) => ({ ...t, [g.id]: String(sonGirdi.current[g.id]) })));
+    // Değer adıma yuvarlanıp eskisine eşit çıkarsa kutu yine uygulanan değeri göstermeli. Modül yüklenemediyse ya
+    // da yüklenirken kutuya yeniden yazıldıysa yazılan metin olduğu gibi kalır.
+    const yazilan = taslak[g.id];
+    void uygula({ [g.id]: v }).then((uygulandi) => {
+      if (uygulandi) setTaslak((t) => (t[g.id] === yazilan ? { ...t, [g.id]: String(sonGirdi.current[g.id]) } : t));
+    });
   }
 
   const aletler = konu?.aletler ?? [];
@@ -562,12 +570,12 @@ export default function KonuOynatici(props: Props) {
                           type="text"
                           inputMode="decimal"
                           value={deger}
-                          aria-describedby={`${kimlik}-${g.id}-ipucu`}
+                          aria-describedby={hata?.id === g.id ? `${kimlik}-${g.id}-ipucu ${kimlik}-hata` : `${kimlik}-${g.id}-ipucu`}
                           aria-invalid={hata?.id === g.id}
                           onFocus={() => setAletSecim(alet?.id ?? null)}
                           onChange={(e) => {
                             setTaslak({ ...taslak, [g.id]: e.target.value });
-                            setHata(null);
+                            setHata((h) => (h?.id === g.id ? null : h));
                           }}
                           onBlur={() => yaziyiUygula(g)}
                           onKeyDown={(e) => {
@@ -586,7 +594,7 @@ export default function KonuOynatici(props: Props) {
                   );
                 })}
                 {hata && (
-                  <p className="hata" role="alert">
+                  <p id={`${kimlik}-hata`} className="hata" role="alert">
                     {hata.mesaj}
                   </p>
                 )}
@@ -604,7 +612,12 @@ export default function KonuOynatici(props: Props) {
                     type="button"
                     onClick={() => {
                       setAletSecim(null);
-                      void uygula(Object.fromEntries(girdiler.map((g) => [g.id, g.varsayilan])));
+                      // Varsayılana dönüş bütün kutuları ve hatayı da temizler, değeri zaten varsayılan olanları da.
+                      void uygula(Object.fromEntries(girdiler.map((g) => [g.id, g.varsayilan]))).then((uygulandi) => {
+                        if (!uygulandi) return;
+                        setHata(null);
+                        setTaslak(Object.fromEntries(girdiler.map((g) => [g.id, String(sonGirdi.current[g.id])])));
+                      });
                     }}
                   >
                     {ui.varsayilan}
