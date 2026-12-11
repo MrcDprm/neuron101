@@ -1,0 +1,107 @@
+---
+baslik: "GAN: a generator and a discriminator trained against each other"
+terim: "Generative adversarial network, GAN"
+karsilik: "Generative adversarial network"
+tanim: "A generative adversarial network, GAN for short, is made of two networks trained together. The generator produces samples from random noise; the discriminator guesses whether a sample came from the real data or from the generator. While the discriminator learns to tell them apart and the generator learns to fool it, the generator's samples move toward the real data."
+zorluk: zor
+sure: 10
+adimlar:
+  gurultu:
+    baslik: "Noise"
+    kisa: "Noise"
+    metin: "The generator starts everything from 8 numbers of noise: z, drawn from a standard normal. The first three are {z1:2}, {z2:2} and {z3:2}; in the cells red is positive and blue negative. There is no encoder as in the VAE: z comes from no digit, it is random."
+  uretici:
+    baslik: "Generator"
+    kisa: "Generator"
+    metin: "The generator passes z through 64 ReLU units and out to 256 pixels, with a sigmoid in the last layer. It drew the digit in the middle. The generator never saw a real digit; it learned what to draw only from the gradients the discriminator gave it."
+  ayirici-sahte:
+    baslik: "The discriminator's verdict: generated"
+    kisa: "Fake"
+    metin: "The discriminator passes the 256 pixels through 64 LeakyReLU units down to a single number; a sigmoid turns that number into a probability: the probability that this digit is real. For the generated digit, D = {dSahte:2}. The whole structure is the logistic regression of unit 4 with a hidden layer added."
+  ayirici-gercek:
+    baslik: "The discriminator's verdict: real"
+    kisa: "Real"
+    metin: "For a real {rakam} from the test set, D = {dGercek:2}. Over 1000 test digits the discriminator's average is {ortGercek:2}, over 1000 generated digits {ortSahte:2}. The discriminator still senses the difference, but it is not sure. Against a generator that fully captured the real distribution, both would be 0.5."
+  kayip:
+    baslik: "The loss of the two networks"
+    kisa: "Loss"
+    metin: "The discriminator wants to say 1 to real and 0 to generated; its loss is the sum of two binary cross entropies, here {kayipD:2}. The generator wants the discriminator to say 1 to generated; its loss is −log D(G(z)), here {kayipG:2}. At each step the discriminator takes a step down first, then the generator, with the discriminator's weights fixed. Goodfellow and colleagues set this up as a two-player game in 2014."
+  ornekler:
+    baslik: "New samples"
+    kisa: "Samples"
+    metin: "On the right are 16 digits produced with 16 new z. Producing is this cheap: draw noise and pass it through the generator. The generator in the scene is a moving average of the weights over the last rounds of training; the single-step weights wobble a little with the discriminator at every step, while the average gives cleaner digits."
+  egri:
+    baslik: "Losses over 200 epochs"
+    kisa: "Curve"
+    metin: "On the left is the mean loss of each epoch: red the discriminator, dashed blue the generator. In the first epochs the discriminator wins easily: the generator's loss is {ilkG:2} in the first epoch and climbs higher in the next ones. Then the generator catches up; the two curves settle into a balance, {sonD:2} and {sonG:2} in the last epoch. There is no steadily falling curve as in classification: if one wins, the other loses."
+  turlar:
+    baslik: "Samples by epoch"
+    kisa: "Epochs"
+    metin: "On the right, the same 4 z are passed through the generator of epochs 0, 1, 5, 20, 60 and 200, from left to right. The first two columns are noise: after the first epoch the generator has not learned anything yet. At epoch 5 a blot like the average of all digits appears, at epoch 20 the shapes start to separate, and at epochs 60 and 200 the digits can be read. This generator does not average its weights, so its samples are dirtier than the ones in the scene."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "For a few years after 2014, GANs were the best method for generating images; StyleGAN produced face photos that are hard to tell apart from real ones. The idea of a learned loss coming from a discriminator is still used today in image super-resolution and to sharpen the decoders of VAEs. Training them is not easy, though; the next topic shows why."
+hesap:
+  - "x̃ = G(z), z ~ N(0, I), 8 numbers"
+  - "D(x̃) = {dSahte:2}, D(x) = {dGercek:2}"
+  - "discriminator loss = −log D(x) − log(1 − D(x̃)) = {kayipD:2}"
+  - "generator loss = −log D(x̃) = {kayipG:2}"
+  - "test average: D(real) {ortGercek:2}, D(generated) {ortSahte:2}"
+girdiler:
+  tohum:
+    etiket: "Seed"
+    ipucu: "1 to 9. Changes z and the noise of the 16 new samples."
+  rakam:
+    etiket: "Real digit"
+    ipucu: "0 to 9. The test digit shown to the discriminator."
+etiketler:
+  z: "z, 8 numbers"
+  sahte: "generated"
+  dSahte: "D = {dSahte:2}"
+  gercek: "real"
+  dGercek: "D = {dGercek:2}"
+  kayip: "discriminator loss {kayipD:2}, generator loss {kayipG:2}"
+  yeni: "16 new samples"
+  egri: "loss per epoch"
+  egriAlt: "red D, blue G"
+  turlar: "epochs 0, 1, 5, 20, 60, 200"
+  turlarAlt: "from left to right"
+dene: "Change the seed: every seed draws another digit; for some of them the discriminator's score gets close to that of real digits. Set the real digit to 1 and see what the discriminator says. Count which digits come up often and which rarely among the 16 new samples."
+cozumluSoru:
+  soru: "The discriminator gives a generated sample D = 0.1. What is the non-saturating generator loss −log D? What if the discriminator had given 0.5?"
+  adimlar:
+    - "−log 0.1 = log 10 ≈ 2.30."
+    - "−log 0.5 = log 2 ≈ 0.69."
+  cevap: "2.30 and 0.69. The surer the discriminator is, the larger the generator's loss. When the discriminator is undecided, at D = 0.5, the loss drops to log 2."
+sorular:
+  - soru: "What does the generator try to reduce in a GAN?"
+    secenekler:
+      - "The probability that the discriminator calls its samples fake"
+      - "The pixel difference between a real digit and its output"
+      - "The discriminator's weights"
+    dogru: 0
+    aciklama: "The generator is never compared pixel by pixel with a real digit; its only teacher is the discriminator."
+  - soru: "When training goes well, what does the discriminator's output approach?"
+    secenekler:
+      - "0.5, for both real and generated samples"
+      - "1 for real ones and 0 for generated ones"
+      - "1 for every sample"
+    dogru: 0
+    aciklama: "If the generator captures the real distribution, the discriminator cannot tell them apart and its best guess is 0.5."
+  - soru: "Why does the loss curve of a GAN not fall steadily as in classification?"
+    secenekler:
+      - "The two networks are trained against each other, so when one improves the other's loss rises"
+      - "Because the learning rate is too large"
+      - "Because the dataset is small"
+    dogru: 0
+    aciklama: "This is not a minimization but a two-player game; the losses settle into a balance."
+kaynaklar:
+  - eser: "Goodfellow and colleagues, NeurIPS, 2014"
+    baslik: "Generative Adversarial Nets"
+  - eser: "Radford, Metz and Chintala, ICLR, 2016"
+    baslik: "Unsupervised Representation Learning with Deep Convolutional Generative Adversarial Networks"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "15"
+    baslik: "Generative adversarial networks"
+---

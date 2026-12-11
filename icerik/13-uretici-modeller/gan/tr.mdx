@@ -1,0 +1,107 @@
+---
+baslik: "GAN: birbirine karşı eğitilen üretici ve ayırıcı"
+terim: "Generative adversarial network, GAN"
+karsilik: "Çekişmeli üretici ağ"
+tanim: "Çekişmeli üretici ağ, kısaca GAN, birlikte eğitilen iki ağdan oluşur. Üretici rastgele gürültüden örnek üretir; ayırıcı bir örneğin gerçek veriden mi üreticiden mi geldiğini tahmin eder. Ayırıcı ayırmayı, üretici ayırıcıyı kandırmayı öğrenirken üreticinin örnekleri gerçek veriye yaklaşır."
+zorluk: zor
+sure: 10
+adimlar:
+  gurultu:
+    baslik: "Gürültü"
+    kisa: "Gürültü"
+    metin: "Üretici her şeye 8 sayılık bir gürültüyle başlar: z, standart normalden çekilir. İlk üçü {z1:2}, {z2:2} ve {z3:2}; hücrelerde kırmızı artı, mavi eksi. VAE'deki gibi bir kodlayıcı yok: z hiçbir rakamdan gelmez, rastgeledir."
+  uretici:
+    baslik: "Üretici"
+    kisa: "Üretici"
+    metin: "Üretici z'yi 64 ReLU biriminden geçirip 256 piksele çıkarır, son katmanda sigmoid. Ortadaki rakamı o çizdi. Üretici hiçbir gerçek rakamı görmedi; ne çizeceğini yalnızca ayırıcının verdiği gradyanlardan öğrendi."
+  ayirici-sahte:
+    baslik: "Ayırıcının kararı: üretilen"
+    kisa: "Sahte"
+    metin: "Ayırıcı 256 pikseli 64 LeakyReLU biriminden geçirip tek bir sayıya indirir; sigmoid o sayıyı olasılığa çevirir: bu rakamın gerçek olma olasılığı. Üretilen rakam için D = {dSahte:2}. Bütün yapı 4. ünitenin lojistik regresyonuna bir gizli katman eklenmiş halidir."
+  ayirici-gercek:
+    baslik: "Ayırıcının kararı: gerçek"
+    kisa: "Gerçek"
+    metin: "Deneme kümesinden gerçek bir {rakam} için D = {dGercek:2}. 1000 deneme rakamında ayırıcının ortalaması {ortGercek:2}, 1000 üretilen rakamda {ortSahte:2}. Ayırıcı farkı hala seziyor ama emin değil. Gerçek dağılımı tam yakalamış bir üretici karşısında ikisi de 0,5 olurdu."
+  kayip:
+    baslik: "İki ağın kaybı"
+    kisa: "Kayıp"
+    metin: "Ayırıcı gerçeğe 1, üretilene 0 demek ister; kaybı iki ikili çapraz entropinin toplamı, burada {kayipD:2}. Üretici ayırıcının üretilene 1 demesini ister; kaybı −log D(G(z)), burada {kayipG:2}. Her adımda önce ayırıcı bir adım iner, sonra üretici, ayırıcının ağırlıkları sabitken. Goodfellow ve arkadaşları bunu 2014'te iki oyunculu bir oyun olarak kurdu."
+  ornekler:
+    baslik: "Yeni örnekler"
+    kisa: "Örnekler"
+    metin: "Sağda 16 yeni z ile üretilen 16 rakam. Üretmek bu kadar ucuz: bir gürültü çek, üreticiden geçir. Sahnedeki üretici eğitimin son turlarında ağırlıkların hareketli ortalaması; tek adımlık ağırlıklar her adımda ayırıcıya göre biraz sallanır, ortalama ise daha temiz rakamlar verir."
+  egri:
+    baslik: "200 tur boyunca kayıplar"
+    kisa: "Eğri"
+    metin: "Solda her turun ortalama kaybı: kırmızı ayırıcı, kesikli mavi üretici. İlk turlarda ayırıcı kolayca kazanır: üreticinin kaybı ilk turda {ilkG:2}, sonraki turlarda daha da yükselir. Sonra üretici yetişir; iki eğri bir dengeye oturur, son turda {sonD:2} ve {sonG:2}. Sınıflandırmadaki gibi sürekli düşen bir eğri yoktur: biri kazanırsa öteki kaybeder."
+  turlar:
+    baslik: "Turlara göre örnekler"
+    kisa: "Turlar"
+    metin: "Sağda aynı 4 z'nin 0, 1, 5, 20, 60 ve 200. turlardaki üreticiden geçmiş hali, soldan sağa. İlk iki sütun gürültü: ilk tur bittiğinde üretici henüz bir şey öğrenmemiştir. 5. turda bütün rakamların ortalaması gibi bir leke çıkar, 20. turda şekiller ayrışmaya başlar, 60. ve 200. turlarda rakamlar okunur. Bu üretici ağırlık ortalaması almadığı için örnekleri sahnedekilerden daha kirlidir."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "GAN'lar 2014'ten sonraki birkaç yıl görüntü üretiminin en iyi yöntemi oldu; StyleGAN gerçeğinden ayırt etmesi zor yüz fotoğrafları üretti. Ayırıcıdan gelen öğrenilmiş bir kayıp fikri bugün de görüntü süper çözünürlüğünde ve VAE'lerin çözücülerini keskinleştirmede kullanılır. Eğitimleri ise kolay değildir; sonraki konu bunun nedenlerini gösterir."
+hesap:
+  - "x̃ = G(z), z ~ N(0, I), 8 sayı"
+  - "D(x̃) = {dSahte:2}, D(x) = {dGercek:2}"
+  - "ayırıcı kaybı = −log D(x) − log(1 − D(x̃)) = {kayipD:2}"
+  - "üretici kaybı = −log D(x̃) = {kayipG:2}"
+  - "deneme ortalaması: D(gerçek) {ortGercek:2}, D(üretilen) {ortSahte:2}"
+girdiler:
+  tohum:
+    etiket: "Tohum"
+    ipucu: "1 ile 9 arası. z'yi ve 16 yeni örneğin gürültüsünü değiştirir."
+  rakam:
+    etiket: "Gerçek rakam"
+    ipucu: "0 ile 9 arası. Ayırıcıya gösterilen deneme rakamı."
+etiketler:
+  z: "z, 8 sayı"
+  sahte: "üretilen"
+  dSahte: "D = {dSahte:2}"
+  gercek: "gerçek"
+  dGercek: "D = {dGercek:2}"
+  kayip: "ayırıcı kaybı {kayipD:2}, üretici kaybı {kayipG:2}"
+  yeni: "16 yeni örnek"
+  egri: "her turun kaybı"
+  egriAlt: "kırmızı D, mavi G"
+  turlar: "tur 0, 1, 5, 20, 60, 200"
+  turlarAlt: "soldan sağa"
+dene: "Tohumu değiştir: her tohum başka bir rakam çizer; ayırıcının bazılarına verdiği puan gerçek rakamlarınkine yaklaşır. Gerçek rakamı 1 yap ve ayırıcının ne dediğine bak. 16 yeni örnekte hangi rakamların sık, hangilerinin seyrek çıktığını say."
+cozumluSoru:
+  soru: "Ayırıcı üretilen bir örneğe D = 0,1 veriyor. Doymayan üretici kaybı −log D'nin değeri nedir? Ayırıcı 0,5 verseydi ne olurdu?"
+  adimlar:
+    - "−log 0,1 = log 10 ≈ 2,30."
+    - "−log 0,5 = log 2 ≈ 0,69."
+  cevap: "2,30 ve 0,69. Ayırıcı ne kadar eminse üreticinin kaybı o kadar büyüktür. Ayırıcı kararsız kaldığında, D = 0,5'te, kayıp log 2'ye iner."
+sorular:
+  - soru: "GAN'da üretici neyi küçültmeye çalışır?"
+    secenekler:
+      - "Ayırıcının üretilen örneklere sahte deme olasılığını"
+      - "Gerçek rakamla kendi çıktısı arasındaki piksel farkını"
+      - "Ayırıcının ağırlıklarını"
+    dogru: 0
+    aciklama: "Üretici hiçbir gerçek rakamla piksel piksel karşılaştırılmaz; tek öğretmeni ayırıcıdır."
+  - soru: "Eğitim iyi gittiğinde ayırıcının çıktısı neye yaklaşır?"
+    secenekler:
+      - "Hem gerçek hem üretilen örneklerde 0,5'e"
+      - "Gerçeklerde 1'e, üretilenlerde 0'a"
+      - "Her örnekte 1'e"
+    dogru: 0
+    aciklama: "Üretici gerçek dağılımı yakalarsa ayırıcı ikisini ayıramaz ve en iyi tahmini 0,5 olur."
+  - soru: "GAN'ın kayıp eğrisi neden sınıflandırmadaki gibi sürekli düşmez?"
+    secenekler:
+      - "İki ağ birbirine karşı eğitildiği için biri iyileşince ötekinin kaybı artar"
+      - "Öğrenme oranı çok büyük olduğu için"
+      - "Veri kümesi küçük olduğu için"
+    dogru: 0
+    aciklama: "Bu bir küçültme değil, iki oyunculu bir oyundur; kayıplar bir dengeye oturur."
+kaynaklar:
+  - eser: "Goodfellow ve arkadaşları, NeurIPS, 2014"
+    baslik: "Generative Adversarial Nets"
+  - eser: "Radford, Metz ve Chintala, ICLR, 2016"
+    baslik: "Unsupervised Representation Learning with Deep Convolutional Generative Adversarial Networks"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "15"
+    baslik: "Generative adversarial networks"
+---
