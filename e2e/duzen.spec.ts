@@ -157,6 +157,39 @@ test('labirentte seçilen hücrenin bilgisi adım kartında açılır', async ({
   expect((await kaymaz(page)).y).toBeLessThanOrEqual(0);
 });
 
+// Fareyle dokunmak klavye imlecini göstermez. Klavyede ilk tuş imleci gösterir, ok tuşları onu taşır ve hücresini
+// duyurur, Enter fareyle dokunmanın yaptığını yapar; adım değişmez.
+test('labirent klavyeyle seçilir, fareyle dokununca imleç görünmez', async ({ page }) => {
+  await ac(page, '/arama/uniform-cost/');
+  const svg = page.locator('.labirent-sahnesi');
+  const nokta = await svg.evaluate((e) => {
+    const p = new DOMPoint(40 + 20, 36 + 20).matrixTransform((e as SVGSVGElement).getScreenCTM()!);
+    return { x: p.x, y: p.y };
+  });
+  await page.mouse.click(nokta.x, nokta.y);
+  await expect(svg).toBeFocused();
+  await expect(page.locator('.klavye-imleci')).toHaveCount(0);
+
+  const adim = await page.locator('.adim-cizgisi [aria-current="step"]').getAttribute('aria-label');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('.klavye-imleci')).toHaveCount(1);
+  for (const tus of ['ArrowRight', 'ArrowRight', 'ArrowDown']) await page.keyboard.press(tus);
+  await expect(svg.locator('text[aria-live]')).toHaveText('Satır 2, sütun 3, düz yol');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.secim-kutusu')).toContainText('Satır 2, sütun 3');
+  await expect(page.locator('.adim-cizgisi [aria-current="step"]')).toHaveAttribute('aria-label', adim ?? '');
+});
+
+test('yanlış adres iki dilli 404 sayfasına düşer, sayfa dizinlenmez', async ({ page }) => {
+  const yanit = await page.goto('/boyle-bir-sayfa-yok/');
+  expect(yanit?.status()).toBe(404);
+  await expect(page.locator('h1')).toHaveText('Sayfa bulunamadı');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expect(page.locator('main a[href="/"]')).toBeVisible();
+  await expect(page.locator('main a[href="/en"]')).toBeVisible();
+});
+
 test('konu ağacı Dizin düğmesiyle açılır ve kapanır', async ({ page }) => {
   await ac(page, '/arama/bfs/');
   const agac = page.locator('#konu-agaci');
