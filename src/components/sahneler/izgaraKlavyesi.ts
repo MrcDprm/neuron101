@@ -2,7 +2,8 @@ import { useState, type KeyboardEvent } from 'react';
 
 // Dokunulabilen ızgaralar için klavye: sahne odaklanınca ok tuşları bir imleci hücreden hücreye taşır, Enter ya da
 // boşluk imlecin hücresinde fareyle dokunmanın yaptığını yapar. Ok tuşları ve boşluk oynatıcıya ulaşmaz; yoksa
-// imleç taşınırken adım da değişir, boşluk oynatmayı başlatırdı.
+// imleç taşınırken adım da değişir, boşluk oynatmayı başlatırdı. İmleç yalnızca klavyeyle görünür: fareyle ya da
+// parmakla dokunulunca gizlenir. Gizliyken gelen ilk tuş yalnızca imleci gösterir, görünmeyen hücrede iş yapılmaz.
 const YON: Readonly<Record<string, readonly [number, number]>> = {
   ArrowUp: [-1, 0],
   ArrowDown: [1, 0],
@@ -14,28 +15,26 @@ const sinirla = (v: number, ust: number) => Math.min(Math.max(v, 0), Math.max(us
 
 export function useIzgaraKlavyesi(satir: number, sutun: number, etkin: (r: number, c: number) => void) {
   const [yer, setYer] = useState<readonly [number, number]>([0, 0]);
-  const [odakta, setOdakta] = useState(false);
+  const [gorunur, setGorunur] = useState(false);
   // Izgara küçülürse, örneğin labirent değişince, imleç yeni sınırların içinde kalır.
   const imlec = [sinirla(yer[0], satir), sinirla(yer[1], sutun)] as const;
 
   function tus(e: KeyboardEvent<SVGSVGElement>) {
     const d = YON[e.key];
-    if (d) {
-      e.preventDefault();
-      e.stopPropagation();
-      // Art arda gelen tuşlar aynı çizimin içinde kalabilir; yeni yer bir önceki yerden hesaplanır.
-      setYer(([r, c]) => [sinirla(sinirla(r, satir) + d[0], satir), sinirla(sinirla(c, sutun) + d[1], sutun)]);
-    } else if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      e.stopPropagation();
-      etkin(imlec[0], imlec[1]);
-    }
+    if (!d && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    e.stopPropagation();
+    setGorunur(true);
+    if (!gorunur) return;
+    // Art arda gelen tuşlar aynı çizimin içinde kalabilir; yeni yer bir önceki yerden hesaplanır.
+    if (d) setYer(([r, c]) => [sinirla(sinirla(r, satir) + d[0], satir), sinirla(sinirla(c, sutun) + d[1], sutun)]);
+    else etkin(imlec[0], imlec[1]);
   }
 
   return {
     imlec,
-    odakta,
-    svg: { tabIndex: 0, onKeyDown: tus, onFocus: () => setOdakta(true), onBlur: () => setOdakta(false) },
+    gorunur,
+    svg: { tabIndex: 0, onKeyDown: tus, onBlur: () => setGorunur(false), onPointerDownCapture: () => setGorunur(false) },
   };
 }
 

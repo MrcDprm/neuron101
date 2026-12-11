@@ -4,7 +4,7 @@ import { RENK } from '@neuron101/cizim';
 import { doldur } from '@/lib/bicim.ts';
 import type { LabirentSayisi } from '@/lib/konu.ts';
 import type { SecimBilgisi } from '@/lib/secim.ts';
-import type { UiMetni } from '@/i18n/ui.ts';
+import { UI, type UiMetni } from '@/i18n/ui.ts';
 import { useIzgaraKlavyesi } from './izgaraKlavyesi.ts';
 
 // Labirent: duvarlar mürekkep blokları, çamur toprak tonu. Açılan hücreler toprakla dolar, sınırdaki hücrelerde
@@ -29,8 +29,8 @@ interface Props {
   // Kalem seçiliyse dokunulan ve üstünden geçilen hücreler boyanır; seçim yerine onBoya çağrılır.
   readonly kalem?: string | null;
   readonly onBoya?: ((id: string) => void) | undefined;
-  // Sahne dokunulabilirken ekran okuyucuya söylenen klavye kullanımı.
-  readonly klavyeIpucu?: string;
+  // Klavye ipucu ve imlecin hücresinin duyurusu bu dilde yazılır.
+  readonly dil?: 'tr' | 'en';
 }
 
 // Seçili hücrenin kartta görünen bilgisi: türü, aramadaki durumu ve konunun sayısı.
@@ -52,7 +52,7 @@ export function labirentSecimi(frame: SceneState, secim: string, sayi: LabirentS
   return { baslik, satirlar };
 }
 
-export default function LabirentSahnesi({ frame, baslik, dar = false, secim = null, onSec, kalem = null, onBoya, klavyeIpucu = '' }: Props) {
+export default function LabirentSahnesi({ frame, baslik, dil = 'tr', dar = false, secim = null, onSec, kalem = null, onBoya }: Props) {
   const harita = haritaOku(frame);
   const sutun = harita[0]?.length ?? 0;
   // Bir çizgi boyunca en son boyanan hücre: aynı hücre art arda boyanmaz.
@@ -73,6 +73,13 @@ export default function LabirentSahnesi({ frame, baslik, dar = false, secim = nu
     if (kalem && onBoya) onBoya(id);
     else onSec?.(id === secim ? null : id);
   });
+  // İmlecin hücresi ekran okuyucuya duyurulur: yeri ve türü, örneğin Satır 2, sütun 3, duvar.
+  const ui = UI[dil];
+  const tur: Readonly<Record<string, string>> = { '#': ui.kalemler.duvar, '~': ui.kalemler.camur, S: ui.kalemler.baslangic, G: ui.kalemler.hedef };
+  const imlecHarfi = harita[klavye.imlec[0]]?.[klavye.imlec[1]] ?? '.';
+  const duyuru = klavye.gorunur
+    ? `${doldur(ui.labirent.hucre, { r: klavye.imlec[0] + 1, c: klavye.imlec[1] + 1 }, dil)}, ${(tur[imlecHarfi] ?? ui.kalemler.duz).toLocaleLowerCase(dil)}`
+    : '';
 
   // Ekrandaki noktanın SVG koordinatından hücreyi bulur.
   function hucre(e: MouseEvent<SVGSVGElement> | PointerEvent<SVGSVGElement>): string | null {
@@ -123,7 +130,7 @@ export default function LabirentSahnesi({ frame, baslik, dar = false, secim = nu
     <svg
       viewBox={`0 0 ${SAHNE.genislik} ${SAHNE.yukseklik}`}
       role={dokunulur ? 'application' : 'img'}
-      aria-label={dokunulur ? `${baslik}. ${klavyeIpucu}` : baslik}
+      aria-label={dokunulur ? `${baslik}. ${ui.izgaraKlavye}` : baslik}
       {...(dokunulur ? klavye.svg : {})}
       className={kalem ? 'labirent-sahnesi boyanir' : onSec ? 'labirent-sahnesi secilebilir' : 'labirent-sahnesi'}
       onClick={tikla}
@@ -240,7 +247,7 @@ export default function LabirentSahnesi({ frame, baslik, dar = false, secim = nu
           return null;
         }),
       )}
-      {dokunulur && klavye.odakta && (
+      {dokunulur && klavye.gorunur && (
         <rect
           x={x(klavye.imlec[1]) - 2}
           y={y(klavye.imlec[0]) - 2}
@@ -252,6 +259,12 @@ export default function LabirentSahnesi({ frame, baslik, dar = false, secim = nu
           strokeWidth={3.5}
           className="klavye-imleci"
         />
+      )}
+      {/* Görünmeyen duyuru: sahnenin dışında, ekran okuyucu imlecin hücresini buradan okur. */}
+      {dokunulur && (
+        <text x={-1000} y={-1000} aria-live="polite">
+          {duyuru}
+        </text>
       )}
       {/* Ajan konusunda o anki hücrede, S ve bayrağın da üstünde, ajanın baktığı yönü gösteren üçgen */}
       {simdi && typeof simdi['yon'] === 'number' && (
