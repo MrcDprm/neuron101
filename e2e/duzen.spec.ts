@@ -70,6 +70,21 @@ for (const adres of [...konular, ...ingilizce]) {
     expect(sahne.height).toBeGreaterThan(telefon ? 190 : 330);
     if (telefon) expect(sahne.width / sahne.height).toBeGreaterThan(1.4);
 
+    // Bütün adım başlıkları kartta tek satıra sığar. Kırılan başlık açıklamaya ve sorulara kalan yeri daraltır;
+    // ekranda yalnızca ilk adım açık olduğu için başlıklar, adım düğmelerinin adından yazı tipiyle ölçülür.
+    const tasanBasliklar = await page.evaluate(() => {
+      const h = document.querySelector<HTMLElement>('.adim-karti h2');
+      if (!h) return ['başlık yok'];
+      const cs = getComputedStyle(h);
+      const c = document.createElement('canvas').getContext('2d')!;
+      c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const aralik = parseFloat(cs.letterSpacing) || 0;
+      return [...document.querySelectorAll('.adim-cizgisi button')]
+        .map((d) => (d.getAttribute('aria-label') ?? '').replace(/^\d+\.\s*/, ''))
+        .filter((t) => c.measureText(t).width + aralik * t.length > h.clientWidth);
+    });
+    expect(tasanBasliklar, 'iki satıra kırılan adım başlıkları').toEqual([]);
+
     // Adım çizgisindeki düğmeler tıklanır; birleştirme çizgileri tıklamayı engellemez. Tıklama, çizginin geçtiği
     // yükseklikteki numaralı daireye yapılır: çizgi düğmenin üstüne binerse Playwright tıklamayı engellenmiş bulur.
     await page.locator('.adim-cizgisi .adim-no').nth(2).click();
@@ -179,6 +194,31 @@ test('ara genişliklerde sekmeler, kod ve durak adları metin sayfasına sığar
       expect(r.binen, `${yer} binen durak adları`).toBe(0);
       expect(r.kirpik, `${yer} kırpılan durak adları`).toBe(0);
       expect((await kaymaz(page)).x, `${yer} yatay kayma`).toBeLessThanOrEqual(0);
+    }
+  }
+});
+
+// Yatay tutulan telefon gibi alçak ekranlarda masa ekrana sığmaz; sayfa kayar. Hiçbir parça kırpılmaz, alt
+// bilginin altına inmez; geniş düzende sekme panelinde içerik görünecek kadar yer kalır.
+test('alçak ekranlarda hiçbir parça kırpılmıyor', async ({ page }, info) => {
+  test.skip(info.project.name !== 'masaustu', 'boyutlar elle veriliyor');
+  for (const adres of ['/arama/uniform-cost/', '/bilgisayarli-goru/anlamsal-segmentasyon/', '/en/generative-models/gan/']) {
+    for (const [width, height] of [[667, 375], [740, 360], [844, 390], [932, 430], [1280, 600]]) {
+      await page.setViewportSize({ width, height });
+      await ac(page, adres);
+      const yer = `${adres} ${width}x${height}`;
+      const r = await page.evaluate(() => {
+        const kayar = getComputedStyle(document.body).overflowY !== 'hidden';
+        const sinir = kayar ? document.documentElement.scrollHeight : window.innerHeight;
+        const altBilgi = document.querySelector('.alt-bilgi')!.getBoundingClientRect().top;
+        const kirpilan = ['.masa-sahne', '.adim-karti h2', '.adim-dugmeleri', '.sekme-satiri'].filter((s) => {
+          const b = document.querySelector(s)!.getBoundingClientRect();
+          return b.bottom + window.scrollY > sinir + 1 || b.bottom > altBilgi + 1;
+        });
+        return { kirpilan, panel: document.querySelector('.panel-govde')!.getBoundingClientRect().height };
+      });
+      expect(r.kirpilan, `${yer} kırpılan parçalar`).toEqual([]);
+      if (width >= 760) expect(r.panel, `${yer} sekme paneli`).toBeGreaterThanOrEqual(100);
     }
   }
 });

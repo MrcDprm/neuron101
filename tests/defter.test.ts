@@ -30,7 +30,7 @@ function yakin(a: unknown, b: unknown, yol = ''): string[] {
 describe.each(YAZILMIS.map((y) => [y.yol, y] as const))('%s defteri', (_, { klasor, konu }) => {
   const defter = `${kok}icerik/${klasor}/defter.ipynb`;
 
-  it('defter var ve Python ile hatasız çalışıyor', () => {
+  it('defter dosyası var', () => {
     expect(existsSync(defter), defter).toBe(true);
   });
 
