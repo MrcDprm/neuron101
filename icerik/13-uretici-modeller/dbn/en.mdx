@@ -1,0 +1,100 @@
+---
+baslik: "Deep belief network: stacking RBMs and drawing digits from a label"
+terim: "Deep belief network, DBN"
+karsilik: "Deep belief network"
+tanim: "A deep belief network, DBN for short, is a generative model built by stacking RBMs and training them layer by layer. Each RBM sees the hidden units of the one below as its data. If label units are added to the top RBM, the label can be clamped and samples of that digit can be produced."
+zorluk: zor
+sure: 8
+adimlar:
+  etiket:
+    baslik: "The label is clamped"
+    kisa: "Label"
+    metin: "Next to 64 units, the visible layer of the top RBM has 10 label units. The unit of the digit we want is set to 1 and the others to 0: here {rakam}. The label never changes during the chain."
+  baslangic:
+    baslik: "Random start"
+    kisa: "Start"
+    metin: "The other 64 units of the visible layer start at random; each is 0 or 1 with equal chance. These units are the hidden units of the bottom RBM, that is, the code for the stroke pieces of a digit. At the start they describe no digit at all."
+  zincir-ust:
+    baslik: "Gibbs chain in the top RBM"
+    kisa: "Chain"
+    metin: "In the top RBM, hidden and visible units are sampled in turn; at the end of each step the label units are written back to {rakam}. Hinton calls this top layer an associative memory: the label and the stroke codes call each other up. After {adim} steps the probabilities of the 64 units are in the middle grid; {aktif} of them are above 0.5."
+  asagi:
+    baslik: "Going down to become an image"
+    kisa: "Down"
+    metin: "The 64 probabilities of the last step go down through the weights of the bottom RBM in a single pass: p(v | h) = sigmoid(b + Wᵀ h). The generated digit is on the right. The bottom RBM only translates; the top RBM decides which digit is drawn."
+  egitim:
+    baslik: "Training layer by layer"
+    kisa: "Training"
+    metin: "The two RBMs were trained separately. First the bottom RBM was trained on the digits with CD-1 and its weights were frozen. Then for each training digit the hidden units of the bottom RBM were sampled, the label of the digit was appended, and the top RBM was trained on these 74-unit vectors. {parametre:b} parameters in total. Hinton, Osindero and Teh showed in 2006 that this greedy method improves a bound on the model's probability each time a layer is added."
+  zincir:
+    baslik: "The chain step by step"
+    kisa: "Steps"
+    metin: "On the left is the image the chain would produce at steps 1, 2, 3, 5, 10, 20, 50 and 100. In the first steps the shape is blurry and unsettled; the label units slowly pull the codes of the chain toward the requested digit. After a few dozen steps the image has mostly settled."
+  hepsi:
+    baslik: "For every label"
+    kisa: "All"
+    metin: "On the right are the digits produced with the same seed from each of the ten labels by a 100-step chain, 0 to 4 in the top row and 5 to 9 in the bottom row. With the same weights, only by changing the label, the model can draw every digit. For some seeds a digit can drift into another one; the longer the chain, the more likely this becomes."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "The 2006 DBN paper was among the first works to show that deep networks can be trained: deep networks started with layer-by-layer pretraining learned far better than randomly started ones. Today ReLU, good initialization and batch normalization are used instead of this pretraining. But the idea of learning representations layer by layer lived on, through the habit of pretraining on unlabeled data and then fine-tuning, all the way to today's language models."
+hesap:
+  - "visible layer of the top RBM: 64 bottom hidden units + 10 label units"
+  - "each step: h ~ p(h | v), v ~ p(v | h), label units = {rakam}"
+  - "after {adim} steps {aktif} units are above 0.5"
+  - "image = sigmoid(b₁ + W₁ᵀ h)"
+  - "{parametre:b} parameters in total"
+girdiler:
+  rakam:
+    etiket: "Label"
+    ipucu: "0 to 9. The digit to produce."
+  tohum:
+    etiket: "Seed"
+    ipucu: "1 to 9. Changes the start and every sampling in the chain."
+etiketler:
+  etiket: "label: {rakam}"
+  baslangic: "start"
+  gizli: "step {adim}"
+  uretilen: "generated"
+  katman: "bottom RBM trained first, then the top RBM"
+  zincir: "steps of the chain"
+  hepsi: "for every label"
+dene: "Change the seed: the same label gives a slightly different digit every time, so the model has not memorized. Set the label to 1 and see how quickly the chain settles; 1 is the simplest shape. Set the label to 8 and watch shapes that look like a 3 or a 9 in the first steps turn into an 8."
+cozumluSoru:
+  soru: "The bottom RBM has 256 visible and 64 hidden units, the top RBM 74 visible and 64 hidden units. How many parameters does the DBN have, biases included?"
+  adimlar:
+    - "Bottom RBM: 256 × 64 + 256 + 64 = 16704."
+    - "Top RBM: 74 × 64 + 74 + 64 = 4874."
+    - "Total: 16704 + 4874 = 21578."
+  cevap: "21578 parameters. The top RBM is small because it models the 64-unit code of the bottom RBM, not the pixels."
+sorular:
+  - soru: "How are the layers of a DBN trained?"
+    secenekler:
+      - "From the bottom up, each RBM separately, with the hidden units of the one below as data"
+      - "The whole network together, with backpropagation"
+      - "From the top down, with labels"
+    dogru: 0
+    aciklama: "In greedy layer-by-layer training, each RBM is frozen once trained and produces the data for the one above."
+  - soru: "What happens to the label units during generation?"
+    secenekler:
+      - "They are clamped to the requested digit at every step"
+      - "They change freely with the chain"
+      - "They are given only at the first step"
+    dogru: 0
+    aciklama: "Keeping the label fixed pulls the chain toward codes that agree with that digit."
+  - soru: "How is the generated image obtained?"
+    secenekler:
+      - "The last codes of the top RBM go down once through the weights of the bottom RBM"
+      - "A long Gibbs chain is also run in the bottom RBM"
+      - "The label units are turned directly into pixels"
+    dogru: 0
+    aciklama: "The bottom RBM only turns the code into an image: p(v | h) = sigmoid(b + Wᵀ h)."
+kaynaklar:
+  - eser: "Hinton, Osindero and Teh, Neural Computation, 2006"
+    baslik: "A Fast Learning Algorithm for Deep Belief Nets"
+  - eser: "Hinton and Salakhutdinov, Science, 2006"
+    baslik: "Reducing the Dimensionality of Data with Neural Networks"
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "20.3"
+    baslik: "Deep Belief Networks"
+---

@@ -1,0 +1,100 @@
+---
+baslik: "Derin inanç ağı: RBM'leri üst üste koyup etiketle rakam üretmek"
+terim: "Deep belief network, DBN"
+karsilik: "Derin inanç ağı"
+tanim: "Derin inanç ağı, kısaca DBN, RBM'lerin üst üste konup katman katman eğitilmesiyle kurulan bir üretici modeldir. Her RBM bir alttakinin gizli birimlerini veri olarak görür. En üstteki RBM'e etiket birimleri de eklenirse, etiket sabitlenip o rakamdan örnek üretilebilir."
+zorluk: zor
+sure: 8
+adimlar:
+  etiket:
+    baslik: "Etiket sabitlenir"
+    kisa: "Etiket"
+    metin: "Üst RBM'in görünür katmanında 64 birimin yanında 10 etiket birimi var. Hangi rakamı istiyorsak onun birimi 1, ötekiler 0 yapılır: burada {rakam}. Etiket zincir boyunca hiç değişmez."
+  baslangic:
+    baslik: "Rastgele başlangıç"
+    kisa: "Başlangıç"
+    metin: "Görünür katmanın kalan 64 birimi rastgele başlar; her biri yarı yarıya 0 ya da 1. Bu birimler alt RBM'in gizli birimleridir, yani bir rakamın çizgi parçalarının kodudur. Başlangıçta hiçbir rakamı anlatmazlar."
+  zincir-ust:
+    baslik: "Üst RBM'de Gibbs zinciri"
+    kisa: "Zincir"
+    metin: "Üst RBM'de sırayla gizli ve görünür birimler örneklenir; her adımın sonunda etiket birimleri yeniden aynı değerlere yazılır. Hinton bu üst katmana çağrışımlı bellek der: etiket ve çizgi kodları birbirini çağırır. {adim} adım sonra 64 birimin olasılıkları ortadaki ızgarada; {aktif} tanesi 0,5'in üstünde."
+  asagi:
+    baslik: "Aşağı inip görüntü olmak"
+    kisa: "Aşağı"
+    metin: "Son adımın 64 olasılığı alt RBM'in ağırlıklarıyla tek geçişte aşağı iner: p(v | h) = sigmoid(b + Wᵀ h). Sağda üretilen rakam var. Alt RBM yalnızca çeviri yapar; hangi rakamın çizileceğine üst RBM karar verir."
+  egitim:
+    baslik: "Katman katman eğitim"
+    kisa: "Eğitim"
+    metin: "İki RBM ayrı ayrı eğitildi. Önce alt RBM rakamlar üstünde CD-1 ile eğitildi ve ağırlıkları donduruldu. Sonra her eğitim rakamı için alt RBM'in gizli birimleri örneklendi, yanına rakamın etiketi eklendi ve üst RBM bu 74 birimlik vektörler üstünde eğitildi. Toplam {parametre:b} parametre. Hinton, Osindero ve Teh 2006'da bu açgözlü yöntemin her katman eklendiğinde modelin olasılık sınırını iyileştirdiğini gösterdi."
+  zincir:
+    baslik: "Zincir adım adım"
+    kisa: "Adımlar"
+    metin: "Solda zincirin 1, 2, 3, 5, 10, 20, 50 ve 100. adımlarında üretilecek görüntü var. İlk adımlarda şekil bulanık ve kararsızdır; etiket birimleri zincirin kodlarını yavaş yavaş istenen rakama çeker. Birkaç on adımdan sonra görüntü büyük ölçüde yerleşir."
+  hepsi:
+    baslik: "Her etiket için"
+    kisa: "Hepsi"
+    metin: "Sağda aynı tohumla on etiketin her birinden 100 adımlık zincirle üretilen rakamlar var, üst satırda 0'dan 4'e, alt satırda 5'ten 9'a. Model aynı ağırlıklarla, yalnızca etiketi değiştirerek her rakamı çizebiliyor. Bazı tohumlarda bir rakam başka bir rakama kayabilir; zincir uzadıkça bu olasılık artar."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "2006'daki DBN makalesi derin ağların eğitilebileceğini gösteren ilk çalışmalardandı: katman katman ön eğitimle başlatılan derin ağlar, rastgele başlatılanlardan çok daha iyi öğrendi. Bugün bu ön eğitim yerine ReLU, iyi başlangıç ve batch normalization kullanılır. Ama katman katman temsil öğrenme fikri, önce etiketsiz veriyle ön eğitip sonra ince ayar yapma alışkanlığıyla bugünkü dil modellerine kadar sürdü."
+hesap:
+  - "üst RBM görünür katmanı: 64 alt gizli birim + 10 etiket birimi"
+  - "her adım: h ~ p(h | v), v ~ p(v | h), etiket birimleri = {rakam}"
+  - "{adim} adım sonra {aktif} birim 0,5'in üstünde"
+  - "görüntü = sigmoid(b₁ + W₁ᵀ h)"
+  - "toplam {parametre:b} parametre"
+girdiler:
+  rakam:
+    etiket: "Etiket"
+    ipucu: "0 ile 9 arası. Üretilecek rakam."
+  tohum:
+    etiket: "Tohum"
+    ipucu: "1 ile 9 arası. Başlangıcı ve zincirdeki bütün örneklemeleri değiştirir."
+etiketler:
+  etiket: "etiket: {rakam}"
+  baslangic: "başlangıç"
+  gizli: "{adim}. adım"
+  uretilen: "üretilen"
+  katman: "önce alt RBM, sonra üst RBM eğitildi"
+  zincir: "zincirin adımları"
+  hepsi: "her etiket için"
+dene: "Tohumu değiştir: aynı etiketle her seferinde biraz farklı bir rakam çıkar, model ezberlemiş değil. Etiketi 1 yap ve zincirin ne kadar hızlı yerleştiğine bak; 1 en basit şekil. Etiketi 8 yap ve ilk adımlarda 3'e ya da 9'a benzeyen şekillerin nasıl 8'e döndüğünü izle."
+cozumluSoru:
+  soru: "Alt RBM 256 görünür ve 64 gizli birimli, üst RBM 74 görünür ve 64 gizli birimli. Sapmalar dahil DBN'in kaç parametresi vardır?"
+  adimlar:
+    - "Alt RBM: 256 × 64 + 256 + 64 = 16704."
+    - "Üst RBM: 74 × 64 + 74 + 64 = 4874."
+    - "Toplam: 16704 + 4874 = 21578."
+  cevap: "21578 parametre. Üst RBM küçüktür, çünkü pikselleri değil alt RBM'in 64 birimlik kodunu modeller."
+sorular:
+  - soru: "DBN'in katmanları nasıl eğitilir?"
+    secenekler:
+      - "Alttan üste, her RBM ayrı ayrı ve alttakinin gizli birimleri veri olarak"
+      - "Bütün ağ birlikte, geri yayılımla"
+      - "Üstten alta, etiketlerle"
+    dogru: 0
+    aciklama: "Açgözlü katman katman eğitimde her RBM eğitilince dondurulur ve bir üsttekinin verisini üretir."
+  - soru: "Üretimde etiket birimleri ne olur?"
+    secenekler:
+      - "Her adımda istenen rakama sabitlenir"
+      - "Zincirle birlikte serbestçe değişir"
+      - "Yalnızca ilk adımda verilir"
+    dogru: 0
+    aciklama: "Etiket sabit tutulunca zincir o rakamla uyumlu kodlara doğru çekilir."
+  - soru: "Üretilen görüntü nasıl elde edilir?"
+    secenekler:
+      - "Üst RBM'in son kodları alt RBM'in ağırlıklarıyla bir kez aşağı indirilir"
+      - "Alt RBM'de de uzun bir Gibbs zinciri döndürülür"
+      - "Etiket birimleri doğrudan piksele çevrilir"
+    dogru: 0
+    aciklama: "Alt RBM yalnızca kodu görüntüye çevirir: p(v | h) = sigmoid(b + Wᵀ h)."
+kaynaklar:
+  - eser: "Hinton, Osindero ve Teh, Neural Computation, 2006"
+    baslik: "A Fast Learning Algorithm for Deep Belief Nets"
+  - eser: "Hinton ve Salakhutdinov, Science, 2006"
+    baslik: "Reducing the Dimensionality of Data with Neural Networks"
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "20.3"
+    baslik: "Deep Belief Networks"
+---

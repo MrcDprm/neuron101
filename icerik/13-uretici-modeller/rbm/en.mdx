@@ -1,0 +1,103 @@
+---
+baslik: "Restricted Boltzmann machine: a probability model that learns with energy"
+terim: "Restricted Boltzmann machine, RBM"
+karsilik: "Restricted Boltzmann machine"
+tanim: "A restricted Boltzmann machine, RBM for short, is a probability model made of visible and hidden binary units, with symmetric weights between the two layers. It gives every image an energy; images with low energy are more probable. The restriction is that units in the same layer are not connected to each other; thanks to this, once one layer is known, the other is easy to sample."
+zorluk: zor
+sure: 10
+adimlar:
+  girdi:
+    baslik: "Binary input"
+    kisa: "Input"
+    metin: "The visible units of an RBM are 0 or 1, so the digit is thresholded at 0.5: 256 pixels, each inked or blank. Visible units are written v and hidden units h; here there are 64 hidden units."
+  gizli:
+    baslik: "Probabilities of the hidden units"
+    kisa: "Hidden"
+    metin: "Once the visible units are known, each hidden unit is independent of the others: p(h_j = 1 | v) = sigmoid(c_j + W_j · v). The 8 × 8 grid in the middle shows the 64 probabilities; the dark ones are the units that switch on for this digit. {aktif} units have a probability above 0.5. Each hidden unit looks for a certain piece of stroke."
+  yeniden:
+    baslik: "Going back: reconstruction"
+    kisa: "Rebuild"
+    metin: "The same weights also work in the other direction: p(v_i = 1 | h) = sigmoid(b_i + Σ_j W_ji h_j). Going down from the hidden probabilities to the visible ones rebuilds the digit; the squared error per pixel is {hata:3}, the test average {ortHata:3}. Unlike an autoencoder, the encoder and decoder share the same W, and the model is a probability distribution."
+  cd:
+    baslik: "Training with contrastive divergence"
+    kisa: "CD-1"
+    metin: "The gradient of the probability has two terms: the units that switch on together in the data, and those that switch on together in samples the model makes itself. The second is expensive; Hinton proposed a one-step shortcut in 2002. Hidden units are sampled, and an image is sampled from them: the negative sample on the right differs from the input in {degisen} pixels. The weights move to strengthen what is seen in the data and weaken what the model makes up."
+  enerji:
+    baslik: "Free energy"
+    kisa: "Energy"
+    metin: "Summing over the hidden units gives every image a free energy: F(v) = −b · v − Σ_j log(1 + exp(c_j + W_j · v)). The probability is proportional to exp(−F). The free energy of this digit is {serbest:1}; that of an image with the same number of inked pixels scattered at random is {serbestGurultu:1}. Since the difference is exponential, the model finds the digit far more probable than the noise."
+  filtreler:
+    baslik: "Learned filters"
+    kisa: "Filters"
+    metin: "On the left, the 256 weights of each of the 64 hidden units are drawn as a 16 × 16 image; dark areas are positive weights. Many look like a pen stroke: a curve, an upright line, part of a ring. They were learned without seeing a label. Logistic regression trained on the hidden probabilities of the RBM classifies {ozellik:1} percent of the test digits correctly; with raw pixels {ham:1} percent."
+  gibbs:
+    baslik: "Gibbs chain from noise"
+    kisa: "Gibbs"
+    metin: "An RBM is a generative model: starting from a noisy image and sampling h and v in turn, the chain approaches the distribution of the model. On the right, from left to right and top to bottom, are steps 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40 and 50. In the first steps the noise is cleared quickly and a digit appears. The chain does not have to stay at that digit; sometimes it moves from one digit to another, because the model finds both probable. Changing the seed takes the chain through other digits."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Around 2006, RBMs were the model that started the revival of deep learning: they were trained layer by layer, stacked, and became the starting weights of deep networks. Today ReLU, good initialization and Adam have made this pretraining unnecessary; but the ideas of energy-based models and Gibbs sampling reach all the way to diffusion models."
+hesap:
+  - "E(v, h) = −b · v − c · h − h · W v, p(v, h) ∝ exp(−E)"
+  - "p(h_j = 1 | v) = sigmoid(c_j + W_j · v): {aktif} units above 0.5"
+  - "reconstruction error {hata:3}"
+  - "CD-1: ΔW = p(h | v₀) v₀ᵀ − p(h | v₁) v₁ᵀ, |ΔW| = {normW:2}"
+  - "F(digit) = {serbest:1}, F(noise) = {serbestGurultu:1}"
+girdiler:
+  rakam:
+    etiket: "Digit"
+    ipucu: "0 to 9. The first example of that digit from the test set."
+  tohum:
+    etiket: "Seed"
+    ipucu: "1 to 9. Changes the CD-1 sampling, the noise image and the Gibbs chain."
+etiketler:
+  girdi: "binary input"
+  gizli: "64 hidden units"
+  yeniden: "rebuilt"
+  hata: "error {hata:3}"
+  negatif: "negative sample"
+  degisen: "changed: {degisen}"
+  cd: "ΔW = p(h | v₀) v₀ᵀ − p(h | v₁) v₁ᵀ"
+  enerji: "F(digit) = {serbest:1}, F(noise) = {serbestGurultu:1}"
+  filtreler: "weights of 64 hidden units"
+  zincir: "Gibbs chain from noise"
+dene: "Change the seed and see which digit the chain reaches; for some seeds the chain moves back and forth between two digits. Set the digit to 1: a 1 has little ink, so its free energy is higher, but still far below the noise. In the filters, find the ones that look like the ring of a 0 and the upright stroke of a 1."
+cozumluSoru:
+  soru: "In an RBM, the free energies of two images are F(a) = −90 and F(b) = −85. How many times more probable does the model find a than b?"
+  adimlar:
+    - "p(v) ∝ exp(−F(v)), and the normalizing constant is the same for both images."
+    - "p(a) / p(b) = exp(−F(a) + F(b)) = exp(90 − 85) = exp(5)."
+    - "exp(5) ≈ 148."
+  cevap: "About 148 times. Computing the normalizing constant is close to impossible, but it is not needed for ratios; the difference in free energy is enough."
+sorular:
+  - soru: "What is the restriction in an RBM?"
+    secenekler:
+      - "Units in the same layer are not connected to each other"
+      - "Weights can only be positive"
+      - "Only one hidden unit can be on"
+    dogru: 0
+    aciklama: "Thanks to this restriction, once the visible units are known the hidden units are independent and all of them are sampled at once."
+  - soru: "What does contrastive divergence stand in for?"
+    secenekler:
+      - "Sampling from the model's own distribution with a long chain"
+      - "The chain rule of backpropagation"
+      - "Labeled data"
+    dogru: 0
+    aciklama: "The second term of the gradient needs samples from the model distribution; CD-1 approximates them with a one-step chain started from the data."
+  - soru: "What can be said about an image with low free energy?"
+    secenekler:
+      - "The model gives it a high probability"
+      - "The model has never seen it"
+      - "The image has no ink"
+    dogru: 0
+    aciklama: "The probability is proportional to exp(−F); as the energy drops, the probability rises."
+kaynaklar:
+  - eser: "Hinton, Neural Computation, 2002"
+    baslik: "Training Products of Experts by Minimizing Contrastive Divergence"
+  - eser: "Hinton, Neural Networks: Tricks of the Trade, Springer, 2012"
+    baslik: "A Practical Guide to Training Restricted Boltzmann Machines"
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "20.2"
+    baslik: "Restricted Boltzmann Machines"
+---
