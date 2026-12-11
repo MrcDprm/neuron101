@@ -1,0 +1,120 @@
+---
+baslik: "Autoencoder: a network that squeezes a digit and rebuilds it"
+terim: "Autoencoder"
+karsilik: "Autoencoder"
+tanim: "An autoencoder is a network that learns to rebuild its input at its output. The encoder squeezes the input into a code of a few numbers, and the decoder produces the input again from the code. Because the code is smaller than the input, the network has to learn the most important structure of the data; no labels are needed."
+zorluk: orta
+sure: 9
+adimlar:
+  girdi:
+    baslik: "Input: 256 pixels"
+    kisa: "Input"
+    metin: "The input is a 16 × 16 gray digit, that is 256 numbers. It was drawn from the pen templates of unit 10 and placed in the middle of the grid. The network has to produce these 256 numbers again at its output. That sounds easy, but there is a bottleneck in between, and the information has to pass through it."
+  kodlama:
+    baslik: "Encoder and bottleneck"
+    kisa: "Encoding"
+    metin: "The encoder passes the 256 pixels through a ReLU layer of 32 units, then brings them down to {darbogaz} numbers. These {darbogaz} numbers are the code of the digit; the cells in the middle show them, red for positive and blue for negative. The code is {sikistirma} times smaller than the input. The network decides by itself what each number holds; nobody tells it about thickness or slant."
+  cozme:
+    baslik: "The decoder rebuilds the digit"
+    kisa: "Decoding"
+    metin: "The decoder mirrors the encoder: from the code to 32 units, then to 256 pixels. The sigmoid in the last layer keeps each pixel between 0 and 1. Training minimized the binary cross entropy between the output and the input. With a bottleneck of 2, many digits come out looking like the same few shapes; with 16, the output is very close to the input."
+  hata:
+    baslik: "Reconstruction error"
+    kisa: "Error"
+    metin: "How far the output is from the input is measured by the mean squared error per pixel: {hataAe:3} for this digit. A pixel lies between 0 and 1, so an error of 0.01 is a deviation of about 0.1 per pixel. The smaller the error, the better the code carries the digit."
+  pca:
+    baslik: "PCA of the same size"
+    kisa: "PCA"
+    metin: "The PCA of unit 7 also reduces data to a few dimensions and rebuilds it, but only linearly: the digit is a weighted sum of {darbogaz} components. On the right is the same digit rebuilt from {darbogaz} components, with error {hataPca:3}. The encoder and decoder of an autoencoder are not linear; thanks to the ReLUs, a code of the same size carries more."
+  ortalama:
+    baslik: "Over all test digits"
+    kisa: "Average"
+    metin: "One digit can mislead; over 1000 test digits the mean error is {ortAe:3} for the autoencoder and {ortPca:3} for PCA. With a bottleneck of 2 it is {ortAe2:3} and {ortPca2:3}, with 16 it is {ortAe16:3} and {ortPca16:3}. The autoencoder wins at both sizes. Hinton and Salakhutdinov made the same comparison on MNIST in 2006 and showed that a deep autoencoder rebuilds far better than PCA."
+  gizli-uzay:
+    baslik: "Latent space"
+    kisa: "Latent space"
+    metin: "In the model with a bottleneck of 2, the code of each digit is a point on a plane. On the left are the codes of 300 test digits; those of digit {rakam} are red, and the box is the code of this example: ({uzay1:1}, {uzay2:1}). Equal digits gather together; the model learned to separate the digits without seeing a label. But the space between the clusters is empty, and the clusters stretch out unevenly."
+  bosluk:
+    baslik: "A point where no code falls"
+    kisa: "Empty area"
+    metin: "Any point can be given to the decoder. The red box is the point ({zx:1}, {zy:1}); its distance to the nearest test code is {yakin:1}. On the right is this point decoded: it looks like no digit. The model only learned to decode the codes it saw in training; nothing told it about the places where no code falls. Some points between the clusters come out like a neighboring digit, others come out broken. Since it is not clear which regions are meaningful, picking a random point from an autoencoder to make a new digit is not reliable."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "An autoencoder learns a short representation from unlabeled data: compression, denoising and outlier detection are built on top of it. An example with a large reconstruction error is one the model is not used to. Generation needs a latent space without gaps; the variational autoencoder provides that."
+hesap:
+  - "code = W₂ ReLU(W₁ x + b₁) + b₂, code of {darbogaz} numbers"
+  - "x̂ = sigmoid(W₄ ReLU(W₃ code + b₃) + b₄)"
+  - "error: autoencoder {hataAe:3}, PCA {hataPca:3}"
+  - "test average: autoencoder {ortAe:3}, PCA {ortPca:3}"
+  - "distance from the chosen point to the nearest code: {yakin:1}"
+girdiler:
+  rakam:
+    etiket: "Digit"
+    ipucu: "0 to 9. The first example of that digit from the test set."
+  darbogaz:
+    etiket: "Bottleneck"
+    ipucu: "2 or 16. How many numbers the code has; two separately trained models."
+  zx:
+    etiket: "Latent point x"
+    ipucu: "−12 to 5. First number of the point decoded by the model with a bottleneck of 2."
+  zy:
+    etiket: "Latent point y"
+    ipucu: "−3 to 11. Second number of the decoded point."
+etiketler:
+  girdi: "input"
+  kod: "{darbogaz}-number code"
+  ae: "autoencoder"
+  pca: "PCA"
+  hataAe: "error {hataAe:3}"
+  hataPca: "error {hataPca:3}"
+  ortalama: "test average: {ortAe:3} and {ortPca:3}"
+  uzay: "2-dimensional latent space"
+  bosluk: "the boxed point decoded"
+dene: "Set the bottleneck to 16: the output gets very close to the input, and the PCA error drops too, but not as far as the autoencoder's. Set the digit to 1: 1 is the simplest shape, so it is rebuilt well even with a bottleneck of 2. Move the latent point into the middle of a red cluster and watch the shape turn into that digit."
+cozumluSoru:
+  soru: "An autoencoder brings 256 pixels down to 2 numbers and back to 256 pixels. Both halves have a hidden layer of 32 units. How many parameters does it have, biases included?"
+  adimlar:
+    - "Encoder: 256 × 32 + 32 = 8224 and 32 × 2 + 2 = 66."
+    - "Decoder: 2 × 32 + 32 = 96 and 32 × 256 + 256 = 8448."
+    - "Total: 8224 + 66 + 96 + 8448 = 16834."
+  cevap: "16834 parameters. Almost all of them are in the two layers connected to the 256 pixels; the bottleneck itself holds only 66 and 96 parameters."
+sorular:
+  - soru: "What is the target while an autoencoder is trained?"
+    secenekler:
+      - "The input itself"
+      - "The label of the digit"
+      - "The next digit"
+    dogru: 0
+    aciklama: "The output is pushed to look like the input; that is why no labels are needed."
+  - soru: "Why is the bottleneck chosen smaller than the input?"
+    secenekler:
+      - "So the network cannot copy the input and has to learn its structure"
+      - "So training finishes faster"
+      - "So the output comes out brighter"
+    dogru: 0
+    aciklama: "If the code were as large as the input, the network could carry every pixel through, copy it and learn nothing."
+  - soru: "Why can an autoencoder make less error than PCA of the same size?"
+    secenekler:
+      - "Because its encoder and decoder are not linear"
+      - "Because it uses more components"
+      - "Because it sees the labels"
+    dogru: 0
+    aciklama: "PCA builds the digit as a linear sum of components. An autoencoder with linear activations finds the subspace PCA finds; the ReLUs give it a more flexible surface."
+  - soru: "What happens when a distant point of the latent space where no code falls is decoded?"
+    secenekler:
+      - "Often a shape that looks like no digit comes out"
+      - "The average of two digits always comes out"
+      - "The decoder gives an error"
+    dogru: 0
+    aciklama: "No code fell into that region during training, so the decoder never learned what to produce there. This is why a VAE pulls the codes toward a standard normal."
+kaynaklar:
+  - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"
+    bolum: "14"
+    baslik: "Autoencoders"
+  - eser: "Hinton and Salakhutdinov, Science, 2006"
+    baslik: "Reducing the Dimensionality of Data with Neural Networks"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "17"
+    baslik: "Variational autoencoders"
+---

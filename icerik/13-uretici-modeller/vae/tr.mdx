@@ -1,0 +1,119 @@
+---
+baslik: "Varyasyonel autoencoder: boşluksuz bir gizli uzay"
+terim: "Variational autoencoder, VAE"
+karsilik: "Varyasyonel autoencoder"
+tanim: "Varyasyonel autoencoder, kısaca VAE, kodlayıcısı tek bir kod yerine bir olasılık dağılımı veren autoencoder'dır. Kod bu dağılımdan örneklenir ve kayba dağılımı standart normale yaklaştıran bir terim eklenir. Böylece gizli uzay boşluksuz olur ve oradan alınan rastgele bir nokta yeni bir örnek olarak çözülebilir."
+zorluk: zor
+sure: 10
+adimlar:
+  girdi:
+    baslik: "Girdi"
+    kisa: "Girdi"
+    metin: "Girdi yine 16 × 16 bir rakam: deneme kümesinden bir {rakam}. Yapı önceki autoencoder'a benzer, darboğaz 2 boyutlu. Fark, kodlayıcının bu rakam için ne söylediğinde."
+  dagilim:
+    baslik: "Kodlayıcı bir dağılım verir"
+    kisa: "Dağılım"
+    metin: "Kodlayıcının iki çıkışı var: ortalama μ ve log varyans. Rakam tek bir noktaya değil, μ = ({mu1:2}, {mu2:2}) merkezli, standart sapması σ = ({sigma1:2}, {sigma2:2}) olan bir normal dağılıma gönderilir. Kodlayıcı aslında şunu der: bu rakamın kodu buralarda bir yerde. σ'nın doğrudan değil log varyans olarak öğrenilmesi onu her zaman artı tutar."
+  ornekleme:
+    baslik: "Yeniden parametreleme"
+    kisa: "Örnekleme"
+    metin: "Kod dağılımdan örneklenir: z = μ + σ · ε, ε standart normalden gelen iki sayı, burada ({eps1:1}, {eps2:1}). Sonuç z = ({z1:2}, {z2:2}); çözücü onu rakama çevirir. Örneklemeyi böyle yazmak işe yarar: rastgelelik yalnızca ε'dadır, z ise μ ve σ'nın türevlenebilir bir fonksiyonu olur ve geri yayılım kodlayıcıya kadar ulaşır."
+  kayip:
+    baslik: "İki terimli kayıp"
+    kisa: "Kayıp"
+    metin: "Kaybın ilk terimi yeniden kurma: piksel başına ikili çapraz entropinin toplamı, burada {yeniden:1}. İkincisi KL ıraksaması: dağılımın standart normalden ne kadar uzak olduğu, burada {kl:2}. KL, μ'yi sıfıra, σ'yı bire çeker; yeniden kurma terimi ise rakamları birbirinden ayırmak ister. Eğitim bu ikisinin dengesini bulur. 1000 deneme rakamında ortalama {ortYeniden:1} ve {ortKl:2}."
+  gizli-uzay:
+    baslik: "Gizli uzay sıkışır"
+    kisa: "Gizli uzay"
+    metin: "Solda 300 deneme rakamının μ'leri; {rakam} rakamınınkiler kırmızı. Autoencoder'da kodlar yaklaşık −10 ile 10 arasına dağılmıştı, burada hepsi −2,5 ile 2,5 arasında ve kümeler birbirine değiyor. KL terimi kodları standart normalin içine toplar; aralarında boş yer kalmaz."
+  izgara:
+    baslik: "Uzayın her yeri bir rakam"
+    kisa: "Izgara"
+    metin: "Sağda gizli uzayın −2,5 ile 2,5 arası 8 × 8 eşit aralıklı noktası çözüldü. Bir rakamdan ötekine yumuşak geçişler var: bir köşede 0'lar, ötekinde 1'ler, aralarında ikisine de benzeyen şekiller. Bir VAE'den yeni rakam üretmek kolaydır: standart normalden bir z çekip çözücüye vermek yeter."
+  nokta:
+    baslik: "İstediğin noktayı çöz"
+    kisa: "Nokta"
+    metin: "Kırmızı kutu ({zx:2}, {zy:2}) noktası; sağda çözülmüş hali var. Autoencoder'daki gibi bozuk bir leke değil, bir rakama benzer bir şekil çıkar. Bedeli de var: VAE'nin çıktıları autoencoder'ınkinden bulanıktır, çünkü KL terimi kodları birbirine yaklaştırırken ayrıntının bir kısmı kaybolur."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Kingma ve Welling 2013'te VAE ile olasılıklı bir modeli sinir ağıyla ve geri yayılımla eğitmenin yolunu gösterdi. Yeniden parametreleme hilesi bugün de pek çok modelde kullanılır. Stable Diffusion gibi görüntü üreticileri görüntüyü önce bir VAE ile küçük bir gizli uzaya sıkıştırır, üretimi orada yapar."
+hesap:
+  - "μ = ({mu1:2}, {mu2:2}), σ = exp(log varyans / 2) = ({sigma1:2}, {sigma2:2})"
+  - "z = μ + σ · ε = ({z1:2}, {z2:2})"
+  - "yeniden kurma = −Σ [x log p + (1 − x) log(1 − p)] = {yeniden:1}"
+  - "KL = −½ Σ (1 + log σ² − μ² − σ²) = {kl:2}"
+  - "kayıp = {toplam:1}, piksel başına kare hata {hata:3}"
+girdiler:
+  rakam:
+    etiket: "Rakam"
+    ipucu: "0 ile 9 arası. Deneme kümesinden o rakamın ilk örneği."
+  eps1:
+    etiket: "ε₁"
+    ipucu: "−2 ile 2 arası. Örneklemedeki standart normal sayının ilki."
+  eps2:
+    etiket: "ε₂"
+    ipucu: "−2 ile 2 arası. Örneklemedeki standart normal sayının ikincisi."
+  zx:
+    etiket: "Gizli nokta x"
+    ipucu: "−3 ile 3 arası. Çözülecek noktanın ilk sayısı."
+  zy:
+    etiket: "Gizli nokta y"
+    ipucu: "−3 ile 3 arası. Çözülecek noktanın ikinci sayısı."
+etiketler:
+  girdi: "girdi"
+  dagilim: "μ ve σ"
+  z: "z = ({z1:2}, {z2:2})"
+  cikti: "çözülen"
+  hata: "hata {hata:3}"
+  kayip: "yeniden kurma {yeniden:1} + KL {kl:2} = {toplam:1}"
+  uzay: "μ'lerin gizli uzayı"
+  izgara: "−2,5 ile 2,5 arası çözülünce"
+  nokta: "kutudaki nokta çözülünce"
+dene: "ε'ları 0 yap: z tam μ olur ve çıktı en net halini alır. ε'ları 2'ye çıkar: z dağılımın kenarına gider ve rakam bozulmaya başlar; σ küçük olduğu için yine de tanınır. Gizli noktayı uzayın bir ucundan ötekine götür ve bir rakamın yavaş yavaş başka bir rakama dönüştüğünü gör."
+cozumluSoru:
+  soru: "Bir VAE'nin kodlayıcısı iki boyut için μ = (1, 0) ve log varyans = (0, 0) veriyor. KL terimi kaçtır?"
+  adimlar:
+    - "Log varyans 0 ise σ² = 1."
+    - "Birinci boyut: 1 + 0 − 1² − 1 = −1. İkinci boyut: 1 + 0 − 0² − 1 = 0."
+    - "KL = −½ × (−1 + 0) = 0,5."
+  cevap: "0,5. Varyans zaten 1 olduğu için ceza yalnızca ortalamanın sıfırdan uzak olmasından gelir: μ²'nin yarısı."
+sorular:
+  - soru: "VAE'nin kodlayıcısı ne verir?"
+    secenekler:
+      - "Bir normal dağılımın ortalamasını ve log varyansını"
+      - "Tek bir kod"
+      - "Rakamın etiketini"
+    dogru: 0
+    aciklama: "Kod bu dağılımdan örneklenir; aynı rakam her seferinde biraz farklı bir koda gider."
+  - soru: "Yeniden parametreleme neden gerekir?"
+    secenekler:
+      - "Örnekleme adımından geri yayılım yapılabilsin diye"
+      - "Kod daha küçük olsun diye"
+      - "Eğitim verisi artsın diye"
+    dogru: 0
+    aciklama: "z = μ + σ · ε yazınca rastgelelik ε'da kalır; z, μ ve σ'ya göre türevlenebilir olur."
+  - soru: "KL terimi olmasaydı ne olurdu?"
+    secenekler:
+      - "Model düz bir autoencoder gibi davranır, gizli uzayda boşluklar kalırdı"
+      - "Model hiç öğrenemezdi"
+      - "Çıktılar daha bulanık olurdu"
+    dogru: 0
+    aciklama: "Yalnızca yeniden kurma olsaydı σ küçülür, kodlar birbirinden uzaklaşırdı; KL onları standart normale toplar."
+  - soru: "VAE'den yeni bir rakam nasıl üretilir?"
+    secenekler:
+      - "Standart normalden bir z çekilip çözücüye verilir"
+      - "Kodlayıcıya rastgele gürültü verilir"
+      - "İki rakamın pikselleri ortalanır"
+    dogru: 0
+    aciklama: "Eğitim kodları standart normale yaklaştırdığı için oradan çekilen nokta anlamlı bir yere düşer."
+kaynaklar:
+  - eser: "Kingma ve Welling, ICLR, 2014"
+    baslik: "Auto-Encoding Variational Bayes"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "17"
+    baslik: "Variational autoencoders"
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "20.10.3"
+    baslik: "Variational Autoencoders"
+---

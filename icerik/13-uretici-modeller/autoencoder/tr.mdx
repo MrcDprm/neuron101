@@ -1,0 +1,120 @@
+---
+baslik: "Autoencoder: rakamı sıkıştırıp yeniden kuran ağ"
+terim: "Autoencoder"
+karsilik: "Özkodlayıcı"
+tanim: "Autoencoder, Türkçesiyle özkodlayıcı, girdisini çıktısında yeniden kurmayı öğrenen bir ağdır. Kodlayıcı girdiyi az sayıda sayıdan oluşan bir koda sıkıştırır, çözücü koddan girdiyi geri üretir. Kod girdiden küçük olduğu için ağ verinin en önemli yapısını öğrenmek zorunda kalır; etiket gerekmez."
+zorluk: orta
+sure: 9
+adimlar:
+  girdi:
+    baslik: "Girdi: 256 piksel"
+    kisa: "Girdi"
+    metin: "Girdi 16 × 16 gri bir rakam, yani 256 sayı. Rakam 10. ünitenin kalem şablonlarından çizildi ve ızgaranın ortasına kondu. Ağın görevi bu 256 sayıyı çıktısında yeniden üretmek. Kolay görünür, ama arada bir darboğaz var: bilgi oradan geçmek zorunda."
+  kodlama:
+    baslik: "Kodlayıcı ve darboğaz"
+    kisa: "Kodlama"
+    metin: "Kodlayıcı 256 pikseli 32 birimlik bir ReLU katmanından geçirir, sonra {darbogaz} sayıya indirir. Bu {darbogaz} sayı rakamın kodudur; ortadaki hücreler onları gösterir, kırmızı artı, mavi eksi. Kod girdiden {sikistirma} kat küçük. Ağ hangi sayının neyi tutacağını kendisi öğrenir; ona kalınlık ya da eğim gibi bir şey söylenmez."
+  cozme:
+    baslik: "Çözücü rakamı geri kurar"
+    kisa: "Çözme"
+    metin: "Çözücü kodlayıcının aynası: koddan 32 birime, oradan 256 piksele çıkar. Son katmandaki sigmoid her pikseli 0 ile 1 arasına koyar. Eğitimde çıktı ile girdi arasındaki ikili çapraz entropi küçültüldü. Darboğaz 2 iken birçok rakam aynı birkaç şekle benzer çıkar; 16 iken çıktı girdiye çok yakındır."
+  hata:
+    baslik: "Yeniden kurma hatası"
+    kisa: "Hata"
+    metin: "Çıktının girdiden ne kadar farklı olduğu piksel başına ortalama kare hatayla ölçülür: bu rakamda {hataAe:3}. Bir piksel 0 ile 1 arasında olduğu için 0,01'lik hata, piksel başına yaklaşık 0,1'lik bir sapmadır. Hata ne kadar küçükse kod rakamı o kadar iyi taşır."
+  pca:
+    baslik: "Aynı boyutta PCA"
+    kisa: "PCA"
+    metin: "7. ünitenin PCA'sı da veriyi az boyuta indirip geri kurar, ama yalnızca doğrusal olarak: rakam {darbogaz} bileşenin ağırlıklı toplamıdır. Sağda aynı rakamın {darbogaz} bileşenle kurulmuş hali var, hatası {hataPca:3}. Autoencoder'ın kodlayıcısı ve çözücüsü doğrusal değildir; ReLU'lar sayesinde aynı boyuttaki kod daha çok şey taşır."
+  ortalama:
+    baslik: "Bütün deneme rakamlarında"
+    kisa: "Ortalama"
+    metin: "Tek rakam yanıltabilir; 1000 deneme rakamında ortalama hata autoencoder'da {ortAe:3}, PCA'da {ortPca:3}. Darboğaz 2'de {ortAe2:3} ve {ortPca2:3}, 16'da {ortAe16:3} ve {ortPca16:3}. İki boyutta da autoencoder önde. Hinton ve Salakhutdinov 2006'da aynı karşılaştırmayı MNIST'te yaptı ve derin autoencoder'ın PCA'dan çok daha iyi kurduğunu gösterdi."
+  gizli-uzay:
+    baslik: "Gizli uzay"
+    kisa: "Gizli uzay"
+    metin: "Darboğazı 2 olan modelde her rakamın kodu bir düzlemde bir noktadır. Solda 300 deneme rakamının kodları var; {rakam} rakamınınkiler kırmızı, kutu bu örneğin kodu: ({uzay1:1}, {uzay2:1}). Aynı rakamlar bir arada toplanır; model etiket görmeden rakamları ayırmayı öğrenmiş. Ama kümelerin arası boş ve kümeler düzensiz uzanıyor."
+  bosluk:
+    baslik: "Kodların düşmediği bir nokta"
+    kisa: "Boş bölge"
+    metin: "Çözücüye herhangi bir nokta verilebilir. Kırmızı kutu ({zx:1}, {zy:1}) noktası; en yakın deneme koduna uzaklığı {yakin:1}. Sağda bu noktanın çözülmüş hali var: hiçbir rakama benzemiyor. Model yalnızca eğitimde gördüğü kodları çözmeyi öğrendi; kodların düşmediği yerler hakkında ona hiçbir şey söylenmedi. Kümelerin arasındaki bazı noktalar komşu bir rakama benzer çıkar, bazıları bozuk. Hangi bölgenin anlamlı olduğu belli olmadığı için autoencoder'dan rastgele nokta seçip yeni rakam üretmek güvenilir değildir."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Autoencoder etiketsiz veriden kısa bir gösterim öğrenir: sıkıştırma, gürültü giderme ve aykırı değer bulma bunun üstüne kurulur. Yeniden kurma hatası büyük çıkan bir örnek, modelin alışık olmadığı bir örnektir. Üretim için gizli uzayın boşluksuz olması gerekir; varyasyonel autoencoder bunu sağlar."
+hesap:
+  - "kod = W₂ ReLU(W₁ x + b₁) + b₂, kod {darbogaz} sayı"
+  - "x̂ = sigmoid(W₄ ReLU(W₃ kod + b₃) + b₄)"
+  - "hata: autoencoder {hataAe:3}, PCA {hataPca:3}"
+  - "deneme ortalaması: autoencoder {ortAe:3}, PCA {ortPca:3}"
+  - "seçilen noktanın en yakın koda uzaklığı: {yakin:1}"
+girdiler:
+  rakam:
+    etiket: "Rakam"
+    ipucu: "0 ile 9 arası. Deneme kümesinden o rakamın ilk örneği."
+  darbogaz:
+    etiket: "Darboğaz"
+    ipucu: "2 ya da 16. Kodun kaç sayı olduğu; iki ayrı eğitilmiş model."
+  zx:
+    etiket: "Gizli nokta x"
+    ipucu: "−12 ile 5 arası. Darboğazı 2 olan modelde çözülecek noktanın ilk sayısı."
+  zy:
+    etiket: "Gizli nokta y"
+    ipucu: "−3 ile 11 arası. Çözülecek noktanın ikinci sayısı."
+etiketler:
+  girdi: "girdi"
+  kod: "{darbogaz} sayılık kod"
+  ae: "autoencoder"
+  pca: "PCA"
+  hataAe: "hata {hataAe:3}"
+  hataPca: "hata {hataPca:3}"
+  ortalama: "deneme ortalaması: {ortAe:3} ve {ortPca:3}"
+  uzay: "2 boyutlu gizli uzay"
+  bosluk: "kutudaki nokta çözülünce"
+dene: "Darboğazı 16 yap: çıktı girdiye çok yaklaşır, PCA'nın hatası da düşer ama autoencoder'ınki kadar değil. Rakamı 1 yap: 1 en basit şekil olduğu için darboğaz 2'de bile iyi kurulur. Gizli noktayı kırmızı bir kümenin ortasına götür ve çıkan şeklin o rakama dönüştüğünü gör."
+cozumluSoru:
+  soru: "Bir autoencoder 256 pikseli 2 sayıya, ardından geri 256 piksele indiriyor. İki bölümde de 32 birimlik bir gizli katman var. Sapmalar dahil kaç parametresi vardır?"
+  adimlar:
+    - "Kodlayıcı: 256 × 32 + 32 = 8224 ve 32 × 2 + 2 = 66."
+    - "Çözücü: 2 × 32 + 32 = 96 ve 32 × 256 + 256 = 8448."
+    - "Toplam: 8224 + 66 + 96 + 8448 = 16834."
+  cevap: "16834 parametre. Neredeyse hepsi 256 piksele bağlanan iki katmandadır; darboğazın kendisi yalnızca 66 ve 96 parametre tutar."
+sorular:
+  - soru: "Autoencoder eğitilirken hedef nedir?"
+    secenekler:
+      - "Girdinin kendisi"
+      - "Rakamın etiketi"
+      - "Bir sonraki rakam"
+    dogru: 0
+    aciklama: "Çıktı girdiye benzetilmeye çalışılır; bu yüzden etiket gerekmez."
+  - soru: "Darboğaz neden girdiden küçük seçilir?"
+    secenekler:
+      - "Ağ girdiyi olduğu gibi kopyalayamasın, önemli yapıyı öğrensin diye"
+      - "Eğitim daha hızlı bitsin diye"
+      - "Çıktı daha parlak olsun diye"
+    dogru: 0
+    aciklama: "Kod girdi kadar büyük olsaydı ağ her pikseli taşıyıp kopyalayabilirdi ve hiçbir şey öğrenmezdi."
+  - soru: "Aynı boyutta autoencoder PCA'dan neden daha az hata yapabilir?"
+    secenekler:
+      - "Kodlayıcısı ve çözücüsü doğrusal olmadığı için"
+      - "Daha çok bileşen kullandığı için"
+      - "Etiketleri gördüğü için"
+    dogru: 0
+    aciklama: "PCA rakamı bileşenlerin doğrusal toplamı olarak kurar. Doğrusal aktivasyonlu bir autoencoder PCA'nın bulduğu alt uzayı bulur; ReLU'lar ona daha esnek bir yüzey verir."
+  - soru: "Gizli uzayda hiçbir kodun düşmediği uzak bir nokta çözülünce ne olur?"
+    secenekler:
+      - "Çoğu zaman hiçbir rakama benzemeyen bir şekil çıkar"
+      - "Her zaman iki rakamın ortalaması çıkar"
+      - "Çözücü hata verir"
+    dogru: 0
+    aciklama: "Eğitimde o bölgeye hiçbir kod düşmediği için çözücü orada ne üreteceğini öğrenmedi. VAE bu yüzden kodları standart normale yaklaştırır."
+kaynaklar:
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "14"
+    baslik: "Autoencoders"
+  - eser: "Hinton ve Salakhutdinov, Science, 2006"
+    baslik: "Reducing the Dimensionality of Data with Neural Networks"
+  - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"
+    bolum: "17"
+    baslik: "Variational autoencoders"
+---

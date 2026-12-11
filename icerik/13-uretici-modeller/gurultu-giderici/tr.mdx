@@ -1,0 +1,101 @@
+---
+baslik: "Gürültü giderici autoencoder: bozuk rakamdan temizini kurmak"
+terim: "Denoising autoencoder"
+karsilik: "Gürültü giderici autoencoder"
+tanim: "Gürültü giderici autoencoder, girdisine bilerek gürültü eklenen, hedefi ise temiz girdi olan bir autoencoder'dır. Ağ gürültüyü kopyalayamaz; rakamın yapısını öğrenip bozuk pikselleri bu yapıya göre düzeltmek zorunda kalır."
+zorluk: orta
+sure: 7
+adimlar:
+  temiz:
+    baslik: "Temiz rakam"
+    kisa: "Temiz"
+    metin: "Solda deneme kümesinden temiz bir {rakam}. Gerçek hayatta elde yalnızca bozuk hali olur: taranmış belgedeki leke, düşük ışıkta çekilmiş fotoğraftaki kumlanma, kaybolan pikseller. Burada temiz hali bildiğimiz için gürültüyü kendimiz ekleyip ne kadar geri alındığını ölçebiliriz."
+  gurultu:
+    baslik: "Gürültü eklenir"
+    kisa: "Gürültü"
+    metin: "Gauss gürültüsünde her piksele ortalaması 0, standart sapması {duzey:1} olan bir sayı eklenir ve sonuç 0 ile 1 arasına kırpılır. Maske gürültüsünde her piksel yüzde {yuzde} olasılıkla silinir. Gürültülü rakamın temizinden piksel başına ortalama kare farkı {hataGurultu:3}."
+  duz:
+    baslik: "Düz autoencoder"
+    kisa: "Düz model"
+    metin: "Önceki konunun darboğazı 16 olan modeli yalnızca temiz rakamlarla eğitildi. Gürültülü rakamı ona verince hatası {hataDuz:3}. Darboğaz gürültünün bir kısmını süzer, ama model gürültüyü hiç görmediği için onu da rakamın parçası sanıp kurmaya çalışır."
+  giderici:
+    baslik: "Gürültü giderici"
+    kisa: "Giderici"
+    metin: "Aynı yapıdaki ikinci model gürültülü girdilerle eğitildi. Hatası {hataGiderici:3}; sağdaki rakam temizine çok yakın. İki model arasındaki tek fark eğitim verisi: ağırlık sayısı, darboğaz ve kayıp aynı."
+  egitim:
+    baslik: "Eğitimde girdi bozuk, hedef temiz"
+    kisa: "Eğitim"
+    metin: "Gürültü giderici her adımda bir yığın temiz rakam alır, her birine rastgele bir tür ve 0 ile 0,5 arasında rastgele bir düzeyde gürültü ekler ve ağa verir. Kayıp ise çıktı ile temiz rakam arasında ölçülür. Ağ, gürültülü bir rakamın hangi temiz rakamdan gelmiş olabileceğini öğrenir. Vincent ve arkadaşları 2008'de bunun iyi özellikler öğrettiğini gösterdi."
+  ortalama:
+    baslik: "Bütün deneme rakamlarında"
+    kisa: "Ortalama"
+    metin: "Bu tür ve düzeyde 1000 deneme rakamında ortalama hata: gürültülü girdide {ortGurultu:3}, düz modelde {ortDuz:3}, gidericide {ortGiderici:3}. Giderici düz modelden {kat:1} kat az hata yapıyor. Düzey arttıkça fark büyür; düzey 0,1'de iki model neredeyse aynıdır, çünkü gürültü zaten küçüktür."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Girdiyi bilerek bozmak, ağı ezberden uzaklaştıran bir düzenlileştirmedir; maske gürültüsü girdideki dropout'a benzer. Aynı fikir bugün de yaşıyor: BERT cümledeki kelimelerin bir kısmını maskeleyip tahmin ettirerek, difüzyon modelleri görüntüye adım adım eklenen gürültüyü geri alarak eğitilir."
+hesap:
+  - "x̃ = kırp(x + {duzey:1} · n) ya da x̃ = x · m, n normal, m yüzde {yuzde} olasılıkla 0"
+  - "kayıp = BCE(ağ(x̃), x): girdi bozuk, hedef temiz"
+  - "hata: gürültülü {hataGurultu:3}, düz {hataDuz:3}, giderici {hataGiderici:3}"
+  - "deneme ortalaması: {ortGurultu:3}, {ortDuz:3}, {ortGiderici:3}"
+girdiler:
+  rakam:
+    etiket: "Rakam"
+    ipucu: "0 ile 9 arası. Deneme kümesinden o rakamın ilk örneği."
+  tur:
+    etiket: "Gürültü türü"
+    ipucu: "0 Gauss gürültüsü, 1 maske gürültüsü."
+  duzey:
+    etiket: "Düzey"
+    ipucu: "0,1, 0,3 ya da 0,5. Gauss'ta standart sapma, maskede silinme olasılığı."
+  tohum:
+    etiket: "Tohum"
+    ipucu: "1 ile 9 arası. Aynı tohum aynı gürültüyü verir."
+etiketler:
+  temiz: "temiz"
+  gauss: "Gauss gürültüsü"
+  maske: "maske gürültüsü"
+  duz: "düz model"
+  giderici: "giderici"
+  hataGurultu: "hata {hataGurultu:3}"
+  hataDuz: "hata {hataDuz:3}"
+  hataGiderici: "hata {hataGiderici:3}"
+  hedef: "eğitimde hedef"
+  ortalama: "deneme ortalaması: {ortGurultu:3}, {ortDuz:3}, {ortGiderici:3}"
+dene: "Tohumu değiştir: gürültü değişir ama giderici her seferinde aynı temiz rakama yakın bir şey kurar. Maske gürültüsüne geç ve düzeyi 0,5 yap: pikseller yarı yarıya silinse de giderici rakamın eksik çizgilerini tamamlar. Düzeyi 0,1'e indir ve iki modelin farkının neredeyse kaybolduğunu gör."
+cozumluSoru:
+  soru: "256 piksellik bir rakamda maske gürültüsü her pikseli 0,3 olasılıkla siliyor. Rakamın 80 pikseli mürekkepli, kalanı boş. Ortalama kaç mürekkepli piksel silinir, boş pikseller ne olur?"
+  adimlar:
+    - "Her mürekkepli piksel 0,3 olasılıkla silinir: 80 × 0,3 = 24."
+    - "Boş pikseller zaten 0'dır; silinmeleri hiçbir şey değiştirmez."
+  cevap: "Ortalama 24 mürekkepli piksel silinir; boş pikseller aynı kalır. Maske gürültüsü bu yüzden yalnızca çizgide delik açar, Gauss gürültüsü ise boş arka plana da kumlanma ekler."
+sorular:
+  - soru: "Gürültü giderici autoencoder eğitilirken kayıp neyle ölçülür?"
+    secenekler:
+      - "Çıktı ile temiz rakam arasında"
+      - "Çıktı ile gürültülü rakam arasında"
+      - "Gürültü ile sıfır arasında"
+    dogru: 0
+    aciklama: "Girdi gürültülüdür ama hedef temiz rakamdır; ağ gürültüyü atmayı böyle öğrenir."
+  - soru: "Düz autoencoder gürültülü girdide neden daha kötüdür?"
+    secenekler:
+      - "Eğitimde gürültü görmediği için onu da rakamın parçası sanar"
+      - "Darboğazı daha küçük olduğu için"
+      - "Farklı bir kayıpla eğitildiği için"
+    dogru: 0
+    aciklama: "İki modelin yapısı ve kaybı aynıdır; tek fark eğitimde gürültü görüp görmemeleridir."
+  - soru: "Maske gürültüsü hangi tekniğe benzer?"
+    secenekler:
+      - "Girdi katmanındaki dropout'a"
+      - "Batch normalization'a"
+      - "Öğrenme oranı planına"
+    dogru: 0
+    aciklama: "Dropout gibi birimleri rastgele sıfırlar; burada sıfırlanan girdi pikselleridir ve hedef eksiksiz rakamdır."
+kaynaklar:
+  - eser: "Vincent, Larochelle, Bengio ve Manzagol, ICML, 2008"
+    baslik: "Extracting and Composing Robust Features with Denoising Autoencoders"
+  - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"
+    bolum: "14.5"
+    baslik: "Denoising Autoencoders"
+---
