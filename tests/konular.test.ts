@@ -107,7 +107,15 @@ describe.each(YAZILMIS.map((y) => [y.yol, y] as const))('%s', (_, { klasor, yol,
   it(`kod satırları ${KOD_SATIRI} karakteri geçmez, işaretli satırlar var`, () => {
     for (const sekme of [konu.kod.sifirdan, konu.kod.kutuphane]) {
       for (const girdi of ucGirdiler(konu)) {
-        for (const s of sekme.satirlar) expect(koduDoldur(s, girdi).length, s).toBeLessThanOrEqual(KOD_SATIRI);
+        // Kod satırındaki yer tutucu yalnızca girdilerden dolar. Adımın değeri ya da hesabı olan bir ad sayfada
+        // {ad} diye kalır; Python'un {S} kümesi gibi başka süslü parantezler bu adlarla karışmaz.
+        const { initial } = konu.uret(girdi).timeline;
+        const adlar = new Set([...Object.keys(initial['deger'] ?? {}), ...Object.keys(initial['hesap'] ?? {})]);
+        for (const s of sekme.satirlar) {
+          const dolu = koduDoldur(s, girdi);
+          expect(dolu.length, s).toBeLessThanOrEqual(KOD_SATIRI);
+          for (const [, ad] of dolu.matchAll(/\{(\w+)(?::t)?\}/g)) expect(adlar.has(ad!), `doldurulmamış yer tutucu: ${s}`).toBe(false);
+        }
       }
       for (const satirlar of Object.values(sekme.isaret)) {
         for (const n of satirlar) expect(sekme.satirlar[n - 1], `satır yok: ${n}`).toBeTruthy();

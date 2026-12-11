@@ -13,7 +13,7 @@ import SONME from '@/lib/uretici-duzlem-sonme.json';
 // biçimde eğitildi: dengeli (her turda bir ayırıcı, bir üretici adımı), dengesiz (bir ayırıcı adımına beş üretici
 // adımı) ve WGAN (gradyan cezalı eleştirmen, bir üretici adımına beş eleştirmen adımı). Her eğitimden 6 an
 // kaydedildi. Gürültü ve gerçek noktalar tohumlu üreteçten gelir: önce 1000 z, sonra 400 gerçek nokta.
-// Varsayılan: dengeli eğitim, son an; 8 kümenin 7'si yakalanır.
+// Varsayılan: dengeli eğitim, son an; sitenin gürültüsüyle 8 kümenin 6'sı yakalanır.
 const VARSAYILAN = { yontem: 0, an: 5 } as const;
 const EGITIMLER = [DENGELI, DENGESIZ, WGAN] as const;
 export const ADIMLAR = DENGELI.anlar.map((a) => a.adim);
@@ -84,7 +84,6 @@ export function uret(girdiler: Readonly<Record<string, number>>): Uretim {
   const zamanda = ADIMLAR.map((_, i) => uretilen(h.yontem, i));
   const hesap = {
     adim: ADIMLAR[h.an]!,
-    uretici: EGITIMLER[h.yontem]!.ayar.uretici,
     kume: h.kume,
     oran: 100 * h.oran,
     kume0: ucu[0]!.kume,
@@ -266,7 +265,7 @@ export default konuTanimla({
         '    oD.zero_grad()',
         '    kD.backward()',
         '    oD.step()',
-        '    for _ in range({uretici:t}):',
+        '    for _ in range([1, 5, 1][{yontem:t}]):',
         '        s = G(torch.randn(256, 2))',
         '        d = D(s)',
         '        kG = bce(d, B)',
