@@ -95,12 +95,18 @@ export const ikili = (x: readonly number[]) => x.map((v) => (v >= 0.5 ? 1 : 0));
 
 // Derin inanç ağının üretimi: üst RBM'in görünür katmanı ilk RBM'in 64 gizli birimi ve 10 etiket birimidir. Etiket
 // sabitlenir, ilk RBM'in gizli birimleri rastgele başlar, üst RBM'de Gibbs zinciri döner; son adımın olasılıkları
-// ilk RBM'in ağırlıklarıyla aşağı iner ve görüntü olur. Önce başlangıç birimleri, sonra zincir sayı çeker.
-export function dbnUret(alt: Rbm, ust: Rbm, rakam: number, adim: number, u: Duzgun) {
+// ilk RBM'in ağırlıklarıyla aşağı iner ve görüntü olur. Önce başlangıç birimleri, sonra zincir sayı çeker. anlar
+// verilirse o adımlardaki görüntüler de döner.
+export function dbnUret(alt: Rbm, ust: Rbm, rakam: number, adim: number, u: Duzgun, anlar: readonly number[] = []) {
   const gizli = alt.c.length;
   const etiket = Array.from({ length: 10 }, (_, k) => (k === rakam ? 1 : 0));
-  const bas = [...Array.from({ length: gizli }, () => (u() < 0.5 ? 1 : 0)), ...etiket];
-  const z = gibbs(ust, bas, adim, u, etiket);
+  const bas = Array.from({ length: gizli }, () => (u() < 0.5 ? 1 : 0));
+  let z: { v: number[]; pv: number[] } = { v: [...bas, ...etiket], pv: [...bas, ...etiket] };
+  const goruntuler: number[][] = [];
+  for (let k = 1; k <= adim; k++) {
+    z = gibbs(ust, z.v, 1, u, etiket);
+    if (anlar.includes(k)) goruntuler.push(gorunurOlasilik(alt, z.pv.slice(0, gizli)));
+  }
   const h = z.pv.slice(0, gizli);
-  return { h, goruntu: gorunurOlasilik(alt, h) };
+  return { bas, h, anlar: goruntuler, goruntu: gorunurOlasilik(alt, h) };
 }

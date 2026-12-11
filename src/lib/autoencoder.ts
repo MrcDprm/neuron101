@@ -92,5 +92,3 @@ export function ikiliCaprazEntropi(p: readonly number[], x: readonly number[]): 
   for (let i = 0; i < p.length; i++) t -= x[i]! * Math.max(-100, Math.log(p[i]!)) + (1 - x[i]!) * Math.max(-100, Math.log(1 - p[i]!));
   return t;
 }
-
-export const araDeger = (a: readonly number[], b: readonly number[], t: number) => a.map((v, i) => v + (b[i]! - v) * t);

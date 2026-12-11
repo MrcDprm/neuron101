@@ -1,6 +1,6 @@
 import type { Step } from '@root101/cekirdek';
 import { konuTanimla, type Uretim } from '@/lib/konu.ts';
-import { gibbs, gorunurOlasilik, type Rbm } from '@/lib/boltzmann.ts';
+import { dbnUret, type Rbm } from '@/lib/boltzmann.ts';
 import { tohumluUretec } from '@/lib/rastgele.ts';
 import { DORTLU, rakamAdres, rakamIzgarasiAdres, resimYamasi, yazi } from '@/lib/uretici-sahnesi.ts';
 import RBM from '@/lib/uretici-rbm.json';
@@ -20,20 +20,7 @@ export const ADIM = 100;
 export const ANLAR = [1, 2, 3, 5, 10, 20, 50, 100] as const;
 
 // Etiketi sabitlenmiş zincir: başlangıç, gösterilen adımlardaki görüntüler ve son adımın gizli olasılıkları.
-function uret1(rakam: number, tohum: number) {
-  const u = tohumluUretec(tohum).sayi;
-  const etiket = Array.from({ length: 10 }, (_, k) => (k === rakam ? 1 : 0));
-  const bas = Array.from({ length: alt.c.length }, () => (u() < 0.5 ? 1 : 0));
-  let v: number[] = [...bas, ...etiket];
-  let pv: number[] = v;
-  const anlar: number[][] = [];
-  for (let k = 1; k <= ADIM; k++) {
-    ({ v, pv } = gibbs(ust, v, 1, u, etiket));
-    if ((ANLAR as readonly number[]).includes(k)) anlar.push(gorunurOlasilik(alt, pv.slice(0, alt.c.length)));
-  }
-  const h = pv.slice(0, alt.c.length);
-  return { bas, h, anlar, goruntu: anlar[anlar.length - 1]! };
-}
+const uret1 = (rakam: number, tohum: number) => dbnUret(alt, ust, rakam, ADIM, tohumluUretec(tohum).sayi, ANLAR);
 
 export function hesapla(g: Readonly<Record<string, number>>) {
   const rakam = Math.min(9, Math.max(0, Math.round(g['rakam'] ?? VARSAYILAN.rakam)));
