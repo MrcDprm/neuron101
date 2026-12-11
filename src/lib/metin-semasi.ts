@@ -18,6 +18,9 @@ export const konuMetniSemasi = z.object({
   terim: dolu,
   karsilik: dolu,
   tanim: dolu,
+  // Arama sonucundaki kısa açıklama: tanımın ilk cümlesi konunun adını taşımıyorsa yazılır. Adla başlar ve arama
+  // sonucunda kesilmesin diye 160 karakteri geçmez.
+  aciklama: dolu.max(160).optional(),
   zorluk: z.enum(['kolay', 'orta', 'zor']),
   // Dakika cinsinden okuma ve izleme süresi.
   sure: z.number().int().min(1).max(60),

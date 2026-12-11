@@ -12,6 +12,8 @@ import { yazildiMi, type YazilmisKonu } from '@/lib/katalog.ts';
 import { sahneVerisi } from '@/lib/sahne.ts';
 import { adimAnahtari, varsayilanGirdi } from '@/lib/konu.ts';
 import { konuAdi, konuAdresi, konuBul, YOL, type Dil } from '@/lib/yol.ts';
+import { siteAdresi } from '@/lib/adres.ts';
+import { konuVerisi } from '@/lib/yapisalVeri.ts';
 
 interface Props {
   y: YazilmisKonu;
@@ -64,13 +66,29 @@ const statikAdimlar = uretim.timeline.steps.map((adim, i) => {
   const son = i === uretim.timeline.steps.length - 1;
   return { durum: son ? (durumlar[i] ?? {}) : null, degerler: d, baslik: doldur(yazi?.baslik ?? '', d, dil), metin: doldur(yazi?.metin ?? '', d, dil) };
 });
+
+const adresler = { tr: konuAdresi(y.yol, 'tr') ?? '/', en: konuAdresi(y.yol, 'en') ?? '/en' };
+// Arama sonucunda görünen açıklama: konunun kısa açıklaması varsa o, yoksa tanımı. İkisi de konunun adını ilk
+// cümlesinde taşır; bunu testler denetler.
+const aciklama = m.aciklama ?? m.tanim;
+const yapisal = konuVerisi(siteAdresi(Astro.site), {
+  dil,
+  adres: adresler[dil],
+  ad: m.karsilik,
+  aciklama,
+  duzey: ui.duzey[m.zorluk],
+  dakika: m.sure,
+  uniteNo: yer.unite.no,
+  uniteAdi: dil === 'tr' ? yer.unite.ad : yer.unite.adEn,
+});
 ---
 
 <Temel
   title={`${m.baslik} | Neuron 101`}
-  description={m.tanim}
+  description={aciklama}
   lang={dil}
-  diger={{ tr: konuAdresi(y.yol, 'tr') ?? '/', en: konuAdresi(y.yol, 'en') ?? '/en' }}
+  diger={adresler}
+  yapisal={yapisal}
   masa
   konum={{ unite: dil === 'tr' ? yer.unite.ad : yer.unite.adEn, konu: m.karsilik }}
 >

@@ -15,6 +15,18 @@ const KOD_SATIRI = 38;
 // Türkçede de İngilizcedeki gibi kullanılan adlar ve kısaltmalar: iki dilde aynı karşılık olabilirler.
 const ORTAK_AD = ['BFS', 'DFS', 'A*', 'Naive Bayes'];
 
+// Adın arandığı parça: karşılığın ilk anlamlı kelimesinin ilk beş harfi. Böylece Türkçe ekler, örneğin
+// Vektör ve Vektörün, aynı sayılır; the, ve gibi kısa bağlaçlar ve L1 gibi kısaltmalar atlanır.
+const BAGLAC = new Set(['the', 'and', 'of', 'a', 'an', 've', 'ile', 'bir', 'to', 'by']);
+const kucuk = (s: string, dil: 'tr' | 'en') => s.toLocaleLowerCase(dil === 'tr' ? 'tr-TR' : 'en-US');
+function adAnahtari(ad: string, dil: 'tr' | 'en'): string {
+  for (const k of ad.split(/\s+/)) {
+    const w = kucuk(k.replace(/[:,]+$/, ''), dil);
+    if (w.length >= 3 && !BAGLAC.has(w)) return w.slice(0, 5);
+  }
+  return kucuk(ad, dil).slice(0, 5);
+}
+
 function metniOku(klasor: string, dil: string) {
   const ham = readFileSync(new URL(`../icerik/${klasor}/${dil}.mdx`, import.meta.url), 'utf8');
   const on = /^---\r?\n([\s\S]*?)\r?\n---/.exec(ham);
@@ -51,6 +63,15 @@ describe.each(YAZILMIS.map((y) => [y.yol, y] as const))('%s', (_, { klasor, yol,
     const on = /^---\r?\n([\s\S]*?)\r?\n---/.exec(ham)?.[1] ?? '';
     expect(on.match(/.{0,30}%.{0,10}/g) ?? []).toEqual([]);
     expect(on.match(/\{[A-Za-z0-9_]+(?::[a-z0-9]+)?\}['’]\p{L}+/gu) ?? []).toEqual([]);
+  });
+
+  // Arama sonucundaki açıklama, kısa açıklama varsa o, yoksa tanım, konunun adını ilk cümlesinde taşır. Adı arayan
+  // biri sonuçta kelimeyi görür. 119 sayfada tanım adı hiç anmıyordu, örneğin Dot product tanımı The components of
+  // two vectors diye başlıyordu.
+  it.each(['tr', 'en'] as const)('%s açıklamanın ilk cümlesinde konunun adı geçiyor', (dil) => {
+    const m = dil === 'tr' ? metin : metniOku(klasor, 'en');
+    const ilk = (m.aciklama ?? m.tanim).split(/(?<=[.!?])\s+/)[0] ?? '';
+    expect(kucuk(ilk, dil)).toContain(adAnahtari(m.karsilik, dil));
   });
 
   it('yolda kayıtlı, ünite sırası tutuyor; ön koşul ve ilgili konular yolda var', () => {
