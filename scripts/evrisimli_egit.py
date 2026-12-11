@@ -47,9 +47,9 @@ HARF_SABLON = {
 MERKEZ = np.stack(np.meshgrid(np.arange(N) + 0.5, np.arange(N) + 0.5), -1).reshape(-1, 2)
 
 
-def ciz(cizgiler, rng, aci_derece=14.0, aci=None):
+def ciz(cizgiler, rng, aci_derece=14.0, aci=None, ortala=False):
     """Bir yazılışı 16 × 16 ızgaraya rastgele dönüşümle çizer; 0-1 arası gri değerler döndürür.
-    aci verilirse dönme açısı rastgele değil odur."""
+    aci verilirse dönme açısı rastgele değil odur. ortala ise şeklin kutusu ızgaranın ortasına konur."""
     a = math.radians(rng.uniform(-aci_derece, aci_derece) if aci is None else aci)
     kayma = rng.uniform(-0.2, 0.2)
     sx = rng.uniform(0.75, 1.05)
@@ -67,7 +67,7 @@ def ciz(cizgiler, rng, aci_derece=14.0, aci=None):
     hepsi = np.concatenate(parcalar)
     lo, hi = hepsi.min(0) - kalin, hepsi.max(0) + kalin
     bos = np.maximum(0, N - (hi - lo))
-    kay = np.array([rng.uniform(0, bos[0]), rng.uniform(0, bos[1])]) - lo
+    kay = N / 2 - (lo + hi) / 2 if ortala else np.array([rng.uniform(0, bos[0]), rng.uniform(0, bos[1])]) - lo
     d = np.full(N * N, np.inf)
     for p in parcalar:
         p = p + kay
