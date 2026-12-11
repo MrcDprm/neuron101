@@ -47,7 +47,7 @@ adimlar:
     kisa: "Old place"
     metin: "Digit 4 started walking after frame {durSon}. Its trace in the background no longer passes the threshold: its share there is about {kalan:2}, and the framed region has {hayalet} foreground pixels. The background either never fully learned it or has forgotten the old place enough. Look at an earlier frame or a larger learning rate and a ghost appears in the old place."
   isik:
-    baslik: "Slow lighting is absorbed"
+    baslik: "Slow light joins the background"
     kisa: "Light"
     metin: "The light dims slowly over the video and the paper turns grey. The mean of the ground pixels, which no digit ever crossed, is {zemin0:1} in the first frame and {zeminT:1} in this one; 0 is blank paper, 255 is pen. The running average learns this change too: the ground of the background is {zeminArka:1}, following the light {gecikme:1} levels behind. Threshold {esik} and the median cover this lag and the noise; after the median {zeminTemiz} of the {zeminSay} ground pixels are foreground. Slow change goes into the background, fast change into the foreground."
   isik-sizdi:

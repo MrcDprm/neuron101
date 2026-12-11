@@ -19,7 +19,7 @@ adimlar:
     kisa: "Momentum"
     metin: "Momentum, β = 0,9: hız yatık yönde birikiyor ve top taban boyunca hızlanıyor. Hız yavaş söndüğü için top dibi geçip geri dönüyor. 40 adımda kayıp {Lm:e}."
   rmsprop-olcek:
-    baslik: "RMSProp: ölçeğine bölmek"
+    baslik: "RMSProp: gradyan bölü ölçeği"
     kisa: "Ölçek"
     metin: "RMSProp her ağırlık için gradyan karelerinin hareketli ortalamasını tutar: s = ρ s + (1 − ρ) g², burada ρ = 0,9. Adım gradyanın √s'ye bölünmüşüdür: w = w − η g / √s. İlk adımda s₁ = {s1:3}, s₂ = {s2:2}; gradyanları 9 kattan fazla farklı iki ağırlık {r1:2} ve {r2:2} kadar ilerledi. Dik yönde adım küçüldü, yatık yönde büyüdü."
   rmsprop:
