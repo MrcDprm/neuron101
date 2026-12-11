@@ -169,6 +169,32 @@ test('telefonda kutucuk yazıları üst üste binmez', async ({ page }, info) =>
   expect(await kutucuklarBinmiyor(page)).toEqual([]);
 });
 
+// Ünite paneli açıkken kaydırma arkadaki sayfaya geçmez. Yatay telefonda sayfa ekrandan uzundur; panelin sonuna
+// gelen kaydırma eskiden sayfayı da kaydırıyordu. Dikey telefonda iOS sayfayı esnetir; bunu kapatan kural da denetlenir.
+test('telefonda ünite paneli açıkken arkadaki sayfa kaymaz', async ({ page }, info) => {
+  test.skip(info.project.name !== 'telefon', 'yalnızca telefon');
+  await page.setViewportSize({ width: 667, height: 375 });
+  await page.goto('/');
+  expect(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight), 'sayfa ekrandan uzun').toBe(true);
+  await page.locator('.pafta-kutular a[href="#u-1"]').click();
+  const panel = page.locator('#u-1');
+  await expect(panel).toBeVisible();
+  const kutu = (await panel.boundingBox())!;
+  await page.mouse.move(kutu.x + kutu.width / 2, kutu.y + kutu.height / 2);
+  for (let i = 0; i < 6; i++) {
+    await page.mouse.wheel(0, 300);
+    await page.waitForTimeout(100);
+  }
+  expect(await panel.evaluate((e) => e.scrollTop), 'panel kaydı').toBeGreaterThan(0);
+  expect(await page.evaluate(() => scrollY), 'arkadaki sayfa').toBe(0);
+  expect(
+    await page.evaluate(() => {
+      const s = getComputedStyle(document.documentElement);
+      return [s.overflowY, s.overscrollBehaviorY];
+    }),
+  ).toEqual(['hidden', 'none']);
+});
+
 test('hazır bir konuya tıklanınca konu sayfası açılır', async ({ page }, info) => {
   await page.goto('/');
   if (info.project.name === 'telefon') await page.locator('.pafta-kutular a').first().click();
