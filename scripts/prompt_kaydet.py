@@ -5,6 +5,7 @@ Kullanım:
   python -I scripts/prompt_kaydet.py --dene        ağa çıkmadan planı ve eksik kayıtları sayar
   python -I scripts/prompt_kaydet.py               eksik istekleri gönderir
   python -I scripts/prompt_kaydet.py --en-cok 20   bu çalıştırmada en çok 20 istek
+  pythonw -I scripts/prompt_kaydet.py --log kayitlar/prompt/calisma.log   zamanlanmış görevin çalıştırması
 
 Anahtar kökteki .env dosyasında GROQ_API_KEY olarak durur. Kayıtlar kayitlar/prompt/<model>.jsonl dosyalarına
 satır satır eklenir; betik kaldığı yerden sürer, aynı istek ikinci kez gönderilmez. Bir modelin günlük sınırı
@@ -141,14 +142,41 @@ def ozet(eksikler: list, toplam: list) -> None:
               f"{sum(n for (m, _), n in say_eksik.items() if m == model):5} eksik")
 
 
+def kilitle():
+    """Aynı anda iki çalıştırma aynı isteği iki kez göndermesin diye kayıt klasöründe bir kilit tutar.
+    Kilit işletim sisteminindir: süreç nasıl biterse bitsin kalkar, geride bayat kilit kalmaz."""
+    KAYITLAR.mkdir(parents=True, exist_ok=True)
+    f = (KAYITLAR / ".kilit").open("a+b")
+    try:
+        if sys.platform == "win32":
+            import msvcrt
+
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        raise SystemExit("başka bir kayıt çalıştırması sürüyor; o bitince yeniden dene") from None
+    return f
+
+
 def main() -> None:
-    # -I ile PYTHONIOENCODING okunmaz; Windows konsolunda Türkçe harfler bozulmasın diye çıktı UTF-8'e sabitlenir.
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dene", action="store_true", help="ağa çıkmadan planı ve eksikleri say")
     ap.add_argument("--en-cok", type=int, default=0, help="bu çalıştırmada en çok bu kadar istek")
     ap.add_argument("--model", choices=["buyuk", "kucuk"], help="yalnızca bu model")
+    ap.add_argument("--log", type=Path, help="çıktıyı bu dosyanın sonuna yaz; zamanlanmış görev pencere açmadan çalışır")
     a = ap.parse_args()
+
+    if a.log:
+        # pythonw ile çalışınca konsol yoktur; çıktı ve hatalar günlük dosyasına gider.
+        sys.stdout = sys.stderr = a.log.open("a", encoding="utf-8", buffering=1)
+        print(f"\n--- {datetime.now().strftime('%Y-%m-%d %H:%M')} ---")
+    else:
+        # -I ile PYTHONIOENCODING okunmaz; Windows konsolunda Türkçe harfler bozulmasın diye çıktı UTF-8'e sabitlenir.
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    kilit = None if a.dene else kilitle()  # noqa: F841, süreç boyunca açık kalmalı
 
     istekler = benzersiz(plan())
     if a.model:

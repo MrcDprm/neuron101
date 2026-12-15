@@ -16,3 +16,5 @@ __pycache__/
 .venv/
 # Playwright testlerinin kaydettiği ekran görüntüleri; yalnızca kökteki klasör. README görselleri docs/ekran'da.
 /ekran/
+# Kayıt betiğinin kilidi; günlük dosyası yukarıdaki *.log kuralıyla zaten dışarıda.
+kayitlar/prompt/.kilit
