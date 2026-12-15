@@ -69,6 +69,8 @@ Kendin dene bölümünde, sahnede kurulan prompt bir düğmeyle Claude ya da Cha
 
 **Ön koşul:** kullanıcı Groq hesabını açar, anahtarı oluşturup `.env`'e yazar ve hesabın Limits sayfasındaki iki modelin günlük sınırını söyler. Sınır günde 100'ün altındaysa bütçe yeniden hesaplanır ve bu kayda yazılır.
 
+2026-12-15'te hesabın Limits sayfasında görüldü: iki modelde de dakikada 10 istek ve 8 bin token, günde 100 istek ve 200 bin token. Bütçe değişmez; kayıt betiği her istekten sonra, kullandığı tokenın dakika sınırındaki payı kadar bekler.
+
 **Bedeli:**
 - Kayıtlar yaklaşık iki haftaya yayılır ve her gün betiğin bir kez çalıştırılması gerekir.
 - Örnek başına tek cevap, 20 örnekli bir sette oranları yüzde 5'lik adımlarla ölçer. Metin oranları bu kaba hassasiyetle yazar ve farkı küçük çıkan karşılaştırmayı fark diye anlatmaz.
