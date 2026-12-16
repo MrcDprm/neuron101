@@ -1,0 +1,123 @@
+---
+baslik: "Adım adım düşünme: cevaptan önce ara adımlar"
+terim: "Chain of thought"
+karsilik: "Adım adım düşünme"
+tanim: "Adım adım düşünme, modelin cevabı yazmadan önce ara adımları yazmasıdır. Her ara sonuç metne yazıldığı için model sonraki adımda onu okuyabilir. Akıl yürüten modellerde bu düşünme modelin içine taşındı ve isteğin bir ayarına dönüştü."
+aciklama: "Adım adım düşünme nedir: sözel problemler az ve çok akıl yürütmeyle sorulur, doğru cevap oranı ve harcanan token karşılaştırılır."
+zorluk: orta
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Görev: sözel bir problem"
+    kisa: "Görev"
+    metin: "{ogeSayisi} kısa sözel problemden biri. Her problem birkaç işlem ister ve cevabı tek bir sayıdır. Prompt modelden son satıra yalnızca sayıyı yazmasını ister; böylece puanlama kodla yapılabilir."
+  prompt:
+    baslik: "Prompt ve akıl yürütme ayarı"
+    kisa: "Prompt"
+    metin: "Solda bu türün promptu. Az ve çok akıl yürütme türlerinin promptu aynıdır; fark isteğin reasoning_effort alanındadır ve promptta görünmez. Üçüncü tür az akıl yürütmeye klasik bir talimat ekler: adım adım düşün, sonra son satıra yalnızca sayıyı yaz."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin kayıtlı cevabı. gpt-oss akıl yürüten bir modeldir: cevaptan önce kendi kendine bir akıl yürütme metni yazar ve Groq bu metni cevaptan ayrı bir alanda döndürür. Bu cevap {tokenTr:0} çıkış tokenı tuttu; bu sayıya akıl yürütme metni de girer."
+  puan-dogru:
+    baslik: "Doğru cevap"
+    kisa: "Puan"
+    metin: "Kod cevapta sayı geçen son satırı bulur ve o satırın son sayısını okur. Okunan sayı doğru cevapla, {beklenen} ile aynı. Puanlama yalnızca bu sayıya bakar; işlemlerin nerede yapıldığını sonraki adım gösterir."
+  puan-yanlis:
+    baslik: "Yanlış cevap"
+    kisa: "Puan"
+    metin: "Kod cevapta sayı geçen son satırı bulur ve o satırın son sayısını okur. Doğru cevap {beklenen}, okunan sayı bununla aynı değil. Ya işlemlerden biri yanlış yapıldı ya da son satıra başka bir sayı yazıldı; sonraki adımdaki akıl yürütme metni hangisi olduğunu gösterebilir."
+  puan-kayitsiz:
+    baslik: "Kaydı henüz yok"
+    kisa: "Puan"
+    metin: "Bu isteğin kaydı henüz alınmadı. Groq'un ücretsiz katmanı günde sınırlı sayıda istek kabul ettiği için kayıtlar günlere yayılır. Puanlama aynı kuralla yapılacak: son satırdaki son sayı doğru cevapla, {beklenen} ile karşılaştırılır. Oranlara yalnızca kaydı olan cevaplar girer."
+  akil:
+    baslik: "Akıl yürütme metni"
+    kisa: "Akıl yürütme"
+    metin: "Sağ üstte modelin cevaptan önce yazdığı akıl yürütme metninin başı, altında cevabın kendisi. Klasik adım adım düşünmede ara adımları görünür cevaba yazdırmak için prompta talimat eklenirdi. Akıl yürüten modellerde bu düşünme modelin içine taşındı: model ara adımları talimat olmadan da yazar, yalnızca ayrı bir alana. Az ya da çok ayarı, modelden ne kadar uzun düşünmesini istediğimizi söyler. Model Türkçe soruda da akıl yürütmesini çoğunlukla İngilizce yazar; metin kayıttaki haliyle, çevrilmeden gösteriliyor."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir cevap modelin bu prompttaki davranışını göstermez; oranlar sonraki adımlarda."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu isteğin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  oranlar:
+    baslik: "Yirmi problemin hepsinde"
+    kisa: "Oranlar"
+    metin: "Doğru cevap oranı az akıl yürütmede yüzde {oran0Tr:0}, adım adım talimatıyla yüzde {oran1Tr:0}, çok akıl yürütmede yüzde {oran2Tr:0}. Ortalama çıkış tokenı sırasıyla {cikis0Tr:0}, {cikis1Tr:0} ve {cikis2Tr:0}. Seçili türün oranı {nTr} kayıtlı cevaptan hesaplandı. Takas burada: daha uzun düşünmek daha çok token, yani daha çok süre ve para demektir. 20 problemde bir problem 5 puandır; birkaç puanlık fark tek başına fark sayılmaz."
+  model:
+    baslik: "Küçük model"
+    kisa: "Küçük model"
+    metin: "Aynı istekler OpenAI'nin açık ağırlıklı küçük gpt-oss modeline de gönderildi. Küçük modelde doğru cevap oranı az akıl yürütmede yüzde {oranK0Tr:0}, adım adım talimatıyla yüzde {oranK1Tr:0}, çok akıl yürütmede yüzde {oranK2Tr:0}; ortalama çıkış tokenı {cikisK0Tr:0}, {cikisK1Tr:0} ve {cikisK2Tr:0}. İki modeli karşılaştırırken şuna bak: akıl yürütme ayarı hangi modelde daha çok fark yaratıyor?"
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Adım adım düşün talimatı modele cevaptan önce ara adımları yazdırır; model her ara sonucu kendi yazdığı metinden okuyabilir. Akıl yürüten modellerde bu iş modelin içine taşındı ve bir ayara dönüştü. Prompt yazarken soru artık şudur: bu görev ne kadar düşünme ister ve bu düşünmenin tokenı doğrulukta karşılığını veriyor mu? Aynı problem tekrar sorulunca farklı bir cevap da gelebilir; 9. konu bunu sıcaklıkla ölçer."
+hesap:
+  - "doğru cevap oranı: az yüzde {oran0Tr:0}, adım adım yüzde {oran1Tr:0}, çok yüzde {oran2Tr:0}"
+  - "ortalama çıkış tokenı: az {cikis0Tr:0}, adım adım {cikis1Tr:0}, çok {cikis2Tr:0}"
+  - "küçük model: az yüzde {oranK0Tr:0}, adım adım yüzde {oranK1Tr:0}, çok yüzde {oranK2Tr:0}"
+  - "bu cevap: {tokenTr:0} çıkış tokenı, doğru cevap {beklenen}"
+girdiler:
+  tur:
+    etiket: "Prompt türü"
+    ipucu: "0 az akıl yürütme, 1 az akıl yürütme ve adım adım düşün talimatı, 2 çok akıl yürütme."
+  oge:
+    etiket: "Problem"
+    ipucu: "0 ile 19 arası. Kayıtlı yirmi problemden biri."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "doğru cevap"
+  dogruCevap: "{beklenen}"
+  baslikPrompt: "prompt"
+  baslikCevap: "modelin cevabı"
+  baslikAkil: "akıl yürütme ve cevap"
+  baslikKucuk: "küçük modelin cevabı"
+  puan: "doğru cevap {beklenen}"
+  puanIki: "{tokenTr:0} çıkış tokenı"
+  baslikOzet: "doğru cevap oranı"
+dene: "Prompt türü kaydırıcısıyla üç tür arasında gidip gel; akıl yürütme adımında metnin uzunluğuna ve çıkış tokenına bak. Problemi değiştirince oranlar değişmez, çünkü yirmi problemin hepsinden hesaplanır. Sahnenin altındaki bağlantılar promptu Claude'da ya da ChatGPT'de açar: oradaki modeller de akıl yürütür ve çoğunun bir düşünme ayarı vardır."
+cozumluSoru:
+  soru: "Bir prompt türü 20 problemin 15'ini doğru çözüyor ve problem başına ortalama 200 çıkış tokenı harcıyor. Daha çok akıl yürütmeyle 17 problem doğru çıkıyor, ortalama 800 token harcanıyor. Doğruluk kaç puan arttı, token kaç katına çıktı?"
+  adimlar:
+    - "İlk oran 15 / 20 = yüzde 75."
+    - "İkinci oran 17 / 20 = yüzde 85; fark 10 puan, yani iki problem."
+    - "Token 800 / 200 = 4 katına çıktı."
+  cevap: "10 puan ve 4 kat token. İki problemlik farkın dört kat tokena değip değmediği işe bağlıdır; 20 problemde iki problem küçük bir farktır."
+sorular:
+  - soru: "Az ve çok akıl yürütme türlerinin farkı nerede?"
+    secenekler:
+      - "İsteğin reasoning_effort alanında; prompt aynı"
+      - "Promptun talimatında"
+      - "Kullanılan modelde"
+    dogru: 0
+    aciklama: "İki türün promptu kelimesi kelimesine aynıdır. Akıl yürütme düzeyi isteğin ayrı bir alanıyla gider."
+  - soru: "Cevap yalnızca bir sayıyken çıkış tokenı neden yüzlerce olabilir?"
+    secenekler:
+      - "Çıkış tokenı modelin akıl yürütme metnini de sayar"
+      - "Sayılar çok token tutar"
+      - "Prompt da çıkış tokenına girer"
+    dogru: 0
+    aciklama: "Model cevaptan önce bir akıl yürütme metni yazar. Bu metin görünen cevapta yoktur ama token olarak üretilir ve faturaya girer."
+  - soru: "Puanlama cevabın hangi kısmına bakar?"
+    secenekler:
+      - "Sayı geçen son satırın son sayısına"
+      - "Akıl yürütme metninin tamamına"
+      - "Cevaptaki ilk sayıya"
+    dogru: 0
+    aciklama: "Prompt sayıyı son satıra yazdırır, kod da o sayıyı okur. Ara adımlar puanlanmaz."
+  - soru: "Klasik adım adım düşün talimatı ne işe yarar?"
+    secenekler:
+      - "Modele cevaptan önce ara adımları yazdırır"
+      - "Modelin sıcaklığını düşürür"
+      - "Cevabı kısaltır"
+    dogru: 0
+    aciklama: "Ara adımlar metne yazılınca model her ara sonucu sonraki adımda okuyabilir. Akıl yürüten modeller bunu talimat olmadan, ayrı bir alanda yapar."
+kaynaklar:
+  - eser: "Wei ve diğerleri, Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, NeurIPS, 2022"
+    baslik: "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models"
+  - eser: "Kojima ve diğerleri, Large Language Models are Zero-Shot Reasoners, NeurIPS, 2022"
+    baslik: "Large Language Models are Zero-Shot Reasoners"
+---

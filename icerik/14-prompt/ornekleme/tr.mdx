@@ -1,0 +1,122 @@
+---
+baslik: "Aynı prompt, farklı cevap: sıcaklık ve çoğunluk oyu"
+terim: "Sampling"
+karsilik: "Örnekleme"
+tanim: "Örnekleme, dil modelinin her tokenı bir olasılık dağılımından seçmesidir. Bu yüzden aynı prompt aynı modelden farklı cevaplar alabilir. Sıcaklık bu seçimin ne kadar rastgele olacağını ayarlar."
+aciklama: "Örnekleme nedir: aynı sözel problemler üç sıcaklıkta beşer kez sorulur, tek cevabın ve beş cevabın çoğunluk oyunun doğruluğu ölçülür."
+zorluk: orta
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Görev: aynı problemi beş kez sormak"
+    kisa: "Görev"
+    metin: "{ogeSayisi} sözel problemden biri; cevabı tek bir sayıdır. Bu konuda her istek aynı ayarla {tekrarSayisi} kez gönderildi. Türler arasında yalnızca sıcaklık değişir; üç değeri 0, 0,7 ve 1,5'tir. Sahne önce ilk tekrarı gösterir."
+  prompt:
+    baslik: "Prompt ve sıcaklık"
+    kisa: "Prompt"
+    metin: "Üç türün promptu aynıdır: problem ve son satıra yalnızca sayıyı yaz talimatı. Fark isteğin temperature alanındadır ve promptta görünmez. Sıcaklık, modelin bir sonraki token için hesapladığı olasılıkları seçimden önce keskinleştirir ya da düzleştirir: 0'da her adımda en olası token seçilir, 1'in üstünde az olası tokenların şansı artar."
+  cevap:
+    baslik: "İlk tekrarın cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin ilk tekrardaki kayıtlı cevabı. Cevap {tokenTr:0} çıkış tokenı tuttu; bu sayıya modelin cevaptan önce yazdığı akıl yürütme metni de girer. Akıl yürütme düzeyi bu konuda hep azdır, değişen yalnızca sıcaklıktır."
+  puan-dogru:
+    baslik: "Doğru cevap"
+    kisa: "Puan"
+    metin: "Kod cevapta sayı geçen son satırı bulur ve o satırın son sayısını okur. Okunan sayı doğru cevapla, {beklenen} ile aynı. Ama bu tek bir deneme: aynı istek bir daha gönderilince ne olduğunu sonraki adım gösterir."
+  puan-yanlis:
+    baslik: "Yanlış cevap"
+    kisa: "Puan"
+    metin: "Kod cevapta sayı geçen son satırı bulur ve o satırın son sayısını okur. Doğru cevap {beklenen}, okunan sayı bununla aynı değil. Ama bu tek bir deneme: aynı istek bir daha gönderilince ne olduğunu sonraki adım gösterir."
+  puan-kayitsiz:
+    baslik: "Kaydı henüz yok"
+    kisa: "Puan"
+    metin: "Bu isteğin kaydı henüz alınmadı. Groq'un ücretsiz katmanı günde sınırlı sayıda istek kabul ettiği için kayıtlar günlere yayılır. Puanlama aynı kuralla yapılacak: son satırdaki son sayı doğru cevapla, {beklenen} ile karşılaştırılır. Oranlara yalnızca kaydı olan cevaplar girer."
+  tekrarlar:
+    baslik: "Beş tekrar"
+    kisa: "Tekrarlar"
+    metin: "Sağda aynı isteğin {tekrarSayisi} tekrarı; her kutuda o cevaptan kodun okuduğu son sayı var, doğrular toprak tonunda, yanlışlar kırmızı. Bu problemde {kayitliTr} kayıtlı tekrarın {dogruSayisiTr} tanesi doğru ve toplam {farkliTr} farklı sayı çıktı. En alttaki kutu beşin çoğunluk oyu: en sık çıkan sayı."
+  cogunluk:
+    baslik: "Beşin çoğunluğu"
+    kisa: "Çoğunluk"
+    metin: "Altta iki sıra var: üstte tek cevabın, altta beş cevabın çoğunluk oyunun doğruluğu, on problemin hepsinde. Çoğunluk oyu sıcaklık 0'da yüzde {cog0Tr:0}, 0,7'de yüzde {cog1Tr:0}, 1,5'te yüzde {cog2Tr:0}. Aynı soruyu birkaç kez sorup en sık çıkan cevabı almak self-consistency adıyla bilinir: rastgele hatalar birbirini götürür. Bedeli beş kat istek ve beş kat tokendir; hatalar hep aynı yöndeyse oy yardımcı olmaz."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir cevap modelin bu prompttaki davranışını göstermez; oranlar sonraki adımlarda."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu isteğin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  oranlar:
+    baslik: "Tek cevabın doğruluğu"
+    kisa: "Oranlar"
+    metin: "Tek cevabın doğruluğu bütün tekrarların ortalamasıdır: sıcaklık 0'da yüzde {oran0Tr:0}, 0,7'de yüzde {oran1Tr:0}, 1,5'te yüzde {oran2Tr:0}. Seçili sıcaklığın oranı {nTr} kayıtlı cevaptan hesaplandı. Ortalama çıkış tokenı sırasıyla {cikis0Tr:0}, {cikis1Tr:0} ve {cikis2Tr:0}. On problem ve beş tekrarla 50 cevapta bir cevap 2 puandır; birkaç puanlık fark tek başına fark sayılmaz."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Sıcaklık modelin bildiğini değiştirmez, yalnızca olasılıklar arasından nasıl seçeceğini değiştirir. Bu yüzden tek bir denemeye bakıp bir promptu iyi ya da kötü saymak yanıltabilir: ölçerken birkaç tekrar al. Doğru cevabın önemli olduğu işlerde düşük sıcaklık ya da birkaç cevabın çoğunluk oyu kullanılır. Sıcaklığın olasılıkları nasıl değiştirdiği 12. ünitenin dil modeli konusundadır."
+hesap:
+  - "tek cevap doğru: 0'da yüzde {oran0Tr:0}, 0,7'de yüzde {oran1Tr:0}, 1,5'te yüzde {oran2Tr:0}"
+  - "çoğunluk oyu doğru: 0'da yüzde {cog0Tr:0}, 0,7'de yüzde {cog1Tr:0}, 1,5'te yüzde {cog2Tr:0}"
+  - "bu problem: {kayitliTr} tekrarın {dogruSayisiTr} tanesi doğru, {farkliTr} farklı sayı"
+  - "doğru cevap {beklenen}, ilk tekrar {tokenTr:0} çıkış tokenı"
+girdiler:
+  tur:
+    etiket: "Sıcaklık"
+    ipucu: "0 sıcaklık 0, 1 sıcaklık 0,7, 2 sıcaklık 1,5."
+  oge:
+    etiket: "Problem"
+    ipucu: "0 ile 9 arası. Kayıtlı on problemden biri."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "doğru cevap"
+  dogruCevap: "{beklenen}"
+  baslikPrompt: "prompt"
+  baslikCevap: "ilk tekrarın cevabı"
+  baslikTekrar: "beş tekrarın son sayısı"
+  puan: "doğru cevap {beklenen}"
+  puanIki: "{tokenTr:0} çıkış tokenı"
+  baslikOzet: "tek cevabın doğruluğu"
+dene: "Sıcaklık kaydırıcısıyla üç değer arasında gidip gel ve beş tekrar adımında kutuları karşılaştır. Problemi değiştirince oranlar değişmez, çünkü on problemin hepsinden hesaplanır. Sahnenin altındaki bağlantılar promptu Claude'da ya da ChatGPT'de açar: aynı promptu orada birkaç kez gönder ve cevapların değişip değişmediğine bak."
+cozumluSoru:
+  soru: "Bir problem beş kez soruluyor ve son sayılar 42, 42, 40, 42, 38 çıkıyor. Doğru cevap 42. Tek cevabın doğruluğu ve çoğunluk oyu nedir?"
+  adimlar:
+    - "Beş cevabın üçü doğru: tek cevabın doğruluğu 3 / 5 = yüzde 60."
+    - "En sık çıkan sayı 42, üç kez: çoğunluk oyu 42."
+    - "Çoğunluk oyu doğru cevapla aynı."
+  cevap: "Yüzde 60 ve 42. Hatalar farklı yönlere dağıldığı için çoğunluk oyu doğruyu buldu; yanlışların hepsi aynı sayı olsaydı ve üç kez çıksaydı oy da yanlış olurdu."
+sorular:
+  - soru: "Sıcaklık 0'da model bir sonraki tokenı nasıl seçer?"
+    secenekler:
+      - "Her adımda en olası tokenı seçer"
+      - "Tokenları rastgele ve eşit şansla seçer"
+      - "Az olası tokenları seçer"
+    dogru: 0
+    aciklama: "Sıcaklık 0 olasılıkları en uç noktaya kadar keskinleştirir; seçim en olası tokena düşer."
+  - soru: "Sıcaklık hangisini değiştirmez?"
+    secenekler:
+      - "Modelin ağırlıklarını ve bildiğini"
+      - "Seçimin ne kadar rastgele olduğunu"
+      - "Az olası tokenların seçilme şansını"
+    dogru: 0
+    aciklama: "Sıcaklık yalnızca seçim anında uygulanır. Model aynıdır; olasılıklar arasından nasıl seçileceği değişir."
+  - soru: "Çoğunluk oyu ne zaman yardımcı olmaz?"
+    secenekler:
+      - "Model hep aynı yanlış cevaba gidiyorsa"
+      - "Cevaplar birbirinden farklıysa"
+      - "Doğru cevap bir sayıysa"
+    dogru: 0
+    aciklama: "Oy rastgele hataları götürür. Hata hep aynı yöndeyse en sık çıkan cevap da yanlıştır."
+  - soru: "Çoğunluk oyunun bedeli nedir?"
+    secenekler:
+      - "Her soru için birkaç istek ve o kadar kat token"
+      - "Daha düşük sıcaklık"
+      - "Daha uzun bir prompt"
+    dogru: 0
+    aciklama: "Beş cevabın oyu için aynı istek beş kez gönderilir; süre ve maliyet beş katına çıkar."
+kaynaklar:
+  - eser: "Wang ve diğerleri, Self-Consistency Improves Chain of Thought Reasoning in Language Models, ICLR, 2023"
+    baslik: "Self-Consistency Improves Chain of Thought Reasoning in Language Models"
+  - eser: "Holtzman ve diğerleri, The Curious Case of Neural Text Degeneration, ICLR, 2020"
+    baslik: "The Curious Case of Neural Text Degeneration"
+---

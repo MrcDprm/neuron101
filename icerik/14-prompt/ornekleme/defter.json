@@ -1,0 +1,12 @@
+{
+  "_not": "scripts/prompt_defter.py bu metinlerle defter.ipynb dosyasını üretir.",
+  "giris": "# Aynı prompt, farklı cevap\n\nNeuron 101, 14. ünite. Bu defter sitedeki sahnenin kodudur.\n\nOn sözel problem aynı promptla üç sıcaklıkta soruldu ve her istek beş kez gönderildi. Sıcaklık promptta değil, isteğin temperature alanında gider; SICAKLIK sözlüğü her türün değerini tutar. Cevaplar OpenAI'nin açık ağırlıklı büyük gpt-oss modelinden, Groq'un ücretsiz katmanı üzerinden bir kez alınıp kaydedildi. Defter her cevabın son satırındaki son sayıyı okur; tek cevabın doğruluğunu ve beş cevabın çoğunluk oyunun doğruluğunu hesaplar.",
+  "mesaj_ek": "\n\n# Sıcaklık promptta değil, isteğin bir alanında gider.\nSICAKLIK = {\"sicaklik-0\": 0, \"sicaklik-07\": 0.7, \"sicaklik-15\": 1.5}",
+  "ornekler": "OGELER on sözel problem. problem alanı promptun {problem} yerine girer, cevap alanı doğru cevaptır. Kayıtlı cevaplarda her problemin beş tekrarı sırayla durur.",
+  "istek": "oge = OGELER[0]\ntur = \"sicaklik-07\"\nfor tekrar in range(5):\n    cevap = sor(mesajlar(tur, oge), sicaklik=SICAKLIK[tur])\n    print(tekrar, cevap)",
+  "sdk": "tur = \"sicaklik-15\"\nprint(sor(mesajlar(tur, OGELER[0]), sicaklik=SICAKLIK[tur]))",
+  "puanlama": "son_sayi cevapta sayı geçen son satırı bulur ve o satırın son sayısını döndürür. 1.250 gibi üçerli gruplar binlik ayraç, 2,5 gibi sayılar ondalık okunur. cogunluk sayıların en sık çıkanını döndürür; eşitlikte önce görülen kazanır, sayı okunamayan cevaplar oya girmez. Tek cevabın doğruluğu bütün tekrarların ortalamasıdır; çoğunluk oyunun doğruluğu her problemin kayıtlı tekrarlarının oyuyla hesaplanır.",
+  "puan_adlari": ["son_sayi", "cogunluk"],
+  "olcu": "def olcu(cevap, oge):\n    return son_sayi(cevap) == oge[\"cevap\"]\n\n\ndef cogunluk_dogrulugu(tur):\n    v = []\n    for o in OGELER:\n        kayitli = [c for c in CEVAPLAR[tur][o[\"id\"]] if c is not None]\n        if kayitli:\n            v.append(cogunluk([son_sayi(c) for c in kayitli]) == o[\"cevap\"])\n    return sum(v) / len(v) if v else None\n\n\nfor tur in TURLER:\n    print(tur, cogunluk_dogrulugu(tur))",
+  "dene": "İstek hücresinde sıcaklığı 0 yapıp beş cevabı karşılaştır, sonra 1,5 ile tekrarla. Tekrar sayısını 5'ten 9'a çıkarıp çoğunluk oyunun değişip değişmediğine bak. Çok yüksek sıcaklıkta cevabın son satırının hala bir sayı olup olmadığını da kontrol et."
+}

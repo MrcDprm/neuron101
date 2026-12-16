@@ -1,0 +1,12 @@
+{
+  "_not": "scripts/prompt_defter.py bu metinlerle defter.ipynb dosyasını üretir.",
+  "giris": "# Adım adım düşünme\n\nNeuron 101, 14. ünite. Bu defter sitedeki sahnenin kodudur.\n\nYirmi sözel problem üç türde soruldu: az akıl yürütme, az akıl yürütme ve adım adım düşün talimatı, çok akıl yürütme. Akıl yürütme düzeyi promptta değil, isteğin reasoning_effort alanında gider; EFOR sözlüğü her türün düzeyini tutar. Cevaplar OpenAI'nin açık ağırlıklı büyük gpt-oss modelinden, Groq'un ücretsiz katmanı üzerinden bir kez alınıp kaydedildi. Defter cevabın son satırındaki son sayıyı okur ve doğru cevapla karşılaştırır.",
+  "mesaj_ek": "\n\n# Akıl yürütme düzeyi promptta değil, isteğin bir alanında gider.\nEFOR = {\"dusuk\": \"low\", \"dusuk-adim\": \"low\", \"yuksek\": \"high\"}",
+  "ornekler": "OGELER yirmi sözel problem. problem alanı promptun {problem} yerine girer, cevap alanı doğru cevaptır.",
+  "istek": "oge = OGELER[0]\ntur = \"yuksek\"\ncevap = sor(mesajlar(tur, oge), efor=EFOR[tur])\nprint(cevap)",
+  "sdk": "tur = \"dusuk-adim\"\nprint(sor(mesajlar(tur, OGELER[0]), efor=EFOR[tur]))",
+  "puanlama": "son_sayi cevapta sayı geçen son satırı bulur ve o satırın son sayısını döndürür. 1.250 gibi üçerli gruplar binlik ayraç, 2,5 gibi sayılar ondalık okunur. Prompt sayıyı son satıra yazdırdığı için puanlama yalnızca o sayıya bakar; ara adımlar ve akıl yürütme metni puanlanmaz.",
+  "puan_adlari": ["son_sayi"],
+  "olcu": "def olcu(cevap, oge):\n    return son_sayi(cevap) == oge[\"cevap\"]",
+  "dene": "Aynı problemi üç türde sor ve cevabın yanında akıl yürütme metnine de bak: Groq bu metni mesajın reasoning alanında döndürür. sor işlevinin son satırını mesajın tamamını döndürecek biçimde değiştir ve reasoning alanını yazdır. Çok akıl yürütmede metnin ne kadar uzadığını, cevabın JSON gövdesindeki usage alanında da çıkış tokenının nasıl arttığını gör."
+}
