@@ -203,6 +203,18 @@ export default function KonuOynatici(props: Props) {
     return () => sorgu.removeEventListener('change', degisti);
   }, []);
 
+  // Sahnenin altındaki cevap, kayıt notu ve Kendin dene bağlantıları. Geniş ekranda hep açıktır, başlığı gizlidir.
+  // Telefonda tek satırlık kapalı bir kutudur; açık dursalar adım kartı sığmazdı. Ekran daralıp genişledikçe kutu
+  // yeniden bu varsayılana döner.
+  const [ekAcik, setEkAcik] = useState(true);
+  useEffect(() => {
+    const sorgu = window.matchMedia(ALT_PANEL);
+    const ayarla = () => setEkAcik(!sorgu.matches);
+    ayarla();
+    sorgu.addEventListener('change', ayarla);
+    return () => sorgu.removeEventListener('change', ayarla);
+  }, []);
+
   async function konuyuYukle(): Promise<Konu | null> {
     const yukle = konuYukleyicileri[`../../../icerik/${konuKlasoru}/konu.ts`];
     return yukle ? (await yukle()).default : null;
@@ -415,18 +427,23 @@ export default function KonuOynatici(props: Props) {
           </button>
           <AdimCizgisi player={player} dispatch={dispatch} basliklar={basliklar} kisalar={kisalar} ui={ui} />
         </div>
-        {cevaplar.length > 0 && (
-          <details className="cevap-tamami">
-            <summary>{ui.cevapTamami}</summary>
-            {cevaplar.map((c) => (
-              <div key={c.baslik} className="cevap-metni">
-                {cevaplar.length > 1 && <p className="cevap-basligi">{c.baslik}</p>}
-                <pre>{c.metin}</pre>
-              </div>
-            ))}
+        {(cevaplar.length > 0 || istem) && (
+          <details className="sahne-ekleri" open={ekAcik} onToggle={(e) => setEkAcik(e.currentTarget.open)}>
+            <summary>{cevaplar.length > 0 ? (istem?.metin ? ui.ekCevapDene : ui.ekCevap) : ui.ekDene}</summary>
+            {cevaplar.length > 0 && (
+              <details className="cevap-tamami">
+                <summary>{ui.cevapTamami}</summary>
+                {cevaplar.map((c) => (
+                  <div key={c.baslik} className="cevap-metni">
+                    {cevaplar.length > 1 && <p className="cevap-basligi">{c.baslik}</p>}
+                    <pre>{c.metin}</pre>
+                  </div>
+                ))}
+              </details>
+            )}
+            {istem && <IstemDugmeleri istem={istem.metin} not={istem.not} ui={ui} />}
           </details>
         )}
-        {istem && <IstemDugmeleri istem={istem.metin} not={istem.not} ui={ui} />}
         <span className="gizli">{ui.klavye}</span>
       </div>
 

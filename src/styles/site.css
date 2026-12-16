@@ -3068,3 +3068,55 @@ a.dugme {
   font: inherit;
   cursor: pointer;
 }
+
+/* Sahnenin altındaki ekler kutusu: geniş ekranda başlıksız ve hep açık, içindekiler eskisi gibi alt alta durur.
+   Telefonda tek satırlık kapalı bir kutudur; açılınca not, cevap ve bağlantılar sıkışık durur, bağlantıların
+   etiketi yalnızca ekran okuyucuda kalır. */
+@media (min-width: 760px) {
+  .sahne-ekleri > summary {
+    display: none;
+  }
+}
+
+@media (max-width: 759px) {
+  .sahne-ekleri {
+    margin-top: 6px;
+    padding: 3px 8px;
+    border: 1px solid var(--cizgi);
+    border-radius: 6px;
+    background: var(--levha);
+    font-size: 0.86rem;
+  }
+
+  .sahne-ekleri > summary {
+    cursor: pointer;
+    font-style: italic;
+    color: var(--soluk);
+  }
+
+  .cevap-tamami {
+    margin-top: 6px;
+    padding: 3px 8px;
+  }
+
+  .istem-notu {
+    margin-top: 4px;
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  .istem-dugmeleri {
+    margin-top: 4px;
+    gap: 4px 14px;
+    font-size: 0.82rem;
+  }
+
+  .istem-dugmeleri > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
