@@ -3,7 +3,7 @@ import { useStepPlayer } from '@root101/cekirdek/react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import CozumluSoru from '@/components/konu/CozumluSoru.tsx';
 import KendiniSina, { type Soru } from '@/components/konu/KendiniSina.tsx';
-import Sahne, { sahneEtiketleri, secilebilirMi, secimBilgisi } from '@/components/sahneler/Sahne.tsx';
+import Sahne, { sahneCevaplari, sahneEtiketleri, secilebilirMi, secimBilgisi } from '@/components/sahneler/Sahne.tsx';
 import type { Etiket } from '@/components/sahneler/DuzlemSahnesi.tsx';
 import type { SahneVerisi } from '@/lib/sahne.ts';
 import { doldur } from '@/lib/bicim.ts';
@@ -168,6 +168,7 @@ export default function KonuOynatici(props: Props) {
   });
   const secilebilir = secilebilirMi(sahne);
   const secimBilgi = secimBilgisi(sahne, frame, secim, ui, dil);
+  const cevaplar = sahneCevaplari(sahne, frame, dil);
   // Değerin en son değiştirildiği adımda etiketler bir önceki çizimdeki yerlerinde kalmaya çalışır, böylece
   // sürüklerken yer değiştirip durmazlar. Sayfa açılınca ve başka adımlarda yerleşim baştan yapılır. Başka bir adıma
   // gidip bu adıma dönülünce saklanan etiketler yeniden kullanılır: bir sonraki değer değişikliğine kadar silinmezler.
@@ -412,6 +413,17 @@ export default function KonuOynatici(props: Props) {
           </button>
           <AdimCizgisi player={player} dispatch={dispatch} basliklar={basliklar} kisalar={kisalar} ui={ui} />
         </div>
+        {cevaplar.length > 0 && (
+          <details className="cevap-tamami">
+            <summary>{ui.cevapTamami}</summary>
+            {cevaplar.map((c) => (
+              <div key={c.baslik} className="cevap-metni">
+                {cevaplar.length > 1 && <p className="cevap-basligi">{c.baslik}</p>}
+                <pre>{c.metin}</pre>
+              </div>
+            ))}
+          </details>
+        )}
         <span className="gizli">{ui.klavye}</span>
       </div>
 

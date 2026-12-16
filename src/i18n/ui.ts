@@ -108,6 +108,7 @@ export const UI = {
     oncekiSoru: 'Önceki soru',
     sonrakiSoru: 'Sonraki soru',
     panel: 'Çalışma paneli',
+    cevapTamami: 'Cevabın tamamı',
   },
   en: {
     onceki: 'Previous step',
@@ -214,6 +215,7 @@ export const UI = {
     oncekiSoru: 'Previous question',
     sonrakiSoru: 'Next question',
     panel: 'Study panel',
+    cevapTamami: 'Full answer',
   },
 } as const;
 

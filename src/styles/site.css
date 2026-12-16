@@ -2753,6 +2753,76 @@ a.dugme {
   fill: #4e5d55;
 }
 
+/* Mesaj sahnesi: prompt bloklarının ve cevabın metni. Doğru parçalar koyu toprak tonunda, yanlışlar rota
+   kırmızısıyla ve altı çizili; renk tek başına anlam taşımasın diye yanlışın altı çizilir. */
+.mesaj-metni,
+.mesaj-kod {
+  fill: #22302b;
+}
+
+.mesaj-metni {
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+
+.mesaj-kod {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.mesaj-sahnesi .mesaj-adi {
+  font-family: var(--font-ui);
+  font-style: italic;
+  font-size: 13px;
+  fill: #4e5d55;
+}
+
+.mesaj-dogru {
+  fill: #7e6550;
+  font-weight: 700;
+}
+
+.mesaj-yanlis {
+  fill: #b5452f;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.mesaj-sahnesi .sahne-etiketi.secili {
+  fill: #b5452f;
+}
+
+/* Sahnenin altındaki Cevabın tamamı kutusu: modelin yazdığı metin olduğu gibi, satır sonları korunarak */
+.cevap-tamami {
+  margin-top: 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  background: var(--levha);
+  font-size: 0.86rem;
+}
+
+.cevap-tamami summary {
+  cursor: pointer;
+  font-style: italic;
+  color: var(--soluk);
+}
+
+.cevap-basligi {
+  margin: 8px 0 2px;
+  font-style: italic;
+  color: var(--soluk);
+}
+
+.cevap-metni pre {
+  margin: 6px 0 2px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* Görüntü işleme sahnesindeki görüntü: 64 × 64 piksel bulanıklaşmadan büyütülür. Satır içi stil sitenin içerik
    güvenliği politikasınca engellenir, kural bu yüzden burada. */
 .piksel-resmi {

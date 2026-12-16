@@ -14,6 +14,7 @@ export type SahneVerisi =
   | { readonly tur: 'piksel' }
   | { readonly tur: 'grafik' }
   | { readonly tur: 'bant' }
+  | { readonly tur: 'mesaj' }
   | { readonly tur: 'carklar' }
   | { readonly tur: 'labirent'; readonly sayi: LabirentSayisi }
   | { readonly tur: 'agac' }

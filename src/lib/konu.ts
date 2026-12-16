@@ -74,6 +74,8 @@ export type SahneTanimi =
   | { readonly tur: 'piksel' }
   | { readonly tur: 'grafik' }
   | { readonly tur: 'bant' }
+  // Prompt blokları ve modelin cevabı; karar kaydı 010.
+  | { readonly tur: 'mesaj' }
   | { readonly tur: 'carklar' }
   | { readonly tur: 'labirent'; readonly sayi: LabirentSayisi }
   | { readonly tur: 'agac' }
