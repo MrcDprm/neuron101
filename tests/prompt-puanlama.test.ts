@@ -26,6 +26,7 @@ const FONKSIYONLAR: Record<string, (...g: never[]) => unknown> = {
   kuralUyumu: P.kuralUyumu,
   belgeCevabi: P.belgeCevabi,
   isaretKontrolu: P.isaretKontrolu,
+  hakemKarari: P.hakemKarari,
   sepetToplami: P.sepetToplami,
   cogunluk: P.cogunluk,
 };

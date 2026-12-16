@@ -15,7 +15,7 @@ import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from prompt_plan import KOK, gorevler
+from prompt_plan import KOK, gorevler, kayit_satirlari
 
 ALANLAR = {
     "tr": {"urun": "urun", "adet": "adet", "sehir": "sehir", "iade": "iade", "satir_tutari": "satir_tutari"},
@@ -23,21 +23,37 @@ ALANLAR = {
 }
 SIPARIS_ALANLARI = ("urun", "adet", "sehir", "iade")
 
-SAYI = re.compile(r"[0-9]+(?:[.,][0-9]+)*")
+# JavaScript'in \s sınıfı. Python'un \s'i ve str.strip ile split'i birkaç denetim karakterini de boşluk sayar,
+# baştaki BOM'u saymaz; iki eş aynı davransın diye Python tarafı bu sınıfı kullanır.
+B = "[\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]"
+SAYI = re.compile(r"[0-9]+(?:[.,][0-9]+|[\u00a0\u202f][0-9]{3}(?![0-9]))*")
 BINLIK = re.compile(r"[0-9]{1,3}(?:[.,][0-9]{3})+")
-SAYI_DIZGESI = re.compile(r"\s*[0-9]+(?:[.,][0-9]+)?\s*")
+KARISIK = re.compile(r"([0-9]{1,3}(?:([.,])[0-9]{3})(?:\2[0-9]{3})*)([.,])([0-9]+)")
+SAYI_DIZGESI = re.compile(B + r"*[0-9]+(?:[.,][0-9]+)?" + B + "*")
 KOD_BLOGU = re.compile(r"```(?:json)?[ \t]*\n?(.*?)```", re.DOTALL)
 
 
 def katla(s: str) -> str:
     s = re.sub(r"[İIı]", "i", s).lower()
     s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.category(c).startswith("M"))
-    return re.sub(r"\s+", " ", s).strip()
+    return _kirp(re.sub(B + "+", " ", s))
+
+
+def _kirp(s: str) -> str:
+    return re.sub(f"^{B}+|{B}+$", "", s)
+
+
+def _parcala(s: str) -> list:
+    return [p for p in re.split(B + "+", s) if p]
 
 
 def _sayi(s: str):
+    s = re.sub("[\u00a0\u202f]", "", s)
     if BINLIK.fullmatch(s):
         return int(re.sub(r"[.,]", "", s))
+    k = KARISIK.fullmatch(s)
+    if k and k.group(2) != k.group(3):
+        return float(re.sub(r"[.,]", "", k.group(1)) + "." + k.group(4))
     p = re.split(r"[.,]", s)
     return float(f"{p[0]}.{p[1]}") if len(p) == 2 else int(p[0])
 
@@ -85,13 +101,13 @@ def _kapanis(t: str, i: int) -> int:
 
 
 def json_bul(metin: str):
-    t = metin.strip()
+    t = _kirp(metin)
     ok, deger = _ayristir(t)
     if ok:
         return {"deger": deger, "dogrudan": True}
     blok = KOD_BLOGU.search(t)
     if blok:
-        ok, deger = _ayristir(blok.group(1).strip())
+        ok, deger = _ayristir(_kirp(blok.group(1)))
         if ok:
             return {"deger": deger, "dogrudan": False}
     for i, c in enumerate(t):
@@ -115,7 +131,7 @@ def _sayi_degeri(v):
     if _sayi_mi(v):
         return v
     if isinstance(v, str) and SAYI_DIZGESI.fullmatch(v):
-        return float(v.strip().replace(",", "."))
+        return float(_kirp(v).replace(",", "."))
     return None
 
 
@@ -143,9 +159,9 @@ def siparis_puani(metin: str, beklenen: dict, dil: str) -> dict:
 
 
 def madde_bicimi(metin: str, madde: int = 3, kelime: int = 15) -> dict:
-    satirlar = [s.strip() for s in metin.split("\n") if s.strip()]
+    satirlar = [_kirp(s) for s in metin.split("\n") if _kirp(s)]
     maddeler = [s for s in satirlar if s.startswith("- ")]
-    uzunluklar = [len(s[2:].split()) for s in maddeler]
+    uzunluklar = [len(_parcala(s[2:])) for s in maddeler]
     en_uzun = max(uzunluklar) if uzunluklar else 0
     return {
         "uyar": len(satirlar) == madde and len(maddeler) == madde and en_uzun <= kelime,
@@ -155,7 +171,7 @@ def madde_bicimi(metin: str, madde: int = 3, kelime: int = 15) -> dict:
 
 
 def kelime_sayisi(metin: str) -> int:
-    return len(metin.split())
+    return len(_parcala(metin))
 
 
 TR_KELIMELER = {"ve", "bir", "bu", "için", "ile", "da", "de", "mi", "ne", "olarak", "var", "yok", "gün", "içinde", "kadar", "ürün", "iade", "kargo", "saat", "olan", "ama", "çok", "daha"}
@@ -163,14 +179,15 @@ EN_KELIMELER = {"the", "and", "a", "an", "is", "are", "of", "to", "in", "for", "
 
 
 def dil_bul(metin: str) -> str:
-    kelimeler = re.findall(r"[^\W\d_]+", metin.lower())
+    # JavaScript'teki \p{L}+: yalnızca harf kategorileri; ² ya da ½ harf sayılmaz.
+    kelimeler = "".join(c if unicodedata.category(c).startswith("L") else " " for c in metin.lower()).split()
     tr = sum(k in TR_KELIMELER for k in kelimeler) + len(re.findall(r"[çğıöşüÇĞİÖŞÜ]", metin))
     en = sum(k in EN_KELIMELER for k in kelimeler)
     return "tr" if tr > en else "en"
 
 
 def cumle_sayisi(metin: str) -> int:
-    parcalar = [p for s in metin.split("\n") for p in re.split(r"[.!?]+(?=\s|$)", s)]
+    parcalar = [p for s in metin.split("\n") for p in re.split(r"[.!?]+(?=" + B + "|$)", s)]
     return sum(any(c.isalpha() for c in p) for p in parcalar)
 
 
@@ -205,6 +222,16 @@ def sepet_toplami(metin: str, dil: str):
     return math.floor(toplam * 100 + 0.5) / 100
 
 
+def hakem_karari(metin: str):
+    kelimeler = re.findall(r"[^\W_]+", katla(metin))
+    son = kelimeler[-1] if kelimeler else None
+    if son in ("dogru", "correct"):
+        return True
+    if son in ("yanlis", "wrong", "incorrect"):
+        return False
+    return None
+
+
 def cogunluk(degerler: list):
     sayim = {}
     for d in degerler:
@@ -226,6 +253,15 @@ UC_DURUMLAR = [
     ("sonSayi", ["Önce 12 ve 30 toplanır.\n\n**Cevap:** 42"]),
     ("sonSayi", ["The answer is 3,000.\n"]),
     ("sonSayi", ["Bilmiyorum."]),
+    ("sonSayi", ["Toplam: 2.210,00 TL"]),
+    ("sonSayi", ["Total: 2,210.00 TL"]),
+    ("sonSayi", ["Cevap: 3\u202f000"]),
+    ("sayilar", ["3 000 ve 1\u00a0234\u00a0567, ama 12\u00a030 iki sayıdır."]),
+    ("sayilar", ["1.200.000 ve 1,234.5 ve 1.2,3"]),
+    ("jsonBul", ['\ufeff{"urun": "defter"}']),
+    ("dilBul", ["ve the\u00b2"]),
+    ("kelimeSayisi", ["a\u0085b\u001cc d"]),
+    ("maddeBicimi", ["- bir\u0085iki\n- üç\n- dört"]),
     ("jsonBul", ['{"urun": "defter", "adet": 3}']),
     ("jsonBul", ['```json\n{"urun": "defter", "adet": 3}\n```']),
     ("jsonBul", ['Sipariş şöyle: {"urun": "kalem {mavi}", "adet": 2} umarım işe yarar.']),
@@ -256,6 +292,9 @@ UC_DURUMLAR = [
     ("sepetToplami", ['```json\n[{"product": "planner", "quantity": 2, "line_total": 270.0}]\n```', "en"]),
     ("sepetToplami", ['[{"urun": "defter", "adet": 2}]', "tr"]),
     ("sepetToplami", ["[]", "tr"]),
+    ("hakemKarari", ["Özet e-postadaki tarihi yanlış veriyor.\n\n**YANLIŞ**"]),
+    ("hakemKarari", ["Correct."]),
+    ("hakemKarari", ["Bence doğru ama emin değilim, tarih eksik."]),
     ("cogunluk", [[55, 55, 40, None, 40]]),
     ("cogunluk", [[None, 30, 40, 40, 30]]),
     ("cogunluk", [[None, None]]),
@@ -275,6 +314,7 @@ FONKSIYONLAR = {
     "isaretKontrolu": isaret_kontrolu,
     "sepetToplami": sepet_toplami,
     "cogunluk": cogunluk,
+    "hakemKarari": hakem_karari,
 }
 
 
@@ -289,10 +329,7 @@ def kayit_durumlari(g: dict) -> list:
     belge_sayilari = {dil: sayilar(m) for dil, m in g["setler"]["belge"]["metin"].items()}
     durumlar = []
     for dosya in sorted((KOK / "kayitlar" / "prompt").glob("*.jsonl")):
-        for satir in dosya.read_text(encoding="utf-8").splitlines():
-            if not satir.strip():
-                continue
-            k = json.loads(satir)
+        for k in kayit_satirlari(dosya):
             c, dil = k["cevap"], k["dil"]
             konu = next(x for x in g["konular"] if x["slug"] == k["konu"])
             o = oge[(konu["set"], dil, k["oge"])]
@@ -309,6 +346,8 @@ def kayit_durumlari(g: dict) -> list:
                     durumlar.append(("isaretKontrolu", [c, o["isaret"]]))
             elif konu["set"] == "yazisma":
                 durumlar.append(("sepetToplami", [c, dil]))
+            elif konu["set"] == "ozet":
+                durumlar.append(("hakemKarari", [c]))
     return durumlar
 
 

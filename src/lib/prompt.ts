@@ -28,10 +28,15 @@ export function katla(s: string): string {
 }
 
 // Metindeki sayılar, sırayla. 1.200 ve 3,000 gibi üçerli gruplar binlik ayraç sayılır; 1,5 ve 1.5 ondalıktır.
-// 17:00 iki sayıdır, 17 ve 0. Eksi işareti okunmaz: görevlerin hiçbirinin cevabı eksi değildir.
+// 2.210,00 ve 2,210.00 gibi iki ayracın birlikte geçtiği yazımda son ayraç ondalıktır. Bölünmez boşlukla yazılan
+// 3 000 de tek sayıdır; düz boşluk iki sayıyı ayırır. 17:00 iki sayıdır, 17 ve 0. Eksi işareti okunmaz:
+// görevlerin hiçbirinin cevabı eksi değildir.
 export function sayilar(metin: string): number[] {
-  return [...metin.matchAll(/[0-9]+(?:[.,][0-9]+)*/g)].map(([s]) => {
+  return [...metin.matchAll(/[0-9]+(?:[.,][0-9]+|[\u00a0\u202f][0-9]{3}(?![0-9]))*/g)].map(([ham]) => {
+    const s = ham.replace(/[\u00a0\u202f]/g, '');
     if (/^[0-9]{1,3}(?:[.,][0-9]{3})+$/.test(s)) return Number(s.replace(/[.,]/g, ''));
+    const karisik = /^([0-9]{1,3}(?:([.,])[0-9]{3})(?:\2[0-9]{3})*)([.,])([0-9]+)$/.exec(s);
+    if (karisik && karisik[2] !== karisik[3]) return Number(`${karisik[1]!.replace(/[.,]/g, '')}.${karisik[4]}`);
     const p = s.split(/[.,]/);
     return Number(p.length === 2 ? `${p[0]}.${p[1]}` : p[0]);
   });
@@ -219,6 +224,15 @@ export function sepetToplami(metin: string, dil: Dil): number | null {
     toplam += t;
   }
   return Math.round(toplam * 100) / 100;
+}
+
+// Hakemin kararı: cevabın son kelimesi DOĞRU ya da YANLIŞ, İngilizcede CORRECT ya da WRONG. Başka bir şeyle
+// biten cevap karar sayılmaz.
+export function hakemKarari(metin: string): boolean | null {
+  const son = (katla(metin).match(/[\p{L}\p{N}]+/gu) ?? []).at(-1);
+  if (son === 'dogru' || son === 'correct') return true;
+  if (son === 'yanlis' || son === 'wrong' || son === 'incorrect') return false;
+  return null;
 }
 
 // Çoğunluk oyu: en sık verilen cevap; eşitlikte önce verilen. Okunamayan cevaplar oy vermez.
