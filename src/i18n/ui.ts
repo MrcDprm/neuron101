@@ -109,6 +109,11 @@ export const UI = {
     sonrakiSoru: 'Sonraki soru',
     panel: 'Çalışma paneli',
     cevapTamami: 'Cevabın tamamı',
+    istemDene: 'Bu promptu kendin dene:',
+    claudeDene: "Claude'da aç",
+    chatgptDene: "ChatGPT'de aç",
+    istemKopyala: 'Kopyala',
+    istemKopyalandi: 'Kopyalandı',
   },
   en: {
     onceki: 'Previous step',
@@ -216,6 +221,11 @@ export const UI = {
     sonrakiSoru: 'Next question',
     panel: 'Study panel',
     cevapTamami: 'Full answer',
+    istemDene: 'Try this prompt yourself:',
+    claudeDene: 'Open in Claude',
+    chatgptDene: 'Open in ChatGPT',
+    istemKopyala: 'Copy',
+    istemKopyalandi: 'Copied',
   },
 } as const;
 

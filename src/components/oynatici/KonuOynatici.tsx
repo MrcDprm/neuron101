@@ -3,7 +3,7 @@ import { useStepPlayer } from '@root101/cekirdek/react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import CozumluSoru from '@/components/konu/CozumluSoru.tsx';
 import KendiniSina, { type Soru } from '@/components/konu/KendiniSina.tsx';
-import Sahne, { sahneCevaplari, sahneEtiketleri, secilebilirMi, secimBilgisi } from '@/components/sahneler/Sahne.tsx';
+import Sahne, { sahneCevaplari, sahneEtiketleri, sahneIstemi, secilebilirMi, secimBilgisi } from '@/components/sahneler/Sahne.tsx';
 import type { Etiket } from '@/components/sahneler/DuzlemSahnesi.tsx';
 import type { SahneVerisi } from '@/lib/sahne.ts';
 import { doldur } from '@/lib/bicim.ts';
@@ -13,6 +13,7 @@ import type { KonuMetni } from '@/lib/metin-semasi.ts';
 import { UI, type Dil } from '@/i18n/ui.ts';
 import KodPaneli from './KodPaneli.tsx';
 import AdimCizgisi from './AdimCizgisi.tsx';
+import IstemDugmeleri from './IstemDugmeleri.tsx';
 import Tutamaclar, { type Tutamac } from './Tutamaclar.tsx';
 
 // Konuların kodu ayrı parçalar halinde yüklenir; sayfa açılınca yalnızca kendi konusunu indirir. Sahne ilk anda
@@ -169,6 +170,7 @@ export default function KonuOynatici(props: Props) {
   const secilebilir = secilebilirMi(sahne);
   const secimBilgi = secimBilgisi(sahne, frame, secim, ui, dil);
   const cevaplar = sahneCevaplari(sahne, frame, dil);
+  const istem = sahneIstemi(sahne, frame, dil);
   // Değerin en son değiştirildiği adımda etiketler bir önceki çizimdeki yerlerinde kalmaya çalışır, böylece
   // sürüklerken yer değiştirip durmazlar. Sayfa açılınca ve başka adımlarda yerleşim baştan yapılır. Başka bir adıma
   // gidip bu adıma dönülünce saklanan etiketler yeniden kullanılır: bir sonraki değer değişikliğine kadar silinmezler.
@@ -424,6 +426,7 @@ export default function KonuOynatici(props: Props) {
             ))}
           </details>
         )}
+        {istem && <IstemDugmeleri istem={istem.metin} not={istem.not} ui={ui} />}
         <span className="gizli">{ui.klavye}</span>
       </div>
 

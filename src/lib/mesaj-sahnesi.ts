@@ -86,7 +86,10 @@ export function cevapYamasi(ad: string, dil: Dil, baslik: string, metin: string,
 export interface OranOgesi {
   readonly metinTr: string;
   readonly metinEn: string;
-  readonly deger: number;
+  // Oran iki dilde aynıysa deger, farklıysa degerTr ve degerEn.
+  readonly deger?: number;
+  readonly degerTr?: number;
+  readonly degerEn?: number;
 }
 
 // Oranlar alttaki şeritte yan yana; vurgu verilen sıradaki çubuk seçili prompt türüdür ve kırmızı çizilir.
@@ -94,7 +97,19 @@ export function oranYamasi(ad: string, oranlar: readonly OranOgesi[], vurgu = -1
   const aralik = 16;
   const w = (en - aralik * (oranlar.length - 1)) / Math.max(1, oranlar.length);
   return Object.fromEntries(
-    oranlar.map((o, i) => [`oran-${ad}-${i}`, { metinTr: o.metinTr, metinEn: o.metinEn, deger: o.deger, x: x0 + i * (w + aralik), y, w, vurgu: i === vurgu ? 1 : 0 }]),
+    oranlar.map((o, i) => [
+      `oran-${ad}-${i}`,
+      {
+        metinTr: o.metinTr,
+        metinEn: o.metinEn,
+        degerTr: o.degerTr ?? o.deger ?? 0,
+        degerEn: o.degerEn ?? o.deger ?? 0,
+        x: x0 + i * (w + aralik),
+        y,
+        w,
+        vurgu: i === vurgu ? 1 : 0,
+      },
+    ]),
   );
 }
 

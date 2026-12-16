@@ -111,3 +111,12 @@ describe('satırlara bölme', () => {
     expect(satirlaraBol('1\n2\n3', 200, false, 2)).toEqual(['1', '2 …']);
   });
 });
+
+// Adım geçişinde satır sınırı ara değer alır; sayfa 10,4 satırlık bir kutuda çökmüştü.
+describe('satır sınırı tam sayı değilken', () => {
+  it('satırlara bölmek çökmez ve yuvarlanmış sınırı kullanır', () => {
+    const metin = Array.from({ length: 30 }, (_, i) => `kelime${i}`).join(' ');
+    expect(satirlaraBol(metin, 120, false, 2.4)).toHaveLength(2);
+    expect(satirlaraBol(metin, 120, false, 0.2)).toHaveLength(1);
+  });
+});

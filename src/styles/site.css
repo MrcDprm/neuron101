@@ -3037,3 +3037,34 @@ a.dugme {
     min-height: 100dvh;
   }
 }
+
+/* Prompt sahnelerinde Kendin dene bağlantıları. */
+.istem-notu {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--soluk);
+}
+
+.istem-dugmeleri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 10px 0 0;
+  font-size: 0.86rem;
+  color: var(--soluk);
+}
+
+.istem-dugmeleri a {
+  color: var(--metin);
+}
+
+.istem-dugmeleri button {
+  padding: 2px 12px;
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--metin);
+  font: inherit;
+  cursor: pointer;
+}

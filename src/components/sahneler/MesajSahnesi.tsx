@@ -26,7 +26,9 @@ export const karakterGenisligi = (kod: boolean): number => (kod ? METIN.kod * MO
 // Metni kutunun iç genişliğine sığan satırlara böler. Satır sonları korunur, boş satırlar atlanır; bir satıra
 // sığmayan tek kelime bölünür. İlk satır girinti kadar kısadır: başında kutunun adı yazar. Satır sayısı enCok'u
 // geçerse son satır üç noktayla biter.
-export function satirlaraBol(metin: string, genislik: number, kod: boolean, enCok: number, girinti = 0): string[] {
+export function satirlaraBol(metin: string, genislik: number, kod: boolean, enCokHam: number, girinti = 0): string[] {
+  // Adımlar arasındaki geçişte sayılar ara değer alır: satır sınırı 14'ten 6'ya inerken 10,4 olabilir.
+  const enCok = Math.max(1, Math.round(enCokHam));
   const kg = karakterGenisligi(kod);
   const sigan = Math.max(4, Math.floor(genislik / kg));
   const ilk = Math.max(4, Math.floor((genislik - girinti) / kg));
@@ -143,7 +145,8 @@ export function mesajYerlesimi(frame: SceneState, etiketler: Readonly<Record<str
       y: sayiOf(e['y']),
       w: sayiOf(e['w'], 120),
       metin: dilYazisi(e, dil),
-      deger: Math.min(1, Math.max(0, sayiOf(e['deger']))),
+      // Oran iki dilde farklı olabilir: degerTr ve degerEn alanları, yoksa deger.
+      deger: Math.min(1, Math.max(0, sayiOf(e[dil === 'tr' ? 'degerTr' : 'degerEn'] ?? e['deger']))),
       vurgu: sayiOf(e['vurgu']) >= 0.5,
       opak: sayiOf(e['opacity'], 1),
     }));
@@ -153,6 +156,14 @@ export function mesajYerlesimi(frame: SceneState, etiketler: Readonly<Record<str
 }
 
 // Sahnede görünen cevapların tamamı, sırayla; oynatıcı bunları sahnenin altındaki kutuda gösterir.
+// Kendin dene düğmelerinin promptu: konu kurucusu tam promptu istem-tr ve istem-en varlıklarına koyar; sahne
+// bu varlıkları çizmez. Karar kaydı 010, bölüm 1.
+export function sahnedekiIstem(frame: SceneState, dil: 'tr' | 'en'): { metin: string; not: string | null } | null {
+  const e = frame[`istem-${dil}`];
+  if (!e || typeof e['metin'] !== 'string' || !e['metin']) return null;
+  return { metin: e['metin'], not: typeof e['not'] === 'string' ? e['not'] : null };
+}
+
 export function gorunenCevaplar(frame: SceneState, dil: 'tr' | 'en'): { baslik: string; metin: string }[] {
   return mesajYerlesimi(frame, {}, {}, dil)
     .kutular.filter((k) => k.tur === 'cevap' && k.opak > 0.05 && k.tam)
