@@ -175,6 +175,19 @@ Yapay zeka araçlarıyla çalışmak, Working with AI tools, `slug: 'yapay-zeka-
 
 Bu kayıttan 15. üniteye geçenler: kayıtlı cevap yaklaşımı ve üç kuralı, Groq ve iki model, kayıt betiği, mesaj sahnesi, `ag` etiketi. Görev setleri, RAG'in gömmeleri, araç çağrısı kayıtları ve sahneler 15. ünite başlamadan 011 numaralı kayıtta kararlaştırılır.
 
+## Uygulamada
+
+Yazım sırasında kararlaştırılanlar, 2026-12-16:
+
+- **Kayıt dosyaları:** her modelin kendi dosyası var, `kayitlar/prompt/buyuk.jsonl` ve `kucuk.jsonl`. Her satır isteği, cevabı, akıl yürütme metnini, token sayılarını, bitiş nedenini ve UTC tarihini taşır. Anahtar isteğin özetidir; aynı istek iki kez alınmaz.
+- **Günlük sınır:** Groq'un günlük sınırı gece yarısı sıfırlanmıyor, geçen sürece göre yavaş yavaş doluyor. Kayıt betiği bu yüzden günde bir kez, Windows zamanlanmış göreviyle çalışır ve sınıra takılınca durur; kalan istekler sonraki gün alınır. Kayıtlar bitince görev silinir.
+- **Sohbet şablonu:** 1. konudaki şablon gpt-oss'un harmony biçimidir. Sağlayıcının sistem mesajı, developer mesajı ve kanal işaretleriyle kurulan metnin `o200k_harmony` tokenlayıcısındaki token sayısı, kayıtlı 14 farklı istek türünde Groq'un bildirdiği giriş tokenıyla birebir aynı çıktı. Konunun sayıları bu yüzden Groq'a istek göndermeden tiktoken ile hesaplanır.
+- **Ana ölçü:** sipariş setini kullanan konularda, 5, 6 ve 12, ana ölçü alan doğruluğu değil dört alanın da doğru olmasıdır. Alan ortalaması tek alandaki hatayı gizler: şehri yanlış bir sipariş yüzde 75 alır ama işlenemez. Alan doğruluğu ayrı bir adımda gösterilir.
+- **Görevi bölmek:** zincirin ikinci halkası model değil koddur, toplamayı kod yapar. Konu bu yüzden yazışma başına 3 değil 2 istek eder: tek prompt ve zincir. Toplam bütçe 615 değil 605 olur.
+- **Promptu ölçmek:** hakem seti, açık talimat konusunun büyük modelden kaydedilen 20 özetidir. Notları elle verildi ve `prompt_gorevleri.json`'daki `ozet` setinde gerekçeleriyle duruyor: Türkçede 2, İngilizcede 1 özet yanlış. Hakem istekleri kendi konu adıyla, `prompt-olcmek-hakem`, plana girer; sitede 12. konunun içinde görünür. Sipariş setinin ilk yarısı geliştirme, ikinci yarısı deneme içindir.
+- **Kayıt notu:** her prompt sahnesinin altında cevapların hangi modelden, Groq üzerinden ve hangi tarihler arasında alındığı yazar. Tarihler kayıtlardan `prompt_ozetle.py` ile çıkarılır.
+- **Kendin dene:** düğmeler promptu adres içinde `claude.ai/new?q=` ve `chatgpt.com/?q=` adreslerine gönderir; yanında kopyala düğmesi her zaman vardır. Adrese yalnızca sitenin kendi örnek metni konur.
+
 ## PR
 
 Tek branch, `feat/prompt-engineering`. İçinde tek konulu commit'ler:
