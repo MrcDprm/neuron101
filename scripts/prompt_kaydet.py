@@ -24,7 +24,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from prompt_plan import KOK, benzersiz, plan
+from prompt_plan import KOK, benzersiz, kayit_satirlari, plan
 
 ADRES = "https://api.groq.com/openai/v1/chat/completions"
 KAYITLAR = KOK / "kayitlar" / "prompt"
@@ -56,14 +56,7 @@ def kayit_dosyasi(model: str) -> Path:
 
 
 def kayitli_anahtarlar(model: str) -> set:
-    dosya = kayit_dosyasi(model)
-    if not dosya.exists():
-        return set()
-    anahtarlar = set()
-    for satir in dosya.read_text(encoding="utf-8").splitlines():
-        if satir.strip():
-            anahtarlar.add(json.loads(satir)["anahtar"])
-    return anahtarlar
+    return {k["anahtar"] for k in kayit_satirlari(kayit_dosyasi(model))}
 
 
 class GunlukSinir(Exception):
@@ -193,6 +186,7 @@ def main() -> None:
     kuyruk = {m: [i for i in eksikler if i.model == m] for m in kayitli}
     sonraki = {m: 0.0 for m in kuyruk}
     gonderilen = 0
+    atlanan = 0
     try:
         while any(kuyruk.values()):
             if a.en_cok and gonderilen >= a.en_cok:
@@ -206,7 +200,22 @@ def main() -> None:
                 print(f"{model}: günlük sınır doldu, {len(kuyruk[model])} istek yarına kaldı")
                 kuyruk[model] = []
                 continue
-            satir = kayit_satiri(istek, yanit)
+            except RuntimeError as h:
+                # Kalıcı bir hata yalnızca bu isteği atlar; kalan istekler sürer. Atlanan istek kaydedilmediği için
+                # bir sonraki çalıştırmada yeniden denenir ve günlükte görünür.
+                print(f"HATA {model} {istek.konu}/{istek.tur}/{istek.oge}/{istek.dil}#{istek.tekrar}: {h}")
+                kuyruk[model].pop(0)
+                atlanan += 1
+                sonraki[model] = time.monotonic() + EN_AZ_ARA
+                continue
+            try:
+                satir = kayit_satiri(istek, yanit)
+            except (KeyError, IndexError, TypeError) as h:
+                print(f"HATA {model} {istek.konu}/{istek.tur}/{istek.oge}/{istek.dil}#{istek.tekrar}: beklenmeyen yanıt, {h!r}")
+                kuyruk[model].pop(0)
+                atlanan += 1
+                sonraki[model] = time.monotonic() + EN_AZ_ARA
+                continue
             with kayit_dosyasi(model).open("a", encoding="utf-8", newline="\n") as f:
                 f.write(json.dumps(satir, ensure_ascii=False) + "\n")
             kuyruk[model].pop(0)
@@ -217,7 +226,7 @@ def main() -> None:
                   f"{kullanilan} token, {satir['bitis']}")
     except KeyboardInterrupt:
         print("durduruldu; kayıtlar korunuyor")
-    print(f"bu çalıştırmada {gonderilen} istek kaydedildi")
+    print(f"bu çalıştırmada {gonderilen} istek kaydedildi" + (f", {atlanan} istek hata yüzünden atlandı" if atlanan else ""))
 
 
 if __name__ == "__main__":

@@ -46,6 +46,7 @@ const SET_ALANLARI: Record<string, string[]> = {
   problem: ['problem'],
   eposta: ['metin', 'eposta'],
   yazisma: ['yazisma'],
+  ozet: ['eposta', 'ozet'],
 };
 
 describe('görev setleri', () => {
@@ -141,6 +142,6 @@ describe('istek planı', () => {
     ].join('\n');
     const r = spawnSync(PYTHON, ['-I', '-c', betik], { encoding: 'utf-8' });
     expect(r.stderr).toBe('');
-    expect(JSON.parse(r.stdout)).toEqual({ buyuk: 1070, kucuk: 340 });
+    expect(JSON.parse(r.stdout)).toEqual({ buyuk: 1110, kucuk: 340 });
   });
 });

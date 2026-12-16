@@ -8,10 +8,27 @@ Aynı model, aynı mesajlar ve aynı ayarlar tek istek sayılır: başka bir kon
 import hashlib
 import json
 import re
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
+
+
+def kayit_satirlari(dosya: Path) -> list:
+    """Bir kayıt dosyasının satırları. Yarım yazılmış ya da bozuk satır atlanır ve uyarı verilir; o isteğin
+    anahtarı kayıtlı sayılmadığı için bir sonraki çalıştırmada yeniden alınır."""
+    if not dosya.exists():
+        return []
+    satirlar = []
+    for no, satir in enumerate(dosya.read_text(encoding="utf-8").splitlines(), 1):
+        if not satir.strip():
+            continue
+        try:
+            satirlar.append(json.loads(satir))
+        except ValueError:
+            print(f"uyarı: {dosya.name}:{no} okunamadı, atlandı", file=sys.stderr)
+    return satirlar
 GOREVLER = KOK / "scripts" / "prompt_gorevleri.json"
 DILLER = ("tr", "en")
 
@@ -22,7 +39,7 @@ VARSAYILAN_AYAR = {"sicaklik": 0, "efor": "low", "tekrar": 1}
 # yüksek düzeyde bile 6000'de durur; sınıra takılan cevabın bitiş nedeni kayda length olarak düşer.
 CEVAP_SINIRI = {"low": 2048, "medium": 4096, "high": 6000}
 
-YER_TUTUCU = re.compile(r"\{(mesaj|soru|belge|problem|metin|eposta|yazisma)\}")
+YER_TUTUCU = re.compile(r"\{(mesaj|soru|belge|problem|metin|eposta|yazisma|ozet)\}")
 ROLLER = {"system", "user", "assistant"}
 
 
