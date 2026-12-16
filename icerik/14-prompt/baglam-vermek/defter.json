@@ -1,0 +1,11 @@
+{
+  "_not": "scripts/prompt_defter.py bu metinlerle defter.ipynb dosyasını üretir.",
+  "giris": "# Bağlam vermek\n\nNeuron 101, 14. ünite. Bu defter sitedeki sahnenin kodudur.\n\nLevha Kırtasiye bu ünite için uydurulmuş bir dükkandır; iade, kargo ve çalışma saatlerini anlatan kısa bir müşteri belgesi vardır. On beş soru iki promptla soruldu. Belgesiz prompt yalnızca soruyu verir. Belgeli prompt soruyu belgenin altına koyar. Cevaplar OpenAI'nin açık ağırlıklı büyük gpt-oss modelinden, Groq'un ücretsiz katmanı üzerinden bir kez alınıp kaydedildi. Defter, cevabı belgede olan sorularda belgedeki sayının cevapta geçip geçmediğini ölçer.",
+  "ornekler": "OGELER dükkana gelen on beş soru. soru alanı promptun {soru} yerine, BELGE metni {belge} yerine girer. cevap alanı belgedeki doğru sayıdır; cevabı belgede olmayan beş soruda None'dır.",
+  "istek": "oge = OGELER[0]\nalan = dict(oge, belge=BELGE)\ncevap = sor(mesajlar(\"belgeli\", alan))\nprint(cevap)",
+  "sdk": "print(sor(mesajlar(\"belgesiz\", OGELER[0])))",
+  "puanlama": "sayilar cevaptaki sayıları sırayla okur; 1.200 ve 2,5 gibi yazımları da tanır. belge_cevabi cevabı belgede olan soruda beklenen sayıyı arar: geçiyorsa cevap doğrudur. Cevabı belgede olmayan soruda belgede geçmeyen bir sayı söyleyen cevap uydurmadır; bu defterin ana ölçüsü doğruluktur, uydurma sitede ayrıca verilir. Ölçü yalnızca sayıya bakar ve cümlenin geri kalanını okumaz.",
+  "puan_adlari": ["belge_cevabi", "sayilar"],
+  "olcu": "BELGE_SAYILARI = sayilar(BELGE)\n\n\ndef olcu(cevap, oge):\n    if oge[\"cevap\"] is None:\n        return None\n    return belge_cevabi(cevap, oge[\"cevap\"], BELGE_SAYILARI)[\"dogru\"]",
+  "dene": "Belgeyi kısalt: yalnızca kargo paragrafını bırakıp iade sorularını yeniden sor. Model eksik kalan kuralı tahmin mi ediyor, yoksa belgede olmadığını mı söylüyor, bak. Belgesiz prompta tek bir cümle eklemeyi de dene: dükkanın kurallarını bilmiyorsan bunu söyle."
+}

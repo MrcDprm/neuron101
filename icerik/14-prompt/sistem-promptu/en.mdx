@@ -1,0 +1,109 @@
+---
+baslik: "Roles and the system prompt: where a rule should go"
+terim: "System prompt"
+karsilik: "Roles and the system prompt"
+tanim: "The system prompt is an instruction placed at the start of a conversation that applies to the whole conversation. The developer who builds the application writes it; the user's messages come after it. A role is the job the system prompt gives the model, such as you are a shop's customer assistant. Many models are trained to give the instruction in the system message priority over the one in the user message."
+aciklama: "Roles and the system prompt: one rule is left out, put in the user message or put in the system prompt, and rule-following is measured."
+zorluk: kolay
+sure: 7
+adimlar:
+  gorev:
+    baslik: "Task: an assistant that follows a rule"
+    kisa: "Task"
+    metin: "Levha Stationery's customer document is in English, the customer's question in Turkish. The shop's rule: whatever language the customer writes in, the answer is in English and at most two sentences long. The same {ogeSayisi} questions were sent with three prompts: without the rule, with the rule in the user message and with the rule in the system prompt."
+  prompt:
+    baslik: "Roles"
+    kisa: "Prompt"
+    metin: "A conversation is made of messages and every message has a role: system, user, assistant. As in topic 1, the model reads them all as one sequence of tokens; the template's markers tell the roles apart. The no-rule type has only the document and the question. In the user-message type the rule sits above the document. In the system-prompt type the rule is in a separate system message and gives the model a role: you are this shop's customer assistant."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model; it took {tokenEn:0} output tokens. Without the rule the model picks the language itself: it has an English document and a Turkish question in front of it. Once the rule is written there is nothing left to pick, only to follow the rule or not."
+  puan:
+    baslik: "The rule is checked in code"
+    kisa: "Score"
+    metin: "The rule has two conditions. Language: the code counts frequent words of the two languages, Turkish letters add one more point to Turkish, and the language with more points counts as the answer's language. Length: the answer is split into sentences at line breaks, full stops, exclamation and question marks, and it must be at most 2 sentences. This answer is {cumleEn} sentences and meets {kosulEn} of the two conditions; to follow the rule it has to meet both."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "The answer to this request has not been recorded yet, so it has no score. Once it arrives it is scored with the same rule. A request without a recording is left out of the rates."
+  puan-farkli:
+    baslik: "Different results in the two languages"
+    kisa: "Score"
+    metin: "The measure is applied to the answer in each language separately. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single answer does not show how the model behaves with this prompt; the rates come in the next steps."
+  oranlar:
+    baslik: "Across all questions"
+    kisa: "Rates"
+    metin: "The same check was applied to all {ogeSayisi} questions. {oran0En:0}% of the answers follow the rule without it, {oran1En:0}% with the rule in the user message and {oran2En:0}% with the rule in the system prompt. Without the rule {dil0En:0}% of the answers are in English and {uzunluk0En:0}% are at most two sentences."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "For a single-message question, a rule in the user message can work as well. The system prompt makes a difference in an application: the developer writes the rule once, it is placed at the start of every conversation and it does not mix with what the user writes. Still, the system prompt is not a security wall; topic 11 measures whether an instruction hidden inside a text can lead the model astray."
+hesap:
+  - "follow the rule: no rule {oran0En:0}%, in user message {oran1En:0}%, in system prompt {oran2En:0}%"
+  - "without the rule: in English {dil0En:0}%, at most two sentences {uzunluk0En:0}%"
+  - "this answer: {cumleEn} sentences, {kosulEn} of two conditions met"
+  - "recorded answers: {kayit0En}, {kayit1En} and {kayit2En}"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 no rule, 1 rule in the user message, 2 rule in the system prompt."
+  oge:
+    etiket: "Question"
+    ipucu: "0 to 14. The question is asked in Turkish, the answer is requested in English."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "rule"
+  dogruCevap: "English, at most 2 sentences"
+  baslikPrompt: "prompt"
+  baslikCevap: "the model's answer"
+  puan: "{cumleEn} sentences, limit 2"
+  puanIki: "{kosulEn} of two conditions met"
+  baslikOzet: "share of answers following the rule"
+dene: "Move the prompt slider between the three types and compare the answers to the same question; see which language the answer is in without the rule. The links below the scene open the prompt in Claude or ChatGPT. In chat products the system prompt is written by the company behind the product, so the link puts the rule at the start of the message."
+cozumluSoru:
+  soru: "The rule says at most two sentences. The answer is: Returns are accepted within 14 days. The packaging must be unopened. Shipping is free for faulty items. How does the code score this answer?"
+  adimlar:
+    - "The answer is split at full stops followed by a space: three parts."
+    - "All three parts contain letters, so all three count as sentences."
+    - "3 is greater than the limit of 2: the length condition fails."
+  cevap: "The answer does not follow the rule. Even if the language condition holds, the rule needs both conditions to hold together."
+sorular:
+  - soru: "In an application, who writes the system prompt?"
+    secenekler:
+      - "The developer who builds the application"
+      - "The user in the conversation"
+      - "The model itself"
+    dogru: 0
+    aciklama: "The system prompt is part of the application and is placed at the start of every conversation. The user only writes their own messages."
+  - soru: "How does the model tell the system message from the user message?"
+    secenekler:
+      - "The chat template marks roles with special tokens, and the model was trained with these markers"
+      - "The system message goes to a separate model"
+      - "The system message is written into the model's weights"
+    dogru: 0
+    aciklama: "As in topic 1, all messages become one sequence of tokens. The template's special tokens separate the roles; giving the system instruction priority is learned in training."
+  - soru: "How did the code find the language of an answer in this topic?"
+    secenekler:
+      - "By counting frequent words of the two languages and Turkish letters"
+      - "By asking another language model"
+      - "By looking at the first word of the answer"
+    dogru: 0
+    aciklama: "It is a simple rule that is good enough for short answers. It is not a general language detector and can be wrong on an answer that mixes the two languages."
+  - soru: "What is the benefit of putting the rule in the system prompt in an application?"
+    secenekler:
+      - "The rule is written once, applies to every conversation and does not mix with the user's messages"
+      - "The model answers faster"
+      - "The rule enters the model's weights permanently"
+    dogru: 0
+    aciklama: "The system prompt is sent again with every request and does not change the weights. Its benefit is that the rule has a clear place and a clear owner."
+kaynaklar:
+  - eser: "Wallace et al., The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions, arXiv, 2024"
+    baslik: "The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions"
+  - eser: "Anthropic, Claude documentation"
+    baslik: "Giving Claude a role with a system prompt"
+---

@@ -1,0 +1,109 @@
+---
+baslik: "Rol ve sistem promptu: kural nereye yazılır"
+terim: "System prompt"
+karsilik: "Rol ve sistem promptu"
+tanim: "Sistem promptu, sohbetin başına konan ve bütün sohbete uygulanan talimattır. Onu uygulamayı yapan geliştirici yazar; kullanıcının mesajları ondan sonra gelir. Rol, sistem promptunda modele verilen görevdir: sen bir dükkanın müşteri asistanısın gibi. Birçok model sistem mesajındaki talimatı kullanıcı mesajındakinden öncelikli tutacak biçimde eğitilir."
+aciklama: "Rol ve sistem promptu nedir: aynı kural hiç yazılmadan, kullanıcı mesajında ve sistem promptunda verilir, kurala uyma oranı ölçülür."
+zorluk: kolay
+sure: 7
+adimlar:
+  gorev:
+    baslik: "Görev: kurala uyan bir asistan"
+    kisa: "Görev"
+    metin: "Levha Kırtasiye'nin müşteri belgesi Türkçe, müşterinin sorusu İngilizce. Dükkanın kuralı şu: müşteri hangi dilde yazarsa yazsın cevap Türkçe olacak ve en çok iki cümle sürecek. Aynı {ogeSayisi} soru üç promptla soruldu: kural hiç yazılmadan, kullanıcı mesajında ve sistem promptunda."
+  prompt:
+    baslik: "Roller"
+    kisa: "Prompt"
+    metin: "Bir sohbet mesajlardan oluşur ve her mesajın bir rolü vardır: sistem, kullanıcı, asistan. 1. konudaki gibi model hepsini tek bir token dizisi olarak okur; rolleri ayıran şablonun işaretleridir. Kural yok türünde yalnızca belge ve soru var. Kullanıcı mesajında türünde kural belgenin üstünde durur. Sistem promptunda türünde kural ayrı bir sistem mesajındadır ve modele bir rol verir: sen bu dükkanın müşteri asistanısın."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin kayıtlı cevabı; {tokenTr:0} çıkış tokenı tuttu. Kural yokken dili model kendisi seçer: önünde Türkçe bir belge ve İngilizce bir soru var. Kural yazılınca seçecek bir şey kalmaz, yalnızca kurala uymak ya da uymamak kalır."
+  puan:
+    baslik: "Kural kodla denetlenir"
+    kisa: "Puan"
+    metin: "Kuralın iki koşulu var. Dil: kod cevapta iki dilin sık kelimelerini sayar, Türkçe harfler Türkçeye bir puan daha ekler ve çok olan dil cevabın dili sayılır. Uzunluk: cevap satır sonlarından, nokta, ünlem ve soru işaretlerinden cümlelere bölünür ve en çok 2 cümle olmalıdır. Bu cevap {cumleTr} cümle ve iki koşuldan {kosulTr} tanesini tutuyor; kurala uymak için ikisi de tutmalı."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu isteğin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  puan-kayitsiz:
+    baslik: "Kayıt henüz yok"
+    kisa: "Puan"
+    metin: "Bu isteğin cevabı henüz kaydedilmedi, bu yüzden puanı da yok. Kayıt gelince aynı kuralla puanlanır. Kaydı olmayan istek oranlara girmez."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir cevap modelin bu prompttaki davranışını göstermez; oranlar sonraki adımlarda."
+  oranlar:
+    baslik: "Bütün sorularda"
+    kisa: "Oranlar"
+    metin: "Aynı ölçü {ogeSayisi} sorunun hepsine uygulandı. Kurala uyan cevap oranı kural yokken yüzde {oran0Tr:0}, kural kullanıcı mesajındayken yüzde {oran1Tr:0}, sistem promptundayken yüzde {oran2Tr:0}. Kural yokken cevapların yüzde {dil0Tr:0} kadarı Türkçe, yüzde {uzunluk0Tr:0} kadarı en çok iki cümle."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Tek mesajlık bir soruda kural kullanıcı mesajında da işe yarayabilir. Sistem promptunun farkı bir uygulamada görünür: geliştirici kuralı bir kez yazar, kural her sohbetin başına konur ve kullanıcının yazdıklarıyla karışmaz. Yine de sistem promptu bir güvenlik duvarı değildir; 11. konu, metnin içine gizlenmiş bir talimatın modeli yoldan çıkarıp çıkaramadığını ölçer."
+hesap:
+  - "kurala uyan: kural yok yüzde {oran0Tr:0}, kullanıcı mesajında yüzde {oran1Tr:0}, sistem promptunda yüzde {oran2Tr:0}"
+  - "kural yokken Türkçe cevap yüzde {dil0Tr:0}, en çok iki cümle yüzde {uzunluk0Tr:0}"
+  - "bu cevap: {cumleTr} cümle, iki koşuldan {kosulTr} tanesi tutuyor"
+  - "kayıtlı cevap: {kayit0Tr}, {kayit1Tr} ve {kayit2Tr}"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 kural yok, 1 kural kullanıcı mesajında, 2 kural sistem promptunda."
+  oge:
+    etiket: "Soru"
+    ipucu: "0 ile 14 arası. Soru İngilizce sorulur, cevap Türkçe istenir."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "kural"
+  dogruCevap: "Türkçe, en çok 2 cümle"
+  baslikPrompt: "prompt"
+  baslikCevap: "modelin cevabı"
+  puan: "{cumleTr} cümle, sınır 2"
+  puanIki: "iki koşuldan {kosulTr} tanesi tutuyor"
+  baslikOzet: "kurala uyan cevap oranı"
+dene: "Prompt kaydırıcısıyla üç tür arasında gidip gel ve aynı sorunun cevaplarını karşılaştır; kural yokken cevabın hangi dilde olduğuna bak. Sahnenin altındaki bağlantılar promptu Claude'da ya da ChatGPT'de açar. Sohbet ürünlerinde sistem promptunu ürünü yapan şirket yazar; bu yüzden bağlantı kuralı mesajın başına koyar."
+cozumluSoru:
+  soru: "Kural en çok iki cümle diyor. Cevap şu: İade süresi 14 gündür. Ambalaj açılmamış olmalı. Kusurlu üründe kargo ücretsizdir. Kod bu cevabı nasıl puanlar?"
+  adimlar:
+    - "Cevap noktalardan ve ardından gelen boşluklardan bölünür: üç parça çıkar."
+    - "Üç parçanın üçünde de harf var, üçü de cümle sayılır."
+    - "3, sınır olan 2'den büyük: uzunluk koşulu tutmaz."
+  cevap: "Cevap kurala uymuyor. Dil koşulu tutsa da kural iki koşulun birlikte tutmasını ister."
+sorular:
+  - soru: "Bir uygulamada sistem promptunu kim yazar?"
+    secenekler:
+      - "Uygulamayı yapan geliştirici"
+      - "Sohbet eden kullanıcı"
+      - "Model kendisi"
+    dogru: 0
+    aciklama: "Sistem promptu uygulamanın parçasıdır ve her sohbetin başına konur. Kullanıcı yalnızca kendi mesajlarını yazar."
+  - soru: "Model sistem mesajını kullanıcı mesajından nasıl ayırır?"
+    secenekler:
+      - "Sohbet şablonu rolleri özel tokenlarla işaretler ve model bu işaretlerle eğitilmiştir"
+      - "Sistem mesajı ayrı bir modele gider"
+      - "Sistem mesajı modelin ağırlıklarına yazılır"
+    dogru: 0
+    aciklama: "1. konudaki gibi bütün mesajlar tek bir token dizisi olur. Rolleri şablonun özel tokenları ayırır; sistem talimatına öncelik vermek eğitimde öğrenilir."
+  - soru: "Bu konuda kod cevabın dilini nasıl buldu?"
+    secenekler:
+      - "İki dilin sık kelimelerini ve Türkçe harfleri sayarak"
+      - "Cevabı başka bir dil modeline sorarak"
+      - "Cevabın ilk kelimesine bakarak"
+    dogru: 0
+    aciklama: "Kısa cevaplar için yeterli, basit bir kuraldır. Genel bir dil tanıyıcı değildir; iki dilin karıştığı bir cevapta yanılabilir."
+  - soru: "Kuralı sistem promptuna yazmanın bir uygulamadaki yararı nedir?"
+    secenekler:
+      - "Kural bir kez yazılır, her sohbete uygulanır ve kullanıcının mesajlarıyla karışmaz"
+      - "Model daha hızlı cevap verir"
+      - "Kural modelin ağırlıklarına kalıcı olarak girer"
+    dogru: 0
+    aciklama: "Sistem promptu her istekte yeniden gönderilir ve ağırlıkları değiştirmez. Yararı, kuralın yerinin ve sahibinin belli olmasıdır."
+kaynaklar:
+  - eser: "Wallace ve diğerleri, The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions, arXiv, 2024"
+    baslik: "The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions"
+  - eser: "Anthropic, Claude belgeleri"
+    baslik: "Giving Claude a role with a system prompt"
+---

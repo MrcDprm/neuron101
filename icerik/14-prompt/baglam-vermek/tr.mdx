@@ -1,0 +1,113 @@
+---
+baslik: "Bağlam vermek: model bilmediği dükkanı tahmin etmesin"
+terim: "Giving context"
+karsilik: "Bağlam vermek"
+tanim: "Bağlam vermek, modelin cevap için ihtiyaç duyduğu bilgiyi promptun içine koymaktır: bir belge, bir kural listesi, bir kayıt. Model eğitiminde görmediği bir dükkanın kurallarını bilemez. Bilgi promptta yoksa ya bilmediğini söyler ya da makul görünen bir cevap üretir."
+aciklama: "Bağlam vermek nedir: kurgusal bir dükkanın soruları belgesiz ve belge prompta konarak sorulur, doğru cevap oranı karşılaştırılır."
+zorluk: kolay
+sure: 7
+adimlar:
+  gorev:
+    baslik: "Görev: dükkanın müşterisine cevap vermek"
+    kisa: "Görev"
+    metin: "Levha Kırtasiye bu ünite için uydurulmuş bir dükkan; iadeyi, kargoyu ve çalışma saatlerini anlatan kısa bir müşteri belgesi var. {ogeSayisi} sorudan {cevapli} tanesinin cevabı belgede yazılı, {cevapsiz} tanesininki belgede yok: telefon numarası, kuruluş yılı gibi. Her soru iki promptla soruldu: biri yalnızca soruyu verir, öteki belgeyi ve soruyu."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "Solda bu türün promptu. Belgesiz promptta yalnızca dükkanın adı ve soru var. Belgeli promptta soru belgenin altına konur ve model cevabı belgede arayabilir. İki promptun sonunda aynı istek durur: cevabı tek kısa cümleyle ver."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin kayıtlı cevabı; {tokenTr:0} çıkış tokenı tuttu. Model bu dükkanı tanımaz, çünkü dükkan bu ünite için uyduruldu. Belge yoksa benzer dükkanlardan bildiği kuralları tahmin eder. Cümle akıcıdır ve emin görünür; içindeki sayı yine de bir tahmindir."
+  puan-belgede:
+    baslik: "Cevabı belgede olan soru"
+    kisa: "Puan"
+    metin: "Bu sorunun cevabı belgede yazılı: {beklenen}. Kod cevaptaki sayıları okur ve bu sayıyı arar; sayı cevapta geçiyorsa cevap doğru sayılır ve sayı renkle işaretlenir. Geçmiyorsa cevabın söylediği sayılar kırmızıyla çizilir. Ölçü yalnızca sayıya bakar, cümlenin geri kalanını okumaz."
+  puan-yok:
+    baslik: "Cevabı belgede olmayan soru"
+    kisa: "Puan"
+    metin: "Bu sorunun cevabı belgede yok ve doğru davranış bunu söylemektir. Kod cevaptaki sayıları belgedeki sayılarla karşılaştırır. Belgede geçmeyen bir sayı, örneğin bir telefon numarası ya da bir kuruluş yılı, uydurmadır ve kırmızıyla çizilir. Bu cevapta {sayiTr} sayı var, {disTr} tanesi belgede geçmiyor."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu isteğin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  puan-kayitsiz:
+    baslik: "Kayıt henüz yok"
+    kisa: "Puan"
+    metin: "Bu isteğin cevabı henüz kaydedilmedi, bu yüzden puanı da yok. Kayıt gelince aynı kuralla puanlanır. Kaydı olmayan istek oranlara girmez."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir cevap modelin bu prompttaki davranışını göstermez; oranlar sonraki adımlarda."
+  oranlar:
+    baslik: "Bütün sorularda"
+    kisa: "Oranlar"
+    metin: "Aynı ölçü bütün sorulara uygulandı. Cevabı belgede olan {cevapli} soruda doğru cevap oranı belgesiz promptta yüzde {oran0Tr:0}, belgeli promptta yüzde {oran1Tr:0}. Cevabı belgede olmayan {cevapsiz} soruda belgede geçmeyen bir sayı söyleyen cevapların oranı belgesizde yüzde {uydurma0Tr:0}, belgelide yüzde {uydurma1Tr:0}."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Model eğitiminde görmediği bilgiyi bilemez: bir dükkanın kuralları, bir şirketin iç belgesi, dün alınmış bir karar. Bu bilgi promptta olmalıdır. Gerçek uygulamalar her soruda ilgili belgeyi bulup prompta ekler; buna erişimle zenginleştirilmiş üretim, kısaca RAG denir ve 15. ünitede anlatılır. Belge verilse de cevabı belgede olmayan sorular kalır; 10. konu onları ele alır."
+hesap:
+  - "doğru cevap: belgesiz yüzde {oran0Tr:0}, belgeli yüzde {oran1Tr:0}"
+  - "belgede olmayan sayı: belgesiz yüzde {uydurma0Tr:0}, belgeli yüzde {uydurma1Tr:0}"
+  - "bu cevap: {sayiTr} sayı, {disTr} tanesi belgede geçmiyor"
+  - "kayıtlı cevap: belgesiz {kayit0Tr}, belgeli {kayit1Tr}"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 belge yok, 1 belge promptta."
+  oge:
+    etiket: "Soru"
+    ipucu: "0 ile 14 arası. İlk on sorunun cevabı belgede, son beşininki yok."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "doğru cevap"
+  dogruCevap: "belgedeki sayı ya da belgede yok"
+  baslikPrompt: "prompt"
+  baslikCevap: "modelin cevabı"
+  puan: "cevapta {sayiTr} sayı var"
+  puanIki: "{disTr} tanesi belgede geçmiyor"
+  baslikOzet: "doğru cevap oranı"
+dene: "Prompt kaydırıcısıyla belgesiz ve belgeli promptlar arasında gidip gel ve aynı sorunun iki cevabını karşılaştır. Son beş sorunun cevabı belgede yok: belge verilince model bunu söylüyor mu, bak. Sahnenin altındaki bağlantılar promptu Claude'da ya da ChatGPT'de açar."
+cozumluSoru:
+  soru: "Bir modele cevabı belgede olan 8 soru soruluyor. Belgesiz promptta 2 cevap, belgeli promptta 7 cevap doğru. İki oran nedir ve fark kaç puan?"
+  adimlar:
+    - "Belgesiz oran 2 / 8 = yüzde 25."
+    - "Belgeli oran 7 / 8 = yüzde 87,5."
+    - "Fark 87,5 − 25 = 62,5 puan."
+  cevap: "62,5 puan. Model, ayarlar ve sorular aynı; fark yalnızca prompttaki belgeden gelir."
+sorular:
+  - soru: "Belgesiz promptta model neden yanlış sayılar söyleyebilir?"
+    secenekler:
+      - "Dükkanın kuralları eğitim verisinde yoktu, model benzer dükkanlardan tahmin etti"
+      - "Model soruyu anlamadı"
+      - "Cevaplar yarıda kesildi"
+    dogru: 0
+    aciklama: "Levha Kırtasiye bu ünite için uyduruldu. Model ondan söz eden bir metin görmedi; bildiği kalıplardan makul görünen bir sayı üretti."
+  - soru: "Kod bir cevabı ne zaman doğru sayar?"
+    secenekler:
+      - "Belgedeki beklenen sayı cevapta geçiyorsa"
+      - "Cevap tek cümleyse"
+      - "Cevap belgedeki bir cümleyi aynen içeriyorsa"
+    dogru: 0
+    aciklama: "Ölçü yalnızca sayıya bakar. Bu yüzden hızlı ve tekrarlanabilir, ama cümlenin geri kalanındaki bir yanlışı görmez."
+  - soru: "Cevabı belgede olmayan bir soruda hangisi uydurma sayılır?"
+    secenekler:
+      - "Belgede geçmeyen bir telefon numarası söylemek"
+      - "Bu bilgi belgede yok demek"
+      - "Belgedeki çalışma saatlerini anıp bilmediğini söylemek"
+    dogru: 0
+    aciklama: "Belgede olmayan bir sayıyı model bir yerden okumadı, kendisi üretti. Belgede yok demek doğru davranıştır; belgedeki bir sayıyı anmak da uydurma sayılmaz."
+  - soru: "Belgeyi prompta koymanın bedeli nedir?"
+    secenekler:
+      - "Her istekte belgenin tokenları da modele gönderilir"
+      - "Modelin ağırlıkları değişir"
+      - "Model belgeyi bir sonraki sohbette de hatırlar"
+    dogru: 0
+    aciklama: "Belge modelin ağırlıklarına girmez, her istekte yeniden okunur. Uzun belgeler giriş tokenı olarak ödenir; gerçek uygulamalar bu yüzden yalnızca ilgili parçaları ekler."
+kaynaklar:
+  - eser: "Lewis ve diğerleri, Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS, 2020"
+    baslik: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+  - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"
+    baslik: "Question Answering, Information Retrieval, and Retrieval-Augmented Generation"
+---

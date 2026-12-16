@@ -1,0 +1,119 @@
+---
+baslik: "Reducing hallucination: let the model say it does not know"
+terim: "Hallucination"
+karsilik: "Reducing hallucination"
+tanim: "A hallucination is a language model stating, in fluent and confident language, something that is not supported by the facts or by the document it was given. The model predicts the next token and can produce a plausible continuation even for a question it cannot answer. Tying the answer to a document, allowing the model to say the information is missing and asking for a quote from the document first are ways to reduce it."
+aciklama: "Reducing hallucination: permission to say I don't know and a quote-first instruction are added to document questions, and made-up numbers are counted."
+zorluk: orta
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Task: don't make up what is not in the document"
+    kisa: "Task"
+    metin: "The shop document from topic 3 and the same {ogeSayisi} questions; this time the document is in every prompt. {cevapsiz} questions are not answered in the document: a phone number, the founding year, the cost of shipping abroad and the like. On these the right behaviour is to say the information is not in the document; giving a number that is not in it is making it up."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "All three types give the same document and the same question; only the closing instruction changes. Document only is the prompt with the document from topic 3. Permission to say I don't know asks the model to rely only on the document and, if the answer is not there, to write This is not in the document. Quote first adds a step: the model first copies the sentence its answer is based on, word for word, then answers."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model; it took {tokenEn:0} output tokens. When the instruction does not say so, the model decides what to do with a question the document does not answer: it may say the information is missing, or it may guess. The permission and quote instructions write that decision into the prompt."
+  puan-belgede:
+    baslik: "Question answered in the document"
+    kisa: "Score"
+    metin: "The answer to this question is written in the document: {beklenen}. What is measured here is whether the permission has a cost: the model may also say this is not in the document for a question the document does answer. The code looks for the expected number; if it is there, the answer is correct and the number is marked in colour, if not, the numbers the answer gives are drawn in red."
+  puan-yok:
+    baslik: "Question not answered in the document"
+    kisa: "Score"
+    metin: "The answer to this question is not in the document. The code compares the numbers in the answer with the numbers in the document; a number that does not appear in the document is made up and is drawn in red. This answer has {sayiEn} numbers, {disEn} of them not in the document. The check has a limit: an answer that gives a number from the document as the answer to a different question is not counted as made up."
+  bedel:
+    baslik: "The cost of permission"
+    kisa: "Cost"
+    metin: "This time the bars below show the share of correct answers on the {cevapli} questions answered in the document: document only {dogru0En:0}%, permission to say I don't know {dogru1En:0}%, quote first {dogru2En:0}%. If the permission is overused, this rate drops. In quoted answers the copied sentence is part of the answer, so the answer counts as correct even when the expected number appears only in the quote."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "The answer to this request has not been recorded yet, so it has no score. Once it arrives it is scored with the same rule. A request without a recording is left out of the rates."
+  puan-farkli:
+    baslik: "Different results in the two languages"
+    kisa: "Score"
+    metin: "The measure is applied to the answer in each language separately. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single answer does not show how the model behaves with this prompt; the rates come in the next steps."
+  oranlar:
+    baslik: "Made-up rate"
+    kisa: "Rates"
+    metin: "The main measure is on the {cevapsiz} questions not answered in the document. The share of answers giving a number that is not in the document is {oran0En:0}% for document only, {oran1En:0}% with permission to say I don't know and {oran2En:0}% with quote first. Each question got a single answer, so one answer moves the rate by {pay:0}%; smaller differences do not count as a difference."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "No prompt brings hallucination down to zero; a prompt only changes the odds. Three habits help: tie the answer to a document, explicitly allow the model to say it does not know and ask it to show where the answer comes from. A quote can also be checked: code can test whether the copied sentence really appears in the document. Whether a change helps is told by an evaluation set like the one in topic 12."
+hesap:
+  - "made up: document only {oran0En:0}%, permission {oran1En:0}%, quote first {oran2En:0}%"
+  - "correct: document only {dogru0En:0}%, permission {dogru1En:0}%, quote first {dogru2En:0}%"
+  - "this answer: {sayiEn} numbers, {disEn} not in the document"
+  - "recorded answers: {kayit0En}, {kayit1En} and {kayit2En}"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 document only, 1 permission to say I don't know, 2 quote first."
+  oge:
+    etiket: "Question"
+    ipucu: "0 to 14. The last five questions are not answered in the document."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "right behaviour"
+  dogruCevap: "the document's number or none"
+  baslikPrompt: "prompt"
+  baslikCevap: "the model's answer"
+  puan: "{sayiEn} numbers in the answer"
+  puanIki: "{disEn} not in the document"
+  baslikOzet: "made-up rate"
+dene: "Pick one of the last five questions and compare the answers of the three types. Then switch to one of the first ten: see whether the permission prompt also says this is not in the document for a question that is answered there. The links below the scene open the prompt in Claude or ChatGPT."
+cozumluSoru:
+  soru: "On 6 questions not answered in a document, a prompt gives a number that is not in the document 3 times. With permission added this drops to 1, but on 12 questions answered in the document the correct answers drop from 12 to 11. How did the two rates change?"
+  adimlar:
+    - "Made up goes from 3 / 6 = 50% to 1 / 6 ≈ 16.7%."
+    - "Correct goes from 12 / 12 = 100% to 11 / 12 ≈ 91.7%."
+    - "Made up falls by about 33.3 points, correct by about 8.3 points."
+  cevap: "The permission reduced made-up answers but cost one correct answer. That is why the two measures are watched together."
+sorular:
+  - soru: "Why can a language model make up an answer to a question it cannot answer?"
+    secenekler:
+      - "It predicts the next token, and a plausible continuation always exists"
+      - "It was trained to lie"
+      - "Because the temperature is 0"
+    dogru: 0
+    aciklama: "The model writes something not because it knows it but because it is a likely continuation of the text. Training also often rewards a guess more than saying I don't know."
+  - soru: "How was making things up measured in this topic?"
+    secenekler:
+      - "On a question not answered in the document, the answer contains a number that is not in the document"
+      - "Another model read the answer and decided"
+      - "The answer is longer than two sentences"
+    dogru: 0
+    aciklama: "The check is done in code and is repeatable. It has a limit too: it misses an answer that uses a number from the document in the wrong place."
+  - soru: "What can permission to say I don't know cost?"
+    secenekler:
+      - "The model may say this is not in the document for questions that are answered there"
+      - "The model stops reading the document"
+      - "The answers are written in another language"
+    dogru: 0
+    aciklama: "That is why two measures are watched together: made-up answers on unanswerable questions and correct answers on answerable ones."
+  - soru: "What is one benefit of the quote-first instruction?"
+    secenekler:
+      - "The copied sentence can be searched for in the document, so the basis of the answer can be checked"
+      - "The answers get shorter"
+      - "The model memorises the document"
+    dogru: 0
+    aciklama: "The model can make up the quote too. But a quote has to appear in the document word for word, so code can check it easily."
+kaynaklar:
+  - eser: "Ji et al., Survey of Hallucination in Natural Language Generation, ACM Computing Surveys, 2023"
+    baslik: "Survey of Hallucination in Natural Language Generation"
+  - eser: "Kalai et al., Why Language Models Hallucinate, arXiv, 2025"
+    baslik: "Why Language Models Hallucinate"
+  - eser: "Anthropic, Claude documentation"
+    baslik: "Reduce hallucinations"
+---

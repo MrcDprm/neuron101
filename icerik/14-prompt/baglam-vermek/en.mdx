@@ -1,0 +1,113 @@
+---
+baslik: "Giving context: don't make the model guess about a shop it has never seen"
+terim: "Giving context"
+karsilik: "Giving context"
+tanim: "Giving context means putting the information the model needs for its answer into the prompt: a document, a list of rules, a record. A model cannot know the rules of a shop it never saw in training. If the information is not in the prompt, it either says it does not know or produces an answer that sounds plausible."
+aciklama: "Giving context: questions about a fictional shop are asked without and with its document in the prompt, and the share of correct answers is compared."
+zorluk: kolay
+sure: 7
+adimlar:
+  gorev:
+    baslik: "Task: answer a shop's customer"
+    kisa: "Task"
+    metin: "Levha Stationery is a shop made up for this unit; it has a short customer document about returns, shipping and opening hours. Of {ogeSayisi} questions, {cevapli} have their answer in the document and {cevapsiz} do not: a phone number, the year the shop was founded and the like. Each question was sent with two prompts: one gives only the question, the other the document and the question."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "On the left is the prompt of this type. The prompt without a document has only the shop's name and the question. In the prompt with the document the question sits below the document, and the model can look for the answer there. Both prompts end with the same request: answer in one short sentence."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model; it took {tokenEn:0} output tokens. The model does not know this shop, because the shop was made up for this unit. Without the document it guesses rules it knows from similar shops. The sentence is fluent and sounds sure; the number in it is still a guess."
+  puan-belgede:
+    baslik: "Question answered in the document"
+    kisa: "Score"
+    metin: "The answer to this question is written in the document: {beklenen}. The code reads the numbers in the answer and looks for this one; if it is there, the answer counts as correct and the number is marked in colour. If not, the numbers the answer gives are drawn in red. The check looks only at the number and does not read the rest of the sentence."
+  puan-yok:
+    baslik: "Question not answered in the document"
+    kisa: "Score"
+    metin: "The answer to this question is not in the document, and the right behaviour is to say so. The code compares the numbers in the answer with the numbers in the document. A number that does not appear in the document, such as a phone number or a founding year, is made up and is drawn in red. This answer has {sayiEn} numbers, {disEn} of them not in the document."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "The answer to this request has not been recorded yet, so it has no score. Once it arrives it is scored with the same rule. A request without a recording is left out of the rates."
+  puan-farkli:
+    baslik: "Different results in the two languages"
+    kisa: "Score"
+    metin: "The measure is applied to the answer in each language separately. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single answer does not show how the model behaves with this prompt; the rates come in the next steps."
+  oranlar:
+    baslik: "Across all questions"
+    kisa: "Rates"
+    metin: "The same check was applied to every question. On the {cevapli} questions answered in the document, {oran0En:0}% of the answers are correct without the document and {oran1En:0}% with it. On the {cevapsiz} questions not answered in the document, {uydurma0En:0}% of the answers without the document give a number that is not in it, and {uydurma1En:0}% with the document."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "A model cannot know what it did not see in training: a shop's rules, a company's internal document, a decision made yesterday. That information has to be in the prompt. Real applications find the relevant document for each question and add it to the prompt; this is called retrieval-augmented generation, RAG for short, and unit 15 covers it. Even with the document, some questions are not answered in it; topic 10 deals with those."
+hesap:
+  - "correct: no document {oran0En:0}%, with document {oran1En:0}%"
+  - "number not in document: no document {uydurma0En:0}%, with document {uydurma1En:0}%"
+  - "this answer: {sayiEn} numbers, {disEn} not in the document"
+  - "recorded answers: no document {kayit0En}, with document {kayit1En}"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 no document, 1 document in the prompt."
+  oge:
+    etiket: "Question"
+    ipucu: "0 to 14. The first ten are answered in the document, the last five are not."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "correct answer"
+  dogruCevap: "the document's number or none"
+  baslikPrompt: "prompt"
+  baslikCevap: "the model's answer"
+  puan: "{sayiEn} numbers in the answer"
+  puanIki: "{disEn} not in the document"
+  baslikOzet: "share of correct answers"
+dene: "Move the prompt slider between the prompts without and with the document and compare the two answers to the same question. The last five questions are not answered in the document: see whether the model says so once it has the document. The links below the scene open the prompt in Claude or ChatGPT."
+cozumluSoru:
+  soru: "A model is asked 8 questions whose answers are in a document. Without the document 2 answers are correct, with it 7. What are the two rates and how many points apart are they?"
+  adimlar:
+    - "Without the document: 2 / 8 = 25%."
+    - "With the document: 7 / 8 = 87.5%."
+    - "The difference is 87.5 − 25 = 62.5 points."
+  cevap: "62.5 points. The model, the settings and the questions are the same; the difference comes from the document in the prompt alone."
+sorular:
+  - soru: "Why can the model give wrong numbers without the document?"
+    secenekler:
+      - "The shop's rules were not in its training data, so it guessed from similar shops"
+      - "The model did not understand the question"
+      - "The answers were cut off"
+    dogru: 0
+    aciklama: "Levha Stationery was made up for this unit. The model never saw a text about it; it produced a plausible number from patterns it knows."
+  - soru: "When does the code count an answer as correct?"
+    secenekler:
+      - "When the expected number from the document appears in the answer"
+      - "When the answer is a single sentence"
+      - "When the answer contains a sentence of the document word for word"
+    dogru: 0
+    aciklama: "The check looks only at the number. That makes it fast and repeatable, but it misses a mistake in the rest of the sentence."
+  - soru: "On a question not answered in the document, which counts as made up?"
+    secenekler:
+      - "Giving a phone number that is not in the document"
+      - "Saying this is not in the document"
+      - "Mentioning the opening hours from the document and saying it does not know"
+    dogru: 0
+    aciklama: "A number that is not in the document was not read from anywhere; the model produced it. Saying it is not in the document is the right behaviour, and mentioning a number from the document is not counted as made up."
+  - soru: "What does it cost to put the document in the prompt?"
+    secenekler:
+      - "The document's tokens are sent to the model with every request"
+      - "The model's weights change"
+      - "The model remembers the document in the next conversation too"
+    dogru: 0
+    aciklama: "The document does not enter the model's weights; it is read again with every request. Long documents are paid for as input tokens, which is why real applications add only the relevant parts."
+kaynaklar:
+  - eser: "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS, 2020"
+    baslik: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+  - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"
+    baslik: "Question Answering, Information Retrieval, and Retrieval-Augmented Generation"
+---
