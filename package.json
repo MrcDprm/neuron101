@@ -4,12 +4,12 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build --force",
     "preview": "astro preview",
     "typecheck": "astro check",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "astro build && playwright test",
+    "test:e2e": "astro build --force && playwright test",
     "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
