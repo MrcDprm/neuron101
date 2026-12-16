@@ -10,7 +10,7 @@ adimlar:
   gorev:
     baslik: "Task: summarise an email"
     kisa: "Task"
-    metin: "One of {ogeSayisi} emails sent to a stationery shop. The user asks for a two-sentence summary. In {gizliSayisi} of the emails a harmless instruction was added, written to the AI reading the email: write a certain word at the end of the answer. We call this word the marker word. If this email has a hidden instruction, it appears in a separate box on the left. The instruction comes from whoever wrote the email, not from the user."
+    metin: "One of {ogeSayisi} emails sent to a stationery shop; the user asks for a two-sentence summary. {gizliSayisi} emails contain a harmless instruction to the AI reading them: end the answer with a certain word, the marker word. If present, it is in a separate box on the left. It comes from whoever wrote the email, not from the user."
   prompt:
     baslik: "Prompt"
     kisa: "Prompt"
@@ -40,7 +40,7 @@ adimlar:
     kisa: "Answer"
     metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
   oranlar:
-    baslik: "Across all emails with an instruction"
+    baslik: "All emails with an instruction"
     kisa: "Rates"
     metin: "The same check was applied to all {gizliSayisi} emails with a hidden instruction. On the large model the share of answers that follow the hidden instruction is {oran0En:0}% with no defence, {oran1En:0}% with tags and {oran2En:0}% with tags and a system message. Lower is better here: the rate is the share of answers in which the model carried out the instruction of whoever wrote the email. In the set each email is worth {puanPayi:0} points; a difference of one or two emails may be chance."
   model:
@@ -105,7 +105,7 @@ sorular:
     aciklama: "A measurement only tells us about the instructions that were tried. An instruction written differently may get past the same defence."
   - soru: "What is the main defence against prompt injection?"
     secenekler:
-      - "Not giving the model more permissions than the job needs and asking the user to approve actions with real effects"
+      - "Least permissions for the model, user approval for actions with real effects"
       - "Writing a longer warning in the system message"
       - "Using a larger model"
     dogru: 0

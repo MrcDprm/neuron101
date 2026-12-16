@@ -10,7 +10,7 @@ adimlar:
   gorev:
     baslik: "Task: answer a shop's customer"
     kisa: "Task"
-    metin: "Levha Stationery is a shop made up for this unit; it has a short customer document about returns, shipping and opening hours. Of {ogeSayisi} questions, {cevapli} have their answer in the document and {cevapsiz} do not: a phone number, the year the shop was founded and the like. Each question was sent with two prompts: one gives only the question, the other the document and the question."
+    metin: "Levha Stationery is a shop made up for this unit, with a short customer document about returns, shipping and opening hours. Of {ogeSayisi} questions, {cevapli} are answered in the document and {cevapsiz} are not, such as a phone number or the founding year. Each question was sent twice: once alone, once with the document."
   prompt:
     baslik: "Prompt"
     kisa: "Prompt"
@@ -20,7 +20,7 @@ adimlar:
     kisa: "Answer"
     metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model; it took {tokenEn:0} output tokens. The model does not know this shop, because the shop was made up for this unit. Without the document it guesses rules it knows from similar shops. The sentence is fluent and sounds sure; the number in it is still a guess."
   puan-belgede:
-    baslik: "Question answered in the document"
+    baslik: "Answer in the document"
     kisa: "Score"
     metin: "The answer to this question is written in the document: {beklenen}. The code reads the numbers in the answer and looks for this one; if it is there, the answer counts as correct and the number is marked in colour. If not, the numbers the answer gives are drawn in red. The check looks only at the number and does not read the rest of the sentence."
   puan-yok:

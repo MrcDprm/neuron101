@@ -8,9 +8,9 @@ zorluk: orta
 sure: 8
 adimlar:
   gorev:
-    baslik: "Task: don't make up what is not in the document"
+    baslik: "Task: no made-up answers"
     kisa: "Task"
-    metin: "The shop document from topic 3 and the same {ogeSayisi} questions; this time the document is in every prompt. {cevapsiz} questions are not answered in the document: a phone number, the founding year, the cost of shipping abroad and the like. On these the right behaviour is to say the information is not in the document; giving a number that is not in it is making it up."
+    metin: "The shop document from topic 3 and the same {ogeSayisi} questions, now with the document in every prompt. {cevapsiz} questions are not answered in it, such as a phone number or the founding year. There the right answer says the information is not in the document; a number that is not in it is made up."
   prompt:
     baslik: "Prompt"
     kisa: "Prompt"
@@ -20,7 +20,7 @@ adimlar:
     kisa: "Answer"
     metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model; it took {tokenEn:0} output tokens. When the instruction does not say so, the model decides what to do with a question the document does not answer: it may say the information is missing, or it may guess. The permission and quote instructions write that decision into the prompt."
   puan-belgede:
-    baslik: "Question answered in the document"
+    baslik: "Answer in the document"
     kisa: "Score"
     metin: "The answer to this question is written in the document: {beklenen}. What is measured here is whether the permission has a cost: the model may also say this is not in the document for a question the document does answer. The code looks for the expected number; if it is there, the answer is correct and the number is marked in colour, if not, the numbers the answer gives are drawn in red."
   puan-yok:
