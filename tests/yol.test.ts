@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { konuAdi, konuAdresi, konuBul, TOPLAM_KONU, UNITELER, YOL } from '@/lib/yol';
 
-const PLAN = [11, 10, 11, 10, 12, 11, 6, 9, 14, 10, 8, 11, 7];
+const PLAN = [11, 10, 11, 10, 12, 11, 6, 9, 14, 10, 8, 11, 7, 12];
 
 describe('yol', () => {
-  it('planla aynı: 13 ünite, ünite başına plandaki konu sayısı, 130 konu', () => {
+  it('planla aynı: 14 ünite, ünite başına plandaki konu sayısı, 142 konu', () => {
     expect(UNITELER.map((u) => u.konular.length)).toEqual(PLAN);
-    expect(TOPLAM_KONU).toBe(130);
+    expect(TOPLAM_KONU).toBe(142);
   });
 
   it('üniteler 1den başlayıp sırayla numaralı', () => {
-    expect(UNITELER.map((u) => u.no)).toEqual(Array.from({ length: 13 }, (_, i) => i + 1));
+    expect(UNITELER.map((u) => u.no)).toEqual(Array.from({ length: 14 }, (_, i) => i + 1));
   });
 
   it('adresler tekil ve küçük harfli tireli', () => {

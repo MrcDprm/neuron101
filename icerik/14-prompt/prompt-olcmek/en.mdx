@@ -1,0 +1,129 @@
+---
+baslik: "Evaluating prompts: how do you know a fix worked"
+terim: "Prompt evaluation"
+karsilik: "Evaluating prompts"
+tanim: "Evaluating a prompt means running it on a set whose answers are known and scoring every answer with the same rule. While revising the prompt you look at one part of the set, and you measure whether the revision worked on a part you never looked at. Answers that code cannot score can be judged by a model; the judge itself is then measured against hand labels."
+aciklama: "How to evaluate a prompt: a first and a revised prompt are compared on a development and a test set, and a model judge is measured against hand labels."
+zorluk: orta
+sure: 9
+adimlar:
+  gorev:
+    baslik: "A set with known answers"
+    kisa: "Set"
+    metin: "To measure, you first need a set whose answers are known. Here {ogeSayisi} customer messages and the order each should produce were written by hand. The first {yari} messages are for development, the rest for testing. Below is the expected answer for this message."
+  prompt:
+    baslik: "Two prompts"
+    kisa: "Prompt"
+    metin: "The first prompt only gives the field names. The revised prompt writes a rule for every field against the typical errors of the first one: the product singular and lower case, a dozen is 12, the province if a district is given, return only true or false. The selected prompt is on the left."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model, {tokenEn:0} output tokens. Values of correct fields are in earth tone, wrong ones in red."
+  puan-tam:
+    baslik: "Scoring with code: all four fields correct"
+    kisa: "Score"
+    metin: "Correctness is measured with code: the JSON is found and each field is compared with the expected value. Scoring with code is fast, free and gives the same result every time. In this answer {dogruAlanEn} of the four fields are correct."
+  puan-eksik:
+    baslik: "Scoring with code: a field is wrong"
+    kisa: "Score"
+    metin: "Correctness is measured with code: the JSON is found and each field is compared with the expected value. In this answer {dogruAlanEn} of the four fields are correct. Seeing the error is the first step in revising the prompt, but a prompt revised by looking at a single answer can break on other messages."
+  puan-kayitsiz:
+    baslik: "Waiting for the record"
+    kisa: "Score"
+    metin: "The answer to this request has not been recorded yet. Recording is spread over several days because of Groq's daily request limit; the score appears here once it arrives."
+  puan-farkli:
+    baslik: "Different results in the two languages"
+    kisa: "Score"
+    metin: "The measure is applied to the answer in each language separately. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single answer does not show how the model behaves with this prompt; the rates come in the next steps."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  oranlar:
+    baslik: "On the whole set"
+    kisa: "Rates"
+    metin: "The same measure was applied to all {ogeSayisi} messages. The share of answers with all four fields correct is {oran0En:0}% with the first prompt and {oran1En:0}% with the revised one. But a revision always looks good on the messages you looked at while writing it; this number alone does not tell you its real effect."
+  ayrim:
+    baslik: "Development and test"
+    kisa: "Split"
+    metin: "The bars show the rate in the two halves separately. The first prompt gets {gelis0En:0}% in development and {deneme0En:0}% in test; the revised prompt {gelis1En:0}% in development and {deneme1En:0}% in test. The rule is: while revising the prompt you only look at the development messages and keep the test messages apart. They tell you whether the revision works on other messages too. This is the training and test split of unit 3: revising a prompt is learning as well. Each half has ten messages, so a few points of difference is a single message."
+  hakem:
+    baslik: "A model as judge"
+    kisa: "Judge"
+    metin: "Not every answer can be scored with code: it is hard to write a rule that checks whether a summary reports an email correctly. For that the same model can be used as a judge. The {hakemSayisi} summaries of the clear instructions topic were first labelled by hand, then sent to the judge with the prompt on the left. The heading on the right is this summary's hand label, below it is the judge's answer."
+  uyum:
+    baslik: "Measuring the judge"
+    kisa: "Agreement"
+    metin: "The judge's verdict matches the hand label {uyumTr:0}% of the time in Turkish and {uyumEn:0}% in English. Of the {yanlisTr} Turkish summaries labelled wrong by hand, the judge also found {yakalananTr} wrong; of the {yanlisEn} English ones, {yakalananEn}. Since most summaries are correct, a judge that calls everything correct also gets high agreement; that is why catching the wrong ones is checked separately."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "When you change a prompt, you only know what changed by measuring. Build a set with known answers, score with code wherever you can, and keep apart a part you do not look at while revising. For tasks code cannot score you can use a model judge, but first label a few dozen answers by hand and measure how well the judge agrees with those labels."
+hesap:
+  - "all four fields correct: first prompt {oran0En:0}%, revised {oran1En:0}%"
+  - "development: {gelis0En:0}% and {gelis1En:0}%, test: {deneme0En:0}% and {deneme1En:0}%"
+  - "judge agreement {uyumEn:0}%, wrong summaries caught {yakalananEn} / {yanlisEn}"
+  - "recorded judge verdicts {hakemKayitEn}"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 the first prompt, 1 the revised prompt."
+  oge:
+    etiket: "Message"
+    ipucu: "0 to 9 are development messages, 10 to 19 test messages. The judge step shows the summary with the same number."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "measure"
+  dogruCevap: "all four fields correct"
+  baslikPrompt: "prompt"
+  baslikCevap: "the model's answer"
+  puan: "{dogruAlanEn} / 4 fields correct"
+  puanIki: "{tokenEn:0} output tokens"
+  baslikOzet: "share with all four fields correct"
+  baslikHakem: "the judge's prompt"
+  baslikNotDogru: "hand label: correct"
+  baslikNotYanlis: "hand label: wrong"
+dene: "Set the message slider to 13: the English summary there was labelled wrong by hand, because it says the renewing contract expires. In the judge step, check whether the judge caught it. Move the prompt slider between the two prompts and compare the city and quantity fields of the same message."
+cozumluSoru:
+  soru: "A judge calls 37 of 40 summaries correct and 3 wrong. By hand, 37 summaries are correct and 3 wrong; but only 1 of the 3 the judge called wrong is among those labelled wrong by hand. What is the judge's agreement and how many wrong ones did it catch?"
+  adimlar:
+    - "Of the 3 summaries labelled wrong by hand, the judge called 1 wrong and 2 correct."
+    - "The other 2 the judge called wrong were correct by hand."
+    - "Disagreements are 2 + 2 = 4, agreement 36 / 40 = 90%."
+    - "Wrong ones caught: 1 / 3."
+  cevap: "Agreement is 90%, but the judge found only 1 of the 3 wrong summaries. When wrong answers are rare, agreement comes out high; the judge must also be measured on the wrong ones it catches."
+sorular:
+  - soru: "Why is the revised prompt's effect measured on the test messages?"
+    secenekler:
+      - "Because they were not looked at while writing the revision"
+      - "Because the test messages are harder"
+      - "Because development messages cannot be scored with code"
+    dogru: 0
+    aciklama: "A prompt written against the errors of the development messages looks good on those messages. The result on unseen messages shows whether the revision works in general."
+  - soru: "What is the advantage of scoring with code over a model judge?"
+    secenekler:
+      - "It is free and gives the same result every time"
+      - "It can measure any kind of answer"
+      - "It needs no hand labels because the model knows better"
+    dogru: 0
+    aciklama: "Code applies one rule to every answer in the same way. A model judge spends a request on every verdict and its verdicts can vary; but for measures that cannot be written as code it may be the only way."
+  - soru: "A judge agrees with the hand labels 95% of the time. Is that enough?"
+    secenekler:
+      - "You also need to check whether it catches the wrong summaries"
+      - "Yes, anything above 90% is always enough"
+      - "No, agreement tells you nothing"
+    dogru: 0
+    aciklama: "If most summaries are correct, a judge that calls everything correct also gets high agreement. If the real job is to find the wrong ones, the share of wrong ones caught is measured separately."
+  - soru: "Each half has ten messages and the two prompts differ by 10 points on the test half. What does that mean?"
+    secenekler:
+      - "A one-message difference; it should be checked on a larger set"
+      - "The revised prompt is certainly better"
+      - "The difference is too large to measure"
+    dogru: 0
+    aciklama: "In ten messages one message is 10%. Differences on small sets can be down to chance; for a difference that changes a decision, the set is made larger."
+kaynaklar:
+  - eser: "Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, NeurIPS, 2023"
+    baslik: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
+  - eser: "Liang et al., Holistic Evaluation of Language Models, TMLR, 2023"
+    baslik: "Holistic Evaluation of Language Models"
+---

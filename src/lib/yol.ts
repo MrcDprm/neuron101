@@ -137,6 +137,17 @@ export const UNITELER: readonly Unite[] = [
       k('gan', 'GAN', 'gan', 'GAN'), k('gan-sorunlari', 'GAN eğitim sorunları', 'gan-training-problems', 'GAN training problems'),
     ],
   },
+  {
+    no: 14, slug: 'prompt', slugEn: 'prompting', ad: 'Prompt mühendisliği', adEn: 'Prompt engineering',
+    konular: [
+      k('sohbet-sablonu', 'Sohbet şablonu', 'chat-template', 'Chat template'), k('acik-talimat', 'Açık talimat', 'clear-instructions', 'Clear instructions'),
+      k('baglam-vermek', 'Bağlam vermek', 'giving-context', 'Giving context'), k('sistem-promptu', 'Rol ve sistem promptu', 'system-prompt', 'Roles and the system prompt'),
+      k('ornekle-anlatmak', 'Örneklerle anlatmak', 'few-shot', 'Few-shot prompting'), k('cikti-bicimi', 'Çıktı biçimi', 'output-format', 'Output format'),
+      k('adim-adim', 'Adım adım düşünme', 'chain-of-thought', 'Chain of thought'), k('prompt-zinciri', 'Görevi bölmek', 'prompt-chaining', 'Prompt chaining'),
+      k('ornekleme', 'Aynı prompt, farklı cevap', 'sampling', 'Same prompt, different answers'), k('halusinasyon', 'Halüsinasyonu azaltmak', 'hallucination', 'Reducing hallucination'),
+      k('prompt-injection', 'Prompt injection', 'prompt-injection', 'Prompt injection'), k('prompt-olcmek', 'Promptu ölçmek', 'prompt-evaluation', 'Evaluating prompts'),
+    ],
+  },
 ];
 
 export const TOPLAM_KONU = UNITELER.reduce((t, u) => t + u.konular.length, 0);

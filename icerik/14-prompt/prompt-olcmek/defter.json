@@ -1,0 +1,11 @@
+{
+  "_not": "scripts/prompt_defter.py bu metinlerle defter.ipynb dosyasını üretir.",
+  "giris": "# Promptu ölçmek\n\nNeuron 101, 14. ünite. Bu defter sitedeki sahnenin kodudur.\n\nBir kırtasiyeye gelen müşteri mesajlarından sipariş JSON olarak çıkarılır: ürün, adet, şehir ve iade isteği. İlk prompt yalnızca alanların adlarını verir; düzeltilmiş prompt her alanın kuralını yazar. Cevaplar OpenAI'nin açık ağırlıklı büyük gpt-oss modelinden, Groq'un ücretsiz katmanı üzerinden bir kez alınıp kaydedildi. Bu defterde Türkçe cevaplar durur. Setin ilk yarısı geliştirme, ikinci yarısı deneme içindir: promptu düzeltirken yalnızca geliştirme yarısına bakılır.",
+  "ornekler": "OGELER bir kırtasiyeye gelen müşteri mesajları ve her birinin doğru cevabı. İlk on mesaj geliştirme, son on mesaj deneme setidir. mesaj alanı promptun {mesaj} yerine girer.",
+  "istek": "oge = OGELER[0]\ncevap = sor(mesajlar(\"duzeltilmis\", oge))\nprint(cevap)",
+  "sdk": "print(sor(mesajlar(\"duzeltilmis\", OGELER[0])))",
+  "puanlama": "siparis_puani cevaptaki JSON'u arar ve dört alanı beklenenle ayrı ayrı karşılaştırır. Ürün ve şehirde büyük küçük harf ve Türkçe harfler fark etmez; adet sayı ya da yalnızca sayıdan oluşan bir yazı olabilir; iade yalnızca true ya da false olabilir. Ana ölçü, dört alanın da doğru olmasıdır. Aşağıdaki oranı geliştirme ve deneme yarısı için ayrı ayrı hesaplayabilirsin: OGELER[:10] ve OGELER[10:].",
+  "puan_adlari": ["siparis_puani"],
+  "olcu": "def olcu(cevap, oge):\n    p = siparis_puani(cevap, oge[\"cevap\"], \"tr\")\n    return all(p[\"alanlar\"].values())",
+  "dene": "Düzeltilmiş prompta bir kural daha ekle, örneğin ürün adının eşanlamlılarını, ve yalnızca geliştirme yarısına bakarak dene. Sonra deneme yarısında ölç: geliştirmedeki artış denemede de görülüyor mu? Kodla ölçülemeyen bir iş için sor ile bir hakem promptu yaz: e-postayı ve özeti ver, son satıra DOĞRU ya da YANLIŞ yazmasını iste ve birkaç özeti önce kendin notla."
+}
