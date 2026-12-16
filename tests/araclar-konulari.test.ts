@@ -6,8 +6,8 @@ import { araclarOranlari, araclarVerisi } from '@/lib/araclar-konusu';
 // Sitenin oranları ile özet betiğinin oranları aynı ölçülerden çıkar; karar kaydı 011, bölüm 7. Site oranları
 // kayıtlı cevaplardan kendi ölçüsüyle yeniden hesaplar ve dosyadaki oranlarla karşılaştırır.
 const kok = fileURLToPath(new URL('..', import.meta.url));
-// Gömmeler, sohbet asistanı ve API konularının dosyaları ölçülen konuların biçiminde değildir.
-const DIGER = new Set(['araclar-gomme.json', 'araclar-sohbet-asistani.json', 'araclar-api.json']);
+// Sohbet asistanı ve API konularının dosyaları ölçülen konuların biçiminde değildir.
+const DIGER = new Set(['araclar-sohbet-asistani.json', 'araclar-api.json']);
 const dosyalar = readdirSync(`${kok}src/lib`).filter((f) => /^araclar-.+\.json$/.test(f) && !DIGER.has(f));
 
 describe.each(dosyalar)('%s', (dosya) => {

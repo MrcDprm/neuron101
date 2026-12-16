@@ -27,13 +27,26 @@ from prompt_plan import KOK, kayit_satirlari
 GOREVLER = KOK / "scripts" / "araclar_gorevleri.json"
 SETLER = KOK / "scripts" / "araclar_setleri"
 KAYITLAR = KOK / "kayitlar" / "araclar"
-GOMMELER = KOK / "src" / "lib" / "araclar-gomme.json"
+GOMMELER = KOK / "scripts" / "araclar_gomme.json"
 KOD_SONUCLARI = KAYITLAR / "kod-sonuclari.jsonl"
 DILLER = ("tr", "en")
 # Sıcaklık 0, düşük akıl yürütme, örnek başına tek cevap: 14. ünitenin varsayılanı.
 AYAR = {"temperature": 0, "reasoning_effort": "low", "max_completion_tokens": 2048, "seed": 0}
 # Uzun belgenin bilgi cümlesinin konduğu yer: paragraf dizinine göre önüne eklenir.
 YERLER = {"bas": 0, "orta": 12, "son": 24}
+
+
+def satir_ekle(dosya, kayit: dict) -> None:
+    """Kayıt dosyasına bir JSON satırı ekler. Önceki çalıştırma yarım bir satır bıraktıysa yeni satır ona yapışmasın
+    diye önce satır sonu yazılır; yarım satır okunurken atlanır, yeni kayıt sağlam kalır."""
+    dosya.parent.mkdir(parents=True, exist_ok=True)
+    yarim = False
+    if dosya.exists() and dosya.stat().st_size:
+        with dosya.open("rb") as f:
+            f.seek(-1, 2)
+            yarim = f.read(1) != b"\n"
+    with dosya.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(("\n" if yarim else "") + json.dumps(kayit, ensure_ascii=False) + "\n")
 
 
 class Eksik(Exception):
@@ -311,9 +324,7 @@ def kod_sonucu(kod: str, testler: str, calistirabilir: bool) -> dict:
     if not calistirabilir:
         raise Eksik("kod")
     sonuc = araclar_kod.calistir(kod, testler)
-    KAYITLAR.mkdir(parents=True, exist_ok=True)
-    with KOD_SONUCLARI.open("a", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps({"anahtar": anahtar, "sonuc": sonuc}, ensure_ascii=False) + "\n")
+    satir_ekle(KOD_SONUCLARI, {"anahtar": anahtar, "sonuc": sonuc})
     _kod_onbellek[anahtar] = sonuc
     return sonuc
 

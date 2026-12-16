@@ -13,6 +13,7 @@ geçerek çalışır.
 """
 
 import argparse
+import http.client
 import json
 import sys
 import time
@@ -98,7 +99,9 @@ def gonder_ses(ist: ap.Istek, anahtar: str) -> dict:
                 time.sleep(10 * (deneme + 1))
                 continue
             raise RuntimeError(f"HTTP {h.code}: {govde[:500]}") from None
-        except (urllib.error.URLError, TimeoutError):
+        except (OSError, http.client.HTTPException):
+            # URLError ve zaman aşımı da OSError'dır; cevap okunurken kopan bağlantı, ConnectionResetError ya da
+            # IncompleteRead gibi, aynı şekilde yeniden denenir.
             time.sleep(10 * (deneme + 1))
     raise RuntimeError(f"{pk.DENEME} denemede cevap alınamadı")
 
@@ -159,9 +162,7 @@ def main() -> None:
         except (KeyError, IndexError, TypeError) as h:
             print(f"HATA {ist.model} {ist.konu}/{ist.tur}/{ist.oge}/{ist.dil}: beklenmeyen yanıt, {h!r}")
             raise Atla from None
-        ap.KAYITLAR.mkdir(parents=True, exist_ok=True)
-        with (ap.KAYITLAR / f"{ist.model}.jsonl").open("a", encoding="utf-8", newline="\n") as f:
-            f.write(json.dumps(satir, ensure_ascii=False) + "\n")
+        ap.satir_ekle(ap.KAYITLAR / f"{ist.model}.jsonl", satir)
         kayitlar[ist.model][ist.anahtar] = satir
         sayac["gonderilen"] += 1
         kullanilan = (satir["token"]["giris"] or 0) + (satir["token"]["cikis"] or 0)

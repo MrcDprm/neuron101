@@ -4,7 +4,8 @@ bölüm 3.
 Groq gömme modeli sunmadığı için açık ağırlıklı intfloat/multilingual-e5-small, MIT lisanslı, bu bilgisayarda bir kez
 çalıştırılır. Ağırlıklar ilk çalıştırmada Hugging Face'ten indirilir, yaklaşık 470 MB. Kurulu transformers ve torch
 kullanılır, yeni bağımlılık yok. Vektörler normalleştirilir, dört ondalığa yuvarlanır ve
-src/lib/araclar-gomme.json'a yazılır; benzerliği site tarayıcıda hesaplar.
+scripts/araclar_gomme.json'a yazılır. Benzerliği ve arama sonuçlarını araclar_ozetle.py önceden hesaplar; site
+bu dosyayı okumaz.
 
   python -I scripts/araclar_gomme.py
 """
@@ -57,7 +58,7 @@ def main() -> None:
             "sorular": {q["id"]: v[len(makaleler) + i] for i, q in enumerate(sorular)},
         }
     GOMMELER.write_text(json.dumps(sonuc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"{GOMMELER.relative_to(GOMMELER.parents[2])}: {GOMMELER.stat().st_size // 1024} KB")
+    print(f"{GOMMELER.relative_to(GOMMELER.parents[1])}: {GOMMELER.stat().st_size // 1024} KB")
 
 
 if __name__ == "__main__":

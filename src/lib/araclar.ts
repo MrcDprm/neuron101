@@ -37,6 +37,8 @@ export function bm25Sirala(belgeler: readonly (readonly [string, string])[], sor
 }
 
 export function kosinus(a: readonly number[], b: readonly number[]): number {
+  // Python eşi farklı uzunluktaki vektörlerde zip(strict=True) ile hata verir; burada da sessizce NaN dönmez.
+  if (a.length !== b.length) throw new Error(`vektör uzunlukları farklı: ${a.length}, ${b.length}`);
   let ab = 0;
   let aa = 0;
   let bb = 0;

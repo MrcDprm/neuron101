@@ -2,7 +2,7 @@
 Karar kaydı 011, bölüm 2 ve 4.
 
 Veri scripts/araclar_setleri/dukkan.json'dadır. Fonksiyonlar ağa ve dosyaya çıkmaz, yalnızca bu veriyle çalışır;
-kayıt betiği modelin çağrısını burada çalıştırır, sitedeki src/lib/dukkan.ts aynı sonuçları verir.
+kayıt betiği modelin çağrısını burada çalıştırır. Site fonksiyonları çalıştırmaz, sonuçları kayıttan gösterir.
 """
 
 import json

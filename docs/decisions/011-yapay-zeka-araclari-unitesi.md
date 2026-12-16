@@ -150,7 +150,7 @@ Araç ve ajan sayıları, döngülerin kaç tur süreceğine bağlı olduğu iç
 
 - `scripts/prompt_plan.py` ve `prompt_kaydet.py` ünite adı alır: `--unite prompt` ya da `--unite araclar`. Görev dosyası `scripts/araclar_gorevleri.json`, kayıtlar `kayitlar/araclar/<model>.jsonl`.
 - `scripts/araclar_dukkan.py` ve `src/lib/dukkan.ts`: dükkan fonksiyonları ve sahte verisi.
-- `scripts/araclar_gomme.py`: gömmeleri üretir, `src/lib/araclar-gomme.json`'a yazar.
+- `scripts/araclar_gomme.py`: gömmeleri üretir, `scripts/araclar_gomme.json`'a yazar.
 - `scripts/araclar_medya.py`: görselleri ve sesleri üretir; `public/araclar/` altına gider, toplamı birkaç megabayttan büyük olmaz.
 - `src/lib/araclar.ts` ve `scripts/araclar_puanla.py`: bu ünitenin puanlaması ve Python eşi; ortak parçalar `prompt.ts`'den gelir.
 - `src/lib/araclar-<konu>.json`: her konu yalnızca kendi dosyasını yükler.
@@ -175,7 +175,7 @@ Ziyaretçi Claude ya da ChatGPT'de bir özelliğin nerede olduğunu da görmek i
 
 Yazım sırasında kararlaştırılanlar, 2026-12-16:
 
-- **Betikler:** `prompt_plan.py` ve `prompt_kaydet.py`'ye ünite seçeneği eklenmedi; bu ünitenin kendi betikleri var: `araclar_plan.py`, `araclar_kaydet.py`, `araclar_puanla.py`, `araclar_ozetle.py`, `araclar_defter.py`. 14. ünitenin betikleri böylece hiç değişmedi. Görev setleri tek dosya yerine `scripts/araclar_setleri/` altında set başına bir dosyadır.
+- **Betikler:** `prompt_plan.py` ve `prompt_kaydet.py`'ye ünite seçeneği eklenmedi; bu ünitenin kendi betikleri var: `araclar_plan.py`, `araclar_kaydet.py`, `araclar_puanla.py`, `araclar_ozetle.py`, `araclar_defter.py`. 14. ünitenin betiklerinde yalnızca bir değişiklik var: `prompt_kaydet.py` cevap okunurken kopan bağlantıyı da yeniden dener. Görev setleri tek dosya yerine `scripts/araclar_setleri/` altında set başına bir dosyadır.
 - **Dükkan:** `src/lib/dukkan.ts` yazılmadı. Site dükkan fonksiyonlarını çalıştırmaz, döngünün her adımını ve fonksiyonun sonucunu kayıttan gösterir; bu yüzden sitede ve betikte aynı sonucu verme testi yerine, döngünün kayıtlardan baştan kurulup aynı son duruma vardığı test edilir.
 - **Görsel seti:** her dilde 5 fiş ve 5 grafik. Fişte ölçü toplam tutarın doğru okunması, grafikte en yüksek çubuğun adının bulunmasıdır.
 - **Kodla maskeleme:** telefon eşiği Türkçede 10, İngilizcede 7 rakamdır, çünkü İngilizce örneklerdeki telefonlar 7 rakamlı yerel numaralardır. Bu eşik 9 rakamlı sipariş numaralarını da telefon sanar; konu bunu düzenli ifadenin sınırı olarak gösterir, eşik buna göre düzeltilmez.

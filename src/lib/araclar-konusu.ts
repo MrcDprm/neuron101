@@ -226,7 +226,8 @@ export function izAdimi(v: AraclarVerisi, model: string): EkAdim {
   };
 }
 
-// Seçilen cevabın ölçüleri metinlerde yer tutucu olarak: s_dogruTr, s_adimEn gibi; kayıt yoksa -1.
+// Seçilen cevabın ölçüleri metinlerde yer tutucu olarak: s_dogruTr, s_adimEn gibi. Kayıt yoksa anahtar hiç
+// eklenmez; metinler bu durumu kayitli koşuluyla ayırır.
 export function secilenHesabi(v: AraclarVerisi, b: Baglam, model = v.modeller[0]!): Record<string, number> {
   const h: Record<string, number> = {};
   for (const d of DILLER) {
