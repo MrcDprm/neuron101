@@ -1,0 +1,11 @@
+{
+  "_not": "scripts/prompt_defter.py bu metinlerle defter.ipynb dosyasını üretir.",
+  "giris": "# Açık talimat\n\nNeuron 101, 14. ünite. Bu defter sitedeki sahnenin kodudur.\n\nAynı on e-posta iki promptla özetlendi. Belirsiz prompt yalnızca özetle der. Açık prompt okuyucuyu, madde sayısını, maddenin nasıl başlayacağını ve uzunluğunu söyler. Cevaplar OpenAI'nin açık ağırlıklı büyük gpt-oss modelinden, Groq'un ücretsiz katmanı üzerinden bir kez alınıp kaydedildi. Defter cevapların istenen biçime uyup uymadığını ölçer: tam 3 madde, her biri tire ve boşlukla başlar ve en çok 15 kelimedir.",
+  "ornekler": "OGELER bir kırtasiye dükkanına gelen on e-posta. metin alanı promptun {metin} yerine girer.",
+  "istek": "oge = OGELER[0]\ncevap = sor(mesajlar(\"acik\", oge))\nprint(cevap)",
+  "sdk": "print(sor(mesajlar(\"acik\", OGELER[0])))",
+  "puanlama": "madde_bicimi boş olmayan satırları sayar: hepsi madde olmalı, madde tam 3 tane olmalı ve en uzun madde 15 kelimeyi geçmemeli. Aynı ölçü belirsiz prompta da uygulanır. Model orada ne istendiğini bilmez ve kendi seçtiği bir biçimde yazar; bu bir hata değildir, ama okuyacak kişi için tahmin yürütmüştür.",
+  "puan_adlari": ["madde_bicimi"],
+  "olcu": "def olcu(cevap, oge):\n    return madde_bicimi(cevap)[\"uyar\"]",
+  "dene": "Açık prompttaki madde sayısını 5'e çıkarıp sor ile yeni bir cevap al, sonra madde_bicimi(cevap, madde=5) ile ölç. Belirsiz prompta yalnızca okuyucuyu eklemeyi dene: işi yoğun bir dükkan sahibi okuyacak. Model biçimi kendisi seçer ama cevap kısalır mı, bak."
+}
