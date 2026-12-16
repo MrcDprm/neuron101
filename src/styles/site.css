@@ -1017,7 +1017,9 @@ body.pafta-sayfasi {
     grid-row: auto;
   }
 
-  /* Telefonda kutucuklara yer kalsın: girişin son cümlesi gizlenir */
+  /* Telefonda kutucuklara yer kalsın: girişte yalnızca ilk cümle kalır, yolu anlatan cümle ve son cümle gizlenir.
+     Yol kutucukların kendisinde görünür. */
+  .giris-yol,
   .giris-ek {
     display: none;
   }

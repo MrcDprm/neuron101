@@ -21,8 +21,9 @@ const METIN = {
     description:
       `Matematikten transformer, üretici modellere, prompt mühendisliğinden yapay zeka araçlarına, yapay zekanın ${TOPLAM_KONU} konusu adım adım animasyonla ve yanında akan kodla.`,
     baslik: 'Yapay zekanın haritası',
-    giris:
-      'Yapay zekayı en temelden, adım adım öğren. Matematikten aramaya, makine öğrenmesinden sinir ağlarına, oradan transformer ve üretici modellere, sonra prompt mühendisliği ve yapay zeka araçlarıyla çalışmaya giden tek bir yol.',
+    giris: 'Yapay zekayı en temelden, adım adım öğren.',
+    girisYol:
+      'Matematikten aramaya, makine öğrenmesinden sinir ağlarına, oradan transformer ve üretici modellere, sonra prompt mühendisliği ve yapay zeka araçlarıyla çalışmaya giden tek bir yol.',
     giris2: 'Her konu bir levha: adım adım çizilir, kodu yanında çalışır.',
     basla: 'İlk konudan başla',
     hazir: '{n} / {toplam} konu hazır',
@@ -38,8 +39,9 @@ const METIN = {
     description:
       `From mathematics to transformers, generative models, prompt engineering and AI tools, ${TOPLAM_KONU} topics of artificial intelligence as step-by-step animations with the code beside them.`,
     baslik: 'A map of artificial intelligence',
-    giris:
-      'Learn artificial intelligence from the ground up, step by step. One path from mathematics through search, machine learning and neural networks to transformers and generative models, then prompt engineering and working with AI tools.',
+    giris: 'Learn artificial intelligence from the ground up, step by step.',
+    girisYol:
+      'One path from mathematics through search, machine learning and neural networks to transformers and generative models, then prompt engineering and working with AI tools.',
     giris2: 'Every topic is a plate: drawn step by step, with its code running beside it.',
     basla: 'Start with the first topic',
     hazir: '{n} of {toplam} topics ready',
@@ -143,7 +145,7 @@ const esyukselti = [...tepe(260, 300, 300, 200, 7, 0.3), ...tepe(980, 160, 330, 
       <div class="pafta-yazi">
         <h1>{METIN.baslik}</h1>
         <p class="giris">
-          {METIN.giris} <span class="giris-ek">{METIN.giris2}</span>
+          {METIN.giris} <span class="giris-yol">{METIN.girisYol}</span> <span class="giris-ek">{METIN.giris2}</span>
         </p>
       </div>
       <div class="pafta-eylem">
