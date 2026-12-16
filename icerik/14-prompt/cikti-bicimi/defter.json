@@ -1,0 +1,11 @@
+{
+  "_not": "scripts/prompt_defter.py bu metinlerle defter.ipynb dosyasını üretir.",
+  "giris": "# Çıktı biçimi\n\nNeuron 101, 14. ünite. Bu defter sitedeki sahnenin kodudur.\n\nBir kırtasiyeye gelen müşteri mesajlarındaki sipariş üç promptla soruldu. Serbest prompt siparişi anlatmayı ister. İkinci prompt JSON ister ama alanların adını vermez. Üçüncüsü alanların adını ve türünü bir şemayla verir, bir de örnek cevap gösterir. Cevaplar OpenAI'nin açık ağırlıklı büyük gpt-oss modelinden, Groq'un ücretsiz katmanı üzerinden bir kez alınıp kaydedildi. Defter üç şeyi ölçer: cevapta JSON bulunabildi mi, cevabın tamamı JSON muydu ve dört alan da doğru mu.",
+  "ornekler": "OGELER bir kırtasiyeye gelen müşteri mesajları ve her birinin doğru cevabı: ürün, adet, şehir ve iade isteği. mesaj alanı promptun {mesaj} yerine girer.",
+  "istek": "oge = OGELER[0]\ncevap = sor(mesajlar(\"sema\", oge))\nprint(cevap)",
+  "sdk": "print(sor(mesajlar(\"sema\", OGELER[0])))",
+  "puanlama": "json_bul cevaptaki JSON'u üç yoldan arar: önce cevabın tamamını, sonra bir kod bloğunu, sonra metnin içindeki ilk ayraçlı bloğu. Yalnızca ilk yolla bulunan JSON doğrudan sayılır; gerçek bir program da çoğu zaman cevabın tamamını ayrıştırmayı dener. siparis_puani sonra dört alanı beklenenle karşılaştırır. Alanlar beklenen adlarla aranır: JSON ayrışsa da alanın adı farklıysa o alan yanlış sayılır, çünkü onu okuyacak program da o adı arar. Ana ölçü dört alanın da doğru olmasıdır.",
+  "puan_adlari": ["siparis_puani"],
+  "olcu": "def olcu(cevap, oge):\n    p = siparis_puani(cevap, oge[\"cevap\"], \"tr\")\n    return all(p[\"alanlar\"].values())",
+  "dene": "json türünün bir cevabını json_bul ile ayrıştır ve alanların adlarına bak: şemadakilerle aynı mı? Şema promptundan örnek cevabı çıkarıp yeniden sor, ya da şemaya beşinci bir alan ekle, örneğin teslim tarihi. Birçok API, şemayı istekle birlikte alıp cevabı ona uymaya zorlayan bir ayar da sunar; Groq'ta bu response_format alanıdır. sor işlevine ekleyip dene."
+}

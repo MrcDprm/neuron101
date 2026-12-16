@@ -1,0 +1,121 @@
+---
+baslik: "Çıktı biçimi: cevabı bir programın okuyacağı gibi istemek"
+terim: "Output format"
+karsilik: "Çıktı biçimi"
+tanim: "Çıktı biçimi, modelin cevabını bir programın okuyabileceği biçimde istemektir, çoğu zaman JSON olarak. Yalnızca JSON istemek yetmez: alanların adı, türü ve cevapta JSON'dan başka bir şey olmaması da söylenmelidir. Bunun için promptta bir şema ve bir örnek cevap verilir."
+aciklama: "Çıktı biçimi nedir: sipariş mesajları serbest, JSON ve şemalı üç promptla soruldu; JSON bulunan, yalnızca JSON olan ve dört alanı doğru cevaplar ölçülür."
+zorluk: kolay
+sure: 6
+adimlar:
+  gorev:
+    baslik: "Görev: siparişi bir programa vermek"
+    kisa: "Görev"
+    metin: "Bir kırtasiyeye gelen {ogeSayisi} müşteri mesajından biri. Siparişi bir program işleyecek: cevaptan ürünü, adedi, şehri ve iade isteğini okuyup kaydedecek. Bunun için cevabın JSON olması ve alanların beklenen adlarla yazılması gerekir. Altta beklenen cevap var."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "Solda bu türün promptu. Serbest prompt siparişi anlatmayı ister. JSON promptu aynı soruyu sorar ve cevabı JSON olarak ister, ama alanların adını vermez. Şema promptu alanların adını ve türünü yazar, şehrin il olacağını söyler, bir örnek cevap gösterir ve JSON'dan başka bir şey yazılmamasını ister."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin kayıtlı cevabı, {tokenTr:0} çıkış tokenı. JSON istenen türlerde cevap kod yazısıyla gösterilir; alanların değerleri doğruysa toprak tonunda, yanlışsa kırmızıyla yazılır. Adı beklenenden farklı bir alan işaretlenmez: program onu bulamaz."
+  puan-ayrismaz:
+    baslik: "JSON yok"
+    kisa: "Puan"
+    metin: "Puanlama önce cevapta JSON arar: cevabın tamamında, bir kod bloğunda ve metnin içinde. Bu cevapta ayrıştırılabilen bir JSON yok. Cevap bir insan için doğru olabilir, ama siparişi okuyacak program onu kullanamaz; dört alan da yanlış sayılır."
+  puan-eksik:
+    baslik: "JSON var, alan yanlış"
+    kisa: "Puan"
+    metin: "Cevapta JSON bulundu ve dört alanın {dogruAlanTr} tanesi doğru. Alan beklenen adla aranır: JSON ayrışsa da alanın adı farklıysa, örneğin urun yerine ürün yazıldıysa, program o alanı bulamaz. Değer de beklenen biçimde olmalıdır: şehir için ilin adı, iade için true ya da false."
+  puan-tam:
+    baslik: "Dört alan da doğru"
+    kisa: "Puan"
+    metin: "Cevapta JSON bulundu ve dört alanın {dogruAlanTr} tanesi doğru: program siparişi olduğu gibi kaydedebilir. Sıradaki adım, bu türün bütün cevaplarında JSON'un nasıl bulunduğuna bakar."
+  puan-kayitsiz:
+    baslik: "Kayıt bekleniyor"
+    kisa: "Puan"
+    metin: "Bu isteğin cevabı henüz kaydedilmedi; kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kayıt gelince cevap ve puanı burada görünür. Ölçü aynı kalır: önce cevapta JSON aranır, sonra dört alan beklenenle karşılaştırılır."
+  olculer:
+    baslik: "Üç ölçü"
+    kisa: "Ölçüler"
+    metin: "Çubuklar bu türün bütün cevaplarında üç ölçü. JSON bulundu: puanlama cevabın içinden bir JSON ayrıştırabildi, yüzde {secilenAyristiTr:0}. Yalnızca JSON: cevabın tamamı JSON'du, kod bloğu ya da açıklama yoktu, yüzde {secilenDogrudanTr:0}. Dört alan doğru: yüzde {secilenTamTr:0}. Gerçek uygulamalar da kod bloğunu ayıklar, ama her ayıklama adımı yeni bir hata yeridir."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir cevap modelin bu prompttaki davranışını göstermez; oranlar sonraki adımlarda."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu isteğin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  oranlar:
+    baslik: "Üç promptta"
+    kisa: "Oranlar"
+    metin: "Aynı ölçüler {ogeSayisi} mesajın hepsine uygulandı. Dört alanı da doğru cevapların oranı serbest promptta yüzde {oran0Tr:0}, JSON isteyince yüzde {oran1Tr:0}, şema ve örnekle yüzde {oran2Tr:0}. JSON bulunan cevaplar sırayla yüzde {ayristi0Tr:0}, yüzde {ayristi1Tr:0} ve yüzde {ayristi2Tr:0}; yalnızca JSON olanlar yüzde {dogrudan0Tr:0}, yüzde {dogrudan1Tr:0} ve yüzde {dogrudan2Tr:0}."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Promptta biçim söylenmezse model cevabı bir insana yazar gibi yazar: anlatır, başlık koyar, kod bloğu açar. Cevabı bir program okuyacaksa biçim promptta tarif edilmelidir: alanların adı ve türü, değerin nasıl yazılacağı ve cevapta başka bir şey olmaması. Örnek cevap bu tarifi tek satırda gösterir, 5. konudaki örnekler gibi. Birçok API isteğe bir şema eklemeyi ve cevabı ona uydurmayı da sunar; bu konu yalnızca promptun payını ölçer."
+hesap:
+  - "dört alanı da doğru: serbest yüzde {oran0Tr:0}, JSON yüzde {oran1Tr:0}, şema yüzde {oran2Tr:0}"
+  - "JSON bulundu: serbest yüzde {ayristi0Tr:0}, JSON yüzde {ayristi1Tr:0}, şema yüzde {ayristi2Tr:0}"
+  - "yalnızca JSON: serbest yüzde {dogrudan0Tr:0}, JSON yüzde {dogrudan1Tr:0}, şema yüzde {dogrudan2Tr:0}"
+  - "bu türde alan doğruluğu yüzde {secilenAlanTr:0}, kayıtlı cevap {nTr}"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 serbest cevap, 1 JSON iste, 2 şema ve örnekle JSON."
+  oge:
+    etiket: "Mesaj"
+    ipucu: "0 ile 19 arası. Setteki yirmi mesajdan biri."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "ölçü"
+  dogruCevap: "dört alan, beklenen adlarla"
+  baslikPrompt: "prompt"
+  baslikCevap: "modelin cevabı"
+  puan: "{dogruAlanTr} / 4 alan doğru"
+  puanIki: "{tokenTr:0} çıkış tokenı"
+  baslikOzet: "dört alanı da doğru cevap oranı"
+dene: "Prompt kaydırıcısıyla üç tür arasında gidip gel ve aynı mesajın cevabına bak: serbest cevap düz yazıyla, öteki ikisi kod yazısıyla gösterilir. Mesajı değiştirince oranlar değişmez, çünkü bütün mesajlardan hesaplanır. Sahnenin altındaki bağlantılar promptu Claude'da ya da ChatGPT'de açar: JSON promptunu orada dene ve alanların adına bak."
+cozumluSoru:
+  soru: "Bir program modelin cevabını json.loads ile okuyor. 20 cevabın 18'inde JSON var, ama bunların 6'sında JSON bir kod bloğunun içinde. Program yalnızca cevabın tamamını ayrıştırırsa kaç cevabı okuyabilir?"
+  adimlar:
+    - "JSON'u olan 18 cevaptan 6'sı kod bloğunda; cevabın tamamı JSON olan 18 − 6 = 12 cevap."
+    - "Program bu 12 cevabı okuyabilir: 12 / 20 = yüzde 60."
+    - "Kod bloğunu da ayıklayan bir program 18 cevabı okur: 18 / 20 = yüzde 90."
+  cevap: "12 cevap, yüzde 60. Kalan 6 cevap JSON içerse de tamamı JSON olmadığı için ayrışmaz; bu yüzden şema promptu JSON'dan başka bir şey yazılmamasını açıkça ister."
+sorular:
+  - soru: "JSON isteyen ikinci promptun eksiği neydi?"
+    secenekler:
+      - "Alanların adını ve türünü vermiyordu"
+      - "JSON istemiyordu"
+      - "Müşteri mesajını içermiyordu"
+    dogru: 0
+    aciklama: "Prompt JSON ister ama urun, adet, sehir ve iade adlarını söylemez. Model adları kendisi seçer; program beklediği adı bulamazsa JSON ayrışsa da alan yanlış sayılır."
+  - soru: "Bir cevabın yalnızca JSON sayılması ne demek?"
+    secenekler:
+      - "Cevabın tamamı JSON, öncesinde ve sonrasında başka bir şey yok"
+      - "JSON bir kod bloğunun içinde"
+      - "JSON'daki alanların hepsi doğru"
+    dogru: 0
+    aciklama: "Bu cevap hiç ayıklanmadan json.loads ile okunur. Kod bloğundaki ya da açıklamanın arasındaki JSON da bulunabilir, ama onu bulmak için ayrı bir adım gerekir."
+  - soru: "Şema promptundaki örnek cevap ne işe yarar?"
+    secenekler:
+      - "Alan adlarını, yazımı ve değerlerin türünü somut gösterir"
+      - "Modele bu mesajın doğru cevabını söyler"
+      - "Cevabın uzunluğunu sınırlar"
+    dogru: 0
+    aciklama: "Örnek başka bir mesajın cevabıdır. Şemanın tarif ettiğini tek satırda gösterir: alan adları, çift tırnak, sayı ve true ya da false."
+  - soru: "Serbest cevapta JSON bulunamazsa ne olur?"
+    secenekler:
+      - "Dört alan da yanlış sayılır"
+      - "Alanlar metnin içinden tek tek aranır"
+      - "Cevap ölçüme girmez"
+    dogru: 0
+    aciklama: "Puanlama alanları yalnızca JSON'da arar. Serbest cevap siparişi doğru anlatıyor olabilir, ama bir program düz yazıdan alanları güvenle okuyamaz."
+kaynaklar:
+  - eser: "ECMA International, ECMA-404, 2. baskı, 2017"
+    baslik: "The JSON Data Interchange Syntax"
+  - eser: "OpenAI, API belgeleri"
+    baslik: "Structured Outputs"
+---

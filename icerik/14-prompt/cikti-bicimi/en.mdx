@@ -1,0 +1,121 @@
+---
+baslik: "Output format: ask for an answer a program can read"
+terim: "Output format"
+karsilik: "Output format"
+tanim: "Output format means asking for the model's answer in a form a program can read, most often JSON. Asking for JSON alone is not enough: the names and types of the fields, and that the answer contains nothing but the JSON, must be stated too. For that the prompt gives a schema and an example answer."
+aciklama: "Output format: order messages were sent with a free-text, a JSON and a schema prompt; answers with JSON found, only JSON and all four fields right are measured."
+zorluk: kolay
+sure: 6
+adimlar:
+  gorev:
+    baslik: "Task: hand the order to a program"
+    kisa: "Task"
+    metin: "One of {ogeSayisi} customer messages sent to a stationery shop. A program will process the order: it reads the product, quantity, city and return request from the answer and stores them. For that the answer has to be JSON and the fields have to carry the expected names. The expected answer is below."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "On the left is the prompt of this type. The free-text prompt asks to describe the order. The JSON prompt asks the same question and wants the answer as JSON, but does not name the fields. The schema prompt lists the names and types of the fields, says the city is the province, shows an example answer and asks for nothing but the JSON."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model, {tokenEn:0} output tokens. For the JSON types the answer is shown in code type; field values are drawn in earth tone when right and in red when wrong. A field whose name differs from the expected one is not marked: the program cannot find it."
+  puan-ayrismaz:
+    baslik: "No JSON"
+    kisa: "Score"
+    metin: "Scoring first looks for JSON in the answer: in the whole answer, in a code block and inside the text. This answer has no JSON that parses. It may be right for a person, but the program that reads the order cannot use it; all four fields count as wrong."
+  puan-eksik:
+    baslik: "JSON found, a field is wrong"
+    kisa: "Score"
+    metin: "JSON was found in the answer and {dogruAlanEn} of the four fields are right. A field is looked up by its expected name: even if the JSON parses, when the name differs, for example item instead of product, the program cannot find that field. The value must be in the expected form too: the province for the city, true or false for the return."
+  puan-tam:
+    baslik: "All four fields right"
+    kisa: "Score"
+    metin: "JSON was found in the answer and {dogruAlanEn} of the four fields are right: the program can store the order as it is. The next step looks at how the JSON was found across all answers of this type."
+  puan-kayitsiz:
+    baslik: "Waiting for the record"
+    kisa: "Score"
+    metin: "The answer to this request has not been recorded yet; because of Groq's daily request limit the recording is spread over several days. Once it arrives, the answer and its score appear here. The check stays the same: first JSON is looked for in the answer, then the four fields are compared with the expected ones."
+  olculer:
+    baslik: "Three measures"
+    kisa: "Measures"
+    metin: "The bars show three measures over all answers of this type. JSON found: scoring could parse a JSON object from the answer, {secilenAyristiEn:0}%. Only JSON: the whole answer was JSON, with no code block or explanation, {secilenDogrudanEn:0}%. All four right: {secilenTamEn:0}%. Real applications strip code blocks too, but every stripping step is another place for errors."
+  puan-farkli:
+    baslik: "Different results in the two languages"
+    kisa: "Score"
+    metin: "The measure is applied to the answer in each language separately. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single answer does not show how the model behaves with this prompt; the rates come in the next steps."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  oranlar:
+    baslik: "Across the three prompts"
+    kisa: "Rates"
+    metin: "The same measures were applied to all {ogeSayisi} messages. The share of answers with all four fields right is {oran0En:0}% with the free-text prompt, {oran1En:0}% when asking for JSON and {oran2En:0}% with a schema and an example. Answers with JSON found are {ayristi0En:0}%, {ayristi1En:0}% and {ayristi2En:0}% in that order; answers that are only JSON {dogrudan0En:0}%, {dogrudan1En:0}% and {dogrudan2En:0}%."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "If the prompt does not state a format, the model writes as if for a person: it explains, adds headings, opens a code block. When a program will read the answer, the prompt has to describe the format: the names and types of the fields, how the values are written and that nothing else is in the answer. An example answer shows that description in a single line, like the examples in topic 5. Many APIs also let you attach a schema to the request and make the answer follow it; this topic measures only what the prompt does."
+hesap:
+  - "all four fields right: free text {oran0En:0}%, JSON {oran1En:0}%, schema {oran2En:0}%"
+  - "JSON found: free text {ayristi0En:0}%, JSON {ayristi1En:0}%, schema {ayristi2En:0}%"
+  - "only JSON: free text {dogrudan0En:0}%, JSON {dogrudan1En:0}%, schema {dogrudan2En:0}%"
+  - "field accuracy in this type {secilenAlanEn:0}%, recorded answers {nEn}"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 free text, 1 ask for JSON, 2 JSON with a schema and an example."
+  oge:
+    etiket: "Message"
+    ipucu: "0 to 19. One of the twenty messages in the set."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "measure"
+  dogruCevap: "four fields, expected names"
+  baslikPrompt: "prompt"
+  baslikCevap: "the model's answer"
+  puan: "{dogruAlanEn} / 4 fields right"
+  puanIki: "{tokenEn:0} output tokens"
+  baslikOzet: "share with all four fields right"
+dene: "Move the prompt slider between the three types and look at the answer to the same message: the free-text answer is shown as plain text, the other two in code type. Changing the message does not change the rates, because they are computed over all messages. The links below the scene open the prompt in Claude or ChatGPT: try the JSON prompt there and look at the field names."
+cozumluSoru:
+  soru: "A program reads the model's answer with json.loads. 18 of 20 answers contain JSON, but in 6 of them the JSON sits inside a code block. If the program only parses the whole answer, how many answers can it read?"
+  adimlar:
+    - "Of the 18 answers with JSON, 6 are in a code block; 18 − 6 = 12 answers are JSON as a whole."
+    - "The program can read these 12: 12 / 20 = 60%."
+    - "A program that also strips code blocks reads 18: 18 / 20 = 90%."
+  cevap: "12 answers, 60%. The other 6 contain JSON but are not JSON as a whole, so they do not parse; that is why the schema prompt explicitly asks for nothing but the JSON."
+sorular:
+  - soru: "What was missing from the second prompt that asks for JSON?"
+    secenekler:
+      - "It did not give the names and types of the fields"
+      - "It did not ask for JSON"
+      - "It did not include the customer's message"
+    dogru: 0
+    aciklama: "The prompt asks for JSON but does not name product, quantity, city and return. The model picks the names itself; if the program cannot find the name it expects, the field counts as wrong even though the JSON parses."
+  - soru: "What does it mean that an answer is only JSON?"
+    secenekler:
+      - "The whole answer is JSON, with nothing before or after it"
+      - "The JSON is inside a code block"
+      - "All fields in the JSON are right"
+    dogru: 0
+    aciklama: "Such an answer is read with json.loads without any stripping. JSON in a code block or between explanations can be found too, but finding it takes an extra step."
+  - soru: "What is the example answer in the schema prompt for?"
+    secenekler:
+      - "It shows the field names, the spelling and the value types concretely"
+      - "It tells the model the right answer to this message"
+      - "It limits the length of the answer"
+    dogru: 0
+    aciklama: "The example is the answer to a different message. It shows what the schema describes in a single line: field names, double quotes, a number and true or false."
+  - soru: "What happens if no JSON is found in a free-text answer?"
+    secenekler:
+      - "All four fields count as wrong"
+      - "The fields are searched one by one in the text"
+      - "The answer is left out of the measure"
+    dogru: 0
+    aciklama: "Scoring looks for the fields only in the JSON. The free-text answer may describe the order correctly, but a program cannot reliably read fields from plain text."
+kaynaklar:
+  - eser: "ECMA International, ECMA-404, 2nd edition, 2017"
+    baslik: "The JSON Data Interchange Syntax"
+  - eser: "OpenAI, API documentation"
+    baslik: "Structured Outputs"
+---

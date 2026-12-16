@@ -1,0 +1,122 @@
+---
+baslik: "Few-shot prompting: show the model what you want"
+terim: "Few-shot prompting"
+karsilik: "Few-shot prompting"
+tanim: "Few-shot prompting means giving a few solved examples in the prompt before the actual question. The model infers from the examples what the fields mean and what the answer should look like; its weights do not change. A prompt without examples is called zero-shot, one with a few examples few-shot."
+aciklama: "Few-shot prompting: order messages were sent to two models with 0, 1, 3 and 5 examples, and the share of answers with all four fields right is measured."
+zorluk: kolay
+sure: 7
+adimlar:
+  gorev:
+    baslik: "Task: extract the order from a message"
+    kisa: "Task"
+    metin: "One of {ogeSayisi} customer messages sent to a stationery shop. So that a program can process the order, a JSON object with four fields is extracted from the message: product, quantity, city and whether the customer wants a return. The expected answer is below. The city field must hold the province, but the messages often name only a district: Tepebaşı is in Eskişehir, Atakum in Samsun."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "On the left is the prompt of this type. The instruction is the same in all four types: it names the fields and does not say whether the city should be a province or a district. The types differ only in the examples between the instruction and the message; this type has {ornekSayisi} examples. Each example is two messages in the conversation sent to the model: the customer's message and its correct JSON answer, as if the model had answered that way before."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model, {tokenEn:0} output tokens. Values of correct fields are drawn in earth tone, wrong ones in red. Since the instruction does not say what the city is, with the zero-shot prompt the model decides that itself; the examples show the decision instead."
+  puan-tam:
+    baslik: "All four fields right"
+    kisa: "Score"
+    metin: "The check is done in code: the JSON in the answer is found and each field is compared with the expected one. Case and Turkish letters do not matter for product and city, the quantity must be a number and the return must be true or false. {dogruAlanEn} of the four fields in this answer are right: the order can be processed as it is."
+  puan-eksik:
+    baslik: "A field is wrong"
+    kisa: "Score"
+    metin: "The check is done in code: the JSON in the answer is found and each field is compared with the expected one. {dogruAlanEn} of the four fields in this answer are right. A single wrong field breaks the order: the parcel goes to the wrong province or a return is taken for a new order. That is why the main measure is the share of answers with all four fields right."
+  puan-kayitsiz:
+    baslik: "Waiting for the record"
+    kisa: "Score"
+    metin: "The large model's answer to this request has not been recorded yet. Because of Groq's daily request limit the recording is spread over several days; once it arrives, its score appears here. The small model's answer and rates come a few steps later, in their own step."
+  alanlar:
+    baslik: "Field by field"
+    kisa: "Fields"
+    metin: "The bars show, for this type, the share of answers in which the large model got each field right: product {alanUrunEn:0}%, quantity {alanAdetEn:0}%, city {alanSehirEn:0}%, return {alanIadeEn:0}%. In the small model the city is {alanSehirKEn:0}%. The city field asks for more than the others: the message often names only a district, and the model has to find the province from its own knowledge."
+  puan-farkli:
+    baslik: "Different results in the two languages"
+    kisa: "Score"
+    metin: "The measure is applied to the answer in each language separately. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single answer does not show how the model behaves with this prompt; the rates come in the next steps."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  oranlar:
+    baslik: "Across all types"
+    kisa: "Rates"
+    metin: "The same check was applied to all {ogeSayisi} messages. In the large model the share of answers with all four fields right is {oran0En:0}% zero-shot, {oran1En:0}% with 1 example, {oran2En:0}% with 3 and {oran3En:0}% with 5. Each message was measured with a single answer; a difference of one or two messages is not a difference."
+  model:
+    baslik: "Small model"
+    kisa: "Small model"
+    metin: "The same prompts were also sent to the small model of the same family; its answer is on the right. The share of answers with all four fields right is {oranK0En:0}% zero-shot, {oranK1En:0}% with 1 example, {oranK2En:0}% with 3 and {oranK3En:0}% with 5. The city field is right {sehirK0En:0}% of the time zero-shot and {sehirK3En:0}% with 5 examples. With the zero-shot prompt the small model mostly writes the district from the message into the city field. The examples show that the province is wanted, but they do not teach which district belongs to which province: with examples it still places some districts in the wrong province."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Examples show rules the instruction does not state: that the city is the province, that the product is singular, that the return is false when not asked for, that the JSON is written without a code block. The cost is tokens: the examples are sent again with every request, and the 5-example prompt is on average {girisFarkEn:0} input tokens longer than the zero-shot one. Examples should resemble real inputs and cover the hard cases; all five examples in this pool name a district."
+hesap:
+  - "all four fields right: zero-shot {oran0En:0}%, 1 example {oran1En:0}%, 3 examples {oran2En:0}%, 5 examples {oran3En:0}%"
+  - "small model: zero-shot {oranK0En:0}%, 1 example {oranK1En:0}%, 3 examples {oranK2En:0}%, 5 examples {oranK3En:0}%"
+  - "city field in this type: large {alanSehirEn:0}%, small {alanSehirKEn:0}%"
+  - "recorded answers: large {nEn}, small {nKEn}"
+girdiler:
+  tur:
+    etiket: "Examples"
+    ipucu: "0 zero-shot; 1, 2 and 3 mean 1, 3 and 5 examples."
+  oge:
+    etiket: "Message"
+    ipucu: "0 to 19. One of the twenty recorded messages."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "measure"
+  dogruCevap: "all four fields right"
+  baslikPrompt: "prompt"
+  baslikCevap: "the model's answer"
+  baslikKucuk: "the small model's answer"
+  puan: "{dogruAlanEn} / 4 fields right"
+  puanIki: "{tokenEn:0} output tokens"
+  baslikOzet: "share with all four fields right"
+dene: "Move the examples slider between the types and look at the city field of the same message. Changing the message does not change the rates, because they are computed over all messages. The small model step shows the small model's answer to the same prompt. The links below the scene open the prompt in Claude or ChatGPT; there the examples go as lines of a single text, not as separate messages."
+cozumluSoru:
+  soru: "Four fields were scored separately on twenty messages. Product, quantity and return are right in all of them, the city only in 8. What are the field accuracy and the share of answers with all four fields right?"
+  adimlar:
+    - "Correct fields: 20 + 20 + 20 + 8 = 68, out of 20 × 4 = 80 fields."
+    - "Field accuracy is 68 / 80 = 85%."
+    - "The answers with all four fields right are the 8 with the right city: 8 / 20 = 40%."
+  cevap: "Field accuracy is 85%, the share with all four fields right is 40%. The field average hides an error in a single field; for a program that processes orders the second number is what counts."
+sorular:
+  - soru: "What did the zero-shot prompt not say about the city field?"
+    secenekler:
+      - "Whether to write the province or the district"
+      - "The name of the field"
+      - "That the field is text"
+    dogru: 0
+    aciklama: "The instruction only names the field. When the message names a district, the model decides which one to write; the examples show that decision."
+  - soru: "How do the examples reach the model in a few-shot prompt?"
+    secenekler:
+      - "Each as a user message and its model answer, before the question"
+      - "As a short training run that changes the model's weights"
+      - "As a list the model remembers until the next request"
+    dogru: 0
+    aciklama: "The examples are part of the conversation; the model's weights do not change. The model reads them like its own earlier answers and keeps the same format."
+  - soru: "Why is the main measure all four fields right rather than the field average?"
+    secenekler:
+      - "A single wrong field breaks the order and the average hides it"
+      - "The field average cannot be computed in code"
+      - "The city field is not part of the measure"
+    dogru: 0
+    aciklama: "An answer with three right fields scores 75% on average, but the parcel may go to the wrong province. The answer a program can use is the one with all four fields right."
+  - soru: "What do the examples cost?"
+    secenekler:
+      - "They are sent again with every request and use input tokens"
+      - "They are sent once and the model remembers them"
+      - "They break the format of the answer"
+    dogru: 0
+    aciklama: "The model remembers nothing between requests. The examples are inside the prompt every time; the more examples, the longer the prompt."
+kaynaklar:
+  - eser: "Brown et al., Language Models are Few-Shot Learners, NeurIPS, 2020"
+    baslik: "Language Models are Few-Shot Learners"
+  - eser: "Min et al., Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?, EMNLP, 2022"
+    baslik: "Rethinking the Role of Demonstrations"
+---
