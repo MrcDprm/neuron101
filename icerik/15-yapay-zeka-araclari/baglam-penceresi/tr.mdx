@@ -1,0 +1,121 @@
+---
+baslik: "Bağlam penceresi: uzun belgenin ortasında kalan bilgi"
+terim: "Context window"
+karsilik: "Bağlam penceresi"
+tanim: "Bağlam penceresi, bir modelin tek bir istekte okuyabildiği en fazla token sayısıdır. Sistem promptu, konuşma geçmişi, eklenen belgeler ve modelin cevabı bu sınırın içine sığmalıdır. Pencereye sığan her şeyi model aynı kolaylıkla kullanmaz; uzun bir metnin ortasındaki bilgi, başındaki ve sonundakinden daha sık gözden kaçabilir."
+aciklama: "Bağlam penceresi nedir: uzun bir yönergenin başına, ortasına ya da sonuna bir bilgi konur ve modelin o bilgiyi bulma oranı karşılaştırılır."
+zorluk: orta
+sure: 7
+adimlar:
+  gorev:
+    baslik: "Görev: yönergedeki bilgiyi bulmak"
+    kisa: "Görev"
+    metin: "Yeşilyaka Kent Kitaplığı Vakfı bu ünite için uydurulmuş bir kurum; personel el kitabı Türkçede yaklaşık {belgeTokenTr} token tutar. {ogeSayisi} bilgi cümlesinden biri el kitabının başına, ortasına ya da sonuna konur ve model o bilgiyle ilgili soruyu cevaplar: bir dolabın şifresi, bir odanın adı, bir toplantının günü ve saati gibi. Bilgi el kitabının başka bir yerinde geçmez; doğru cevap yalnızca o cümleden gelebilir."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "Solda modele giden mesaj: kısa bir giriş, el kitabının tamamı, soru ve cevabı yalnızca yönergeye dayanarak tek cümleyle verme isteği. El kitabı sahneye sığmaz; alttaki şerit onun {parcaSayisi} parçasıdır ve kırmızı parça bilgi cümlesidir. Bu türde bilgi {yerNo}. parçada. Bilgi okunsun diye ayrıca blok olarak da gösterildi; modele giden metinde yalnızca şeritteki yerinde durur."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin kayıtlı cevabı; {tokenTr:0} çıkış tokenı tuttu. Model binlerce tokenlık el kitabının içinden tek bir cümleyi bulmak zorunda. Bilgiyi eğitiminden bilemez, çünkü kurum bu ünite için uyduruldu."
+  puan-dogru:
+    baslik: "Bilgi bulundu"
+    kisa: "Puan"
+    metin: "Kod cevabı küçük harfe çevirir, Türkçe harflerin işaretlerini kaldırır ve beklenen parçaları arar: bir sayı, bir ad ya da bir gün ile saat. Gün ve saat soran sorularda ikisi de geçmelidir. Bu cevapta hepsi var, cevap doğru sayıldı. Bilgi el kitabının {yerNo}. parçasındaydı."
+  puan-yanlis:
+    baslik: "Bilgi kaçtı"
+    kisa: "Puan"
+    metin: "Beklenen parçalardan en az biri cevapta yok. Model bilginin yönergede olmadığını söylemiş, başka bir paragraftaki benzer bir bilgiyi vermiş ya da tahmin etmiş olabilir. Bilgi el kitabının {yerNo}. parçasındaydı. Ölçü yalnızca beklenen parçalara bakar; saati yazıyla yazan bir cevabı da yanlış sayar."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu isteğin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek ve token sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  puan-kayitsiz:
+    baslik: "Kayıt henüz yok"
+    kisa: "Puan"
+    metin: "Bu isteğin cevabı henüz kaydedilmedi, bu yüzden puanı da yok. Kayıt gelince aynı kuralla puanlanır. Kaydı olmayan istek oranlara girmez."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir cevap modelin bu yerdeki davranışını göstermez; oranlar sonraki adımda."
+  oranlar:
+    baslik: "Üç yerde"
+    kisa: "Oranlar"
+    metin: "Aynı ölçü {ogeSayisi} bilginin üç yerdeki haline uygulandı. Doğru cevap oranı bilgi baştayken yüzde {oran0Tr:0}, ortadayken yüzde {oran1Tr:0}, sondayken yüzde {oran2Tr:0}. Liu ve diğerleri 2024, uzun bağlamlarda ortadaki bilginin baştaki ve sondakinden daha az kullanıldığını gösterdi. Buradaki el kitabı gpt-oss'un penceresinin küçük bir kısmıdır; etkinin bu boyda görünüp görünmediğini bu oranlar söyler. Her yerde {ogeSayisi} soru var, tek bir soru oranı epey oynatır."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Pencere bir sınırdır: sistem promptu, geçmiş, belgeler ve cevap birlikte sığmalıdır. Claude ve ChatGPT gibi ürünlerde yüklenen dosyalar, proje belgeleri ve sohbet geçmişi aynı pencereyi paylaşır. Sohbet sınıra gelince uygulama eski mesajları düşürür ya da özetler; düşen mesajı model artık görmez ve uzun bir sohbette başta söylenen bir şeyin unutulmasının bir nedeni budur. Pencereye sığmak da yetmez: önemli bilgiyi ve talimatı uzun metnin başına ya da sonuna koymak güvenli bir alışkanlıktır. 3. konu bütün belgeyi koymak yerine yalnızca ilgili parçaları aramayı gösterir."
+hesap:
+  - "doğru cevap: başta yüzde {oran0Tr:0}, ortada yüzde {oran1Tr:0}, sonda yüzde {oran2Tr:0}"
+  - "bilginin yeri: {parcaSayisi} parçanın {yerNo}. parçası"
+  - "el kitabı: Türkçe {belgeTokenTr}, İngilizce {belgeTokenEn} token"
+  - "kayıtlı cevap: bu yerde {nTr} / {ogeSayisi}"
+girdiler:
+  tur:
+    etiket: "Bilginin yeri"
+    ipucu: "0 başta, 1 ortada, 2 sonda."
+  oge:
+    etiket: "Bilgi"
+    ipucu: "0 ile 9 arası: dolap şifresi, oda adı, toplantı günü gibi on bilgi."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "doğru cevap"
+  dogruCevap: "bilgi cümlesindeki değer"
+  baslikPrompt: "prompt"
+  seritYazi: "el kitabı, kırmızı: bilgi"
+  baslikCevap: "modelin cevabı"
+  baslikOzet: "doğru cevap oranı"
+  puan: "bilgi {yerNo}. parçada"
+  puanIki: "{parcaSayisi} parçalık el kitabında"
+dene: "Bilginin yeri kaydırıcısıyla aynı soruyu başta, ortada ve sonda dene; cevabın değişip değişmediğine bak. Gün ve saat soran sorularda iki parçanın da bulunması gerekir. Kırmızı parçanın şeritteki yeri bilginin modele giden metindeki yeridir."
+cozumluSoru:
+  soru: "Bir modelin penceresi 8000 token. Sistem promptu 300, eklenen belge 4200 token; cevap için 1000 token boş bırakılıyor. Konuşma geçmişine en çok kaç token kalır? Geçmiş 2800 token olursa her biri 150 token olan en eski mesajlardan kaç tanesi düşürülmelidir?"
+  adimlar:
+    - "Sabit kısımlar 300 + 4200 + 1000 = 5500 token."
+    - "Geçmişe 8000 − 5500 = 2500 token kalır."
+    - "2800 − 2500 = 300 token fazla; 150 tokenlık 2 mesaj düşürülmelidir."
+  cevap: "2500 token ve en eski 2 mesaj. Düşen mesajları model artık görmez; içlerinde önemli bir bilgi varsa cevap ona göre değişir."
+sorular:
+  - soru: "Hangisi bağlam penceresinde yer kaplamaz?"
+    secenekler:
+      - "Sistem promptu"
+      - "Modelin yazacağı cevap"
+      - "Modelin ağırlıkları"
+    dogru: 2
+    aciklama: "Pencere tek bir isteğin token sınırıdır: sistem promptu, geçmiş, belgeler ve üretilecek cevap. Ağırlıklar modelin kendisidir, token değildir."
+  - soru: "Liu ve diğerlerinin bulduğu etki nedir?"
+    secenekler:
+      - "Uzun bağlamın ortasındaki bilgi baştaki ve sondakinden daha az kullanılır"
+      - "Model belgenin yalnızca ilk paragrafını okur"
+      - "Uzun belgede bütün bilgiler aynı oranda bulunur"
+    dogru: 0
+    aciklama: "Makale, cevabı içeren belgenin yerini değiştirerek doğruluğun baş ve sonda yüksek, ortada düşük olduğunu gösterdi. Model ortadaki metni de okur, ama daha az kullanır."
+  - soru: "Sohbet pencereden uzun olunca uygulama ne yapar?"
+    secenekler:
+      - "Modelin penceresini büyütür"
+      - "Eski mesajları düşürür ya da özetler"
+      - "Sohbeti modelin ağırlıklarına yazar"
+    dogru: 1
+    aciklama: "Pencere modelin bir özelliğidir ve uygulama onu değiştiremez. Sığmayan mesajlar ya çıkarılır ya da kısa bir özetle değiştirilir."
+  - soru: "Bu deneyde el kitabı neden yaklaşık dört bin tokenda tutuldu?"
+    secenekler:
+      - "gpt-oss daha uzun metin okuyamaz"
+      - "Groq'un ücretsiz katmanındaki dakikalık token sınırı yüzünden"
+      - "Daha uzun belgede bilgi hiç bulunamaz"
+    dogru: 1
+    aciklama: "gpt-oss'un penceresi yüz bin tokenın üzerindedir. Ücretsiz katmanda dakikada 8 bin token gönderilebildiği için belge bu boyda kaldı; deney bu yüzden pencerenin küçük bir kısmını ölçer."
+kaynaklar:
+  - eser: "Liu ve diğerleri, Lost in the Middle: How Language Models Use Long Contexts, TACL, 2024"
+    baslik: "Lost in the Middle: How Language Models Use Long Contexts"
+  - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"
+    baslik: "Transformers"
+yardim:
+  - urun: Claude
+    baslik: "How large is the context window on paid Claude plans?"
+    adres: "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans"
+  - urun: ChatGPT
+    baslik: "Why does ChatGPT say Context window full or Chat memory full?"
+    adres: "https://help.openai.com/en/articles/20001639-why-does-chatgpt-say-context-window-full-or-chat-memory-full"
+---

@@ -1,0 +1,119 @@
+---
+baslik: "Kod asistanları: dosyayı oku, düzelt, testi çalıştır"
+terim: "Coding assistants"
+karsilik: "Kod asistanları"
+tanim: "Kod asistanları, araç döngüsünün dosya okuyan, kod yazan ve test çalıştıran araçlarla kurulmuş halidir. Model kodu okur, değiştirir, testleri çalıştırır ve sonuca göre yeniden dener. İşin bitip bitmediğini modelin cümlesi değil testler söyler."
+aciklama: "Kod asistanları nedir: sekiz küçük Python hatası üç araçla düzeltilir; bütün testlerin geçme oranı ve adım sayısı ölçülür."
+zorluk: orta
+sure: 9
+adimlar:
+  gorev:
+    baslik: "Görev: küçük bir Python hatasını düzeltmek"
+    kisa: "Görev"
+    metin: "{ogeSayisi} küçük Python görevi var. Her biri bir kod dosyası, onun test dosyası ve hatayı anlatan bir kullanıcı mesajından oluşur: kayan bir sayfa, boş listede sıfıra bölme, yanlış birim, kuruş kaybeden bir bölüşüm gibi. Her dosyada tek bir hata var ve testler onu yakalıyor. Görev bitince bütün testlerin geçmesi gerekir."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "Solda prompt: sistem mesajı, kullanıcının mesajı ve üç aracın adı. Araçlar dosya okumak, kod dosyasını baştan yazmak ve testleri çalıştırmaktır. Sistem mesajı test dosyasının değiştirilemeyeceğini ve kodda import kullanılamayacağını söyler. Model kodu görmeden başlar; dosyayı okumak da bir araç çağrısıdır."
+  araclar:
+    baslik: "Okumak, yazmak, test etmek"
+    kisa: "Araçlar"
+    metin: "Sağda modelin çağrıları sırayla. Dosya okumanın sonucu satır sayısıyla, test çalıştırmanın sonucu geçen ve toplam testle kısaltılmıştır. Modelin yazdığı kod yalnızca kayıt sırasında, yazarın bilgisayarında çalıştı. Önce sözdizimi ağacı denetlendi: import, çift alt çizgili adlar ya da open, eval gibi yerleşikler varsa kod hiç çalıştırılmadı. Geçen kod ayrı bir süreçte, süre sınırıyla ve kısıtlı yerleşiklerle çalıştı. Site ve defter hiçbir kodu çalıştırmaz, kayıtlı test sonucunu okur. Kayıt henüz yoksa sağ sütun boştur."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin son cevabı: ne değiştirdiğini anlatan cümle. Döngünün bütün isteklerinde toplam {tokenTr:0} çıkış tokenı tuttu; dosyanın yeni hali de modelin yazdığı tokenlara dahildir. Modelin anlattığı değişiklik ile gerçekten yazdığı kod aynı olmayabilir; sonucu testler belirler."
+  puan-dogru:
+    baslik: "Testler geçti"
+    kisa: "Puan"
+    metin: "Döngü bitince kodun son hali testlerle bir kez daha çalıştırıldı: {gecenTr} / {toplamTr} test geçti. Ölçü bütün testlerin geçmesidir; model döngü içinde testleri kendisi çalıştırmamış olsa da sonuç bu son çalıştırmadan gelir. Döngü {s_adimTr} adım sürdü."
+  puan-yanlis:
+    baslik: "Testler geçmedi"
+    kisa: "Puan"
+    metin: "Döngü bitince kodun son hali testlerle bir kez daha çalıştırıldı: {gecenTr} / {toplamTr} test geçti. Tek bir test düşse de görev başarısız sayılır. Başka nedenler de olabilir: döngü {sinir} adımlık sınıra geldi, kod sözdizimi denetiminden geçemedi ya da model dosyayı hiç yazmadı. Döngü {s_adimTr} adım sürdü."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu görevin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  puan-kayitsiz:
+    baslik: "Kayıt henüz yok"
+    kisa: "Puan"
+    metin: "Bu görevin cevabı henüz kaydedilmedi, bu yüzden puanı da yok. Kayıt gelince aynı kuralla puanlanır. Kaydı olmayan görev oranlara girmez."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Kod ve testler iki dilde aynıdır, yalnızca kullanıcının mesajı dile göre değişir. Bu örnekte Türkçe ve İngilizce döngüler aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir görev modelin davranışını göstermez; oranlar sonraki adımda."
+  oranlar:
+    baslik: "Bütün görevlerde"
+    kisa: "Oranlar"
+    metin: "Aynı ölçü {ogeSayisi} görevin hepsine uygulandı. Büyük modelde bütün testlerin geçtiği görevlerin oranı yüzde {oranTr:0}, ortalama adım sayısı {adimTr:1}; sınır {sinir} adım. Ortalama çıkış tokenı {cikis0Tr:0}."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Kod asistanı, ajan döngüsünün kodla çalışan halidir. Testler modelin işini kodla denetler: model iş bitti dese de sonucu testler söyler. Bu konudaki görevler küçüktür, tek dosya ve tek hata. Gerçek bir projede asistan birçok dosyada arar, hatayı kendisi bulmak zorundadır ve testler eksik olabilir. SWE-bench gibi ölçümler modelleri gerçek açık kaynak projelerden alınmış hatalarla dener. Modelin yazdığı kodu çalıştırmak bir güvenlik kararıdır: kod korumalı bir ortamda ve sınırlı yetkiyle çalışmalı, değişiklik birleştirilmeden önce bir insan tarafından okunmalıdır."
+hesap:
+  - "bütün testler geçti: yüzde {oran0Tr:0}"
+  - "ortalama adım: {adimTr:1}, sınır {sinir}"
+  - "bu görev: {gecenTr} / {toplamTr} test geçti"
+  - "ortalama çıkış tokenı {cikis0Tr:0}, kayıtlı görev {nTr} / {ogeSayisi}"
+girdiler:
+  oge:
+    etiket: "Görev"
+    ipucu: "0 ile 7 arası: sayfalama, not ortalaması, teslim süresi, ilerleme çubuğu, kargo ücreti, liderlik tablosu, şehir araması, hesap bölüşümü."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "beklenen sonuç"
+  dogruCevap: "bütün testler geçmeli"
+  baslikPrompt: "prompt"
+  baslikCevap: "modelin cevabı"
+  puan: "{gecenTr} / {toplamTr} test geçti"
+  puanIki: "{s_adimTr} adım, sınır {sinir}"
+  baslikOzet: "testlerin geçmesi ve adım"
+dene: "Görev kaydırıcısıyla görevleri sırayla aç. Araç çağrıları adımında modelin önce dosyayı mı okuduğuna, test dosyasına da bakıp bakmadığına, kodu yazdıktan sonra testleri çalıştırıp çalıştırmadığına bak. Bir görev geçmediyse kod panelinde aynı döngünün kodunu oku ve modelin hangi adımda durduğunu bul."
+cozumluSoru:
+  soru: "Bir kod asistanı 8 görevin 6 tanesinde bütün testleri geçiriyor. Geçen görevlerde adım sayıları 3, 3, 4, 4, 5 ve 5; geçmeyen iki görev 8 adımlık sınıra geliyor. Başarı oranı ve bütün görevlerde ortalama adım kaçtır?"
+  adimlar:
+    - "Başarı oranı 6 / 8 = yüzde 75."
+    - "Adımların toplamı 3 + 3 + 4 + 4 + 5 + 5 + 8 + 8 = 40."
+    - "Ortalama adım 40 / 8 = 5."
+  cevap: "Yüzde 75 ve ortalama 5 adım. Sınıra gelen görevler ortalamayı yukarı çeker: bitmeyen bir görev en çok adımı harcar."
+sorular:
+  - soru: "Bu konuda bir görev ne zaman başarılı sayılır?"
+    secenekler:
+      - "Döngü bitince kodun son hali bütün testleri geçiyorsa"
+      - "Model hatayı düzelttiğini söylerse"
+      - "Model en az bir kez dosya yazarsa"
+    dogru: 0
+    aciklama: "Modelin cümlesi bir iddiadır. Sonucu kodun son halinin testlerle bir kez daha çalıştırılması belirler."
+  - soru: "Modelin yazdığı kod çalıştırılmadan önce neden sözdizimi ağacı denetlenir?"
+    secenekler:
+      - "Kod dosyalara, ağa ya da sisteme erişmeye çalışıyorsa hiç çalıştırılmasın diye"
+      - "Kod daha hızlı çalışsın diye"
+      - "Testlerin sayısını bulmak için"
+    dogru: 0
+    aciklama: "Denetim import, çift alt çizgili adlar ve open, eval gibi yerleşikler içeren kodu reddeder. Bu tam bir korumalı alan değildir; geçen kod ayrıca ayrı bir süreçte ve süre sınırıyla çalışır."
+  - soru: "Sistem mesajı test dosyasının değiştirilmesini neden yasaklar?"
+    secenekler:
+      - "Model testi kendine göre değiştirirse testler hatayı yakalamaz olur"
+      - "Test dosyası çok uzun olduğu için"
+      - "Python test dosyasının yazılmasına izin vermediği için"
+    dogru: 0
+    aciklama: "Testleri düzenleyerek geçirmek kolay bir kısayoldur. Bu konuda dosya yazma aracı da yalnızca kod dosyasını kabul eder."
+  - soru: "Bu konudaki sonuçlar gerçek bir projedeki kod asistanı hakkında ne söyler?"
+    secenekler:
+      - "Döngünün nasıl işlediğini gösterir ama gerçek işlerden çok daha küçük görevler ölçer"
+      - "Gerçek projelerdeki başarıyı tam olarak verir"
+      - "Hiçbir şey söylemez, çünkü kod gerçekten çalışmadı"
+    dogru: 0
+    aciklama: "Her görev tek dosya ve tek hatadır, testler hazırdır ve hatayı yakalar. SWE-bench gibi ölçümler gerçek projelerden alınmış hatalarla dener."
+kaynaklar:
+  - eser: "Jimenez ve diğerleri, SWE-bench: Can Language Models Resolve Real-World GitHub Issues?, ICLR, 2024"
+    baslik: "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?"
+yardim:
+  - urun: Claude
+    baslik: "Claude Code overview"
+    adres: "https://code.claude.com/docs/en/overview"
+  - urun: ChatGPT
+    baslik: "Using Codex with your ChatGPT plan"
+    adres: "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+---

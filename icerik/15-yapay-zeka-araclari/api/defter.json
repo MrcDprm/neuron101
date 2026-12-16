@@ -1,0 +1,6 @@
+{
+  "giris": "# API ile kendi uygulaman\n\nNeuron 101, 15. ünite. Bu defter sitedeki sahnenin kodudur.\n\nBu sitenin 14. ve 15. ünitelerindeki cevaplar Groq'un API'siyle alındı. Her cevapla gelen kullanım bilgisinden büyük gpt-oss modeline giden istek, giriş tokenı ve çıkış tokenı toplandı. Defter bu toplamla aynı işin beş modeldeki maliyetini hesaplar; model çağrılmaz.",
+  "ornekler": "UNITELER iki ünitenin kayıtlarındaki toplamlardır: istek sayısı, giriş ve çıkış tokenı, model başına. IS büyük modele giden isteklerin toplamıdır. Görsel modelin istekleri ayrı fiyatlandığı için bu hesaba girmez.",
+  "puanlama": "maliyet giriş tokenını giriş fiyatıyla, çıkış tokenını çıkış fiyatıyla çarpar, ikisini toplar ve bir milyona böler. Sonuç her model için bu işin dolar karşılığıdır; seçilen modelin maliyeti kat ile çarpılır. Hesap yaklaşıktır: Claude modelleri farklı bir tokenlayıcı kullanır ve aynı soruya farklı uzunlukta cevap yazar.",
+  "dene": "FIYATLAR listesine kendi seçtiğin bir modeli fiyatıyla ekle ve işin orada ne tutacağını hesapla. sor fonksiyonunu denemek istersen anahtarı Groq'tan alıp GROQ_API_KEY ortam değişkenine koy; anahtarı koda yazma."
+}

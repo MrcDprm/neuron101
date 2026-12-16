@@ -1,0 +1,100 @@
+---
+baslik: "Building on the API: what the same job costs on each model"
+terim: "Building on the API"
+karsilik: "Building on the API"
+tanim: "Building on the API means calling a model from code instead of a chat screen: the request goes to the provider's server with a key, and the answer comes back with the number of tokens used. Input and output tokens are paid for separately. This topic uses the real records of two units to work out what the same job would cost on different models."
+aciklama: "Building on the API: the cost of the same job on five models is worked out from the token counts in two units' records; rate limits and 429 are explained."
+zorluk: kolay
+sure: 7
+adimlar:
+  is:
+    baslik: "The job: two units' records"
+    kisa: "Job"
+    metin: "The answers in units 14 and 15 of this site were taken through Groq's API and recorded. On the left is the total of all requests to the large gpt-oss model: {istek:b} requests, {giris:b} input tokens, {cikis:b} output tokens. The numbers were added up from the usage data Groq returns with every answer. Because of the daily limit on Groq's free tier the recording was spread over {gunSayisi} days and nothing was paid; the next steps work out what the same job would cost if it were paid."
+  fiyatlar:
+    baslik: "Price per million tokens"
+    kisa: "Prices"
+    metin: "On the right are the prices of five models, in dollars per million tokens: input first, then output. The prices were taken from the providers' pricing pages on 16 December 2026 and may change. On the selected model a million input tokens cost {girisFiyat:3} dollars and a million output tokens {cikisFiyat:2} dollars. Output is more expensive on every model: the model reads the input in one pass but produces the output token by token."
+  maliyet:
+    baslik: "The cost of this job"
+    kisa: "Cost"
+    metin: "The cost is input tokens times the input price plus output tokens times the output price, divided by a million. On the selected model this job costs {maliyet:4} dollars; of the five models the cheapest comes to {enUcuz:4} and the most expensive to {enPahali:4} dollars. The calculation is approximate: Claude models use a different tokenizer from gpt-oss, and the same text takes a different number of tokens there. Each model also writes answers of different length to the same question; gpt-oss's reasoning tokens were counted as output too."
+  olcek:
+    baslik: "The same job {kat} times"
+    kisa: "Scale"
+    metin: "What if an app did this job every day? The multiplier input is how many times the job is repeated; 30 means once a day for a month. On the selected model {kat} times comes to {olcekli:2} dollars. The gap between models looks small for one run and grows with use. That makes choosing a model a cost decision: you look for the cheapest model that does the job well enough, and to find it you have to measure, as in unit 14."
+  sinir:
+    baslik: "Rate limits and 429"
+    kisa: "Limit"
+    metin: "Providers limit how many requests and tokens an account can send per minute and per day. When a limit is exceeded, the server returns status code 429 instead of an answer, and often says how long to wait in the retry-after header. The Python tab of the code panel waits that long and tries again; without the header the wait doubles on every try. The library in the Anthropic SDK tab does this by itself. This site's recording script waited at the minute limit, stopped at the daily limit and went on the next day from where it left off; that is why the recording was spread over {gunSayisi} days."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "In your own app you call the model from code and know what you spend from the usage data that comes with every answer. The API key stays on the server: anyone who opens the page can see a key placed in code that runs in the browser and send requests with your account. The key is not written into the code either; Anthropic's Python library reads it from the ANTHROPIC_API_KEY environment variable. The browser sends requests to your server, and the server to the model. With streaming on, long answers arrive piece by piece as they are generated; the user starts reading earlier, and the tokens paid for stay the same."
+hesap:
+  - "job: {istek:b} requests, {giris:b} input tokens, {cikis:b} output tokens"
+  - "selected model, per million tokens: input {girisFiyat:3} dollars, output {cikisFiyat:2} dollars"
+  - "this job: {maliyet:4} dollars; cheapest {enUcuz:4}, most expensive {enPahali:4} dollars"
+  - "{kat} times: {olcekli:2} dollars"
+  - "price date: 16 December 2026"
+girdiler:
+  model:
+    etiket: "Model"
+    ipucu: "0 small gpt-oss, 1 large gpt-oss, 2 Claude Haiku, 3 Claude Sonnet, 4 Claude Opus."
+  kat:
+    etiket: "Multiplier"
+    ipucu: "1 to 1000: how many times the job is done. 30 means once a day for a month."
+etiketler:
+  baslikIs: "job: two units' records"
+  baslikFiyat: "dollars / million tokens"
+  baslikMaliyet: "cost of this job"
+  baslikOlcek: "if done {kat} times"
+  baslikSinir: "rate limit: 429 and waiting"
+dene: "Move the model slider across the five models, then raise the multiplier and watch the gap open up. The Anthropic SDK tab of the code panel is the same request written for the Claude API; to run it, put the key in the ANTHROPIC_API_KEY environment variable and do not write it into the code."
+cozumluSoru:
+  soru: "A job takes 40 thousand input and 10 thousand output tokens. On a hypothetical model where a million input tokens cost 3 dollars and a million output tokens 12 dollars, what does the job cost? What if it is done 30 times a month?"
+  adimlar:
+    - "Input: 40,000 × 3 / 1,000,000 = 0.12 dollars."
+    - "Output: 10,000 × 12 / 1,000,000 = 0.12 dollars."
+    - "Total 0.24 dollars; 30 times is 0.24 × 30 = 7.2 dollars."
+  cevap: "0.24 dollars, 7.2 dollars a month. Output is a quarter of the input in tokens and still makes up half of the cost."
+sorular:
+  - soru: "How is the cost of using an API worked out?"
+    secenekler:
+      - "Input and output tokens are multiplied by their own prices and added"
+      - "The number of requests is multiplied by a fixed fee"
+      - "Only output tokens are paid for"
+    dogru: 0
+    aciklama: "Prices are given per million tokens and differ for input and output. A long document raises the input tokens, a long answer the output tokens."
+  - soru: "What do you do when the server returns status code 429?"
+    secenekler:
+      - "Send the request again at once, over and over"
+      - "Wait for the stated time or for growing intervals and try again"
+      - "Change the key"
+    dogru: 1
+    aciklama: "429 says the rate limit was exceeded. Retrying without pause pushes the limit even harder; you wait for the time in the retry-after header or for a time that doubles on every try. At a daily limit waiting is not enough; you go on the next day."
+  - soru: "Where should the API key be kept?"
+    secenekler:
+      - "In JavaScript code that runs in the browser"
+      - "On the server, in an environment variable"
+      - "In a hidden field in the page's HTML"
+    dogru: 1
+    aciklama: "Whoever opens the page can see everything that is sent to the browser. The key stays on the server, and the browser only sends requests to your server."
+  - soru: "Why are the Claude costs in this topic approximate?"
+    secenekler:
+      - "Claude uses a different tokenizer and writes answers of different length to the same question"
+      - "Claude does not count tokens"
+      - "Claude prices are given per request"
+    dogru: 0
+    aciklama: "The token counts come from gpt-oss's tokenizer and its answers. The same job takes a different number of input and output tokens on Claude; the calculation gives a sense of scale."
+kaynaklar:
+  - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"
+    baslik: "Large Language Models"
+yardim:
+  - urun: Claude
+    baslik: "Get started with Claude"
+    adres: "https://platform.claude.com/docs/en/get-started"
+  - urun: ChatGPT
+    baslik: "Developer quickstart"
+    adres: "https://developers.openai.com/api/docs/quickstart"
+---

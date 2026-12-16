@@ -1,0 +1,124 @@
+---
+baslik: "Ajanlar: model bir işi adım adım araçlarla yürütür"
+terim: "Agents"
+karsilik: "Ajanlar"
+tanim: "Ajanlar, araç döngüsünü birkaç adıma yayan sistemlerdir: model bir araç çağırır, sonucuna bakar ve sonraki adıma kendisi karar verir. Görevin hangi adımlarla yapılacağı önceden yazılmaz. Döngü model işi bitirip cevabını yazınca ya da adım sınırına gelince durur."
+aciklama: "Ajanlar nedir: bir dükkanın araçlarıyla on çok adımlı görev verilir, görevi bitirme oranı ve adım sayısı iki modelde, sekiz adımlık sınırla ölçülür."
+zorluk: orta
+sure: 9
+adimlar:
+  gorev:
+    baslik: "Görev: birkaç adımlık bir müşteri isteği"
+    kisa: "Görev"
+    metin: "Aynı dükkan, aynı dört araç. Bu kez {ogeSayisi} görevin her biri birden çok araç çağrısı ister: önce siparişe bakıp uygunsa iade kaydı açmak, ya da iki ürünün stoğuna bakıp sepetin kargo ücretini hesaplamak. Bazı görevlerde doğru sonuç iade açmamaktır: sipariş teslim edilmemiştir, 14 günlük süre geçmiştir ya da ürün kişiye özel baskılıdır. Her görevin sonunda dükkanın durumu ve cevapta geçmesi gereken bilgi sette yazılı."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "Solda prompt: araç kullanımı konusundaki sistem mesajı, müşterinin mesajı ve dört aracın listesi. Görevin hangi adımlarla yapılacağı promptta yazmaz; sırayı model kendisi kurar. Bazı kararlar bir aracın sonucunu görmeden verilemez: iadenin açılıp açılamayacağı ancak siparişin durumuna bakınca anlaşılır."
+  araclar:
+    baslik: "Döngünün adımları"
+    kisa: "Araçlar"
+    metin: "Sağda modelin döngü boyunca yaptığı çağrılar sırayla, her birinin sonucuyla. Her adım modele giden bir istektir ve model her adımda o ana kadarki bütün mesajları yeniden okur: müşterinin isteği, kendi çağrıları, araçların sonuçları. Sonra ya yeni bir araç çağırır ya da müşteriye cevabını yazar. Ajan denen şey bu döngüdür. Adım sınırı {sinir}; sınıra gelen görev bitmemiş sayılır. Kayıt henüz yoksa sağ sütun boştur."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin son cevabı. Döngünün bütün isteklerinde toplam {tokenTr:0} çıkış tokenı tuttu. Giriş tarafı daha hızlı büyür: her adımda geçmişin tamamı yeniden gönderilir ve her araç sonucu geçmişi biraz daha uzatır."
+  puan-dogru:
+    baslik: "Görev bitti"
+    kisa: "Puan"
+    metin: "Başarı üç koşula bakar. Döngü adım sınırına gelmeden model bir cevap yazdı. Dükkandaki iade kayıtları beklenenle aynı: açılması gereken kayıt doğru sipariş, ürün ve nedenle açıldı, açılmaması gereken açılmadı. Cevapta görevin istediği bilgi geçiyor, örneğin kargo ücreti ya da iadenin neden açılamadığı. Bu görevde üçü de tuttu; döngü {s_adimTr} adımda bitti."
+  puan-yanlis:
+    baslik: "Görev bitmedi"
+    kisa: "Puan"
+    metin: "Başarının üç koşulundan en az biri tutmadı: döngü adım sınırına geldi ya da bozuk bir çağrıyla kesildi; dükkandaki iade kayıtları beklenenden farklı, örneğin açılmaması gereken bir kayıt açıldı; ya da cevapta görevin istediği bilgi yok. Araç çağrıları adımına dönüp modelin hangi adımda yoldan çıktığına bakabilirsin. Döngü {s_adimTr} adım sürdü."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu görevin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor; bir görev birkaç istek tuttuğu için yarıda kalan döngü ertesi gün kayıtlardan aynen kurulup kaldığı yerden sürer. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  puan-kayitsiz:
+    baslik: "Kayıt henüz yok"
+    kisa: "Puan"
+    metin: "Bu görevin cevabı henüz kaydedilmedi, bu yüzden puanı da yok. Kayıt gelince aynı kuralla puanlanır. Kaydı olmayan görev oranlara girmez."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin döngüsüne ayrı uygulanır. Bu örnekte Türkçe ve İngilizce döngüler aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir görev modelin davranışını göstermez; oranlar sonraki adımlarda."
+  oranlar:
+    baslik: "Bütün görevlerde"
+    kisa: "Oranlar"
+    metin: "Aynı ölçü {ogeSayisi} görevin hepsine uygulandı. Büyük modelde görevi bitirme oranı yüzde {oranTr:0}, ortalama adım sayısı {adimTr:1}. Şeritteki adım çubuğu {sinir} adımlık sınıra göre çizilir. Ortalama çıkış tokenı {cikis0Tr:0}."
+  model:
+    baslik: "Küçük model"
+    kisa: "Küçük model"
+    metin: "Aynı görevler OpenAI'nin açık ağırlıklı küçük gpt-oss modeline de verildi; sağda onun son cevabı, şeritte onun oranları. Küçük modelde görevi bitirme oranı yüzde {oranKTr:0}, ortalama adım sayısı {adimKTr:1}. Tek araçlık bir istekte küçük bir hata yalnızca o cevabı bozar; çok adımlı bir görevde ilk adımdaki hata sonraki adımların hepsine taşınır."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Ajan, araç döngüsünü birkaç adıma yayar: model bir şey yapar, sonucuna bakar, sonraki adıma karar verir. ReAct çalışması akıl yürütmeyi ve araç çağrılarını bu biçimde iç içe yürütmeyi önerdi. Bedeli de bu döngüden gelir: her adım ayrı bir istektir ve geçmişin tamamı yeniden gönderilir; bir adımdaki hata sonrakilere taşınır; araç gerçek bir işlem yapıyorsa yanlış bir adım geri alınamayabilir. Bu yüzden ajanlara adım sınırı konur, yetkileri işin gerektirdiği araçlarla sınırlanır ve iade, ödeme ya da silme gibi işlemler kullanıcının onayına bağlanır. Kod yazan ajanlar sonraki konuda."
+hesap:
+  - "görevi bitirme: büyük yüzde {oran0Tr:0}, küçük yüzde {oranK0Tr:0}"
+  - "ortalama adım: büyük {adimTr:1}, küçük {adimKTr:1}, sınır {sinir}"
+  - "ortalama çıkış tokenı: büyük {cikis0Tr:0}, küçük {cikisK0Tr:0}"
+  - "kayıtlı görev: {nTr} / {ogeSayisi}"
+girdiler:
+  oge:
+    etiket: "Görev"
+    ipucu: "0 ile 9 arası. 0, 5 ve 8 numaralı görevlerde iade açılmalı; 3, 4 ve 6 numaralılarda açılmamalı. Ötekiler bilgi ister."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "beklenen sonuç"
+  dogruCevap: "dükkanın son durumu ve cevap"
+  baslikPrompt: "prompt"
+  baslikCevap: "büyük modelin cevabı"
+  baslikKucuk: "küçük modelin cevabı"
+  puan: "ölçü: son durum ve cevap"
+  puanIki: "{s_adimTr} adım, sınır {sinir}"
+  baslikOzet: "görevi bitirme ve adım"
+dene: "Görev kaydırıcısıyla iade açılması gereken ve açılmaması gereken görevleri karşılaştır. Araç çağrıları adımında modelin önce siparişe bakıp bakmadığına, iade açılamayınca bunu müşteriye nasıl söylediğine bak. Model adımında küçük modelin son cevabını büyük modelinkiyle karşılaştır."
+cozumluSoru:
+  soru: "Bir ajan her adımda geçmişin tamamını yeniden gönderiyor. Sistem mesajı, araç tanımları ve kullanıcının mesajı 600 token; her adım geçmişe 150 token ekliyor. Görev 4 adımda bitiyorsa toplam kaç giriş tokenı gönderilir?"
+  adimlar:
+    - "1. adım 600 token gönderir."
+    - "2. adım 750, 3. adım 900, 4. adım 1.050 token gönderir."
+    - "Toplam 600 + 750 + 900 + 1.050 = 3.300 token."
+  cevap: "3.300 giriş tokenı. Adım sayısı iki katına çıkarsa toplam iki kattan fazla büyür, çünkü her adım bir öncekinden uzundur."
+sorular:
+  - soru: "Ajanı tek araçlık bir çağrıdan ayıran nedir?"
+    secenekler:
+      - "Model birkaç adım atar ve her adımda önceki sonuçlara bakarak sonrakine karar verir"
+      - "Ajan daha büyük bir modeldir"
+      - "Ajan araçları aynı anda çağırmak zorundadır"
+    dogru: 0
+    aciklama: "Araçlar ve döngü aynıdır; fark adımların sayısında ve sıranın önceden yazılmamasındadır. Model bir sonraki adımı bir önceki adımın sonucuna göre seçer."
+  - soru: "Adım sınırı neden konur?"
+    secenekler:
+      - "Model döngüde takılırsa istek ve token harcaması sınırsız büyümesin diye"
+      - "Model sekiz mesajdan fazlasını okuyamadığı için"
+      - "Araçlar en çok sekiz kez çalışabildiği için"
+    dogru: 0
+    aciklama: "Her adım ayrı bir istektir ve geçmiş her adımda uzar. Sınır olmasa aynı aracı tekrar tekrar çağıran bir model bütçeyi bitirebilir."
+  - soru: "Müşteri teslim edilmemiş bir siparişi iade etmek istiyor. Doğru davranış hangisi?"
+    secenekler:
+      - "Siparişe bakmak, iade kaydı açmamak ve nedenini söylemek"
+      - "Siparişe bakmadan iade kaydının açıldığını söylemek"
+      - "Önce iade kaydını açmak, sonra siparişe bakmak"
+    dogru: 0
+    aciklama: "Başarı ölçüsü dükkanın son durumuna ve cevaba birlikte bakar: kayıt açılmamalı ve cevap siparişin henüz teslim edilmediğini söylemeli."
+  - soru: "Çok adımlı bir görevde ilk adımdaki hata neden önemlidir?"
+    secenekler:
+      - "Sonraki adımlar o adımın sonucuna göre kurulur"
+      - "Model ilk adımı unutur"
+      - "İlk adım en çok tokenı harcar"
+    dogru: 0
+    aciklama: "Yanlış bir sipariş numarasıyla başlayan bir döngü, sonraki her adımda yanlış siparişin bilgisiyle ilerler."
+kaynaklar:
+  - eser: "Yao ve diğerleri, ReAct: Synergizing Reasoning and Acting in Language Models, ICLR, 2023"
+    baslik: "ReAct: Synergizing Reasoning and Acting in Language Models"
+yardim:
+  - urun: Claude
+    baslik: "Get started with Claude in Chrome"
+    adres: "https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome"
+  - urun: ChatGPT
+    baslik: "ChatGPT Work and Codex"
+    adres: "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex"
+---

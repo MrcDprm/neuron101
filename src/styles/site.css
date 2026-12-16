@@ -2792,6 +2792,32 @@ a.dugme {
   fill: #b5452f;
 }
 
+/* Sohbet penceresinin yazı satırındaki ipucu */
+.mesaj-sahnesi .sahne-etiketi.soluk {
+  fill: #4e5d55;
+  font-style: italic;
+}
+
+/* Ses sahnelerinde sahnenin altındaki ses çalar: sahnede sesin dalgası, burada kendisi */
+.ses-calar {
+  margin: 12px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 0.86rem;
+}
+
+.ses-calar figcaption {
+  font-style: italic;
+  color: var(--soluk);
+}
+
+.ses-calar audio {
+  width: min(100%, 320px);
+  height: 36px;
+}
+
 /* Sahnenin altındaki Cevabın tamamı kutusu: modelin yazdığı metin olduğu gibi, satır sonları korunarak */
 .cevap-tamami {
   margin-top: 12px;

@@ -1,0 +1,127 @@
+---
+baslik: "Image and audio input: the model reads a receipt and writes down speech"
+terim: "Image and audio input"
+karsilik: "Image and audio input"
+tanim: "Image and audio input means giving the model a picture or a sound recording along with the text. The image is split into small square patches and each patch becomes a token; the model reads these tokens together with the text tokens. Audio is often first turned into text by a speech recognition model."
+aciklama: "Image and audio input: values are read from receipt and chart images and speech recordings are transcribed; accuracy and word error rate are checked in code."
+zorluk: kolay
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Task: a total from a receipt, a label from a chart, text from speech"
+    kisa: "Task"
+    metin: "This topic has two types. In the image type there are {ogeSayisi} images drawn by a script in each language: five are shopping receipts, five are bar charts. The model should write the receipt's total or the label of the highest bar. In the audio type there are {ogeSayisi} short speech recordings in each language; the model should write down what is said. The Turkish recordings were made with the dfki voice of the Piper speech synthesizer; its licence is CC BY-NC-SA 4.0, its source https://github.com/marytts/dfki-ot-data. The English recordings were made with the joe voice, licensed CC0. Since every image's value and every recording's text is known, scoring is done in code."
+  prompt:
+    baslik: "How an image becomes tokens"
+    kisa: "Prompt"
+    metin: "On the left is what goes to the model. In the image type a short question and the image itself go in one message. The vision model first splits the picture into small square patches; each patch becomes a vector, that is, a token. These tokens join the question's tokens in the same sequence and the model reads them together. The larger the image, the more patches and tokens; a single image takes far more input tokens than a short question. In the audio type the sound file goes to a speech recognition model. The scene draws the waveform; the sound itself plays in the player below the scene."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the recorded answer. In the image type it came from Alibaba's open-weight Qwen model, in the audio type from OpenAI's open-weight Whisper model. The vision model writes only the number or the label because the question asks for that. Whisper is not a chat model: it takes no question and only writes what it hears. It splits the sound into short pieces, turns each piece's frequencies into a spectrogram and produces the text token by token."
+  puan-dogru:
+    baslik: "Right value"
+    kisa: "Score"
+    metin: "In the image type the check is right or wrong. For a receipt the code reads the last number in the answer and compares it with the receipt's total; even a difference of one cent counts as wrong. For a chart the label of the highest bar must appear in the answer; case and Turkish letters do not matter. This answer is right: the model read the value in the image."
+  puan-yanlis:
+    baslik: "Wrong value"
+    kisa: "Score"
+    metin: "In the image type the check is right or wrong. The code compares the last number in the answer with the receipt's total, or the label in the answer with the label of the highest bar. This answer failed. On a receipt the model may have read a subtotal instead of the total; on a chart it may have mixed up two bars of similar height. Open the image in the prompt step and compare it yourself."
+  puan:
+    baslik: "Word error rate"
+    kisa: "Score"
+    metin: "In the audio type the check is a rate: the word error rate. The code aligns the model's text with the real text word by word and counts the fewest words that must be inserted, deleted or substituted to turn one into the other. This count is divided by the number of words in the real text; case and punctuation do not count. The score is one minus this rate and does not go below zero. This recording's score is {s_puanEn:2}. A number written in digits, 9 instead of nine, counts as an error even though it means the same."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this example has not been recorded yet in at least one language. A recorded answer is on the right; where there is none, a note says so."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "The answer to this example has not been recorded yet, so it has no score. Once it arrives it is scored with the same rule. An example without a recording is left out of the rates."
+  puan-farkli:
+    baslik: "Different results in the two languages"
+    kisa: "Score"
+    metin: "The measure is applied to the answer in each language separately; the images and recordings were also made separately for each language. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single example does not show how the model behaves; the rates come in the next step."
+  oranlar:
+    baslik: "Across all images and recordings"
+    kisa: "Rates"
+    metin: "In the image type {oran0En:0}% of the values are right. In the audio type one minus the word error rate averages {oran1En:0}%. In the image type the answers average {cikis0En:0} output tokens: the model wrote only the number or the label. The two rates measure different things; one is reading a value correctly, the other is writing down what was said word for word."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Adding a photo, a screenshot, a scanned document or a voice recording in chat products works in one of these two ways. An image is split into patches and enters the model as tokens; this is why a request with an image costs more than a text request, and why small print and values close to each other make reading harder. Audio is either first transcribed, as in this topic, or given to a model that takes sound directly. Whisper was trained on a very large multilingual speech dataset. The images and recordings in this topic are clean and short; blur in real photos and noise and accents in real speech lower the results. A number the model read from an image is checked in code or by eye before it is used for anything important."
+hesap:
+  - "image, right value: {oran0En:0}%"
+  - "audio, one minus word error rate: {oran1En:0}%"
+  - "average output tokens for images {cikis0En:0}"
+  - "recorded answers of this type: {nEn} / {ogeSayisi}"
+girdiler:
+  tur:
+    etiket: "Type"
+    ipucu: "0 image, 1 audio."
+  oge:
+    etiket: "Example"
+    ipucu: "0 to 9. For images the first five are receipts and the last five bar charts; for audio each is a different sentence."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "right answer"
+  dogruCevap: "receipt total, label or text"
+  baslikPrompt: "sent to the model"
+  baslikCevap: "the model's answer"
+  puan: "score {s_puanEn:2} / 1"
+  puanIki: "audio: 1 minus word error rate"
+  baslikOzet: "rates for images and audio"
+dene: "Move the type slider from image to audio. For audio, play the recording with the player below the scene and compare it with what the model wrote; see how numbers written in digits or a misheard place name affect the score. For images, the links below the scene open the question in Claude or ChatGPT; you can add the image yourself and ask the same question."
+cozumluSoru:
+  soru: "The real text has 10 words. The model gets one word wrong, leaves one word out and adds one extra word. What are the word error rate and the score?"
+  adimlar:
+    - "Errors: 1 substitution + 1 deletion + 1 insertion = 3."
+    - "Word error rate: 3 / 10 = 0.3."
+    - "Score: 1 − 0.3 = 0.7."
+  cevap: "Word error rate 0.3, score 0.7. Extra words also count as errors, so the rate can go above 1; this is why the score is cut off at zero."
+sorular:
+  - soru: "How does an image enter a language model?"
+    secenekler:
+      - "It is split into small patches, each patch becomes a token, and the tokens join the text tokens in one sequence"
+      - "It is first turned into text, and the model reads only that text"
+      - "Only the file name is sent to the model"
+    dogru: 0
+    aciklama: "The model reads the image patch by patch as tokens. This is why it can see both the writing and the shapes, and why an image is paid for as input tokens."
+  - soru: "Which of these does not count as an error in the word error rate?"
+    secenekler:
+      - "A difference in case"
+      - "Leaving out a word"
+      - "Writing 9 instead of nine"
+    dogru: 0
+    aciklama: "The code lowercases the words and drops punctuation before comparing. A number written in digits is a different word; it means the same, but the measure does not know that."
+  - soru: "Why does Whisper take no question in this topic?"
+    secenekler:
+      - "It is a speech recognition model; it only writes down the audio"
+      - "It does not understand Turkish questions"
+      - "Groq does not allow sending a question"
+    dogru: 0
+    aciklama: "The transcribed text can be given to a language model afterwards if needed. There are also models that take sound directly and answer."
+  - soru: "Why does a request with an image cost more than a text request?"
+    secenekler:
+      - "The image turns into many input tokens"
+      - "Images are stored on a separate server"
+      - "The model reads the image several times"
+    dogru: 0
+    aciklama: "Each patch is a token. A short question takes a few dozen tokens; an image takes many times more."
+kaynaklar:
+  - eser: "Radford et al., Robust Speech Recognition via Large-Scale Weak Supervision, ICML, 2023"
+    baslik: "Robust Speech Recognition via Large-Scale Weak Supervision"
+  - eser: "Piper dfki voice, licence CC BY-NC-SA 4.0, source https://github.com/marytts/dfki-ot-data"
+    baslik: "The voice of the Turkish speech recordings"
+yardim:
+  - urun: Claude
+    baslik: "Upload files to Claude"
+    adres: "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+  - urun: Claude
+    baslik: "Use voice mode"
+    adres: "https://support.claude.com/en/articles/11101966-use-voice-mode"
+  - urun: ChatGPT
+    baslik: "ChatGPT Voice"
+    adres: "https://help.openai.com/en/articles/20001274"
+---

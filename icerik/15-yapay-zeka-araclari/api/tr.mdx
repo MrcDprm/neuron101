@@ -1,0 +1,100 @@
+---
+baslik: "API ile kendi uygulaman: aynı iş hangi modelde ne tutar"
+terim: "Building on the API"
+karsilik: "API ile kendi uygulaman"
+tanim: "API ile kendi uygulaman, bir modeli sohbet ekranı yerine koddan çağırmaktır: istek bir anahtarla sağlayıcının sunucusuna gider, cevap ve kullanılan token sayısı geri gelir. Ücret giriş ve çıkış tokenlarına göre ayrı ayrı ödenir. Bu konu iki ünitenin gerçek kayıtlarıyla aynı işin farklı modellerde ne tutacağını hesaplar."
+aciklama: "API ile kendi uygulaman: iki ünitenin kayıtlarındaki token sayılarıyla aynı işin beş modeldeki maliyeti hesaplanır, hız sınırı ve 429 anlatılır."
+zorluk: kolay
+sure: 7
+adimlar:
+  is:
+    baslik: "İş: iki ünitenin kayıtları"
+    kisa: "İş"
+    metin: "Bu sitenin 14. ve 15. ünitelerindeki cevaplar Groq'un API'siyle alınıp kaydedildi. Solda büyük gpt-oss modeline giden bütün isteklerin toplamı: {istek:b} istek, {giris:b} giriş tokenı, {cikis:b} çıkış tokenı. Sayılar Groq'un her cevapla döndürdüğü kullanım bilgisinden toplandı. Kayıtlar Groq'un ücretsiz katmanındaki günlük sınır yüzünden {gunSayisi} güne yayıldı ve hiçbir şey ödenmedi; sonraki adımlar aynı iş ücretli olsaydı ne tutacağını hesaplar."
+  fiyatlar:
+    baslik: "Milyon token başına fiyat"
+    kisa: "Fiyatlar"
+    metin: "Sağda beş modelin fiyatı, milyon token başına dolar: önce giriş, sonra çıkış. Fiyatlar 16 Aralık 2026 tarihinde sağlayıcıların fiyat sayfalarından alındı ve değişebilir. Seçilen modelde giriş tokenının milyonu {girisFiyat:3} dolar, çıkış tokenının milyonu {cikisFiyat:2} dolar. Çıkış her modelde daha pahalıdır: model girişi tek geçişte okur, çıkışı ise token token üretir."
+  maliyet:
+    baslik: "Bu işin maliyeti"
+    kisa: "Maliyet"
+    metin: "Maliyet, giriş tokenı çarpı giriş fiyatı ile çıkış tokenı çarpı çıkış fiyatının toplamının bir milyona bölümüdür. Seçilen modelde bu iş {maliyet:4} dolar tutar; beş model arasında en ucuzu {enUcuz:4}, en pahalısı {enPahali:4} dolar. Hesap yaklaşıktır: Claude modelleri gpt-oss'tan farklı bir tokenlayıcı kullanır ve aynı metin orada başka sayıda token tutar. Her model aynı soruya farklı uzunlukta cevap da yazar; gpt-oss'un akıl yürütme tokenları da çıkışa sayıldı."
+  olcek:
+    baslik: "Aynı iş {kat} kez"
+    kisa: "Ölçek"
+    metin: "Bir uygulama bu işi her gün yapsaydı? Kat girdisi işin kaç kez tekrarlandığıdır; 30, bir ay boyunca her gün bir kez demektir. Seçilen modelde {kat} kez {olcekli:2} dolar eder. Modeller arasındaki fark tek seferde küçük görünür, kullanım büyüdükçe büyür. Model seçimi bu yüzden bir maliyet kararıdır: işi yeterince iyi yapan en ucuz model aranır, bunu bulmak için de 14. ünitedeki gibi ölçmek gerekir."
+  sinir:
+    baslik: "Hız sınırı ve 429"
+    kisa: "Sınır"
+    metin: "Sağlayıcılar bir hesabın dakikada ve günde kaç istek ve token gönderebileceğini sınırlar. Sınır aşılınca sunucu cevap yerine 429 durum koduyla döner ve çoğu zaman ne kadar beklenmesi gerektiğini retry-after başlığıyla söyler. Kod panelinin Python sekmesi bu kadar bekleyip yeniden dener; başlık yoksa bekleme her denemede iki katına çıkar. Anthropic SDK sekmesindeki kütüphane bunu kendisi yapar. Bu sitenin kayıt betiği dakika sınırında bekledi, günlük sınırda durdu ve ertesi gün kaldığı yerden sürdü; kayıtlar bu yüzden {gunSayisi} güne yayıldı."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Kendi uygulamanda modeli koddan çağırırsın ve her cevapla gelen kullanım bilgisinden ne harcadığını bilirsin. API anahtarı sunucuda kalır: tarayıcıda çalışan koda konan bir anahtarı sayfayı açan herkes görür ve senin hesabınla istek atabilir. Anahtar koda da yazılmaz; Anthropic'in Python kütüphanesi onu ANTHROPIC_API_KEY ortam değişkeninden okur. Tarayıcı senin sunucuna istek atar, sunucu modele. Uzun cevaplarda akış açılırsa metin üretildikçe parça parça gelir; kullanıcı daha erken okumaya başlar, ödenen token aynı kalır."
+hesap:
+  - "iş: {istek:b} istek, {giris:b} giriş tokenı, {cikis:b} çıkış tokenı"
+  - "seçilen model, milyon token başına: giriş {girisFiyat:3} dolar, çıkış {cikisFiyat:2} dolar"
+  - "bu iş: {maliyet:4} dolar; en ucuz {enUcuz:4}, en pahalı {enPahali:4} dolar"
+  - "{kat} kez: {olcekli:2} dolar"
+  - "fiyat tarihi: 16 Aralık 2026"
+girdiler:
+  model:
+    etiket: "Model"
+    ipucu: "0 küçük gpt-oss, 1 büyük gpt-oss, 2 Claude Haiku, 3 Claude Sonnet, 4 Claude Opus."
+  kat:
+    etiket: "Kat"
+    ipucu: "1 ile 1000 arası: iş kaç kez yapılır. 30, bir ay boyunca her gün bir kez demek."
+etiketler:
+  baslikIs: "iş: iki ünitenin kayıtları"
+  baslikFiyat: "dolar / milyon token"
+  baslikMaliyet: "bu işin maliyeti"
+  baslikOlcek: "{kat} kez yapılırsa"
+  baslikSinir: "hız sınırı: 429 ve bekleme"
+dene: "Model kaydırıcısıyla beş model arasında gez, sonra kat kaydırıcısını büyüt ve farkın nasıl açıldığına bak. Kod panelinin Anthropic SDK sekmesi aynı isteğin Claude API'siyle yazılışıdır; çalıştırmak için anahtarı ANTHROPIC_API_KEY ortam değişkenine koy, koda yazma."
+cozumluSoru:
+  soru: "Bir iş 40 bin giriş ve 10 bin çıkış tokenı tutuyor. Giriş tokenının milyonu 3 dolar, çıkış tokenının milyonu 12 dolar olan varsayımsal bir modelde iş kaç dolar tutar? Ayda 30 kez yapılırsa ne olur?"
+  adimlar:
+    - "Giriş: 40 000 × 3 / 1 000 000 = 0,12 dolar."
+    - "Çıkış: 10 000 × 12 / 1 000 000 = 0,12 dolar."
+    - "Toplam 0,24 dolar; 30 kez 0,24 × 30 = 7,2 dolar."
+  cevap: "0,24 dolar, ayda 7,2 dolar. Çıkış tokenı girişin dörtte biri kadar olduğu halde maliyetin yarısını tutuyor."
+sorular:
+  - soru: "API maliyeti nasıl hesaplanır?"
+    secenekler:
+      - "Giriş ve çıkış tokenları kendi fiyatlarıyla çarpılıp toplanır"
+      - "İstek sayısı sabit bir ücretle çarpılır"
+      - "Yalnızca çıkış tokenları ödenir"
+    dogru: 0
+    aciklama: "Fiyat milyon token başına verilir ve giriş ile çıkış için ayrıdır. Uzun bir belge giriş tokenını, uzun bir cevap çıkış tokenını artırır."
+  - soru: "Sunucu 429 durum koduyla dönerse ne yapılır?"
+    secenekler:
+      - "İstek hemen ve aralıksız yeniden gönderilir"
+      - "Söylenen süre ya da giderek uzayan aralıklarla beklenip yeniden denenir"
+      - "Anahtar değiştirilir"
+    dogru: 1
+    aciklama: "429 hız sınırının aşıldığını söyler. Aralıksız yeniden denemek sınırı daha da zorlar; retry-after başlığındaki süre kadar ya da her denemede iki katına çıkan bir süre beklenir. Günlük sınırda beklemek yetmez, ertesi gün sürdürülür."
+  - soru: "API anahtarı nerede durmalı?"
+    secenekler:
+      - "Tarayıcıda çalışan JavaScript kodunda"
+      - "Sunucuda, bir ortam değişkeninde"
+      - "Sayfanın HTML'inde gizli bir alanda"
+    dogru: 1
+    aciklama: "Tarayıcıya giden her şeyi sayfayı açan kişi görebilir. Anahtar sunucuda kalır, tarayıcı yalnızca senin sunucuna istek atar."
+  - soru: "Bu konudaki Claude maliyetleri neden yaklaşıktır?"
+    secenekler:
+      - "Claude farklı bir tokenlayıcı kullanır ve aynı soruya farklı uzunlukta cevap yazar"
+      - "Claude token saymaz"
+      - "Claude fiyatları istek başına verilir"
+    dogru: 0
+    aciklama: "Token sayıları gpt-oss'un tokenlayıcısıyla ve onun cevaplarıyla sayıldı. Aynı iş Claude'da başka bir giriş ve çıkış tokenı sayısı tutar; hesap bir büyüklük fikri verir."
+kaynaklar:
+  - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"
+    baslik: "Large Language Models"
+yardim:
+  - urun: Claude
+    baslik: "Get started with Claude"
+    adres: "https://platform.claude.com/docs/en/get-started"
+  - urun: ChatGPT
+    baslik: "Developer quickstart"
+    adres: "https://developers.openai.com/api/docs/quickstart"
+---

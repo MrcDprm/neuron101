@@ -1,0 +1,121 @@
+---
+baslik: "The context window: a fact lost in the middle of a long document"
+terim: "Context window"
+karsilik: "Context window"
+tanim: "The context window is the largest number of tokens a model can read in a single request. The system prompt, the conversation history, attached documents and the model's answer all have to fit inside it. The model does not use everything in the window equally well; a fact in the middle of a long text can be missed more often than one at the start or the end."
+aciklama: "Context window: a fact is placed at the start, in the middle or at the end of a long handbook, and how often the model finds it is compared."
+zorluk: orta
+sure: 7
+adimlar:
+  gorev:
+    baslik: "Task: find a fact in the handbook"
+    kisa: "Task"
+    metin: "The Yesilyaka City Library Foundation is an organisation made up for this unit; its staff handbook is about {belgeTokenEn} tokens in English. One of {ogeSayisi} fact sentences is placed at the start, in the middle or at the end of the handbook, and the model answers a question about that fact: the code of a cabinet, the name of a room, the day and time of a meeting and the like. The fact appears nowhere else in the handbook; the right answer can only come from that sentence."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "On the left is the message sent to the model: a short introduction, the whole handbook, the question and a request to answer in one sentence using only the handbook. The handbook does not fit in the scene; the strip below shows its {parcaSayisi} parts, and the red part is the fact sentence. In this type the fact is part {yerNo}. It is also shown as a block so you can read it; in the text sent to the model it sits only at its place in the strip."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model; it took {tokenEn:0} output tokens. The model has to find a single sentence in a handbook thousands of tokens long. It cannot know the fact from training, because the organisation was made up for this unit."
+  puan-dogru:
+    baslik: "Fact found"
+    kisa: "Score"
+    metin: "The code lowercases the answer, strips accents from letters and looks for the expected parts: a number, a name, or a day and a time. For questions about a day and a time, both have to appear. All of them are in this answer, so it counts as correct. The fact was part {yerNo} of the handbook."
+  puan-yanlis:
+    baslik: "Fact missed"
+    kisa: "Score"
+    metin: "At least one of the expected parts is missing from the answer. The model may have said the fact is not in the handbook, given a similar detail from another paragraph, or guessed. The fact was part {yerNo} of the handbook. The check looks only for the expected parts; it also counts an answer that writes the time out in words as wrong."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request and token limits. A recorded answer is on the right; where there is none, a note says so."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "The answer to this request has not been recorded yet, so it has no score. Once it arrives it is scored with the same rule. A request without a recording is left out of the rates."
+  puan-farkli:
+    baslik: "Different results in the two languages"
+    kisa: "Score"
+    metin: "The check is applied to the answer in each language separately. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single answer does not show how the model behaves at this position; the rates come in the next step."
+  oranlar:
+    baslik: "At three positions"
+    kisa: "Rates"
+    metin: "The same check was applied to the {ogeSayisi} facts at all three positions. The share of correct answers is {oran0En:0}% with the fact at the start, {oran1En:0}% in the middle and {oran2En:0}% at the end. Liu et al. 2024 showed that in long contexts a fact in the middle is used less than one at the start or the end. The handbook here is a small part of gpt-oss's window; these rates tell whether the effect shows up at this length. There are {ogeSayisi} questions per position, so a single question moves a rate a lot."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "The window is a limit: the system prompt, the history, the documents and the answer have to fit together. In products such as Claude and ChatGPT, uploaded files, project documents and the chat history share the same window. When a chat reaches the limit, the application drops or summarises old messages; the model no longer sees a dropped message, and this is one reason something said early in a long chat gets forgotten. Fitting in the window is not enough either: putting important facts and instructions at the start or the end of a long text is a safe habit. Topic 3 shows how to search for the relevant parts instead of sending the whole document."
+hesap:
+  - "correct: start {oran0En:0}%, middle {oran1En:0}%, end {oran2En:0}%"
+  - "position of the fact: part {yerNo} of {parcaSayisi}"
+  - "handbook: English {belgeTokenEn}, Turkish {belgeTokenTr} tokens"
+  - "recorded answers: {nEn} / {ogeSayisi} at this position"
+girdiler:
+  tur:
+    etiket: "Position of the fact"
+    ipucu: "0 at the start, 1 in the middle, 2 at the end."
+  oge:
+    etiket: "Fact"
+    ipucu: "0 to 9: ten facts such as a cabinet code, a room name or a meeting day."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "correct answer"
+  dogruCevap: "the value in the fact sentence"
+  baslikPrompt: "prompt"
+  seritYazi: "handbook, red: the fact"
+  baslikCevap: "the model's answer"
+  baslikOzet: "share of correct answers"
+  puan: "the fact is part {yerNo}"
+  puanIki: "of a {parcaSayisi} part handbook"
+dene: "Use the position slider to try the same question at the start, in the middle and at the end, and see whether the answer changes. For questions about a day and a time, both parts have to be found. The place of the red part in the strip is the place of the fact in the text sent to the model."
+cozumluSoru:
+  soru: "A model's window is 8000 tokens. The system prompt is 300 tokens and an attached document 4200; 1000 tokens are kept free for the answer. How many tokens are left for the conversation history at most? If the history is 2800 tokens, how many of the oldest messages, 150 tokens each, have to be dropped?"
+  adimlar:
+    - "The fixed parts are 300 + 4200 + 1000 = 5500 tokens."
+    - "That leaves 8000 − 5500 = 2500 tokens for the history."
+    - "2800 − 2500 = 300 tokens too many; 2 messages of 150 tokens have to be dropped."
+  cevap: "2500 tokens and the 2 oldest messages. The model no longer sees the dropped messages; if they held an important detail, the answer changes."
+sorular:
+  - soru: "Which of these does not take up room in the context window?"
+    secenekler:
+      - "The system prompt"
+      - "The answer the model will write"
+      - "The model's weights"
+    dogru: 2
+    aciklama: "The window is the token limit of a single request: system prompt, history, documents and the answer to be generated. The weights are the model itself, not tokens."
+  - soru: "What effect did Liu et al. find?"
+    secenekler:
+      - "A fact in the middle of a long context is used less than one at the start or the end"
+      - "The model reads only the first paragraph of a document"
+      - "In a long document every fact is found equally often"
+    dogru: 0
+    aciklama: "By moving the document that holds the answer, the paper showed that accuracy is high at the start and the end and lower in the middle. The model does read the middle, but uses it less."
+  - soru: "What does the application do when a chat is longer than the window?"
+    secenekler:
+      - "It enlarges the model's window"
+      - "It drops or summarises old messages"
+      - "It writes the chat into the model's weights"
+    dogru: 1
+    aciklama: "The window is a property of the model, and the application cannot change it. Messages that do not fit are either removed or replaced by a short summary."
+  - soru: "Why was the handbook kept at about four thousand tokens in this experiment?"
+    secenekler:
+      - "gpt-oss cannot read longer texts"
+      - "Because of the per-minute token limit on Groq's free tier"
+      - "A fact can never be found in a longer document"
+    dogru: 1
+    aciklama: "gpt-oss's window is over a hundred thousand tokens. The free tier allows 8 thousand tokens a minute, so the document stayed at this size; the experiment therefore measures a small part of the window."
+kaynaklar:
+  - eser: "Liu et al., Lost in the Middle: How Language Models Use Long Contexts, TACL, 2024"
+    baslik: "Lost in the Middle: How Language Models Use Long Contexts"
+  - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"
+    baslik: "Transformers"
+yardim:
+  - urun: Claude
+    baslik: "How large is the context window on paid Claude plans?"
+    adres: "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans"
+  - urun: ChatGPT
+    baslik: "Why does ChatGPT say Context window full or Chat memory full?"
+    adres: "https://help.openai.com/en/articles/20001639-why-does-chatgpt-say-context-window-full-or-chat-memory-full"
+---

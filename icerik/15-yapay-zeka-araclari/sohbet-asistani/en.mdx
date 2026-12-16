@@ -1,0 +1,94 @@
+---
+baslik: "What a chat assistant is made of: the model rereads the chat every turn"
+terim: "Chat assistant"
+karsilik: "Chat assistant"
+tanim: "A chat assistant is an application built around a language model: it is made of the model, a system prompt, the conversation history, tools and an interface. The model is stateless and does not remember the previous turn. Every turn, the application sends the system prompt and the whole history again; the model reads the chat from the start each time."
+aciklama: "Chat assistant: the request sent to the model at every turn of sample chats is shown, and the number of tokens sent is counted turn by turn."
+zorluk: kolay
+sure: 6
+adimlar:
+  parcalar:
+    baslik: "The parts of an assistant"
+    kisa: "Parts"
+    metin: "On the left is a generic chat window; it is not any product's screen, only the elements every chat product has. An assistant has five parts. The model produces the text. The system prompt tells the model how to behave and is not shown to the user. The conversation history is the messages so far. Tools let the model search or run code. The interface brings them together. On the right is the request that will go to the model: before the chat starts it holds only the system prompt."
+  ilk-tur:
+    baslik: "First turn"
+    kisa: "Turn 1"
+    metin: "This is chat {sohbetNo} of {sohbetSayisi} sample chats. When the user writes the first message, the application sends the system prompt and this message together; the assistant's answer appears in the window on the left. The request is {ilkEn} tokens. That number includes the system message the provider adds to every request and the markers of the chat template; the chat template topic in unit 14 shows them."
+  ikinci-tur:
+    baslik: "Second turn"
+    kisa: "Turn 2"
+    metin: "The user wrote a second message. The model does not remember the first turn: its weights do not change during a chat and it keeps nothing between requests. So the application sends the system prompt, the first message, the assistant's first answer and the new message together. The request on the right got longer; the model reads the chat from the start again."
+  son-tur:
+    baslik: "Last turn"
+    kisa: "Last turn"
+    metin: "This chat lasted {turSayisiEn} turns. On the last turn the request carries the whole history and is {sonEn} tokens. In two-turn chats the last turn is the second turn itself. The application decides which messages to send: when you open a new chat the history is empty and the model knows nothing about the earlier chat."
+  tokenlar:
+    baslik: "Tokens sent per turn"
+    kisa: "Tokens"
+    metin: "The bars on the right are the number of tokens sent to the model at each turn. They were counted without calling the model, with gpt-oss's chat template and open tokenizer. The first turn is {ilkEn} tokens and the last {sonEn}; the last request is {katEn:1} times the first. Over the whole chat {toplamEn} tokens were sent, because every turn carries all the earlier ones again."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "The model does not remember the chat; the application makes it read the chat again every turn. This has three consequences. In a long chat each new message costs more, because the whole history is paid for again as input tokens. The history fills the context window; topic 2 covers that limit. In a new chat the model knows nothing about the earlier one; memory and project features in products fill that gap by adding a lasting text to every chat, and topic 4 measures this."
+hesap:
+  - "chat {sohbetNo} / {sohbetSayisi}, {turSayisiEn} turns"
+  - "first turn {ilkEn} tokens, last turn {sonEn} tokens, {katEn:1} times"
+  - "sent over the chat: {toplamEn} tokens"
+  - "the same chat in Turkish: first {ilkTr}, last {sonTr}, total {toplamTr} tokens"
+girdiler:
+  oge:
+    etiket: "Chat"
+    ipucu: "0 to 9. The chats last two or three turns."
+etiketler:
+  baslikParcalar: "the request before the chat"
+  baslikIstek: "the request sent this turn"
+  baslikToken: "tokens sent per turn"
+dene: "Move the chat slider through the ten sample chats. In the three-turn chats, see how many times the first bar the last one is. In the calculation box, compare the Turkish token counts of the same chat with the English ones."
+cozumluSoru:
+  soru: "The first turn of a chat is 110 tokens. Each turn adds about 70 tokens to the history: the user's message and the assistant's answer. In a five-turn chat, how many tokens is the last request, and how many tokens are sent over the whole chat?"
+  adimlar:
+    - "The turns are 110, 180, 250, 320 and 390 tokens."
+    - "The last request is 390 tokens, about 3.5 times the first."
+    - "The total is 110 + 180 + 250 + 320 + 390 = 1250 tokens."
+  cevap: "390 and 1250 tokens. Each message is written once but sent again on every later turn; the total grows roughly with the square of the number of turns, not with the number itself."
+sorular:
+  - soru: "How does the model know the first message on the second turn?"
+    secenekler:
+      - "The application puts the first message and answer into the request again"
+      - "The model saved the message into its weights on the first turn"
+      - "The provider keeps the chat open inside the model"
+    dogru: 0
+    aciklama: "The model is stateless. Everything it knows on the second turn is written in that request: the system prompt, the first message, the first answer and the new message."
+  - soru: "On which turns is the system prompt sent?"
+    secenekler:
+      - "Only on the first turn"
+      - "On every turn"
+      - "Only if the user asks for it"
+    dogru: 1
+    aciklama: "The model does not see the previous request, so the system prompt is sent again with every request and costs tokens every turn."
+  - soru: "Why does the model not know an old chat when you open a new one?"
+    secenekler:
+      - "The old chat has been deleted"
+      - "The new request does not contain the text of the old chat"
+      - "The model is retrained every day"
+    dogru: 1
+    aciklama: "The old chat may still be stored in the application, but it is not sent to the model. The way to make the model remember something is to write it into the new request; memory features do this."
+  - soru: "Why does a new message cost more in a long chat?"
+    secenekler:
+      - "The model thinks more slowly in long chats"
+      - "User messages get longer over time"
+      - "The whole history is sent again as input tokens"
+    dogru: 2
+    aciklama: "Even if the new message is short, the request carries all the earlier messages. The provider counts the input tokens of every request."
+kaynaklar:
+  - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"
+    baslik: "Transformers"
+yardim:
+  - urun: Claude
+    baslik: "Get started with Claude"
+    adres: "https://support.claude.com/en/articles/8114491-get-started-with-claude"
+  - urun: ChatGPT
+    baslik: "What is ChatGPT: FAQ"
+    adres: "https://help.openai.com/en/articles/12677804-what-is-chatgpt-faq"
+---

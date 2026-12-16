@@ -1,0 +1,120 @@
+---
+baslik: "Çıktıyı doğrulamak: alıntıyı kod denetler"
+terim: "Verifying output"
+karsilik: "Çıktıyı doğrulamak"
+tanim: "Çıktıyı doğrulamak, modelin cevabını kullanmadan önce kontrol edilebilir bir kanıta bağlamaktır. Burada modelden cevabı destekleyen cümleyi makaleden aynen kopyalaması istenir ve kod bu cümlenin makalelerde gerçekten geçip geçmediğine bakar. Akıcı bir cevap doğru olmak zorunda değildir; alıntı onu denetlenebilir yapar."
+aciklama: "Çıktıyı doğrulamak nedir: yardım merkezi soruları alıntılı ve alıntısız sorulur, kod alıntının makalelerde gerçekten geçip geçmediğini denetler."
+zorluk: orta
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Görev: makaleye dayanan, denetlenebilir cevap"
+    kisa: "Görev"
+    metin: "Pafta bu ünite için uydurulmuş bir planlama uygulaması; yardım merkezinde kırk kısa makale var. {ogeSayisi} sorunun her birinin cevabı tek bir makalede yazılı. Belgeyle çalışmak konusundaki gömme araması her soru için en benzer üç makaleyi buldu; solda bu soru ve o üç makale. Arama bazı sorularda doğru makaleyi kaçırdı: o zaman cevap bu üç makalede yoktur."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "Solda bu türün promptu: üç makale, soru ve talimat. Alıntısız promptta model yalnızca makalelere dayanarak tek kısa cümleyle cevap verir; bu istek RAG konusundaki gömme aramalı istekle aynıdır ve kaydı bir kez alındı. Alıntılı promptta talimata bir cümle eklenir: cevabı destekleyen cümleyi makaleden aynen kopyalayıp Alıntı: diye başlayan bir satıra yaz."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin kayıtlı cevabı; {tokenTr:0} çıkış tokenı tuttu. Alıntılı türde cevabın altında bir Alıntı satırı olmalı. Model bu satırı kopyalamak yerine yeniden yazabilir: anlamı aynı, kelimeleri farklı bir cümle de akıcı ve inandırıcı görünür. Hangisi olduğunu gözle ayırmak zordur, kodla ayırmak kolaydır."
+  puan-dogru:
+    baslik: "Doğru cevap"
+    kisa: "Puan"
+    metin: "Sette her sorunun cevabı birkaç yazımıyla durur, örneğin 3 ay ve üç ay. Kod cevabı küçük harfe çevirir, Türkçe harfleri sadeleştirir ve bu yazımlardan birini arar; bu cevapta buldu. Alıntılı türde Alıntı satırı da denetlenir: satır üç makalenin birinde aynen geçiyorsa toprak tonunda, geçmiyorsa kırmızıyla çizilir. Doğru bir cevap uydurma bir alıntıyla da gelebilir."
+  puan-yanlis:
+    baslik: "Yanlış ya da eksik cevap"
+    kisa: "Puan"
+    metin: "Kod setteki yazımlardan hiçbirini cevapta bulamadı. Ya model yanlış bir bilgi söyledi ya da cevabın makalelerde olmadığını söyledi. Arama doğru makaleyi kaçırdıysa ikincisi doğru davranıştır, ama ölçü onu da yanlış sayar. Alıntılı türde Alıntı satırı ayrıca denetlenir: makalelerde aynen geçiyorsa toprak tonunda, geçmiyorsa kırmızıyla çizilir."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu isteğin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  puan-kayitsiz:
+    baslik: "Kayıt henüz yok"
+    kisa: "Puan"
+    metin: "Bu isteğin cevabı henüz kaydedilmedi, bu yüzden puanı da yok. Kayıt gelince aynı kuralla puanlanır. Kaydı olmayan istek oranlara girmez."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir cevap modelin bu prompttaki davranışını göstermez; oranlar sonraki adımda."
+  oranlar:
+    baslik: "Bütün sorularda"
+    kisa: "Oranlar"
+    metin: "Aynı ölçüler bütün sorulara uygulandı. Doğru cevap oranı alıntısız promptta yüzde {oran0Tr:0}, alıntılı promptta yüzde {oran1Tr:0}. Alıntılı cevapların yüzde {alintiTr:0} oranında bir Alıntı satırı var. Alıntısı makalelerde aynen geçen cevapların oranı yüzde {gercekTr:0}. Bu iki oran arasındaki fark, modelin alıntı diye makalede olmayan bir cümle yazdığı cevaplardır."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "14. ünitenin halüsinasyon konusu modelin belgede olmayan bir bilgiyi emin bir dille söyleyebildiğini gösterdi. Alıntı istemek bunu önlemez, ama cevabı kontrol edilebilir yapar: makalede geçmeyen bir alıntı ucuz bir metin aramasıyla hemen yakalanır. Denetimin sınırları da var. Gerçek bir alıntı cevabı desteklemeyebilir, çünkü kod yalnızca cümlenin makalede geçtiğine bakar; tek kelimesi değişmiş bir alıntı ise uydurma sayılır. Kaynak gösteren sohbet asistanları aynı fikri kullanır: cevabı kullanıcının açıp okuyabileceği bir parçaya bağlar. Kaynağı açıp bakmak yine kullanıcıya kalır."
+hesap:
+  - "doğru cevap: alıntısız yüzde {oran0Tr:0}, alıntılı yüzde {oran1Tr:0}"
+  - "Alıntı satırı olan cevap: yüzde {alintiTr:0}"
+  - "alıntısı makalelerde aynen geçen cevap: yüzde {gercekTr:0}"
+  - "bu türde kayıtlı cevap: {nTr} / {ogeSayisi}"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 alıntısız, 1 cevabın altında alıntı istenir."
+  oge:
+    etiket: "Soru"
+    ipucu: "0 ile 19 arası. 0-6 makaleden farklı kelimelerle, 7-11 hata koduyla, 12-19 makaledeki kelimelerle sorulur."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "doğru cevap"
+  dogruCevap: "makaledeki bilgi, kod arar"
+  baslikPrompt: "prompt"
+  baslikCevap: "modelin cevabı"
+  puan: "ölçü: cevaptaki bilgi"
+  puanIki: "alıntı makalelerde aranır"
+  baslikOzet: "doğru cevap oranı"
+dene: "Prompt kaydırıcısıyla iki tür arasında gidip gel ve aynı sorunun iki cevabını karşılaştır. Alıntılı türde Alıntı satırını soldaki makalelerde kendin ara. 0, 4 ve 6. sorularda arama doğru makaleyi bulamadı: model cevabın makalelerde olmadığını mı söylüyor, yoksa bir alıntı mı uyduruyor, bak. Sahnenin altındaki bağlantılar promptu Claude'da ya da ChatGPT'de açar."
+cozumluSoru:
+  soru: "Alıntılı promptla 20 soru soruluyor. 18 cevapta Alıntı satırı var ve bunların 15 tanesinin alıntısı makalelerde aynen geçiyor. Alıntı oranı ve gerçek alıntı oranı nedir? Alıntı yazan cevapların ne kadarı uydurma alıntı taşıyor?"
+  adimlar:
+    - "Alıntı oranı 18 / 20 = yüzde 90."
+    - "Gerçek alıntı oranı 15 / 20 = yüzde 75."
+    - "Alıntı yazan 18 cevabın 18 − 15 = 3 tanesinin alıntısı makalelerde yok: 3 / 18, yaklaşık yüzde 17."
+  cevap: "Yüzde 90 ve yüzde 75; alıntı yazan cevapların yaklaşık yüzde 17'si uydurma alıntı taşıyor. Bu üç cevap kod olmadan, yalnızca okunarak fark edilmeyebilirdi."
+sorular:
+  - soru: "Kod bir alıntıyı ne zaman gerçek sayar?"
+    secenekler:
+      - "Harfler sadeleştirildikten sonra alıntı bulunan makalelerden birinde aynen geçiyorsa"
+      - "Alıntı cevapla aynı anlamı taşıyorsa"
+      - "Alıntı makaledeki bir cümleye çok benziyorsa"
+    dogru: 0
+    aciklama: "Denetim bir metin aramasıdır: büyük küçük harf, Türkçe harfler ve boşluklar sadeleştirilir, sonra alıntı makalelerin içinde aranır. Anlam karşılaştırılmaz; tek kelimesi değişmiş bir cümle bulunamaz."
+  - soru: "Alıntı makalelerde aynen geçiyor. Bu, cevabın doğru olduğunu gösterir mi?"
+    secenekler:
+      - "Evet, alıntı gerçekse cevap da doğrudur"
+      - "Hayır, gerçek bir cümle cevabı desteklemeyebilir"
+      - "Yalnızca cevap tek cümleyse gösterir"
+    dogru: 1
+    aciklama: "Kod yalnızca cümlenin makalelerde var olduğuna bakar. Model doğru bir cümleyi kopyalayıp ondan yanlış bir sonuç çıkarabilir; bu yüzden doğruluk ayrıca ölçülür."
+  - soru: "Gömme araması doğru makaleyi bulamadıysa doğru davranış nedir?"
+    secenekler:
+      - "Cevabın bu makalelerde olmadığını söylemek"
+      - "Benzer bir makaledeki sayıyı söylemek"
+      - "Makalede olmayan bir alıntı yazmak"
+    dogru: 0
+    aciklama: "Model yalnızca bu üç makaleye dayanmalıydı. Cevap onlarda yoksa bunu söylemek doğrudur; bu konunun doğruluk ölçüsü yine de yanlış sayar, çünkü cevap aramanın hatasıyla kayboldu."
+  - soru: "Alıntı istemenin halüsinasyona karşı yararı nedir?"
+    secenekler:
+      - "Modelin hiç uydurmamasını garanti eder"
+      - "Modelin ağırlıklarını değiştirir"
+      - "Cevabı kodla ya da okuyarak kontrol edilebilir bir parçaya bağlar"
+    dogru: 2
+    aciklama: "Model alıntıyı da uydurabilir; ama makalede geçmeyen bir alıntı ucuz bir metin aramasıyla yakalanır. Kaynak gösteren asistanlar da aynı yolu izler."
+kaynaklar:
+  - eser: "Lewis ve diğerleri, Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS, 2020"
+    baslik: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+  - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"
+    baslik: "Question Answering, Information Retrieval, and Retrieval-Augmented Generation"
+yardim:
+  - urun: Claude
+    baslik: "Enable and use web search"
+    adres: "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+  - urun: ChatGPT
+    baslik: "Searching the web with ChatGPT"
+    adres: "https://help.openai.com/en/articles/9237897-chatgpt-search"
+---

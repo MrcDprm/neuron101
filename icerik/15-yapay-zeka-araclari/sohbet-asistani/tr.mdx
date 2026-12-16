@@ -1,0 +1,94 @@
+---
+baslik: "Sohbet asistanı neyden oluşur: model her turda sohbeti baştan okur"
+terim: "Chat assistant"
+karsilik: "Sohbet asistanı"
+tanim: "Sohbet asistanı, bir dil modelinin etrafına kurulmuş bir uygulamadır: model, sistem promptu, konuşma geçmişi, araçlar ve arayüzden oluşur. Model durumsuzdur, bir önceki turu hatırlamaz. Uygulama her turda sistem promptunu ve geçmişin tamamını yeniden gönderir; model sohbeti her seferinde baştan okur."
+aciklama: "Sohbet asistanı neyden oluşur: örnek sohbetlerin her turunda modele giden istek gösterilir, gönderilen token sayısı tur tur hesaplanır."
+zorluk: kolay
+sure: 6
+adimlar:
+  parcalar:
+    baslik: "Asistanın parçaları"
+    kisa: "Parçalar"
+    metin: "Solda genel bir sohbet penceresi; hiçbir ürünün ekranı değil, bütün sohbet ürünlerinde bulunan öğeler. Asistan beş parçadan oluşur. Model metni üretir. Sistem promptu modelin nasıl davranacağını söyleyen ve kullanıcının görmediği metindir. Konuşma geçmişi o ana kadarki mesajlardır. Araçlar modelin arama yapmasını ya da kod çalıştırmasını sağlar. Arayüz hepsini bir araya getirir. Sağda modele gidecek istek: sohbet başlamadan önce yalnızca sistem promptu var."
+  ilk-tur:
+    baslik: "İlk tur"
+    kisa: "1. tur"
+    metin: "Bu, {sohbetSayisi} örnek sohbetin {sohbetNo}. sohbeti. Kullanıcı ilk mesajını yazınca uygulama sistem promptunu ve bu mesajı birlikte gönderir; asistanın cevabı soldaki pencerede belirir. İstek {ilkTr} token tutar. Bu sayıya sağlayıcının her isteğe eklediği sistem mesajı ve sohbet şablonunun işaretleri de girer; 14. ünitedeki sohbet şablonu konusu bunları gösterir."
+  ikinci-tur:
+    baslik: "İkinci tur"
+    kisa: "2. tur"
+    metin: "Kullanıcı ikinci mesajını yazdı. Model ilk turu hatırlamaz: ağırlıkları sohbet sırasında değişmez ve istekler arasında bir şey saklamaz. Bu yüzden uygulama sistem promptunu, ilk mesajı, asistanın ilk cevabını ve yeni mesajı birlikte gönderir. Sağdaki istek uzadı; model sohbeti yine baştan okuyor."
+  son-tur:
+    baslik: "Son tur"
+    kisa: "Son tur"
+    metin: "Bu sohbet {turSayisiTr} tur sürdü. Son turda istek bütün geçmişi taşır ve {sonTr} token tutar. İki turluk sohbetlerde son tur ikinci turun kendisidir. Uygulama hangi mesajları göndereceğine kendisi karar verir: yeni bir sohbet açınca geçmiş boşalır ve model önceki sohbeti bilmez."
+  tokenlar:
+    baslik: "Her turda gönderilen token"
+    kisa: "Tokenlar"
+    metin: "Sağdaki çubuklar her turda modele giden token sayısı. Sayılar model çağrılmadan, gpt-oss'un sohbet şablonu ve açık tokenlayıcısıyla hesaplandı. İlk tur {ilkTr}, son tur {sonTr} token; son istek ilkinin {katTr:1} katı. Sohbet boyunca toplam {toplamTr} token gönderildi, çünkü her tur öncekilerin hepsini yeniden taşır."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Model sohbeti hatırlamaz; uygulama ona her turda yeniden okutur. Bunun üç sonucu var. Uzun bir sohbette her yeni mesaj daha pahalıdır, çünkü geçmişin tamamı giriş tokenı olarak yeniden ödenir. Geçmiş bağlam penceresini doldurur; 2. konu bu sınırı anlatır. Yeni sohbette model önceki sohbeti bilmez; ürünlerdeki bellek ve proje özellikleri bu boşluğu modele her sohbette kalıcı bir metin ekleyerek doldurur ve 4. konu bunu ölçer."
+hesap:
+  - "sohbet {sohbetNo} / {sohbetSayisi}, {turSayisiTr} tur"
+  - "ilk tur {ilkTr} token, son tur {sonTr} token, {katTr:1} kat"
+  - "sohbet boyunca gönderilen: {toplamTr} token"
+  - "aynı sohbet İngilizce: ilk {ilkEn}, son {sonEn}, toplam {toplamEn} token"
+girdiler:
+  oge:
+    etiket: "Sohbet"
+    ipucu: "0 ile 9 arası. Sohbetler iki ya da üç tur sürer."
+etiketler:
+  baslikParcalar: "sohbetten önceki istek"
+  baslikIstek: "bu turda modele giden istek"
+  baslikToken: "her turda gönderilen token"
+dene: "Sohbet kaydırıcısıyla on örnek sohbet arasında gez. Üç turluk sohbetlerde son çubuğun ilkinin kaç katı olduğuna bak. Hesap kutusunda aynı sohbetin İngilizce token sayılarını Türkçeyle karşılaştır."
+cozumluSoru:
+  soru: "Bir sohbetin ilk turu 110 token tutuyor. Her tur geçmişe ortalama 70 token ekliyor: kullanıcının mesajı ve asistanın cevabı. Beş turluk bir sohbette son istek kaç token tutar, sohbet boyunca toplam kaç token gönderilir?"
+  adimlar:
+    - "Turlar 110, 180, 250, 320 ve 390 token."
+    - "Son istek 390 token, ilkinin yaklaşık 3,5 katı."
+    - "Toplam 110 + 180 + 250 + 320 + 390 = 1250 token."
+  cevap: "390 ve 1250 token. Her mesaj bir kez yazılır ama sonraki her turda yeniden gönderilir; toplam, tur sayısıyla değil yaklaşık karesiyle büyür."
+sorular:
+  - soru: "Model ikinci turda ilk mesajı nereden bilir?"
+    secenekler:
+      - "Uygulama ilk mesajı ve cevabı isteğe yeniden koyar"
+      - "Model ilk turda mesajı ağırlıklarına kaydetti"
+      - "Sağlayıcı sohbeti modelin içinde açık tutar"
+    dogru: 0
+    aciklama: "Model durumsuzdur. İkinci turda bildiği her şey o istekte yazılıdır: sistem promptu, ilk mesaj, ilk cevap ve yeni mesaj."
+  - soru: "Sistem promptu hangi turlarda gönderilir?"
+    secenekler:
+      - "Yalnızca ilk turda"
+      - "Her turda"
+      - "Yalnızca kullanıcı isterse"
+    dogru: 1
+    aciklama: "Model bir önceki isteği görmediği için sistem promptu da her istekte yeniden gönderilir ve her turda token tutar."
+  - soru: "Yeni bir sohbet açınca model eski sohbeti neden bilmez?"
+    secenekler:
+      - "Eski sohbet silinmiştir"
+      - "Yeni isteğin içinde eski sohbetin metni yoktur"
+      - "Model her gün yeniden eğitilir"
+    dogru: 1
+    aciklama: "Eski sohbet uygulamada durabilir, ama modele gitmez. Bir şeyi hatırlatmanın yolu onu yeni isteğe yazmaktır; bellek özellikleri bunu yapar."
+  - soru: "Uzun bir sohbette yeni bir mesajın maliyeti neden artar?"
+    secenekler:
+      - "Model uzun sohbetlerde daha yavaş düşünür"
+      - "Kullanıcı mesajları zamanla uzar"
+      - "Geçmişin tamamı giriş tokenı olarak yeniden gönderilir"
+    dogru: 2
+    aciklama: "Yeni mesaj kısa olsa da istek, önceki bütün mesajları taşır. Sağlayıcı giriş tokenlarını her istekte sayar."
+kaynaklar:
+  - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"
+    baslik: "Transformers"
+yardim:
+  - urun: Claude
+    baslik: "Get started with Claude"
+    adres: "https://support.claude.com/en/articles/8114491-get-started-with-claude"
+  - urun: ChatGPT
+    baslik: "What is ChatGPT: FAQ"
+    adres: "https://help.openai.com/en/articles/12677804-what-is-chatgpt-faq"
+---

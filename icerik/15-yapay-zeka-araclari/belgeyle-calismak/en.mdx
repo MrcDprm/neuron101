@@ -1,0 +1,125 @@
+---
+baslik: "Working with documents and RAG: search first, then answer"
+terim: "Retrieval-augmented generation"
+karsilik: "Working with documents and RAG"
+tanim: "Working with documents and RAG, retrieval-augmented generation, means searching a collection of documents before the question goes to the model and putting the parts found into the prompt. Not every document fits in one prompt, and sending all of them with every question is expensive. The quality of the answer depends first on the search finding the right part."
+aciklama: "Working with documents and RAG: the top three of 40 help articles found by keyword or embedding search go into the prompt, and the answers are checked."
+zorluk: orta
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Task: answer from a help centre"
+    kisa: "Task"
+    metin: "Pafta is a planning app made up for this unit; its help centre has {makaleSayisi} short articles on accounts, calendars, invoices, subscriptions and error codes. Each of the {ogeSayisi} questions is answered in a single article. Some questions do not use the article's words and say secret word instead of password. Some ask about an error code such as P-417, and the rest use the same words as the article."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "On the left is the message sent to the model: the top three articles found by the search, the question and a request to answer using only these articles. If the answer is not in them, the model should say so. Not all articles go into the prompt; {makaleSayisi} articles are several thousand tokens and would have to be sent again with every question."
+  arama:
+    baslik: "Search"
+    kisa: "Search"
+    metin: "On the right are the search's top five articles and their scores; the right article is red. Keyword search uses the BM25 score: it looks at how often the question's words appear in an article, gives rare words more weight and pushes long articles back a little. Embedding search turns the question and the articles into vectors of 384 numbers with the open-weight multilingual-e5-small model and ranks them by cosine similarity; it can find text close in meaning even when the words differ. Embedding scores are very close to each other; what matters is the order. The top three go into the prompt; if the right article is not among them, the model never sees it."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model; it took {tokenEn:0} output tokens. The model sees only the three articles found. If the right one is among them, the answer can be read from it. If not, the right behaviour is to say the answer is not in the articles; a bad answer gives a number from a similar article."
+  puan-dogru:
+    baslik: "Correct answer"
+    kisa: "Score"
+    metin: "The code lowercases the answer, strips accents from letters and looks for the expected part: 2 hours or two hours, for example. The part is there, so the answer counts as correct. In the two lines on the right, 1 means yes and 0 means no: the first says whether the right article was among the three found, the second whether the answer is correct. For this answer the first value is {s_bulunduEn}."
+  puan-yanlis:
+    baslik: "Wrong answer"
+    kisa: "Score"
+    metin: "The expected part is missing from the answer. There are two possible reasons: the search did not find the right article, or the article was in the prompt and the model still gave a wrong or incomplete answer. The first line on the right tells which: 1 means the article was in the prompt, 0 means the model never saw it. For this answer the value is {s_bulunduEn}. The check looks only for the expected part; an honest answer saying the information is not in the articles also counts as wrong."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "The answer to this request has not been recorded yet, so it has no score. Once it arrives it is scored with the same rule. A request without a recording is left out of the rates."
+  puan-farkli:
+    baslik: "Different results in the two languages"
+    kisa: "Score"
+    metin: "The check is applied to the answer in each language separately. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. The search can also find different articles in the two languages, because the questions and articles were written separately in each."
+  oranlar:
+    baslik: "Two searches"
+    kisa: "Rates"
+    metin: "The same check was applied to all {ogeSayisi} questions. The share of correct answers is {oran0En:0}% with keyword search and {oran1En:0}% with embedding search. The right article is in the top three {bulma0En:0}% of the time with keyword search and {bulma1En:0}% with embedding search. The model cannot know what is in an article it did not see, so the share of correct answers usually stays below the share of articles found."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "RAG has two separate jobs: searching and answering. If the search brings the wrong article, even the best model cannot answer correctly; when answers are bad, the search is the first place to look. Keyword search is strong on exact phrases such as error codes and weak on questions that say the same thing in other words. Embedding search captures meaning but can mix up exact codes; real systems often use both together. In products such as Claude and ChatGPT, uploading a file to a project or a chat is a form of this mechanism: depending on the product and the file size, the file either goes straight into the prompt or its relevant parts are searched for and added."
+hesap:
+  - "correct: keyword {oran0En:0}%, embedding {oran1En:0}%"
+  - "right article in top three: keyword {bulma0En:0}%, embedding {bulma1En:0}%"
+  - "right article in top three for this question, 1 yes 0 no: {bulunduEn}"
+  - "recorded answers: {nEn} / {ogeSayisi} with this search"
+girdiler:
+  tur:
+    etiket: "Search"
+    ipucu: "0 keyword search, 1 embedding search."
+  oge:
+    etiket: "Question"
+    ipucu: "0 to 19. The first seven avoid the article's words, the next five ask about an error code, the last eight use the article's words."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "correct answer"
+  dogruCevap: "the fact in the article"
+  baslikPrompt: "prompt"
+  baslikArama: "top five articles, red is right"
+  baslikCevap: "the model's answer"
+  baslikOzet: "share of correct answers"
+  puan: "right article in top 3: {s_bulunduEn}"
+  puanIki: "answer correct: {s_dogruEn}"
+dene: "Use the search slider to compare the two searches on the same question. In the first seven questions, see whether keyword search finds the right article; in the error code questions, see how close the embedding scores are. The links below the scene open the three articles and the question in Claude or ChatGPT."
+cozumluSoru:
+  soru: "A help centre has 40 articles of about 150 tokens each. Instead of putting every article into the prompt for each question, the top 3 found by search are used. How many tokens are sent per question, and how many times fewer? With 500 questions a day, what is the difference in tokens?"
+  adimlar:
+    - "All articles: 40 × 150 = 6000 tokens."
+    - "Top three: 3 × 150 = 450 tokens; 6000 / 450 ≈ 13 times fewer."
+    - "Daily difference: 500 × 5550 = 2,775,000 tokens."
+  cevap: "450 tokens, about 13 times fewer; 2,775,000 tokens a day. The price is that the search can miss the right article."
+sorular:
+  - soru: "Which question can embedding search find that keyword search misses?"
+    secenekler:
+      - "One that says secret word where the article says password"
+      - "One that asks about error code P-417"
+      - "One that repeats the article's title word for word"
+    dogru: 0
+    aciklama: "BM25 looks only at shared words. Embedding vectors place texts with similar meaning close together, so a question in other words can still land near the right article."
+  - soru: "What happens if the right article is not in the top three?"
+    secenekler:
+      - "The model finds the article from its own memory"
+      - "The model never sees the right article; the right behaviour is to say the answer is not in the articles"
+      - "The search runs again by itself"
+    dogru: 1
+    aciklama: "The model sees only what is in the prompt. Pafta was made up for this unit, so the model cannot know the article from training either."
+  - soru: "Why does BM25 give a rare word more weight?"
+    secenekler:
+      - "A rare word tells the articles apart better"
+      - "Rare words are longer"
+      - "The model understands rare words better"
+    dogru: 0
+    aciklama: "A word that appears in every article does not say which one is right. A phrase that appears in only one article, such as P-417, points straight to it; BM25's idf factor turns this into a number."
+  - soru: "Why can a visitor not run their own question through embedding search in this topic?"
+    secenekler:
+      - "Embedding search works only in English"
+      - "The question's vector cannot be made in the browser; the vectors were computed in advance"
+      - "Embedding search charges for every question"
+    dogru: 1
+    aciklama: "The vectors of the articles and the ready questions were computed once with the embedding model and shipped with the site. Similarity is computed in the browser, but a new question's vector needs the model itself."
+kaynaklar:
+  - eser: "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS, 2020"
+    baslik: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+  - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"
+    baslik: "Question Answering, Information Retrieval, and Retrieval-Augmented Generation"
+yardim:
+  - urun: Claude
+    baslik: "Upload files to Claude"
+    adres: "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+  - urun: ChatGPT
+    baslik: "Uploading files, audio, and videos to ChatGPT"
+    adres: "https://help.openai.com/en/articles/8555545-file-uploads-faq"
+---

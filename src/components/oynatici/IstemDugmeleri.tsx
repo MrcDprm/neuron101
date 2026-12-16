@@ -32,22 +32,28 @@ export default function IstemDugmeleri({
   return (
     <>
       {not && <p className="istem-notu">{not}</p>}
-      <p className="istem-dugmeleri">
-        <span>{ui.istemDene}</span>{" "}
-        <a href={ADRES.claude(istem)} target="_blank" rel="noopener noreferrer">
-          {ui.claudeDene}
-        </a>{" "}
-        <a
-          href={ADRES.chatgpt(istem)}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {ui.chatgptDene}
-        </a>{" "}
-        <button type="button" onClick={() => void kopyala()}>
-          {kopyalandi ? ui.istemKopyalandi : ui.istemKopyala}
-        </button>
-      </p>
+      {istem && (
+        <p className="istem-dugmeleri">
+          <span>{ui.istemDene}</span>{" "}
+          <a
+            href={ADRES.claude(istem)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {ui.claudeDene}
+          </a>{" "}
+          <a
+            href={ADRES.chatgpt(istem)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {ui.chatgptDene}
+          </a>{" "}
+          <button type="button" onClick={() => void kopyala()}>
+            {kopyalandi ? ui.istemKopyalandi : ui.istemKopyala}
+          </button>
+        </p>
+      )}
     </>
   );
 }

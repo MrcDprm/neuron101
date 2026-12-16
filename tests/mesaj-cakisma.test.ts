@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { yaziKutusu } from '@/components/sahneler/BantSahnesi.tsx';
-import { karakterGenisligi, kutuKutusu, mesajYerlesimi, oranKutusu, SAHNE, satirlaraBol } from '@/components/sahneler/MesajSahnesi.tsx';
+import { CERCEVE, karakterGenisligi, kutuKutusu, mesajYerlesimi, oranKutusu, SAHNE, satirlaraBol } from '@/components/sahneler/MesajSahnesi.tsx';
 import { YAZILMIS } from '@/lib/katalog';
 import { varsayilanGirdi } from '@/lib/konu';
 import { blokYamasi, cevapYamasi, oranYamasi, type Blok } from '@/lib/mesaj-sahnesi';
@@ -20,10 +20,24 @@ function denetle(frame: SceneState, etiketler: Readonly<Record<string, string>>,
     ...gorunur(y.kutular).map((k) => ({ id: k.id, parts: [rectPolygon(kutuKutusu(k))] })),
     ...gorunur(y.oranlar).map((o) => ({ id: o.id, parts: [rectPolygon(oranKutusu(o))] })),
     ...gorunur(y.yazilar).map((t) => ({ id: t.id, parts: [rectPolygon(yaziKutusu(t))] })),
+    ...[...gorunur(y.gorseller), ...gorunur(y.dalgalar), ...gorunur(y.seritler)].map((g) => ({ id: g.id, parts: [rectPolygon({ x: g.x, y: g.y, width: g.w, height: g.h })] })),
   ];
   expect(findOverlaps(sekiller), yer).toEqual([]);
   expect(outOfView(sekiller, SAHNE.genislik, SAHNE.yukseklik), yer).toEqual([]);
-  const oranUstu = Math.min(SAHNE.yukseklik, ...gorunur(y.oranlar).map((o) => o.y));
+  // Sohbet penceresi kendi içindekilerle çakışır; onun yerine içine düşen her parçanın içerik alanında kalması,
+  // başlık çubuğuna ve yazı satırına binmemesi denetlenir.
+  for (const c of gorunur(y.cerceveler)) {
+    expect(c.x >= 0 && c.y >= 0 && c.x + c.w <= SAHNE.genislik && c.y + c.h <= SAHNE.yukseklik, `${yer}: ${c.id} sahnede`).toBe(true);
+    for (const k of [...gorunur(y.kutular).map((k) => ({ id: k.id, x: k.x, y: k.y, w: k.w, h: k.h })), ...gorunur(y.gorseller), ...gorunur(y.dalgalar)]) {
+      const icinde = k.x < c.x + c.w && k.x + k.w > c.x && k.y < c.y + c.h && k.y + k.h > c.y;
+      if (!icinde) continue;
+      const alanda = k.x >= c.x && k.x + k.w <= c.x + c.w && k.y >= c.y + CERCEVE.ust && k.y + k.h <= c.y + c.h - CERCEVE.alt;
+      expect(alanda, `${yer}: ${k.id}, ${c.id} içinde kalmalı`).toBe(true);
+    }
+  }
+  // Yalnızca alttaki oran şeridi; sağ sütundaki çubuklar, arama puanları ve token sayıları gibi, öteki şekillerle
+  // yukarıdaki çakışma denetimine girer.
+  const oranUstu = Math.min(SAHNE.yukseklik, ...gorunur(y.oranlar).filter((o) => o.y > SAHNE.yukseklik / 2 && o.x < SAHNE.genislik / 2).map((o) => o.y));
   for (const k of gorunur(y.kutular)) expect(k.y + k.h, `${yer}: ${k.id} oranların üstünde bitmeli`).toBeLessThanOrEqual(oranUstu);
 }
 

@@ -3,7 +3,7 @@ import { useStepPlayer } from '@root101/cekirdek/react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import CozumluSoru from '@/components/konu/CozumluSoru.tsx';
 import KendiniSina, { type Soru } from '@/components/konu/KendiniSina.tsx';
-import Sahne, { sahneCevaplari, sahneEtiketleri, sahneIstemi, secilebilirMi, secimBilgisi } from '@/components/sahneler/Sahne.tsx';
+import Sahne, { sahneCevaplari, sahneEtiketleri, sahneIstemi, sahneSesleri, secilebilirMi, secimBilgisi } from '@/components/sahneler/Sahne.tsx';
 import type { Etiket } from '@/components/sahneler/DuzlemSahnesi.tsx';
 import type { SahneVerisi } from '@/lib/sahne.ts';
 import { doldur } from '@/lib/bicim.ts';
@@ -61,6 +61,7 @@ interface Props {
   readonly cozumluSoru: KonuMetni['cozumluSoru'];
   readonly sorular: readonly Soru[];
   readonly kaynaklar: KonuMetni['kaynaklar'];
+  readonly yardim: KonuMetni['yardim'];
   readonly ilgili: readonly Baglanti[];
   readonly onKosul: readonly Baglanti[];
   readonly onceki: Baglanti | null;
@@ -171,6 +172,7 @@ export default function KonuOynatici(props: Props) {
   const secimBilgi = secimBilgisi(sahne, frame, secim, ui, dil);
   const cevaplar = sahneCevaplari(sahne, frame, dil);
   const istem = sahneIstemi(sahne, frame, dil);
+  const sesler = sahneSesleri(sahne, frame, dil);
   // Değerin en son değiştirildiği adımda etiketler bir önceki çizimdeki yerlerinde kalmaya çalışır, böylece
   // sürüklerken yer değiştirip durmazlar. Sayfa açılınca ve başka adımlarda yerleşim baştan yapılır. Başka bir adıma
   // gidip bu adıma dönülünce saklanan etiketler yeniden kullanılır: bir sonraki değer değişikliğine kadar silinmezler.
@@ -426,6 +428,12 @@ export default function KonuOynatici(props: Props) {
             ))}
           </details>
         )}
+        {sesler.map((s) => (
+          <figure key={s.src} className="ses-calar">
+            <figcaption>{s.baslik}</figcaption>
+            <audio controls preload="none" src={s.src} />
+          </figure>
+        ))}
         {istem && <IstemDugmeleri istem={istem.metin} not={istem.not} ui={ui} />}
         <span className="gizli">{ui.klavye}</span>
       </div>
@@ -665,6 +673,20 @@ export default function KonuOynatici(props: Props) {
                     </li>
                   ))}
                 </ul>
+                {props.yardim.length > 0 && (
+                  <>
+                    <h3>{ui.urundeNasil}</h3>
+                    <ul className="kaynaklar">
+                      {props.yardim.map((y) => (
+                        <li key={y.adres}>
+                          <a href={y.adres} target="_blank" rel="noopener noreferrer">
+                            {y.urun}: <span lang="en">{y.baslik}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
                 {(props.onceki || props.sonraki) && (
                   <p className="kaynak-gezinme">
                     {props.onceki && (props.onceki.var ? <a href={props.onceki.adres}>← {props.onceki.ad}</a> : <span>← {props.onceki.ad}</span>)}

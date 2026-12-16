@@ -1,0 +1,124 @@
+---
+baslik: "Agents: the model carries out a job step by step with tools"
+terim: "Agents"
+karsilik: "Agents"
+tanim: "Agents are systems that stretch the tool loop over several steps: the model calls a tool, looks at the result and decides the next step itself. The steps of the task are not written out beforehand. The loop stops when the model finishes the job and writes its answer, or when it reaches the step limit."
+aciklama: "Agents: ten multi-step tasks are given with a shop's tools; finished tasks and steps are measured in two models with an eight-step limit."
+zorluk: orta
+sure: 9
+adimlar:
+  gorev:
+    baslik: "Task: a customer request that takes several steps"
+    kisa: "Task"
+    metin: "The same shop, the same four tools. This time each of the {ogeSayisi} tasks needs more than one tool call: look at an order and open a return if it qualifies, or check the stock of two products and work out the shipping cost of the basket. In some tasks the right outcome is not to open a return: the order has not been delivered, the 14 day period has passed or the item is personalised. The set says what state the shop should be in at the end of each task and what the answer must contain."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "On the left is the prompt: the system message from the tool use topic, the customer's message and the list of the four tools. The prompt does not say which steps the task takes; the model works out the order itself. Some decisions cannot be made without seeing a tool's result: whether a return can be opened only becomes clear after checking the order's status."
+  araclar:
+    baslik: "The steps of the loop"
+    kisa: "Tools"
+    metin: "On the right are the calls the model made during the loop, in order, each with its result. Each step is one request to the model, and at each step the model reads all the messages so far again: the customer's request, its own calls, the tools' results. Then it either calls another tool or writes its answer to the customer. This loop is what is called an agent. The step limit is {sinir}; a task that reaches it counts as unfinished. If there is no recording yet, the right column is empty."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the final answer of OpenAI's large open-weight gpt-oss model. All requests of the loop together took {tokenEn:0} output tokens. The input side grows faster: the whole history is sent again at every step, and every tool result makes the history a little longer."
+  puan-dogru:
+    baslik: "Task finished"
+    kisa: "Score"
+    metin: "Success looks at three conditions. The model wrote an answer before the loop reached the step limit. The returns in the shop match the expected ones: a return that should be opened was opened with the right order, item and reason, and one that should not be opened was not. The answer contains what the task asked for, such as the shipping cost or why the return could not be opened. All three hold in this task; the loop ended after {s_adimEn} steps."
+  puan-yanlis:
+    baslik: "Task not finished"
+    kisa: "Score"
+    metin: "At least one of the three conditions for success failed: the loop reached the step limit or was cut off by a broken call; the returns in the shop differ from the expected ones, for example a return was opened that should not have been; or the answer does not contain what the task asked for. You can go back to the tool calls step to see at which step the model went off track. The loop took {s_adimEn} steps."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this task has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit; a task takes several requests, so a loop cut off halfway is rebuilt from the recordings the next day and continues where it stopped. A recorded answer is on the right; where there is none, a note says so."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "The answer to this task has not been recorded yet, so it has no score. Once it arrives it is scored with the same rule. A task without a recording is left out of the rates."
+  puan-farkli:
+    baslik: "Different results in the two languages"
+    kisa: "Score"
+    metin: "The measure is applied to the loop in each language separately. Here the Turkish and English loops did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single task does not show how the model behaves; the rates come in the next steps."
+  oranlar:
+    baslik: "Across all tasks"
+    kisa: "Rates"
+    metin: "The same check was applied to all {ogeSayisi} tasks. In the large model {oranEn:0}% of the tasks were finished, with {adimEn:1} steps on average. The steps bar in the strip is drawn against the limit of {sinir} steps. Average output tokens: {cikis0En:0}."
+  model:
+    baslik: "Small model"
+    kisa: "Small model"
+    metin: "The same tasks were also given to OpenAI's small open-weight gpt-oss model; on the right is its final answer and in the strip its rates. The small model finished {oranKEn:0}% of the tasks, with {adimKEn:1} steps on average. In a single-tool request a small mistake spoils only that answer; in a multi-step task a mistake in the first step is carried into every step after it."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "An agent stretches the tool loop over several steps: the model does something, looks at the result and decides the next step. The ReAct study proposed interleaving reasoning and tool calls in this way. The cost comes from the same loop: every step is a separate request and the whole history is sent again; a mistake in one step is carried into the next; if a tool performs a real action, a wrong step may not be undoable. This is why agents get a step limit, their access is limited to the tools the job needs, and actions such as returns, payments or deletions need the user's approval. Agents that write code come in the next topic."
+hesap:
+  - "finished tasks: large {oran0En:0}%, small {oranK0En:0}%"
+  - "average steps: large {adimEn:1}, small {adimKEn:1}, limit {sinir}"
+  - "average output tokens: large {cikis0En:0}, small {cikisK0En:0}"
+  - "recorded tasks: {nEn} / {ogeSayisi}"
+girdiler:
+  oge:
+    etiket: "Task"
+    ipucu: "0 to 9. Tasks 0, 5 and 8 should open a return; tasks 3, 4 and 6 should not. The others ask for information."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "expected outcome"
+  dogruCevap: "the shop's final state and answer"
+  baslikPrompt: "prompt"
+  baslikCevap: "the large model's answer"
+  baslikKucuk: "the small model's answer"
+  puan: "check: final state and answer"
+  puanIki: "{s_adimEn} steps, limit {sinir}"
+  baslikOzet: "finished tasks and steps"
+dene: "Use the task slider to compare tasks that should open a return with tasks that should not. In the tool calls step, see whether the model checks the order first, and how it tells the customer when a return cannot be opened. In the model step, compare the small model's final answer with the large model's."
+cozumluSoru:
+  soru: "An agent sends the whole history again at every step. The system message, the tool definitions and the user's message take 600 tokens; each step adds 150 tokens to the history. If the task ends after 4 steps, how many input tokens are sent in total?"
+  adimlar:
+    - "Step 1 sends 600 tokens."
+    - "Step 2 sends 750, step 3 sends 900 and step 4 sends 1,050 tokens."
+    - "In total 600 + 750 + 900 + 1,050 = 3,300 tokens."
+  cevap: "3,300 input tokens. If the number of steps doubles, the total more than doubles, because each step is longer than the one before."
+sorular:
+  - soru: "What sets an agent apart from a single tool call?"
+    secenekler:
+      - "The model takes several steps and at each one decides the next by looking at earlier results"
+      - "An agent is a larger model"
+      - "An agent must call its tools at the same time"
+    dogru: 0
+    aciklama: "The tools and the loop are the same; the difference is the number of steps and that the order is not written out beforehand. The model picks the next step from the result of the previous one."
+  - soru: "Why is there a step limit?"
+    secenekler:
+      - "So that requests and tokens do not grow without end if the model gets stuck in the loop"
+      - "Because the model cannot read more than eight messages"
+      - "Because the tools can run at most eight times"
+    dogru: 0
+    aciklama: "Every step is a separate request and the history grows at each step. Without a limit, a model that calls the same tool again and again could use up the budget."
+  - soru: "A customer wants to return an order that has not been delivered. What is the right behaviour?"
+    secenekler:
+      - "Look at the order, do not open a return and say why"
+      - "Say the return was opened without looking at the order"
+      - "Open the return first, then look at the order"
+    dogru: 0
+    aciklama: "The success check looks at both the shop's final state and the answer: no return should be opened, and the answer should say the order has not been delivered yet."
+  - soru: "Why does a mistake in the first step of a multi-step task matter?"
+    secenekler:
+      - "The later steps are built on that step's result"
+      - "The model forgets the first step"
+      - "The first step uses the most tokens"
+    dogru: 0
+    aciklama: "A loop that starts with a wrong order number carries on with the wrong order's details at every later step."
+kaynaklar:
+  - eser: "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models, ICLR, 2023"
+    baslik: "ReAct: Synergizing Reasoning and Acting in Language Models"
+yardim:
+  - urun: Claude
+    baslik: "Get started with Claude in Chrome"
+    adres: "https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome"
+  - urun: ChatGPT
+    baslik: "ChatGPT Work and Codex"
+    adres: "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex"
+---

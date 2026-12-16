@@ -1,0 +1,124 @@
+---
+baslik: "Araç kullanımı: model cevap yerine fonksiyon çağrısı yazar"
+terim: "Tool use"
+karsilik: "Araç kullanımı"
+tanim: "Araç kullanımı, modelin cevap metni yerine bir fonksiyon çağrısı yazmasıdır: hangi aracın hangi argümanlarla çalışacağını söyler. Fonksiyonu modeli çağıran kod çalıştırır ve sonucu modele geri verir. Model böylece bilmediği bir bilgiyi, örneğin bir ürünün stoğunu, tahmin etmek yerine öğrenir."
+aciklama: "Araç kullanımı nedir: bir dükkanın dört aracıyla on beş müşteri isteği gönderilir, doğru aracın ve doğru argümanların seçilme oranı iki modelde ölçülür."
+zorluk: orta
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Görev: müşterinin isteğini araçla cevaplamak"
+    kisa: "Görev"
+    metin: "Levha Kırtasiye 14. ünitedeki uydurma dükkan. Bu konuda dükkanın dört aracı var: stok sorgulama, kargo ücreti hesaplama, sipariş durumu ve iade kaydı açma. Her biri betikte ve sitede aynı sahte veriyle çalışan küçük bir fonksiyondur. {ogeSayisi} müşteri isteğinin her biri tek bir araçla cevaplanabilir; hangi aracın hangi argümanlarla çağrılması gerektiği sette yazılı."
+  prompt:
+    baslik: "Prompt ve araç tanımları"
+    kisa: "Prompt"
+    metin: "Solda prompt: sistem mesajı, müşterinin mesajı ve araçların listesi. Sistem mesajı modelden stok, kargo, sipariş ve iade bilgisini tahmin etmemesini, araçlarla öğrenmesini ister. Araçlar istekle birlikte ayrı bir alanda gider: her birinin adı, ne yaptığını anlatan bir cümle ve argümanlarının JSON şeması. Model fonksiyonların kodunu görmez, yalnızca bu tanımları okur."
+  araclar:
+    baslik: "Araç çağrıları"
+    kisa: "Araçlar"
+    metin: "Sağda modelin yaptığı çağrılar sırayla: aracın adı, argümanları ve okun sağında sonucun kısa hali. Döngü şöyle işler: model cevap metni yerine bir araç çağrısı yazar; kod bu fonksiyonu çalıştırır ve sonucu mesajlara ekler; mesajlar sonuçla birlikte modele yeniden gönderilir. Model düz bir metin yazınca ya da adım sınırına gelince döngü biter; bu konuda sınır dört istektir. Kayıt henüz yoksa sağ sütun boştur."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin son cevabı: araç sonucunu okuduktan sonra müşteriye yazdığı metin. Döngünün bütün isteklerinde toplam {tokenTr:0} çıkış tokenı tuttu. Cevaptaki stok adedi, fiyat ya da tarih modelin tahmini değildir; aracın döndürdüğü veriden gelir."
+  puan-dogru:
+    baslik: "Doğru araç, doğru argümanlar"
+    kisa: "Puan"
+    metin: "Ölçü modelin ilk çağrısına bakar. Aracın adı beklenenle aynıysa doğru araç seçilmiştir. Argümanlar JSON olarak okunur ve beklenenle alan alan karşılaştırılır: alanlar aynı olmalı, metinlerde büyük küçük harf farkı sayılmaz, sayılar değerce karşılaştırılır. Bu cevapta ikisi de tuttu; döngü {s_adimTr} istekte bitti. Ölçü son cevabın metnini okumaz."
+  puan-yanlis:
+    baslik: "İlk çağrı beklenenden farklı"
+    kisa: "Puan"
+    metin: "Ölçü modelin ilk çağrısına bakar ve bu cevapta tutmadı: ya araç yanlış, ya argümanlardan biri eksik, fazla ya da farklı, ya da model hiç araç çağırmadan cevap yazdı. Araç çağrıları adımına dönüp hangisi olduğuna bakabilirsin. Döngü {s_adimTr} istek sürdü. Şeritteki iki çubuk aracı seçmeyi ve argümanları doldurmayı ayrı gösterir."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu isteğin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  puan-kayitsiz:
+    baslik: "Kayıt henüz yok"
+    kisa: "Puan"
+    metin: "Bu isteğin cevabı henüz kaydedilmedi, bu yüzden puanı da yok. Kayıt gelince aynı kuralla puanlanır. Kaydı olmayan istek oranlara girmez."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir cevap modelin davranışını göstermez; oranlar sonraki adımlarda."
+  oranlar:
+    baslik: "Bütün isteklerde"
+    kisa: "Oranlar"
+    metin: "Aynı ölçü {ogeSayisi} isteğin hepsine uygulandı. Büyük modelde ilk çağrıda doğru aracı seçme oranı yüzde {aracTr:0}, aracı doğru argümanlarla çağırma oranı yüzde {oranTr:0}. Doğru argüman oranı doğru araç oranını geçemez, çünkü argümanlar yalnızca araç doğruysa tutabilir. Ortalama çıkış tokenı {cikis0Tr:0}."
+  model:
+    baslik: "Küçük model"
+    kisa: "Küçük model"
+    metin: "Aynı istekler OpenAI'nin açık ağırlıklı küçük gpt-oss modeline de gönderildi; sağda onun son cevabı, şeritte onun oranları. Küçük modelde doğru araç oranı yüzde {aracKTr:0}, doğru argüman oranı yüzde {oranKTr:0}; ortalama çıkış tokenı {cikisK0Tr:0}. İki modeli karşılaştırırken şuna bak: fark aracı seçmekte mi, argümanları doldurmakta mı?"
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Dil modeli yalnızca metin üretir; stok adedini bilmez, iade kaydı açamaz. Araç kullanımı bu sınırı aşmanın yoludur: model hangi işin yapılacağını yazar, işi kod yapar. Sohbet ürünlerindeki web araması, kod çalıştırma, dosya okuma ve başka uygulamalara bağlanma da aynı döngüyle çalışır. Toolformer çalışması bir modelin araç çağırmayı kendi ürettiği örneklerden öğrenebildiğini gösterdi. Aracın gerçek bir işlem yaptığı yerde argümanlar kodla denetlenir ve önemli işlemler kullanıcının onayına bağlanır. Birkaç adım süren görevler sonraki konuda."
+hesap:
+  - "büyük model: doğru araç yüzde {aracTr:0}, doğru argümanlar yüzde {oran0Tr:0}"
+  - "küçük model: doğru araç yüzde {aracKTr:0}, doğru argümanlar yüzde {oranK0Tr:0}"
+  - "ortalama çıkış tokenı: büyük {cikis0Tr:0}, küçük {cikisK0Tr:0}"
+  - "kayıtlı istek: {nTr} / {ogeSayisi}"
+girdiler:
+  oge:
+    etiket: "İstek"
+    ipucu: "0 ile 14 arası. İlk dördü stok, sonraki dördü kargo, sonraki dördü sipariş, son üçü iade isteği."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "beklenen çağrı"
+  dogruCevap: "doğru araç, doğru argümanlar"
+  baslikPrompt: "prompt"
+  baslikCevap: "büyük modelin cevabı"
+  baslikKucuk: "küçük modelin cevabı"
+  puan: "ölçü: ilk araç çağrısı"
+  puanIki: "döngü {s_adimTr} istek sürdü"
+  baslikOzet: "doğru araç ve argümanlar"
+dene: "İstek kaydırıcısıyla dört aracın isteklerini sırayla dene ve araç çağrıları adımında modelin argümanları mesajdan nasıl çıkardığına bak. 2, 10 ve 14 numaralı isteklerde argümanla ilgisi olmayan bir sayı da geçer: model hangi sayıyı argümana koyuyor? Sahnenin altındaki bağlantılar promptu Claude'da ya da ChatGPT'de açar; orada dükkanın araçları yoktur, modelin bu durumda ne yaptığına bak."
+cozumluSoru:
+  soru: "Bir modele 12 istek gönderiliyor. 10 istekte ilk çağrının aracı doğru; bunların 7 tanesinde argümanlar da beklenenle aynı. Doğru araç ve doğru argüman oranları kaçtır?"
+  adimlar:
+    - "Doğru araç oranı 10 / 12 = yüzde 83,3."
+    - "Doğru argüman oranı 7 / 12 = yüzde 58,3."
+    - "Aradaki 3 istekte model doğru aracı seçti ama argümanları yanlış doldurdu."
+  cevap: "Yüzde 83,3 ve yüzde 58,3. Argümanlar yalnızca araç doğruysa tutabildiği için ikinci oran birinciyi geçemez."
+sorular:
+  - soru: "Araç çağrısında fonksiyonu kim çalıştırır?"
+    secenekler:
+      - "Modeli çağıran kod"
+      - "Model kendi içinde"
+      - "Kullanıcının tarayıcısı"
+    dogru: 0
+    aciklama: "Model yalnızca aracın adını ve argümanlarını JSON olarak yazar. Kod fonksiyonu çalıştırır ve sonucu yeni bir mesaj olarak modele geri gönderir."
+  - soru: "Model bir aracı nasıl tanır?"
+    secenekler:
+      - "İstekle gönderilen ad, açıklama ve argüman şemasından"
+      - "Fonksiyonun kaynak kodunu okuyarak"
+      - "Aracı eğitim verisinde gördüğü için"
+    dogru: 0
+    aciklama: "Model fonksiyonun kodunu görmez. Açıklama belirsizse yanlış aracı seçebilir; araç açıklaması da promptun bir parçasıdır."
+  - soru: "Araç döngüsü ne zaman biter?"
+    secenekler:
+      - "Model araç çağırmadan düz bir metin yazınca ya da adım sınırına gelince"
+      - "Her araç bir kez çağrılınca"
+      - "İlk araç sonucu gelince"
+    dogru: 0
+    aciklama: "Model sonucu okuduktan sonra yeni bir araç çağırabilir. Adım sınırı, modelin döngüde takılıp sınırsız istek harcamasını önler."
+  - soru: "İade kaydı açan bir araçta argümanlar neden kodla denetlenir?"
+    secenekler:
+      - "Model yanlış bir sipariş numarası ya da neden yazabilir ve araç gerçek bir işlem yapar"
+      - "JSON biçimi modelden modele değişir"
+      - "Denetim token sayısını azaltır"
+    dogru: 0
+    aciklama: "Bu dükkanın iade aracı her argümanı denetler: sipariş var mı, teslim edildi mi, 14 gün geçti mi. Hata modele okunur bir mesaj olarak döner ve model müşteriye bunu açıklayabilir."
+kaynaklar:
+  - eser: "Schick ve diğerleri, Toolformer: Language Models Can Teach Themselves to Use Tools, NeurIPS, 2023"
+    baslik: "Toolformer: Language Models Can Teach Themselves to Use Tools"
+yardim:
+  - urun: Claude
+    baslik: "Use connectors to extend Claude's capabilities"
+    adres: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+  - urun: ChatGPT
+    baslik: "Connected apps in ChatGPT"
+    adres: "https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt"
+---

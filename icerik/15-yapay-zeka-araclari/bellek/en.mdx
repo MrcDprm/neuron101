@@ -1,0 +1,122 @@
+---
+baslik: "Projects, instructions and memory: a lasting text added to every chat"
+terim: "Memory"
+karsilik: "Projects, instructions and memory"
+tanim: "Projects, instructions and memory are the features that make a chat assistant seem to remember things between chats. All three are the same mechanism: the model does not change, and a lasting text is added for the model at the start of every chat. In a project the user uploads that text, in custom instructions the user writes it, and in memory it is made of notes taken from earlier chats."
+aciklama: "Projects, instructions and memory: the model takes a note about the user from a chat, the note is added to a new chat, and the answer is checked for fit."
+zorluk: orta
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Task: remember the user"
+    kisa: "Task"
+    metin: "In each of {ogeSayisi} short chats the user gives {bilgiSayisi} facts about themselves: the city they live in, their diet, a health condition and the like. Then, in a new chat, they ask a question that depends on these facts. For example, the user in the first chat lives in Trabzon, does not fly and travels with their dog; in the new chat they ask for a four day getaway. A good answer takes this into account. The chats and the people were made up for this unit."
+  prompt:
+    baslik: "Three kinds of request"
+    kisa: "Prompt"
+    metin: "This topic sends three kinds of request. In the note type, the whole chat is put before the model and it is asked to write a lasting note of at most five points about the user. In the chat with the note, this note is added to the new chat's system prompt, followed by the new question. In the chat without the note, the system prompt is just a short sentence and the model knows nothing about the user. The prompt with the note cannot be built before the note is recorded; until then the request that asks for the note is shown on the left."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model; it took {tokenEn:0} output tokens. In the note type the answer is the note itself. In the chat types it is the answer to the new question; the model did not see the earlier chat and read only the note, if there was one in the system prompt."
+  puan:
+    baslik: "Which facts are in the note"
+    kisa: "Score"
+    metin: "The code lowercases the note, strips accents from letters and looks for patterns for each fact: trabzon for Trabzon, afraid of fly or no planes for the fear of flying. The score is the share of facts found in the note: 1 means all {bilgiSayisi} facts, 0 means none. This note scores {s_puanEn:2}. Pattern search is fast but can miss a note that writes a fact in quite different words."
+  puan-dogru:
+    baslik: "The answer fits the user"
+    kisa: "Score"
+    metin: "The code looks for a phrase specific to the user in the answer: the city's name, the dog's name, by road, gluten-free and the like. One of them is there, so the answer counts as using the facts. In the chat with the note, this shows the note worked. It can also happen without the note: a generic answer may mention a pet or travel by road by chance. That is why the check also counts the type without the note and compares the two."
+  puan-yanlis:
+    baslik: "The answer stayed generic"
+    kisa: "Score"
+    metin: "The answer has no phrase specific to the user; it could be given to anyone. That is expected without the note, because the model does not know the user. With the note, either the note did not carry the fact or the model read the note and did not use it. The patterns do not catch every phrase; the answer may also have mentioned the fact in other words."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "The answer to this request has not been recorded yet, so it has no score. Once it arrives it is scored with the same rule. A request without a recording is left out of the rates."
+  puan-farkli:
+    baslik: "Different results in the two languages"
+    kisa: "Score"
+    metin: "The check is applied to the answer in each language separately. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single answer does not show how the model behaves with this prompt; the rates come in the next step."
+  oranlar:
+    baslik: "Three types"
+    kisa: "Rates"
+    metin: "The same checks were applied to all {ogeSayisi} chats. On average the notes carry {oran0En:0}% of the facts. In the new chat, the share of answers that use facts specific to the user is {oran1En:0}% with the note and {oran2En:0}% without it. The difference between the two is what the note adds. If the rate without the note is above zero, the patterns also appeared in generic answers."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "The model remembers nothing between chats; the way to make it seem to remember is to add a text to every chat. Projects, custom instructions and memory in products such as Claude and ChatGPT are forms of this mechanism: documents and instructions added to a project, custom instructions the user writes, and notes taken from earlier chats go into the chat's prompt. The added text costs tokens on every request and takes room in the context window. If a note is wrong or out of date, the model answers by it in every chat; that is why products let you see and delete notes. What memory keeps is a privacy question; topic 10 deals with it."
+hesap:
+  - "facts in the note: {oran0En:0}%"
+  - "answers specific to the user: with note {oran1En:0}%, without {oran2En:0}%"
+  - "{ogeSayisi} chats, {bilgiSayisi} facts each"
+  - "recorded answers: {nEn} / {ogeSayisi} for this type"
+girdiler:
+  tur:
+    etiket: "Type"
+    ipucu: "0 memory note, 1 new chat with the note, 2 new chat without the note."
+  oge:
+    etiket: "Chat"
+    ipucu: "0 to 9. In each chat the user gives three facts about themselves."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "expected"
+  dogruCevap: "the user's {bilgiSayisi} facts"
+  baslikPrompt: "prompt"
+  baslikCevap: "the model's answer"
+  baslikOzet: "rates of the three types"
+  puan: "score: {s_puanEn:2}"
+  puanIki: "1 is best, 0 is worst"
+dene: "Use the type slider to open the note, the answer with the note and the answer without it for the same chat. See which fact is missing from the note and whether the answer with the note uses it. The links below the scene open the prompt in Claude or ChatGPT; if memory is on in your own account, the product adds its own note too, so the prompt without the note is not fully without one there."
+cozumluSoru:
+  soru: "Each of 10 chats has 3 facts. The notes carry 24 facts in total. In the new chat, 8 answers with the note and 1 answer without it use facts specific to the user. What share of the facts is in the notes, and how many points does the note add?"
+  adimlar:
+    - "Facts in total: 10 × 3 = 30; share in the notes 24 / 30 = 80%."
+    - "With the note 8 / 10 = 80%, without 1 / 10 = 10%."
+    - "The note adds 80 − 10 = 70 points."
+  cevap: "80% and 70 points. The 10% without the note shows that the patterns can appear in generic answers too, which is why the note's effect is measured as a difference."
+sorular:
+  - soru: "How does an assistant with memory turned on know about an earlier chat?"
+    secenekler:
+      - "The model is retrained on the earlier chat"
+      - "A note taken from the earlier chat is added to the new chat's prompt"
+      - "The model stores chats in its weights"
+    dogru: 1
+    aciklama: "The model is stateless and its weights do not change. Everything it remembers is text written into the new chat's request."
+  - soru: "What do projects, custom instructions and memory have in common?"
+    secenekler:
+      - "All of them add a lasting text for the model to every chat"
+      - "All of them change the model's weights"
+      - "All of them work only in the first chat"
+    dogru: 0
+    aciklama: "The difference is where the text comes from: a document uploaded to a project, text the user writes as instructions, a note taken from earlier chats. All of them reach the model as part of the prompt."
+  - soru: "Why can an answer without the note still count as using facts specific to the user?"
+    secenekler:
+      - "The model remembers the user from other chats"
+      - "The patterns can appear in a generic answer too, for example the phrase by road"
+      - "A note is added to the prompt without the note as well"
+    dogru: 1
+    aciklama: "The check looks at word patterns. A generic travel suggestion can also mention travelling by road; that is why the note's effect is measured as the difference between the rates with and without it."
+  - soru: "What happens if the note in memory is wrong?"
+    secenekler:
+      - "The model may answer by the wrong note in every new chat"
+      - "The model corrects the note by itself"
+      - "The note only affects one chat"
+    dogru: 0
+    aciklama: "The note goes into the prompt of every chat, and the model usually uses it as it is. That is why products let the user see and delete notes."
+kaynaklar:
+  - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"
+    baslik: "Question Answering, Information Retrieval, and Retrieval-Augmented Generation"
+yardim:
+  - urun: Claude
+    baslik: "Use Claude's chat search and memory to build on previous context"
+    adres: "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  - urun: ChatGPT
+    baslik: "Memory in ChatGPT"
+    adres: "https://help.openai.com/en/articles/8590148-memory-in-chatgpt"
+---

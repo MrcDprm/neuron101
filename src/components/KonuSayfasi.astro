@@ -111,6 +111,7 @@ const yapisal = konuVerisi(siteAdresi(Astro.site), {
       cozumluSoru={m.cozumluSoru}
       sorular={m.sorular}
       kaynaklar={m.kaynaklar}
+      yardim={m.yardim}
       ilgili={ilgili}
       onKosul={onKosul}
       onceki={onceki}
@@ -172,6 +173,22 @@ const yapisal = konuVerisi(siteAdresi(Astro.site), {
               ))
             }
           </ul>
+          {
+            m.yardim.length > 0 && (
+              <>
+                <h3>{ui.urundeNasil}</h3>
+                <ul>
+                  {m.yardim.map((y) => (
+                    <li>
+                      <a href={y.adres} rel="noopener noreferrer">
+                        {y.urun}: <span lang="en">{y.baslik}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )
+          }
         </section>
       </div>
     </noscript>
