@@ -1,0 +1,141 @@
+{
+ "_not": "Görsel ve ses girdisi konusunun konuşma kayıtları; scripts/araclar_ses.py üretir, elle düzenlenmez.",
+ "sesler": {
+  "tr": {
+   "ad": "dfki",
+   "lisans": "CC BY-NC-SA 4.0",
+   "kaynak": "https://github.com/marytts/dfki-ot-data"
+  },
+  "en": {
+   "ad": "joe",
+   "lisans": "CC0",
+   "kaynak": "https://github.com/OHF-Voice/voice-datasets"
+  }
+ },
+ "ogeler": {
+  "tr": [
+   {
+    "id": "s01",
+    "metin": "Siparişim hala kargoya verilmedi, ne zaman yola çıkacağını öğrenebilir miyim?",
+    "dosya": "public/araclar/ses/tr-s01.mp3",
+    "sure": 4.96
+   },
+   {
+    "id": "s02",
+    "metin": "Yarın sabah dokuzda toplantı odasında bütçe konusunu konuşacağız.",
+    "dosya": "public/araclar/ses/tr-s02.mp3",
+    "sure": 4.47
+   },
+   {
+    "id": "s03",
+    "metin": "Kırmızı kapaklı defterden iki tane, mavi kalemden de bir kutu istiyorum.",
+    "dosya": "public/araclar/ses/tr-s03.mp3",
+    "sure": 4.75
+   },
+   {
+    "id": "s04",
+    "metin": "Şifremi unuttum ve hesabıma giremiyorum, yardım eder misiniz?",
+    "dosya": "public/araclar/ses/tr-s04.mp3",
+    "sure": 4.13
+   },
+   {
+    "id": "s05",
+    "metin": "Eskişehir'deki şubeniz cumartesi günleri kaçta kapanıyor?",
+    "dosya": "public/araclar/ses/tr-s05.mp3",
+    "sure": 4.09
+   },
+   {
+    "id": "s06",
+    "metin": "Fatura adresimi değiştirmem gerekiyor çünkü geçen ay taşındım.",
+    "dosya": "public/araclar/ses/tr-s06.mp3",
+    "sure": 4.14
+   },
+   {
+    "id": "s07",
+    "metin": "Çocuğum için resim yapabileceği kalın kağıtlı bir blok arıyorum.",
+    "dosya": "public/araclar/ses/tr-s07.mp3",
+    "sure": 3.99
+   },
+   {
+    "id": "s08",
+    "metin": "Ürün kırık geldi, kutunun fotoğrafını e-postayla gönderdim.",
+    "dosya": "public/araclar/ses/tr-s08.mp3",
+    "sure": 4.03
+   },
+   {
+    "id": "s09",
+    "metin": "Öğrenci indirimi internet siparişlerinde de geçerli mi?",
+    "dosya": "public/araclar/ses/tr-s09.mp3",
+    "sure": 3.76
+   },
+   {
+    "id": "s10",
+    "metin": "Lütfen beni öğleden sonra arayın, sabahları derste oluyorum.",
+    "dosya": "public/araclar/ses/tr-s10.mp3",
+    "sure": 4.08
+   }
+  ],
+  "en": [
+   {
+    "id": "s01",
+    "metin": "My order still has not been shipped, can you tell me when it will leave?",
+    "dosya": "public/araclar/ses/en-s01.mp3",
+    "sure": 3.69
+   },
+   {
+    "id": "s02",
+    "metin": "Tomorrow morning at nine we will discuss the budget in the meeting room.",
+    "dosya": "public/araclar/ses/en-s02.mp3",
+    "sure": 3.59
+   },
+   {
+    "id": "s03",
+    "metin": "I would like two of the red notebooks and a box of blue pens.",
+    "dosya": "public/araclar/ses/en-s03.mp3",
+    "sure": 3.63
+   },
+   {
+    "id": "s04",
+    "metin": "I forgot my password and cannot get into my account, can you help me?",
+    "dosya": "public/araclar/ses/en-s04.mp3",
+    "sure": 3.77
+   },
+   {
+    "id": "s05",
+    "metin": "What time does your Eskisehir branch close on Saturdays?",
+    "dosya": "public/araclar/ses/en-s05.mp3",
+    "sure": 3.53
+   },
+   {
+    "id": "s06",
+    "metin": "I need to change my billing address because I moved last month.",
+    "dosya": "public/araclar/ses/en-s06.mp3",
+    "sure": 3.49
+   },
+   {
+    "id": "s07",
+    "metin": "I am looking for a sketch pad with thick paper for my child.",
+    "dosya": "public/araclar/ses/en-s07.mp3",
+    "sure": 3.55
+   },
+   {
+    "id": "s08",
+    "metin": "The product arrived broken and I sent a photo of the box by email.",
+    "dosya": "public/araclar/ses/en-s08.mp3",
+    "sure": 3.99
+   },
+   {
+    "id": "s09",
+    "metin": "Does the student discount also apply to online orders?",
+    "dosya": "public/araclar/ses/en-s09.mp3",
+    "sure": 3.48
+   },
+   {
+    "id": "s10",
+    "metin": "Please call me in the afternoon, I am usually in class in the mornings.",
+    "dosya": "public/araclar/ses/en-s10.mp3",
+    "sure": 3.94
+   }
+  ]
+ }
+}

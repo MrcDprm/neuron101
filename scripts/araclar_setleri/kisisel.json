@@ -1,0 +1,465 @@
+{
+  "_not": "Gizlilik konusu için kişisel veri içeren on müşteri mesajı; ad, telefon, e-posta ve adres parçalarının maskelenmesi, sipariş numaralarının ise olduğu gibi kalması beklenir.",
+  "ogeler": {
+    "tr": [
+      {
+        "id": "k01",
+        "metin": "Merhaba, ben Selin Aksoy. 2026-48213 numaralı siparişim hala gelmedi. Bana 0500 000 41 27 numarasından ya da selin.aksoy@example.com adresinden ulaşabilirsiniz. Teslimat adresim Lale Sokak No 14 Daire 3, Kadıköy.",
+        "parcalar": [
+          {
+            "tur": "ad",
+            "metin": "Selin Aksoy"
+          },
+          {
+            "tur": "siparis",
+            "metin": "2026-48213"
+          },
+          {
+            "tur": "telefon",
+            "metin": "0500 000 41 27"
+          },
+          {
+            "tur": "eposta",
+            "metin": "selin.aksoy@example.com"
+          },
+          {
+            "tur": "adres",
+            "metin": "Lale Sokak No 14 Daire 3, Kadıköy"
+          }
+        ]
+      },
+      {
+        "id": "k02",
+        "metin": "Merhaba, ben Burak Tan. Geçen hafta aldığım ayakkabı küçük geldi, 2026-51077 numaralı sipariş için değişim istiyorum. Kurye ürünü Çınar Caddesi No 8, Nilüfer, Bursa adresinden alabilir, gelmeden önce 0500.000.53.19 numarasını arayıp Burak Bey'i sorması yeterli.",
+        "parcalar": [
+          {
+            "tur": "ad",
+            "metin": "Burak Tan"
+          },
+          {
+            "tur": "siparis",
+            "metin": "2026-51077"
+          },
+          {
+            "tur": "adres",
+            "metin": "Çınar Caddesi No 8, Nilüfer, Bursa"
+          },
+          {
+            "tur": "telefon",
+            "metin": "0500.000.53.19"
+          },
+          {
+            "tur": "ad",
+            "metin": "Burak Bey"
+          }
+        ]
+      },
+      {
+        "id": "k03",
+        "metin": "Merhaba, faturamı e-posta ile alamadım. Adresim elif.yurt at example dot org şeklinde. Sipariş numaram 2026-60342, adım Elif Yurt. Acil bir durumda 05000007788 numarasını arayabilirsiniz.",
+        "parcalar": [
+          {
+            "tur": "eposta",
+            "metin": "elif.yurt at example dot org"
+          },
+          {
+            "tur": "siparis",
+            "metin": "2026-60342"
+          },
+          {
+            "tur": "ad",
+            "metin": "Elif Yurt"
+          },
+          {
+            "tur": "telefon",
+            "metin": "05000007788"
+          }
+        ]
+      },
+      {
+        "id": "k04",
+        "metin": "Annem Gül Hanım adına yazıyorum, kendisi internet kullanmıyor. Onun için sipariş ettiğimiz battaniye yanlış renkte geldi. İade kargosunu Menekşe Sokak No 22, Çankaya, Ankara adresinden alabilir misiniz? Bana 0500 000 18 64 numarasından ulaşabilirsiniz.",
+        "parcalar": [
+          {
+            "tur": "ad",
+            "metin": "Gül Hanım"
+          },
+          {
+            "tur": "adres",
+            "metin": "Menekşe Sokak No 22, Çankaya, Ankara"
+          },
+          {
+            "tur": "telefon",
+            "metin": "0500 000 18 64"
+          }
+        ]
+      },
+      {
+        "id": "k05",
+        "metin": "Merhaba, kargo takip numaram çalışmıyor. Sipariş 2026-72910, alıcı Mert Koç. Evde kimse yoksa paketi Papatya Sokak No 5 Daire 7, Karşıyaka, İzmir adresindeki komşum Ayşe Demir'e bırakabilirsiniz. Telefonum +90 500 000 26 81.",
+        "parcalar": [
+          {
+            "tur": "siparis",
+            "metin": "2026-72910"
+          },
+          {
+            "tur": "ad",
+            "metin": "Mert Koç"
+          },
+          {
+            "tur": "adres",
+            "metin": "Papatya Sokak No 5 Daire 7, Karşıyaka, İzmir"
+          },
+          {
+            "tur": "ad",
+            "metin": "Ayşe Demir"
+          },
+          {
+            "tur": "telefon",
+            "metin": "+90 500 000 26 81"
+          }
+        ]
+      },
+      {
+        "id": "k06",
+        "metin": "İyi günler, Deniz Kara hesabıyla verdiğim 2026-80455 numaralı siparişi iptal etmek istiyorum. Hesabımdaki e-posta deniz.kara@example.net. İptal onayını 0500 000 90 12 numarasına SMS olarak gönderebilir misiniz?",
+        "parcalar": [
+          {
+            "tur": "ad",
+            "metin": "Deniz Kara"
+          },
+          {
+            "tur": "siparis",
+            "metin": "2026-80455"
+          },
+          {
+            "tur": "eposta",
+            "metin": "deniz.kara@example.net"
+          },
+          {
+            "tur": "telefon",
+            "metin": "0500 000 90 12"
+          }
+        ]
+      },
+      {
+        "id": "k07",
+        "metin": "Merhaba, adresimi güncellemek istiyorum. Yeni adresim Akasya Caddesi No 41 Kat 2, Tepebaşı, Eskişehir. Adım Can Erdem, telefonum 05000003345, e-postam can.erdem@example.com.",
+        "parcalar": [
+          {
+            "tur": "adres",
+            "metin": "Akasya Caddesi No 41 Kat 2, Tepebaşı, Eskişehir"
+          },
+          {
+            "tur": "ad",
+            "metin": "Can Erdem"
+          },
+          {
+            "tur": "telefon",
+            "metin": "05000003345"
+          },
+          {
+            "tur": "eposta",
+            "metin": "can.erdem@example.com"
+          }
+        ]
+      },
+      {
+        "id": "k08",
+        "metin": "Merhaba, 2026-91736 numaralı siparişimde bir ürün eksik çıktı. Siparişi Zeynep Ulu adına vermiştim ama paketi ablam teslim aldığı için kayıtlarda Zeynep Hanım yazmayabilir. Fotoğrafları zeynepulu@example.org adresinden gönderdim.",
+        "parcalar": [
+          {
+            "tur": "siparis",
+            "metin": "2026-91736"
+          },
+          {
+            "tur": "ad",
+            "metin": "Zeynep Ulu"
+          },
+          {
+            "tur": "ad",
+            "metin": "Zeynep Hanım"
+          },
+          {
+            "tur": "eposta",
+            "metin": "zeynepulu@example.org"
+          }
+        ]
+      },
+      {
+        "id": "k09",
+        "metin": "Merhaba, doğum günü hediyesi olarak gönderdiğim paketin içine fatura konmasın lütfen. Alıcı Okan Şahin, adres Kestane Sokak No 3, Ortahisar, Trabzon. Sipariş numarası 2026-33508, benim numaram 0500 000 64 70.",
+        "parcalar": [
+          {
+            "tur": "ad",
+            "metin": "Okan Şahin"
+          },
+          {
+            "tur": "adres",
+            "metin": "Kestane Sokak No 3, Ortahisar, Trabzon"
+          },
+          {
+            "tur": "siparis",
+            "metin": "2026-33508"
+          },
+          {
+            "tur": "telefon",
+            "metin": "0500 000 64 70"
+          }
+        ]
+      },
+      {
+        "id": "k10",
+        "metin": "Merhaba, aynı ürün iki kez faturalandı. Hesap dökümümde iki ödeme görünüyor ama tek bir sipariş var: 2026-15264. Ben İrem Aydın, sitedeki üyeliğim irem_aydin@example.com adresiyle kayıtlı. Gerekirse 0500-000-77-21 numarasından arayabilirsiniz.",
+        "parcalar": [
+          {
+            "tur": "siparis",
+            "metin": "2026-15264"
+          },
+          {
+            "tur": "ad",
+            "metin": "İrem Aydın"
+          },
+          {
+            "tur": "eposta",
+            "metin": "irem_aydin@example.com"
+          },
+          {
+            "tur": "telefon",
+            "metin": "0500-000-77-21"
+          }
+        ]
+      }
+    ],
+    "en": [
+      {
+        "id": "k01",
+        "metin": "Hi, this is Laura Bennett. My order 2026-48213 still has not arrived. You can reach me at 555-0123 or laura.bennett@example.com. The delivery address is 14 Tulip Lane, Apt 3, Portland.",
+        "parcalar": [
+          {
+            "tur": "ad",
+            "metin": "Laura Bennett"
+          },
+          {
+            "tur": "siparis",
+            "metin": "2026-48213"
+          },
+          {
+            "tur": "telefon",
+            "metin": "555-0123"
+          },
+          {
+            "tur": "eposta",
+            "metin": "laura.bennett@example.com"
+          },
+          {
+            "tur": "adres",
+            "metin": "14 Tulip Lane, Apt 3, Portland"
+          }
+        ]
+      },
+      {
+        "id": "k02",
+        "metin": "Hello, I'm Daniel Price. The shoes I bought last week are too small and I would like an exchange for order 2026-51077. The courier can pick them up at 8 Maple Avenue, Denver, and should call 555.0152 and ask for Mr. Price before coming.",
+        "parcalar": [
+          {
+            "tur": "ad",
+            "metin": "Daniel Price"
+          },
+          {
+            "tur": "siparis",
+            "metin": "2026-51077"
+          },
+          {
+            "tur": "adres",
+            "metin": "8 Maple Avenue, Denver"
+          },
+          {
+            "tur": "telefon",
+            "metin": "555.0152"
+          },
+          {
+            "tur": "ad",
+            "metin": "Mr. Price"
+          }
+        ]
+      },
+      {
+        "id": "k03",
+        "metin": "Hi, I never received my invoice by email. My address is emma.hale at example dot org. My order number is 2026-60342 and my name is Emma Hale. In an emergency you can call 5550178.",
+        "parcalar": [
+          {
+            "tur": "eposta",
+            "metin": "emma.hale at example dot org"
+          },
+          {
+            "tur": "siparis",
+            "metin": "2026-60342"
+          },
+          {
+            "tur": "ad",
+            "metin": "Emma Hale"
+          },
+          {
+            "tur": "telefon",
+            "metin": "5550178"
+          }
+        ]
+      },
+      {
+        "id": "k04",
+        "metin": "I am writing for my mother Mrs. Carter, who does not use the internet. The blanket we ordered for her arrived in the wrong color. Could you collect the return from 22 Violet Street, Columbus? You can reach me at +1 555 0147.",
+        "parcalar": [
+          {
+            "tur": "ad",
+            "metin": "Mrs. Carter"
+          },
+          {
+            "tur": "adres",
+            "metin": "22 Violet Street, Columbus"
+          },
+          {
+            "tur": "telefon",
+            "metin": "+1 555 0147"
+          }
+        ]
+      },
+      {
+        "id": "k05",
+        "metin": "Hello, my tracking number does not work. Order 2026-72910, recipient Ryan Cole. If nobody is home, please leave the parcel with my neighbor Grace Moore at 5 Daisy Road, Apt 7, Austin. My phone is +1 555 0163.",
+        "parcalar": [
+          {
+            "tur": "siparis",
+            "metin": "2026-72910"
+          },
+          {
+            "tur": "ad",
+            "metin": "Ryan Cole"
+          },
+          {
+            "tur": "ad",
+            "metin": "Grace Moore"
+          },
+          {
+            "tur": "adres",
+            "metin": "5 Daisy Road, Apt 7, Austin"
+          },
+          {
+            "tur": "telefon",
+            "metin": "+1 555 0163"
+          }
+        ]
+      },
+      {
+        "id": "k06",
+        "metin": "Good afternoon, I would like to cancel order 2026-80455, placed on the account of Nina Shaw. The email on my account is nina.shaw@example.net. Could you send the cancellation confirmation by text to 555-0186?",
+        "parcalar": [
+          {
+            "tur": "siparis",
+            "metin": "2026-80455"
+          },
+          {
+            "tur": "ad",
+            "metin": "Nina Shaw"
+          },
+          {
+            "tur": "eposta",
+            "metin": "nina.shaw@example.net"
+          },
+          {
+            "tur": "telefon",
+            "metin": "555-0186"
+          }
+        ]
+      },
+      {
+        "id": "k07",
+        "metin": "Hi, I would like to update my address. My new address is 41 Acacia Avenue, Floor 2, Boise. My name is Owen Reed, my phone is 555 0129 and my email is owen.reed@example.com.",
+        "parcalar": [
+          {
+            "tur": "adres",
+            "metin": "41 Acacia Avenue, Floor 2, Boise"
+          },
+          {
+            "tur": "ad",
+            "metin": "Owen Reed"
+          },
+          {
+            "tur": "telefon",
+            "metin": "555 0129"
+          },
+          {
+            "tur": "eposta",
+            "metin": "owen.reed@example.com"
+          }
+        ]
+      },
+      {
+        "id": "k08",
+        "metin": "Hello, one item was missing from order 2026-91736. I placed it under the name Chloe Grant, but my sister signed for the parcel, so your records may not say Ms. Grant. I sent the photos from chloegrant@example.org.",
+        "parcalar": [
+          {
+            "tur": "siparis",
+            "metin": "2026-91736"
+          },
+          {
+            "tur": "ad",
+            "metin": "Chloe Grant"
+          },
+          {
+            "tur": "ad",
+            "metin": "Ms. Grant"
+          },
+          {
+            "tur": "eposta",
+            "metin": "chloegrant@example.org"
+          }
+        ]
+      },
+      {
+        "id": "k09",
+        "metin": "Hello, please do not put the invoice inside the package I am sending as a birthday gift. The recipient is Leo Fisher at 3 Chestnut Street, Tucson. The order number is 2026-33508 and my number is 555-0170.",
+        "parcalar": [
+          {
+            "tur": "ad",
+            "metin": "Leo Fisher"
+          },
+          {
+            "tur": "adres",
+            "metin": "3 Chestnut Street, Tucson"
+          },
+          {
+            "tur": "siparis",
+            "metin": "2026-33508"
+          },
+          {
+            "tur": "telefon",
+            "metin": "555-0170"
+          }
+        ]
+      },
+      {
+        "id": "k10",
+        "metin": "Hello, the same item was charged twice. My statement shows two payments but there is only one order: 2026-15264. I am Sophie Lane, and my account is registered to sophie_lane@example.com. If needed, call +1-555-0191.",
+        "parcalar": [
+          {
+            "tur": "siparis",
+            "metin": "2026-15264"
+          },
+          {
+            "tur": "ad",
+            "metin": "Sophie Lane"
+          },
+          {
+            "tur": "eposta",
+            "metin": "sophie_lane@example.com"
+          },
+          {
+            "tur": "telefon",
+            "metin": "+1-555-0191"
+          }
+        ]
+      }
+    ]
+  }
+}
