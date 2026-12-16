@@ -8,9 +8,9 @@ zorluk: kolay
 sure: 7
 adimlar:
   gorev:
-    baslik: "Task: extract the order from a message"
+    baslik: "Task: extract an order"
     kisa: "Task"
-    metin: "One of {ogeSayisi} customer messages sent to a stationery shop. So that a program can process the order, a JSON object with four fields is extracted from the message: product, quantity, city and whether the customer wants a return. The expected answer is below. The city field must hold the province, but the messages often name only a district: Tepebaşı is in Eskişehir, Atakum in Samsun."
+    metin: "One of {ogeSayisi} messages sent to a stationery shop. A JSON object with four fields is extracted from it: product, quantity, city and whether the customer wants a return. The expected answer is below. The city must be the province, but messages often name only a district: Tepebaşı is in Eskişehir."
   prompt:
     baslik: "Prompt"
     kisa: "Prompt"

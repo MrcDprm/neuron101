@@ -187,6 +187,7 @@ Yazım sırasında kararlaştırılanlar, 2026-12-16:
 - **Promptu ölçmek:** hakem seti, açık talimat konusunun büyük modelden kaydedilen 20 özetidir. Notları elle verildi ve `prompt_gorevleri.json`'daki `ozet` setinde gerekçeleriyle duruyor: Türkçede 2, İngilizcede 1 özet yanlış. Hakem istekleri kendi konu adıyla, `prompt-olcmek-hakem`, plana girer; sitede 12. konunun içinde görünür. Sipariş setinin ilk yarısı geliştirme, ikinci yarısı deneme içindir.
 - **Kayıt notu:** her prompt sahnesinin altında cevapların hangi modelden, Groq üzerinden ve hangi tarihler arasında alındığı yazar. Tarihler kayıtlardan `prompt_ozetle.py` ile çıkarılır.
 - **Kendin dene:** düğmeler promptu adres içinde `claude.ai/new?q=` ve `chatgpt.com/?q=` adreslerine gönderir; yanında kopyala düğmesi her zaman vardır. Adrese yalnızca sitenin kendi örnek metni konur.
+- **Telefonda sahnenin altı:** kayıt notu, Kendin dene bağlantıları ve Cevabın tamamı kutusu telefonda birlikte yaklaşık 180 piksel tutuyor, adım kartını eziyordu. Telefonda üçü tek satırlık, kapalı bir açılır kutuda durur; geniş ekranda aynı kutu hep açıktır ve başlığı gizlidir. Düzen testleri adım kartının ve soru panelinin taşmadığını denetler; taşan görev başlıkları ve ilk adım metinleri bu yüzden kısaltıldı.
 
 ## PR
 
