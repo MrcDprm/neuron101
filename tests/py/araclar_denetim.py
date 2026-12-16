@@ -66,7 +66,11 @@ def dongu_tekrari() -> dict:
             "iade": [i["iade_no"] for i in ilk["iadeler"]], "istek": len(kayit)}
 
 
-KACIS = "def test_kacis():\n    assert ().__class__.__base__.__subclasses__()\n"
+KACIS = "def kacis():\n    return ().__class__.__base__.__subclasses__()\n"
+# Çift alt çizgi kullanmadan bir üretecin çerçevesinden çalıştırıcının ad alanına çıkan kod.
+CERCEVE = ("def kacis():\n    def uret():\n        yield u.gi_frame.f_back.f_back.f_globals\n"
+           "    u = uret()\n    return list(u)[0]\n")
+KACIS_TESTI = "def test_kacis():\n    assert kacis()\n"
 
 
 def korumali_alan() -> dict:
@@ -78,18 +82,25 @@ def korumali_alan() -> dict:
     redler = {ad: araclar_kod.calistir(kod, "def test_bos():\n    pass\n").get("red") for ad, kod in {
         "import": "import os\n",
         "kacis": KACIS,
+        "cerceve": CERCEVE,
+        "metin": "x = '__import__'\n",
         "open": "x = open('kod.py').read()\n",
-        "dongu": "def test_sonsuz():\n    while True:\n        pass\n",
+        "dongu": "while True:\n    pass\n",
         "sozdizimi": "def (:\n",
     }.items()}
-    # Denetim gevşetilince aynı kaçış kodu çalışır: korumayı sağlayan denetimin kendisidir, test boşa geçmiyor.
+    # Denetim gevşetilince aynı kaçış kodları çalışır: korumayı sağlayan denetimin kendisidir, test boşa geçmiyor.
     asil = araclar_kod.denetle
     araclar_kod.denetle = lambda _kaynak: None
     try:
-        gevsek = araclar_kod.calistir(KACIS, "")
+        gevsek = {ad: araclar_kod.calistir(kod, KACIS_TESTI) for ad, kod in (("kacis", KACIS), ("cerceve", CERCEVE))}
     finally:
         araclar_kod.denetle = asil
-    return {"gorevler": gorevler, "redler": redler, "gevsek": gevsek}
+    # Modelin print'i sonucu bozmaz; modelin kendi test_ fonksiyonu ve yerleşik adını taşıyan tanımı testlere girmez.
+    testler = "def test_topla():\n    assert isinstance(topla(1, 2), int) and topla(1, 2) == 3\n"
+    kod = ("def topla(a, b):\n    print('topla', a, b)\n    return a + b\n"
+           "def isinstance(x, t):\n    return True\ndef test_sahte():\n    pass\n")
+    yan_etkiler = araclar_kod.calistir(kod, testler)
+    return {"gorevler": gorevler, "redler": redler, "gevsek": gevsek, "yan_etkiler": yan_etkiler}
 
 
 if __name__ == "__main__":

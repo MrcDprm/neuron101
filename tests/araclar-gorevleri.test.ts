@@ -14,7 +14,8 @@ interface Sonuc {
   kod: {
     gorevler: { id: string; hatali: { gecti: number; toplam: number }; duzeltilmis: { gecti: number; toplam: number } }[];
     redler: Record<string, string | undefined>;
-    gevsek: { gecti: number; toplam: number; red?: string };
+    gevsek: Record<string, { gecti: number; toplam: number; red?: string }>;
+    yan_etkiler: { gecti: number; toplam: number; hatalar: unknown[]; red?: string };
   };
 }
 let s: Sonuc;
@@ -53,13 +54,22 @@ describe('kod görevlerinin korumalı alanı', () => {
     expect(s.kod.redler).toEqual({
       import: 'import',
       kacis: 'çift alt çizgili ad',
+      cerceve: 'yasak öznitelik: f_globals',
+      metin: 'çift alt çizgili metin',
       open: 'yasak çağrı: open',
       dongu: '2 saniyede bitmedi',
       sozdizimi: 'sözdizimi hatası, satır 1',
     });
   });
 
-  it('denetim gevşetilince aynı kaçış kodu çalışır: korumayı denetim sağlıyor', () => {
-    expect(s.kod.gevsek).toEqual({ gecti: 1, toplam: 1, hatalar: [] });
+  it('denetim gevşetilince aynı kaçış kodları çalışır: korumayı denetim sağlıyor', () => {
+    expect(s.kod.gevsek).toEqual({
+      kacis: { gecti: 1, toplam: 1, hatalar: [] },
+      cerceve: { gecti: 1, toplam: 1, hatalar: [] },
+    });
+  });
+
+  it('modelin print çıktısı, kendi testi ve yerleşik adındaki tanımı sonucu değiştirmez', () => {
+    expect(s.kod.yan_etkiler).toEqual({ gecti: 1, toplam: 1, hatalar: [] });
   });
 });

@@ -94,35 +94,43 @@ from openai import OpenAI
 istemci = OpenAI(base_url="https://api.groq.com/openai/v1", api_key=os.environ["GROQ_API_KEY"])'''
 
 # Kod görevinin üç aracı. Colab zaten ayrı bir makinedir; yine de model kodu ayrı bir süreçte ve süre sınırıyla
-# çalışır. Kayıtta kullanılan denetim scripts/araclar_kod.py'dedir.
-KOD_ARACLARI = '''import subprocess, sys, tempfile
+# çalışır. Kayıtta kullanılan denetim scripts/araclar_kod.py'dedir. Sonuç bir dosyaya yazılır, modelin print'i onu
+# bozmaz; yalnızca test dosyasındaki testler sayılır.
+KOD_ARACLARI = '''import ast, subprocess, sys, tempfile
 
 CALISTIRICI = """
-import json
+import json, sys
 ortam = {}
 sonuc = {"gecti": 0, "toplam": 0, "hatalar": []}
-exec(open("kod.py", encoding="utf-8").read() + "\\\\n" + open("testler.py", encoding="utf-8").read(), ortam)
-for ad in [a for a in list(ortam) if a.startswith("test_") and callable(ortam[a])]:
+exec(open("kod.py", encoding="utf-8").read(), ortam)
+for ad in [a for a in ortam if a.startswith("test_")]:
+    del ortam[ad]
+exec(open("testler.py", encoding="utf-8").read(), ortam)
+for ad in sys.argv[1:]:
     sonuc["toplam"] += 1
     try:
         ortam[ad]()
         sonuc["gecti"] += 1
     except Exception as h:
         sonuc["hatalar"].append(ad + ": " + type(h).__name__)
-print(json.dumps(sonuc))
+open("sonuc.json", "w", encoding="utf-8").write(json.dumps(sonuc))
 """
 
 
 def testleri_calistir(kod, testler):
+    adlar = [d.name for d in ast.parse(testler).body if isinstance(d, ast.FunctionDef) and d.name.startswith("test_")]
     with tempfile.TemporaryDirectory() as k:
         open(k + "/kod.py", "w", encoding="utf-8").write(kod)
         open(k + "/testler.py", "w", encoding="utf-8").write(testler)
         try:
-            p = subprocess.run([sys.executable, "-I", "-c", CALISTIRICI], cwd=k, capture_output=True,
+            p = subprocess.run([sys.executable, "-I", "-c", CALISTIRICI, *adlar], cwd=k, capture_output=True,
                                text=True, timeout=10)
         except subprocess.TimeoutExpired:
             return {"gecti": 0, "toplam": 0, "hatalar": ["süre doldu"]}
-    return json.loads(p.stdout) if p.returncode == 0 else {"gecti": 0, "toplam": 0, "hatalar": [p.stderr[-300:]]}
+        if p.returncode != 0:
+            return {"gecti": 0, "toplam": 0, "hatalar": [p.stderr[-300:]]}
+        with open(k + "/sonuc.json", encoding="utf-8") as f:
+            return json.load(f)
 
 
 class KodAraclari:
