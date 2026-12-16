@@ -10,7 +10,7 @@ adimlar:
   parcalar:
     baslik: "The parts of an assistant"
     kisa: "Parts"
-    metin: "On the left is a generic chat window; it is not any product's screen, only the elements every chat product has. An assistant has five parts. The model produces the text. The system prompt tells the model how to behave and is not shown to the user. The conversation history is the messages so far. Tools let the model search or run code. The interface brings them together. On the right is the request that will go to the model: before the chat starts it holds only the system prompt."
+    metin: "On the left is a generic chat window. An assistant has five parts. The model produces the text. The system prompt tells it how to behave and is hidden from the user. The history is the messages so far. Tools let it search or run code. The interface joins them. On the right is the request that goes to the model."
   ilk-tur:
     baslik: "First turn"
     kisa: "Turn 1"
@@ -55,8 +55,8 @@ cozumluSoru:
 sorular:
   - soru: "How does the model know the first message on the second turn?"
     secenekler:
-      - "The application puts the first message and answer into the request again"
-      - "The model saved the message into its weights on the first turn"
+      - "The app puts the first message and answer into the request again"
+      - "The model saved it into its weights on the first turn"
       - "The provider keeps the chat open inside the model"
     dogru: 0
     aciklama: "The model is stateless. Everything it knows on the second turn is written in that request: the system prompt, the first message, the first answer and the new message."

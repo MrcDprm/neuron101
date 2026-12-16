@@ -8,9 +8,9 @@ zorluk: kolay
 sure: 8
 adimlar:
   gorev:
-    baslik: "Görev: fişten tutar, grafikten etiket, sesten metin"
+    baslik: "Görev: fiş, grafik ve ses"
     kisa: "Görev"
-    metin: "Bu konunun iki türü var. Görsel türünde her dilde betikle çizilmiş {ogeSayisi} görsel var: beşi bir alışveriş fişi, beşi çubuk grafiği. Model fişin toplam tutarını ya da en yüksek çubuğun etiketini yazmalı. Ses türünde her dilde {ogeSayisi} kısa konuşma kaydı var; model söyleneni yazıya dökmeli. Türkçe sesler Piper ses sentezleyicisinin dfki sesiyle üretildi; lisansı CC BY-NC-SA 4.0, kaynağı https://github.com/marytts/dfki-ot-data. İngilizce sesler joe sesiyle üretildi, lisansı CC0. Her görselin değeri ve her kaydın metni bilindiği için puanlama kodla yapılır."
+    metin: "Bu konunun iki türü var. Görsel türünde her dilde betikle çizilmiş {ogeSayisi} görsel var: beşi alışveriş fişi, beşi çubuk grafiği. Model fişin toplamını ya da en yüksek çubuğun etiketini yazmalı. Ses türünde her dilde {ogeSayisi} kısa konuşma kaydı var; model söyleneni yazıya dökmeli. Doğru değerler bilindiği için puanlama kodla yapılır."
   prompt:
     baslik: "Görsel nasıl token olur"
     kisa: "Prompt"
@@ -83,7 +83,7 @@ cozumluSoru:
 sorular:
   - soru: "Görsel bir dil modeline nasıl girer?"
     secenekler:
-      - "Küçük parçalara bölünür, her parça bir token olur ve metin tokenlarıyla aynı diziye girer"
+      - "Küçük parçalara bölünür; her parça bir token olur ve metin tokenlarıyla aynı diziye girer"
       - "Önce yazıya çevrilir, model yalnızca bu yazıyı okur"
       - "Modele yalnızca dosyanın adı gönderilir"
     dogru: 0

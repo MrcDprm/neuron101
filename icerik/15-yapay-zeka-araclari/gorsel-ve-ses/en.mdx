@@ -8,9 +8,9 @@ zorluk: kolay
 sure: 8
 adimlar:
   gorev:
-    baslik: "Task: a total from a receipt, a label from a chart, text from speech"
+    baslik: "Task: receipt, chart and speech"
     kisa: "Task"
-    metin: "This topic has two types. In the image type there are {ogeSayisi} images drawn by a script in each language: five are shopping receipts, five are bar charts. The model should write the receipt's total or the label of the highest bar. In the audio type there are {ogeSayisi} short speech recordings in each language; the model should write down what is said. The Turkish recordings were made with the dfki voice of the Piper speech synthesizer; its licence is CC BY-NC-SA 4.0, its source https://github.com/marytts/dfki-ot-data. The English recordings were made with the joe voice, licensed CC0. Since every image's value and every recording's text is known, scoring is done in code."
+    metin: "This topic has two types. In the image type there are {ogeSayisi} script-drawn images per language: five receipts and five bar charts. The model should write the receipt's total or the highest bar's label. In the audio type there are {ogeSayisi} short recordings per language to write down. The right values are known, so scoring is done in code."
   prompt:
     baslik: "How an image becomes tokens"
     kisa: "Prompt"
@@ -83,7 +83,7 @@ cozumluSoru:
 sorular:
   - soru: "How does an image enter a language model?"
     secenekler:
-      - "It is split into small patches, each patch becomes a token, and the tokens join the text tokens in one sequence"
+      - "It is split into small patches; each becomes a token and joins the text tokens in one sequence"
       - "It is first turned into text, and the model reads only that text"
       - "Only the file name is sent to the model"
     dogru: 0

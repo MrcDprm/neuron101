@@ -8,9 +8,9 @@ zorluk: orta
 sure: 8
 adimlar:
   gorev:
-    baslik: "Task: an answer based on the articles that can be checked"
+    baslik: "Task: a checkable answer"
     kisa: "Task"
-    metin: "Pafta is a planning app made up for this unit; its help centre has forty short articles. Each of the {ogeSayisi} questions is answered in a single article. The embedding search from the topic on working with documents found the three most similar articles for each question; on the left are this question and those three articles. For some questions the search missed the right article: then the answer is not in these three."
+    metin: "Pafta is an app made up for this unit, with forty short help articles. Each of the {ogeSayisi} questions is answered in one article. Embedding search found the three closest articles for each; on the left are the question and those three. Sometimes it missed the right one: then the answer is not in them."
   prompt:
     baslik: "Prompt"
     kisa: "Prompt"
@@ -84,7 +84,7 @@ sorular:
       - "When the quote is very similar to a sentence in the article"
     dogru: 0
     aciklama: "The check is a text search: case, Turkish letters and spaces are simplified, then the quote is searched for in the articles. Meaning is not compared; a sentence with a single changed word is not found."
-  - soru: "The quote appears word for word in the articles. Does this show that the answer is correct?"
+  - soru: "The quote appears word for word in the articles. Does that prove the answer correct?"
     secenekler:
       - "Yes, if the quote is real the answer is correct too"
       - "No, a real sentence may not support the answer"

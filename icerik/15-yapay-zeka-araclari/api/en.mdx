@@ -10,7 +10,7 @@ adimlar:
   is:
     baslik: "The job: two units' records"
     kisa: "Job"
-    metin: "The answers in units 14 and 15 of this site were taken through Groq's API and recorded. On the left is the total of all requests to the large gpt-oss model: {istek:b} requests, {giris:b} input tokens, {cikis:b} output tokens. The numbers were added up from the usage data Groq returns with every answer. Because of the daily limit on Groq's free tier the recording was spread over {gunSayisi} days and nothing was paid; the next steps work out what the same job would cost if it were paid."
+    metin: "The answers in units 14 and 15 were recorded through Groq's API. On the left is the total of all requests to the large gpt-oss model: {istek:b} requests, {giris:b} input and {cikis:b} output tokens. The free tier's daily limit spread the recording over {gunSayisi} days and nothing was paid; the next steps work out what the same job would cost if paid."
   fiyatlar:
     baslik: "Price per million tokens"
     kisa: "Prices"
@@ -59,7 +59,7 @@ cozumluSoru:
     - "Total 0.24 dollars; 30 times is 0.24 × 30 = 7.2 dollars."
   cevap: "0.24 dollars, 7.2 dollars a month. Output is a quarter of the input in tokens and still makes up half of the cost."
 sorular:
-  - soru: "How is the cost of using an API worked out?"
+  - soru: "How is the cost of an API worked out?"
     secenekler:
       - "Input and output tokens are multiplied by their own prices and added"
       - "The number of requests is multiplied by a fixed fee"
@@ -82,7 +82,7 @@ sorular:
     aciklama: "Whoever opens the page can see everything that is sent to the browser. The key stays on the server, and the browser only sends requests to your server."
   - soru: "Why are the Claude costs in this topic approximate?"
     secenekler:
-      - "Claude uses a different tokenizer and writes answers of different length to the same question"
+      - "Claude has its own tokenizer and writes answers of a different length"
       - "Claude does not count tokens"
       - "Claude prices are given per request"
     dogru: 0

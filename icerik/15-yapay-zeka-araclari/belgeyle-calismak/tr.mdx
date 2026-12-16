@@ -8,9 +8,9 @@ zorluk: orta
 sure: 8
 adimlar:
   gorev:
-    baslik: "Görev: yardım merkezinden cevap vermek"
+    baslik: "Görev: makaleden cevap vermek"
     kisa: "Görev"
-    metin: "Pafta bu ünite için uydurulmuş bir planlama uygulaması; yardım merkezinde hesap, takvim, fatura, abonelik ve hata kodları üzerine {makaleSayisi} kısa makale var. {ogeSayisi} sorunun her birinin cevabı tek bir makalede yazılı. Soruların bir kısmı makaledeki kelimeleri kullanmaz, şifre yerine gizli sözcük der. Bir kısmı P-417 gibi bir hata kodunu sorar, geri kalanı makaleyle aynı kelimeleri kullanır."
+    metin: "Pafta bu ünite için uydurulmuş bir planlama uygulaması; yardım merkezinde hesap, fatura, abonelik ve hata kodları üzerine {makaleSayisi} kısa makale var. {ogeSayisi} sorunun her birinin cevabı tek bir makalede. Bir kısmı şifre yerine gizli sözcük der, bir kısmı P-417 gibi bir hata kodunu sorar, geri kalanı makalenin kendi kelimelerini kullanır."
   prompt:
     baslik: "Prompt"
     kisa: "Prompt"
@@ -92,7 +92,7 @@ sorular:
   - soru: "Doğru makale ilk üçte değilse ne olur?"
     secenekler:
       - "Model makaleyi kendi belleğinden bulur"
-      - "Model doğru makaleyi hiç görmez; doğru davranış cevabın makalelerde olmadığını söylemektir"
+      - "Model onu hiç görmez; doğru davranış cevabın makalelerde olmadığını söylemektir"
       - "Arama kendiliğinden yeniden yapılır"
     dogru: 1
     aciklama: "Model yalnızca promptta olanı görür. Pafta bu ünite için uydurulduğu için model makaleyi eğitiminden de bilemez."
@@ -103,10 +103,10 @@ sorular:
       - "Model nadir kelimeleri daha iyi anlar"
     dogru: 0
     aciklama: "Her makalede geçen bir kelime hangi makalenin doğru olduğunu söylemez. P-417 gibi yalnızca bir makalede geçen bir ifade ise doğrudan onu gösterir; BM25'in idf çarpanı bunu sayıya çevirir."
-  - soru: "Bu konuda ziyaretçi neden kendi sorusunu gömme aramasıyla aratamaz?"
+  - soru: "Ziyaretçi burada neden kendi sorusunu gömme aramasıyla deneyemez?"
     secenekler:
       - "Gömme araması yalnızca İngilizce çalışır"
-      - "Sorunun vektörü tarayıcıda üretilemez; vektörler önceden hesaplandı"
+      - "Sorunun vektörü tarayıcıda üretilemez; vektörler önceden üretildi"
       - "Gömme araması her soruda ücret ister"
     dogru: 1
     aciklama: "Makalelerin ve hazır soruların vektörleri gömme modeliyle bir kez hesaplanıp siteye kondu. Benzerlik tarayıcıda hesaplanır, ama yeni bir sorunun vektörü için modelin kendisi gerekir."

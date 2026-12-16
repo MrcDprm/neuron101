@@ -10,7 +10,7 @@ adimlar:
   is:
     baslik: "İş: iki ünitenin kayıtları"
     kisa: "İş"
-    metin: "Bu sitenin 14. ve 15. ünitelerindeki cevaplar Groq'un API'siyle alınıp kaydedildi. Solda büyük gpt-oss modeline giden bütün isteklerin toplamı: {istek:b} istek, {giris:b} giriş tokenı, {cikis:b} çıkış tokenı. Sayılar Groq'un her cevapla döndürdüğü kullanım bilgisinden toplandı. Kayıtlar Groq'un ücretsiz katmanındaki günlük sınır yüzünden {gunSayisi} güne yayıldı ve hiçbir şey ödenmedi; sonraki adımlar aynı iş ücretli olsaydı ne tutacağını hesaplar."
+    metin: "14. ve 15. ünitelerin cevapları Groq'un API'siyle kaydedildi. Solda büyük gpt-oss modeline giden bütün isteklerin toplamı: {istek:b} istek, {giris:b} giriş ve {cikis:b} çıkış tokenı. Ücretsiz katmanın günlük sınırı yüzünden kayıt {gunSayisi} güne yayıldı ve hiçbir şey ödenmedi; sonraki adımlar aynı işin ücretli fiyatını hesaplar."
   fiyatlar:
     baslik: "Milyon token başına fiyat"
     kisa: "Fiyatlar"
@@ -69,7 +69,7 @@ sorular:
   - soru: "Sunucu 429 durum koduyla dönerse ne yapılır?"
     secenekler:
       - "İstek hemen ve aralıksız yeniden gönderilir"
-      - "Söylenen süre ya da giderek uzayan aralıklarla beklenip yeniden denenir"
+      - "Söylenen süre ya da uzayan aralıklarla beklenip yeniden denenir"
       - "Anahtar değiştirilir"
     dogru: 1
     aciklama: "429 hız sınırının aşıldığını söyler. Aralıksız yeniden denemek sınırı daha da zorlar; retry-after başlığındaki süre kadar ya da her denemede iki katına çıkan bir süre beklenir. Günlük sınırda beklemek yetmez, ertesi gün sürdürülür."
@@ -82,7 +82,7 @@ sorular:
     aciklama: "Tarayıcıya giden her şeyi sayfayı açan kişi görebilir. Anahtar sunucuda kalır, tarayıcı yalnızca senin sunucuna istek atar."
   - soru: "Bu konudaki Claude maliyetleri neden yaklaşıktır?"
     secenekler:
-      - "Claude farklı bir tokenlayıcı kullanır ve aynı soruya farklı uzunlukta cevap yazar"
+      - "Claude kendi tokenlayıcısını kullanır ve farklı uzunlukta cevap yazar"
       - "Claude token saymaz"
       - "Claude fiyatları istek başına verilir"
     dogru: 0

@@ -8,9 +8,9 @@ zorluk: orta
 sure: 8
 adimlar:
   gorev:
-    baslik: "Task: answer from a help centre"
+    baslik: "Task: answer from an article"
     kisa: "Task"
-    metin: "Pafta is a planning app made up for this unit; its help centre has {makaleSayisi} short articles on accounts, calendars, invoices, subscriptions and error codes. Each of the {ogeSayisi} questions is answered in a single article. Some questions do not use the article's words and say secret word instead of password. Some ask about an error code such as P-417, and the rest use the same words as the article."
+    metin: "Pafta is a planning app made up for this unit; its help centre has {makaleSayisi} short articles on accounts, invoices, subscriptions and error codes. Each of the {ogeSayisi} questions is answered in one article. Some say secret word instead of password, some ask about an error code like P-417, the rest use the article's own words."
   prompt:
     baslik: "Prompt"
     kisa: "Prompt"
@@ -92,7 +92,7 @@ sorular:
   - soru: "What happens if the right article is not in the top three?"
     secenekler:
       - "The model finds the article from its own memory"
-      - "The model never sees the right article; the right behaviour is to say the answer is not in the articles"
+      - "The model never sees it; the right behaviour is to say the answer is not in the articles"
       - "The search runs again by itself"
     dogru: 1
     aciklama: "The model sees only what is in the prompt. Pafta was made up for this unit, so the model cannot know the article from training either."
@@ -103,10 +103,10 @@ sorular:
       - "The model understands rare words better"
     dogru: 0
     aciklama: "A word that appears in every article does not say which one is right. A phrase that appears in only one article, such as P-417, points straight to it; BM25's idf factor turns this into a number."
-  - soru: "Why can a visitor not run their own question through embedding search in this topic?"
+  - soru: "Why can a visitor not try their own question with embedding search here?"
     secenekler:
       - "Embedding search works only in English"
-      - "The question's vector cannot be made in the browser; the vectors were computed in advance"
+      - "The question's vector cannot be made in the browser; vectors were made in advance"
       - "Embedding search charges for every question"
     dogru: 1
     aciklama: "The vectors of the articles and the ready questions were computed once with the embedding model and shipped with the site. Similarity is computed in the browser, but a new question's vector needs the model itself."

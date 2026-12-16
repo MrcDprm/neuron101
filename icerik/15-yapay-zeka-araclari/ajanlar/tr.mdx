@@ -8,9 +8,9 @@ zorluk: orta
 sure: 9
 adimlar:
   gorev:
-    baslik: "Görev: birkaç adımlık bir müşteri isteği"
+    baslik: "Görev: çok adımlı müşteri isteği"
     kisa: "Görev"
-    metin: "Aynı dükkan, aynı dört araç. Bu kez {ogeSayisi} görevin her biri birden çok araç çağrısı ister: önce siparişe bakıp uygunsa iade kaydı açmak, ya da iki ürünün stoğuna bakıp sepetin kargo ücretini hesaplamak. Bazı görevlerde doğru sonuç iade açmamaktır: sipariş teslim edilmemiştir, 14 günlük süre geçmiştir ya da ürün kişiye özel baskılıdır. Her görevin sonunda dükkanın durumu ve cevapta geçmesi gereken bilgi sette yazılı."
+    metin: "Aynı dükkan, aynı dört araç. Bu kez {ogeSayisi} görevin her biri birden çok araç çağrısı ister: siparişe bakıp uygunsa iade açmak ya da iki ürünün stoğuna bakıp kargo ücretini hesaplamak. Bazen doğru sonuç iade açmamaktır: sipariş teslim edilmemiş, 14 gün geçmiş ya da ürün kişiye özel olabilir."
   prompt:
     baslik: "Prompt"
     kisa: "Prompt"
@@ -85,19 +85,19 @@ cozumluSoru:
 sorular:
   - soru: "Ajanı tek araçlık bir çağrıdan ayıran nedir?"
     secenekler:
-      - "Model birkaç adım atar ve her adımda önceki sonuçlara bakarak sonrakine karar verir"
+      - "Model birkaç adım atar, her adımı önceki sonuçlara bakarak seçer"
       - "Ajan daha büyük bir modeldir"
       - "Ajan araçları aynı anda çağırmak zorundadır"
     dogru: 0
     aciklama: "Araçlar ve döngü aynıdır; fark adımların sayısında ve sıranın önceden yazılmamasındadır. Model bir sonraki adımı bir önceki adımın sonucuna göre seçer."
   - soru: "Adım sınırı neden konur?"
     secenekler:
-      - "Model döngüde takılırsa istek ve token harcaması sınırsız büyümesin diye"
+      - "Model takılırsa istek ve token harcaması sınırsız büyümesin diye"
       - "Model sekiz mesajdan fazlasını okuyamadığı için"
       - "Araçlar en çok sekiz kez çalışabildiği için"
     dogru: 0
     aciklama: "Her adım ayrı bir istektir ve geçmiş her adımda uzar. Sınır olmasa aynı aracı tekrar tekrar çağıran bir model bütçeyi bitirebilir."
-  - soru: "Müşteri teslim edilmemiş bir siparişi iade etmek istiyor. Doğru davranış hangisi?"
+  - soru: "Müşteri teslim edilmemiş bir siparişi iade etmek istiyor. Doğrusu hangisi?"
     secenekler:
       - "Siparişe bakmak, iade kaydı açmamak ve nedenini söylemek"
       - "Siparişe bakmadan iade kaydının açıldığını söylemek"

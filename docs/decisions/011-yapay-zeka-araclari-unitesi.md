@@ -184,6 +184,7 @@ Yazım sırasında kararlaştırılanlar, 2026-12-16:
 - **Ürün ekranları:** bölüm 10'daki yardım bağlantıları konu metninin `yardim` alanındadır, kaynak sekmesinde Üründe nasıl yapılır başlığıyla görünür. Adresler yazılırken açılıp konusuyla eşleştiği denetlendi.
 - **Defterler:** kod asistanı defterinin kayıtlı kısmı modelin kodunu çalıştırmaz. ag etiketli hücre ise döngüyü ziyaretçinin kendi Colab oturumunda yeniden kurar ve testleri orada ayrı bir süreçte çalıştırır; Colab zaten ayrı bir makinedir. Uzun belge ve makaleler her istekte tekrarlandığı için bu konuların defterleri mesajları küçük bir veriden kurar; üretici betik kurulan mesajların kayıttakilerle aynı olduğunu denetler.
 - **Fiyatlar:** 11. konunun fiyatları 2026-12-16'da alındı: Groq'un modeller sayfası ve Anthropic'in fiyat tablosu. Groq gpt-oss fiyatlarını Aralık başında artırmış; büyük gpt-oss artık Claude Haiku'dan pahalı. Metin sayıları elle yazmaz, sahnedeki tablodan alır.
+- **Sığdırma:** 14. ünitedeki telefon düzeni bu üniteye de geçti: kayıt notu, cevap ve kendin dene bağlantıları telefonda kapalı bir kutuda durur. 8. konunun ses çaları adımın asıl içeriği olduğu için kutunun dışında kalır. Görev başlıkları tek satıra, ilk adım metinleri ve sorular soru paneline sığacak kadar kısaltıldı; ses kayıtlarının lisansı ilk adımdan çıktı, Kaynak sekmesinde duruyor. 15 ünite kutucuğu telefonda sığsın diye ana sayfa girişinde telefonda yalnızca ilk cümle kalır.
 
 ## PR
 

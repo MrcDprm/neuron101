@@ -8,9 +8,9 @@ zorluk: orta
 sure: 8
 adimlar:
   gorev:
-    baslik: "Görev: mesajı göndermeden önce maskelemek"
+    baslik: "Görev: göndermeden maskelemek"
     kisa: "Görev"
-    metin: "Bir çevrimiçi mağazanın destek ekibi müşteri mesajlarını bir modele özetletmek istiyor. Göndermeden önce mesajdaki kişisel bilgi gizlenmeli: ad, telefon, e-posta ve adres. Sipariş numarası kişisel bilgi değildir ve kalmalıdır, yoksa ekip siparişi bulamaz. {ogeSayisi} kurgusal mesajda gizlenmesi gereken her parça sette işaretli; e-postalar example alan adını kullanır."
+    metin: "Bir mağazanın destek ekibi müşteri mesajlarını bir modele özetletmek istiyor. Göndermeden önce kişisel bilgi gizlenmeli: ad, telefon, e-posta ve adres. Sipariş numarası kişisel değildir ve kalmalı, yoksa sipariş bulunamaz. {ogeSayisi} kurgusal mesajda gizlenecek her parça sette işaretli."
   prompt:
     baslik: "Prompt"
     kisa: "Prompt"
@@ -96,9 +96,9 @@ sorular:
     aciklama: "Model başka bir sunucuda çalışıyorsa gizlenmek istenen bilgi maskelenmeden önce oraya ulaşır. Yerelde çalışan bir model ya da önce kodla maskeleme bu riski azaltır. Model ayrıca her seferinde aynı sonucu garanti etmez."
   - soru: "Bir sohbet asistanına yazdığın mesaj için hangisi doğrudur?"
     secenekler:
-      - "Mesaj yalnızca senin cihazında işlenir"
-      - "Mesaj modelin ağırlıklarına hemen yazılır"
-      - "Mesaj sağlayıcının sunucusuna gider; saklanması ve eğitimde kullanılması sağlayıcının ayarlarına bağlıdır"
+      - "Yalnızca senin cihazında işlenir"
+      - "Modelin ağırlıklarına hemen yazılır"
+      - "Sağlayıcının sunucusuna gider; saklanıp eğitimde kullanılması onun ayarlarına bağlıdır"
     dogru: 2
     aciklama: "Model sağlayıcının sunucusunda çalışır; mesaj, yüklenen dosyalar ve geçmiş oraya gider. Model konuşma sırasında öğrenmez, mesaj ağırlıklara yazılmaz; eğitimde kullanılırsa bu daha sonraki bir eğitimde olur."
 kaynaklar:

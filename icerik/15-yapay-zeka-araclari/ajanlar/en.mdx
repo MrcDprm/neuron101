@@ -8,9 +8,9 @@ zorluk: orta
 sure: 9
 adimlar:
   gorev:
-    baslik: "Task: a customer request that takes several steps"
+    baslik: "Task: a request in several steps"
     kisa: "Task"
-    metin: "The same shop, the same four tools. This time each of the {ogeSayisi} tasks needs more than one tool call: look at an order and open a return if it qualifies, or check the stock of two products and work out the shipping cost of the basket. In some tasks the right outcome is not to open a return: the order has not been delivered, the 14 day period has passed or the item is personalised. The set says what state the shop should be in at the end of each task and what the answer must contain."
+    metin: "The same shop and four tools. Each of the {ogeSayisi} tasks needs several tool calls: check an order and open a return if it qualifies, or check two products' stock and work out shipping. Sometimes the right outcome is no return: the order is undelivered, 14 days have passed or the item is personalised."
   prompt:
     baslik: "Prompt"
     kisa: "Prompt"
@@ -85,19 +85,19 @@ cozumluSoru:
 sorular:
   - soru: "What sets an agent apart from a single tool call?"
     secenekler:
-      - "The model takes several steps and at each one decides the next by looking at earlier results"
+      - "The model takes several steps, deciding each one from earlier results"
       - "An agent is a larger model"
       - "An agent must call its tools at the same time"
     dogru: 0
     aciklama: "The tools and the loop are the same; the difference is the number of steps and that the order is not written out beforehand. The model picks the next step from the result of the previous one."
   - soru: "Why is there a step limit?"
     secenekler:
-      - "So that requests and tokens do not grow without end if the model gets stuck in the loop"
+      - "So requests and tokens cannot grow without end if the model gets stuck"
       - "Because the model cannot read more than eight messages"
       - "Because the tools can run at most eight times"
     dogru: 0
     aciklama: "Every step is a separate request and the history grows at each step. Without a limit, a model that calls the same tool again and again could use up the budget."
-  - soru: "A customer wants to return an order that has not been delivered. What is the right behaviour?"
+  - soru: "A customer wants to return an undelivered order. What is right?"
     secenekler:
       - "Look at the order, do not open a return and say why"
       - "Say the return was opened without looking at the order"

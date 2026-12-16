@@ -8,9 +8,9 @@ zorluk: orta
 sure: 8
 adimlar:
   gorev:
-    baslik: "Task: mask the message before sending it"
+    baslik: "Task: mask before sending"
     kisa: "Task"
-    metin: "An online shop's support team wants a model to summarise customer messages. Before sending, the personal data in each message has to be hidden: name, phone, email and address. The order number is not personal data and has to stay, or the team cannot find the order. In {ogeSayisi} made-up messages every part that should be hidden is marked in the set; the emails use the example domain."
+    metin: "A shop's support team wants a model to summarise customer messages. Before sending, personal data must be hidden: name, phone, email and address. The order number is not personal and must stay, or the order cannot be found. In {ogeSayisi} made-up messages every part to hide is marked."
   prompt:
     baslik: "Prompt"
     kisa: "Prompt"
@@ -96,9 +96,9 @@ sorular:
     aciklama: "If the model runs on another server, the data to be hidden reaches it before it is masked. A model that runs locally, or masking with code first, reduces this risk. The model also does not guarantee the same result every time."
   - soru: "Which is true for a message you type to a chat assistant?"
     secenekler:
-      - "The message is processed only on your device"
-      - "The message is written into the model's weights at once"
-      - "The message goes to the provider's servers; whether it is kept and used for training depends on the provider's settings"
+      - "It is processed only on your device"
+      - "It is written into the model's weights at once"
+      - "It goes to the provider's servers; their settings decide if it is kept or used for training"
     dogru: 2
     aciklama: "The model runs on the provider's servers; the message, uploaded files and history go there. The model does not learn during the conversation and the message is not written into its weights; if it is used for training, that happens in a later training run."
 kaynaklar:
