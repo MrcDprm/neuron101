@@ -1,7 +1,8 @@
 """Bir konunun defterini Jupyter olmadan çalıştırır ve beklenen hücresinin çıktısını yazar.
 
 Kütüphane hücreleri, örneğin PyTorch, atlanır: karşılaştırma yalnızca sıfırdan yazılmış koda dayanır,
-böylece test makinesine büyük kütüphaneler kurulmaz. Kullanım: python -I scripts/defter_calistir.py <defter.ipynb>
+böylece test makinesine büyük kütüphaneler kurulmaz. ag etiketli hücreler de atlanır: bunlar bir dil modeline
+istek atar ve anahtar ister; testte defter kayıtlı cevaplarla çalışır. Karar kaydı 010, bölüm 5. Kullanım: python -I scripts/defter_calistir.py <defter.ipynb>
 """
 
 import contextlib
@@ -19,7 +20,7 @@ def calistir(yol: str) -> str:
         if hucre["cell_type"] != "code":
             continue
         etiketler = hucre.get("metadata", {}).get("tags", [])
-        if "kutuphane" in etiketler:
+        if "kutuphane" in etiketler or "ag" in etiketler:
             continue
         tampon = io.StringIO()
         with contextlib.redirect_stdout(tampon):
