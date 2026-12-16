@@ -3,18 +3,18 @@ baslik: "Bağlam penceresi: uzun belgenin ortasında kalan bilgi"
 terim: "Context window"
 karsilik: "Bağlam penceresi"
 tanim: "Bağlam penceresi, bir modelin tek bir istekte okuyabildiği en fazla token sayısıdır. Sistem promptu, konuşma geçmişi, eklenen belgeler ve modelin cevabı bu sınırın içine sığmalıdır. Pencereye sığan her şeyi model aynı kolaylıkla kullanmaz; uzun bir metnin ortasındaki bilgi, başındaki ve sonundakinden daha sık gözden kaçabilir."
-aciklama: "Bağlam penceresi nedir: uzun bir yönergenin başına, ortasına ya da sonuna bir bilgi konur ve modelin o bilgiyi bulma oranı karşılaştırılır."
+aciklama: "Bağlam penceresi nedir: uzun bir el kitabının başına, ortasına ya da sonuna bir bilgi konur ve modelin o bilgiyi bulma oranı karşılaştırılır."
 zorluk: orta
 sure: 7
 adimlar:
   gorev:
-    baslik: "Görev: yönergedeki bilgiyi bulmak"
+    baslik: "Görev: el kitabındaki bilgiyi bulmak"
     kisa: "Görev"
     metin: "Yeşilyaka Kent Kitaplığı Vakfı bu ünite için uyduruldu; personel el kitabı Türkçede yaklaşık {belgeTokenTr} token tutar. {ogeSayisi} bilgi cümlesinden biri el kitabının başına, ortasına ya da sonuna konur ve model o bilgiyle ilgili soruyu cevaplar: bir dolabın şifresi, bir toplantının günü gibi. Bilgi el kitabında başka yerde geçmez."
   prompt:
     baslik: "Prompt"
     kisa: "Prompt"
-    metin: "Solda modele giden mesaj: kısa bir giriş, el kitabının tamamı, soru ve cevabı yalnızca yönergeye dayanarak tek cümleyle verme isteği. El kitabı sahneye sığmaz; alttaki şerit onun {parcaSayisi} parçasıdır ve kırmızı parça bilgi cümlesidir. Bu türde bilgi {yerNo}. parçada. Bilgi okunsun diye ayrıca blok olarak da gösterildi; modele giden metinde yalnızca şeritteki yerinde durur."
+    metin: "Solda modele giden mesaj: kısa bir giriş, el kitabının tamamı, soru ve cevabı yalnızca el kitabına dayanarak tek cümleyle verme isteği. El kitabı sahneye sığmaz; alttaki şerit onun {parcaSayisi} parçasıdır ve kırmızı parça bilgi cümlesidir. Bu yerleşimde bilgi {yerNo}. parçada. Bilgi okunsun diye ayrıca blok olarak da gösterildi; modele giden metinde yalnızca şeritteki yerinde durur."
   cevap:
     baslik: "Modelin cevabı"
     kisa: "Cevap"
@@ -26,7 +26,7 @@ adimlar:
   puan-yanlis:
     baslik: "Bilgi kaçtı"
     kisa: "Puan"
-    metin: "Beklenen parçalardan en az biri cevapta yok. Model bilginin yönergede olmadığını söylemiş, başka bir paragraftaki benzer bir bilgiyi vermiş ya da tahmin etmiş olabilir. Bilgi el kitabının {yerNo}. parçasındaydı. Ölçü yalnızca beklenen parçalara bakar; saati yazıyla yazan bir cevabı da yanlış sayar."
+    metin: "Beklenen parçalardan en az biri cevapta yok. Model bilginin el kitabında olmadığını söylemiş, başka bir paragraftaki benzer bir bilgiyi vermiş ya da tahmin etmiş olabilir. Bilgi el kitabının {yerNo}. parçasındaydı. Ölçü yalnızca beklenen parçalara bakar; saati yazıyla yazan bir cevabı da yanlış sayar."
   cevap-kayitsiz:
     baslik: "Cevap henüz kaydedilmedi"
     kisa: "Cevap"
@@ -46,7 +46,7 @@ adimlar:
   ozet:
     baslik: "Neden önemli"
     kisa: "Özet"
-    metin: "Pencere bir sınırdır: sistem promptu, geçmiş, belgeler ve cevap birlikte sığmalıdır. Claude ve ChatGPT gibi ürünlerde yüklenen dosyalar, proje belgeleri ve sohbet geçmişi aynı pencereyi paylaşır. Sohbet sınıra gelince uygulama eski mesajları düşürür ya da özetler; düşen mesajı model artık görmez ve uzun bir sohbette başta söylenen bir şeyin unutulmasının bir nedeni budur. Pencereye sığmak da yetmez: önemli bilgiyi ve talimatı uzun metnin başına ya da sonuna koymak güvenli bir alışkanlıktır. 3. konu bütün belgeyi koymak yerine yalnızca ilgili parçaları aramayı gösterir."
+    metin: "Pencere bir sınırdır: sistem promptu, geçmiş, belgeler ve cevap birlikte sığmalıdır. Claude ve ChatGPT gibi ürünlerde yüklenen dosyalar, proje belgeleri ve sohbet geçmişi aynı pencereyi paylaşır. Sohbet sınıra gelince uygulama eski mesajları düşürür, özetler ya da yeni bir sohbet açmanı ister; düşen mesajı model artık görmez ve uzun bir sohbette başta söylenen bir şeyin unutulmasının bir nedeni budur. Pencereye sığmak da yetmez: önemli bilgiyi ve talimatı uzun metnin başına ya da sonuna koymak güvenli bir alışkanlıktır. 3. konu bütün belgeyi koymak yerine yalnızca ilgili parçaları aramayı gösterir."
 hesap:
   - "doğru cevap: başta yüzde {oran0Tr:0}, ortada yüzde {oran1Tr:0}, sonda yüzde {oran2Tr:0}"
   - "bilginin yeri: {parcaSayisi} parçanın {yerNo}. parçası"
@@ -87,22 +87,22 @@ sorular:
     aciklama: "Pencere tek bir isteğin token sınırıdır: sistem promptu, geçmiş, belgeler ve üretilecek cevap. Ağırlıklar modelin kendisidir, token değildir."
   - soru: "Liu ve diğerlerinin bulduğu etki nedir?"
     secenekler:
-      - "Uzun bağlamın ortasındaki bilgi baştaki ve sondakinden daha az kullanılır"
-      - "Model belgenin yalnızca ilk paragrafını okur"
+      - "Ortadaki bilgi baştaki ve sondakinden az kullanılır"
+      - "Model belgenin yalnızca ilk paragrafını dikkatle okur"
       - "Uzun belgede bütün bilgiler aynı oranda bulunur"
     dogru: 0
     aciklama: "Makale, cevabı içeren belgenin yerini değiştirerek doğruluğun baş ve sonda yüksek, ortada düşük olduğunu gösterdi. Model ortadaki metni de okur, ama daha az kullanır."
   - soru: "Sohbet pencereden uzun olunca uygulama ne yapar?"
     secenekler:
-      - "Modelin penceresini büyütür"
+      - "Modelin penceresini sohbetin boyuna göre büyütür"
       - "Eski mesajları düşürür ya da özetler"
       - "Sohbeti modelin ağırlıklarına yazar"
     dogru: 1
-    aciklama: "Pencere modelin bir özelliğidir ve uygulama onu değiştiremez. Sığmayan mesajlar ya çıkarılır ya da kısa bir özetle değiştirilir."
+    aciklama: "Pencere modelin bir özelliğidir ve uygulama onu değiştiremez. Sığmayan mesajlar ya çıkarılır ya da kısa bir özetle değiştirilir; bazı ürünler bunun yerine yeni bir sohbet açmanı ister."
   - soru: "Bu deneyde el kitabı neden yaklaşık dört bin tokenda tutuldu?"
     secenekler:
-      - "gpt-oss daha uzun metin okuyamaz"
-      - "Groq'un ücretsiz katmanındaki dakikalık token sınırı yüzünden"
+      - "gpt-oss'un penceresi dört bin tokendan uzun metni almadığı için"
+      - "Groq'un ücretsiz katmanındaki dakikalık sınır yüzünden"
       - "Daha uzun belgede bilgi hiç bulunamaz"
     dogru: 1
     aciklama: "gpt-oss'un penceresi yüz bin tokenın üzerindedir. Ücretsiz katmanda dakikada 8 bin token gönderilebildiği için belge bu boyda kaldı; deney bu yüzden pencerenin küçük bir kısmını ölçer."

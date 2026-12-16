@@ -10,7 +10,7 @@ adimlar:
   gorev:
     baslik: "Görev: Python hatasını düzeltmek"
     kisa: "Görev"
-    metin: "{ogeSayisi} küçük Python görevi var. Her biri bir kod dosyası, onun test dosyası ve hatayı anlatan bir kullanıcı mesajından oluşur: kayan bir sayfa, boş listede sıfıra bölme, yanlış birim, kuruş kaybeden bir bölüşüm gibi. Her dosyada tek bir hata var ve testler onu yakalıyor. Görev bitince bütün testlerin geçmesi gerekir."
+    metin: "{ogeSayisi} küçük Python görevi var. Her biri bir kod dosyası, onun test dosyası ve hatayı anlatan bir kullanıcı mesajından oluşur: eksik sayfa gösteren sayfalama, boş listede sıfıra bölme, yanlış birim, kuruş kaybeden bir bölüşüm gibi. Her dosyada testlerin yakaladığı tek bir hata var. Görev bitince bütün testlerin geçmesi gerekir."
   prompt:
     baslik: "Prompt"
     kisa: "Prompt"
@@ -18,7 +18,7 @@ adimlar:
   araclar:
     baslik: "Okumak, yazmak, test etmek"
     kisa: "Araçlar"
-    metin: "Sağda modelin çağrıları sırayla. Dosya okumanın sonucu satır sayısıyla, test çalıştırmanın sonucu geçen ve toplam testle kısaltılmıştır. Modelin yazdığı kod yalnızca kayıt sırasında, yazarın bilgisayarında çalıştı. Önce sözdizimi ağacı denetlendi: import, çift alt çizgili adlar ya da open, eval gibi yerleşikler varsa kod hiç çalıştırılmadı. Geçen kod ayrı bir süreçte, süre sınırıyla ve kısıtlı yerleşiklerle çalıştı. Site ve defter hiçbir kodu çalıştırmaz, kayıtlı test sonucunu okur. Kayıt henüz yoksa sağ sütun boştur."
+    metin: "Sağda modelin çağrıları sırayla. Dosya okumanın sonucu satır sayısıyla, test çalıştırmanın sonucu geçen ve toplam testle kısaltılmıştır. Modelin yazdığı kod yalnızca kayıt sırasında, yazarın bilgisayarında çalıştı. Önce sözdizimi ağacı denetlendi: import, çift alt çizgili adlar, çerçeveye giden öznitelikler ya da open, eval gibi yerleşikler varsa kod hiç çalıştırılmadı. Geçen kod ayrı bir süreçte, süre sınırıyla ve kısıtlı yerleşiklerle çalıştı. Site ve defter hiçbir kodu çalıştırmaz, kayıtlı test sonucunu okur. Kayıt henüz yoksa sağ sütun boştur."
   cevap:
     baslik: "Modelin cevabı"
     kisa: "Cevap"
@@ -80,29 +80,29 @@ cozumluSoru:
 sorular:
   - soru: "Bu konuda bir görev ne zaman başarılı sayılır?"
     secenekler:
-      - "Döngü bitince kodun son hali bütün testleri geçiyorsa"
-      - "Model hatayı düzelttiğini söylerse"
-      - "Model en az bir kez dosya yazarsa"
+      - "Son kod bütün testleri geçiyorsa"
+      - "Model cevabında hatayı düzelttiğini söylerse"
+      - "Model dosyayı en az bir kez yeniden yazarsa"
     dogru: 0
     aciklama: "Modelin cümlesi bir iddiadır. Sonucu kodun son halinin testlerle bir kez daha çalıştırılması belirler."
   - soru: "Modelin yazdığı kod çalıştırılmadan önce neden sözdizimi ağacı denetlenir?"
     secenekler:
-      - "Kod dosyalara, ağa ya da sisteme erişmeye çalışıyorsa hiç çalıştırılmasın diye"
-      - "Kod daha hızlı çalışsın diye"
-      - "Testlerin sayısını bulmak için"
+      - "Dosyaya, ağa ya da sisteme erişen kod çalışmasın diye"
+      - "Denetlenen kod daha hızlı ve daha az bellekle çalışsın diye"
+      - "Testlerin sayısını önceden bulmak için"
     dogru: 0
-    aciklama: "Denetim import, çift alt çizgili adlar ve open, eval gibi yerleşikler içeren kodu reddeder. Bu tam bir korumalı alan değildir; geçen kod ayrıca ayrı bir süreçte ve süre sınırıyla çalışır."
+    aciklama: "Denetim import, çift alt çizgili adlar, çerçeveye giden öznitelikler ve open, eval gibi yerleşikler içeren kodu reddeder. Bu tam bir korumalı alan değildir; geçen kod ayrıca ayrı bir süreçte ve süre sınırıyla çalışır."
   - soru: "Sistem mesajı test dosyasının değiştirilmesini neden yasaklar?"
     secenekler:
-      - "Model testi kendine göre değiştirirse testler hatayı yakalamaz olur"
-      - "Test dosyası çok uzun olduğu için"
-      - "Python test dosyasının yazılmasına izin vermediği için"
+      - "Model testi değiştirirse testler hatayı yakalamaz"
+      - "Test dosyası modelin okuyamayacağı kadar uzun olduğu için"
+      - "Python test dosyalarının yazılmasına izin vermez"
     dogru: 0
     aciklama: "Testleri düzenleyerek geçirmek kolay bir kısayoldur. Bu konuda dosya yazma aracı da yalnızca kod dosyasını kabul eder."
   - soru: "Bu konudaki sonuçlar gerçek bir projedeki kod asistanı hakkında ne söyler?"
     secenekler:
-      - "Döngünün nasıl işlediğini gösterir ama gerçek işlerden çok daha küçük görevler ölçer"
-      - "Gerçek projelerdeki başarıyı tam olarak verir"
+      - "Döngüyü gösterir, ama görevler gerçek işlerden küçüktür"
+      - "Gerçek projelerde beklenen başarı oranını tam olarak verir"
       - "Hiçbir şey söylemez, çünkü kod gerçekten çalışmadı"
     dogru: 0
     aciklama: "Her görev tek dosya ve tek hatadır, testler hazırdır ve hatayı yakalar. SWE-bench gibi ölçümler gerçek projelerden alınmış hatalarla dener."

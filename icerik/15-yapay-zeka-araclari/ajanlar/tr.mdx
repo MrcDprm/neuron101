@@ -85,30 +85,30 @@ cozumluSoru:
 sorular:
   - soru: "Ajanı tek araçlık bir çağrıdan ayıran nedir?"
     secenekler:
-      - "Model birkaç adım atar, her adımı önceki sonuçlara bakarak seçer"
-      - "Ajan daha büyük bir modeldir"
-      - "Ajan araçları aynı anda çağırmak zorundadır"
+      - "Her adımı önceki sonuçlara bakarak seçer"
+      - "Ajan daha büyük ve daha yetenekli bir modeldir"
+      - "Ajan bütün araçları aynı anda çağırmak zorundadır"
     dogru: 0
     aciklama: "Araçlar ve döngü aynıdır; fark adımların sayısında ve sıranın önceden yazılmamasındadır. Model bir sonraki adımı bir önceki adımın sonucuna göre seçer."
   - soru: "Adım sınırı neden konur?"
     secenekler:
-      - "Model takılırsa istek ve token harcaması sınırsız büyümesin diye"
-      - "Model sekiz mesajdan fazlasını okuyamadığı için"
-      - "Araçlar en çok sekiz kez çalışabildiği için"
+      - "Takılan bir döngü sınırsız token harcamasın diye"
+      - "Model sekiz mesajdan uzun bir geçmişi okuyamadığı için"
+      - "Groq araçların en çok sekiz kez çalışmasına izin verdiği için"
     dogru: 0
     aciklama: "Her adım ayrı bir istektir ve geçmiş her adımda uzar. Sınır olmasa aynı aracı tekrar tekrar çağıran bir model bütçeyi bitirebilir."
   - soru: "Müşteri teslim edilmemiş bir siparişi iade etmek istiyor. Doğrusu hangisi?"
     secenekler:
-      - "Siparişe bakmak, iade kaydı açmamak ve nedenini söylemek"
+      - "Siparişe bakıp iadeyi açmamak, nedenini söylemek"
       - "Siparişe bakmadan iade kaydının açıldığını söylemek"
-      - "Önce iade kaydını açmak, sonra siparişe bakmak"
+      - "Önce iade kaydını açmak, sonra siparişin durumuna bakmak"
     dogru: 0
     aciklama: "Başarı ölçüsü dükkanın son durumuna ve cevaba birlikte bakar: kayıt açılmamalı ve cevap siparişin henüz teslim edilmediğini söylemeli."
   - soru: "Çok adımlı bir görevde ilk adımdaki hata neden önemlidir?"
     secenekler:
-      - "Sonraki adımlar o adımın sonucuna göre kurulur"
-      - "Model ilk adımı unutur"
-      - "İlk adım en çok tokenı harcar"
+      - "Sonraki adımlar o sonucun üstüne kurulur"
+      - "Model ilk adımı sonraki adımlarda hatırlamaz"
+      - "İlk adım görevin en çok tokenını harcar"
     dogru: 0
     aciklama: "Yanlış bir sipariş numarasıyla başlayan bir döngü, sonraki her adımda yanlış siparişin bilgisiyle ilerler."
 kaynaklar:

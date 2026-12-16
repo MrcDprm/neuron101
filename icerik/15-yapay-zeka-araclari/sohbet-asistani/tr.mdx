@@ -30,7 +30,7 @@ adimlar:
   ozet:
     baslik: "Neden önemli"
     kisa: "Özet"
-    metin: "Model sohbeti hatırlamaz; uygulama ona her turda yeniden okutur. Bunun üç sonucu var. Uzun bir sohbette her yeni mesaj daha pahalıdır, çünkü geçmişin tamamı giriş tokenı olarak yeniden ödenir. Geçmiş bağlam penceresini doldurur; 2. konu bu sınırı anlatır. Yeni sohbette model önceki sohbeti bilmez; ürünlerdeki bellek ve proje özellikleri bu boşluğu modele her sohbette kalıcı bir metin ekleyerek doldurur ve 4. konu bunu ölçer."
+    metin: "Model sohbeti hatırlamaz; uygulama ona her turda yeniden okutur. Bunun üç sonucu var. Uzun bir sohbette her yeni mesaj daha pahalıdır, çünkü geçmişin tamamı giriş tokenı olarak yeniden gönderilir; sağlayıcının önbelleği bunun bir kısmını ucuzlatabilir. Geçmiş bağlam penceresini doldurur; 2. konu bu sınırı anlatır. Yeni sohbette model önceki sohbeti bilmez; ürünlerdeki bellek ve proje özellikleri bu boşluğu modele her sohbette kalıcı bir metin ekleyerek doldurur ve 4. konu bunu ölçer."
 hesap:
   - "sohbet {sohbetNo} / {sohbetSayisi}, {turSayisiTr} tur"
   - "ilk tur {ilkTr} token, son tur {sonTr} token, {katTr:1} kat"
@@ -55,7 +55,7 @@ cozumluSoru:
 sorular:
   - soru: "Model ikinci turda ilk mesajı nereden bilir?"
     secenekler:
-      - "Uygulama ilk mesajı ve cevabı isteğe yeniden koyar"
+      - "Uygulama geçmişi isteğe yeniden koyar"
       - "Model ilk turda onu ağırlıklarına kaydetti"
       - "Sağlayıcı sohbeti modelin içinde açık tutar"
     dogru: 0
@@ -69,16 +69,16 @@ sorular:
     aciklama: "Model bir önceki isteği görmediği için sistem promptu da her istekte yeniden gönderilir ve her turda token tutar."
   - soru: "Yeni bir sohbet açınca model eski sohbeti neden bilmez?"
     secenekler:
-      - "Eski sohbet silinmiştir"
-      - "Yeni isteğin içinde eski sohbetin metni yoktur"
+      - "Eski sohbet sağlayıcının sunucusundan silinmiştir"
+      - "Yeni istekte eski sohbetin metni yoktur"
       - "Model her gün yeniden eğitilir"
     dogru: 1
     aciklama: "Eski sohbet uygulamada durabilir, ama modele gitmez. Bir şeyi hatırlatmanın yolu onu yeni isteğe yazmaktır; bellek özellikleri bunu yapar."
   - soru: "Uzun bir sohbette yeni bir mesajın maliyeti neden artar?"
     secenekler:
-      - "Model uzun sohbetlerde daha yavaş düşünür"
+      - "Model uzun sohbetlerde daha yavaş ve uzun düşünür"
       - "Kullanıcı mesajları zamanla uzar"
-      - "Geçmişin tamamı giriş tokenı olarak yeniden gönderilir"
+      - "Geçmiş her turda yeniden gönderilir"
     dogru: 2
     aciklama: "Yeni mesaj kısa olsa da istek, önceki bütün mesajları taşır. Sağlayıcı giriş tokenlarını her istekte sayar."
 kaynaklar:

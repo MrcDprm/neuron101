@@ -2,7 +2,7 @@
 baslik: "Görsel ve ses girdisi: model fişi okur, konuşmayı yazar"
 terim: "Image and audio input"
 karsilik: "Görsel ve ses girdisi"
-tanim: "Görsel ve ses girdisi, modele metnin yanında bir resim ya da ses kaydı vermektir. Görsel küçük kare parçalara bölünür ve her parça bir tokena çevrilir; model bu tokenları metin tokenlarıyla birlikte okur. Ses çoğu zaman önce bir konuşma tanıma modeliyle yazıya dökülür."
+tanim: "Görsel ve ses girdisi, modele metnin yanında bir resim ya da ses kaydı vermektir. Görsel küçük kare parçalara bölünür ve bir ya da birkaç komşu parça bir tokena çevrilir; model bu tokenları metin tokenlarıyla birlikte okur. Ses çoğu zaman önce bir konuşma tanıma modeliyle yazıya dökülür."
 aciklama: "Görsel ve ses girdisi nedir: fiş ve grafik görsellerinden değer okunur, konuşma kayıtları yazıya dökülür; doğruluk ve kelime hata oranı kodla ölçülür."
 zorluk: kolay
 sure: 8
@@ -14,7 +14,7 @@ adimlar:
   prompt:
     baslik: "Görsel nasıl token olur"
     kisa: "Prompt"
-    metin: "Solda modele giden içerik. Görsel türünde kısa bir soru ve görselin kendisi tek mesajda gider. Görsel model resmi önce küçük kare parçalara böler; her parça bir vektöre, yani bir tokena çevrilir. Bu tokenlar sorunun tokenlarıyla aynı diziye girer ve model ikisini birlikte okur. Görsel büyüdükçe parça sayısı ve token sayısı da artar; tek bir görsel kısa bir sorudan çok daha fazla giriş tokenı tutar. Ses türünde ses dosyası bir konuşma tanıma modeline gider. Sahnede ses dalgası çizilir; sesin kendisi sahnenin altındaki çalarda dinlenir."
+    metin: "Solda modele giden içerik. Görsel türünde kısa bir soru ve görselin kendisi tek mesajda gider. Görsel model resmi önce küçük kare parçalara böler; bir ya da birkaç komşu parça bir vektöre, yani bir tokena çevrilir. Bu tokenlar sorunun tokenlarıyla aynı diziye girer ve model ikisini birlikte okur. Görsel büyüdükçe parça sayısı ve token sayısı da artar; tek bir görsel kısa bir sorudan çok daha fazla giriş tokenı tutar. Ses türünde ses dosyası bir konuşma tanıma modeline gider. Sahnede ses dalgası çizilir; sesin kendisi sahnenin altındaki çalarda dinlenir."
   cevap:
     baslik: "Modelin cevabı"
     kisa: "Cevap"
@@ -50,7 +50,7 @@ adimlar:
   ozet:
     baslik: "Neden önemli"
     kisa: "Özet"
-    metin: "Sohbet ürünlerine fotoğraf, ekran görüntüsü, taranmış belge ya da ses eklemek bu iki yoldan biriyle işler. Görsel parçalara bölünüp token olarak modele girer; bu yüzden görselli bir istek metin isteğinden pahalıdır, küçük yazı ve birbirine yakın değerler okumayı zorlaştırır. Ses ya bu konudaki gibi önce yazıya dökülür ya da sesi doğrudan alan bir modele verilir. Whisper çok dilli ve çok büyük bir konuşma verisiyle eğitildi. Bu konudaki görseller ve sesler temiz ve kısadır; gerçek fotoğraflarda bulanıklık, gerçek seslerde gürültü ve aksan sonucu düşürür. Modelin bir görselden okuduğu sayı önemli bir işte kullanılacaksa kodla ya da gözle kontrol edilir."
+    metin: "Sohbet ürünlerine fotoğraf, ekran görüntüsü, taranmış belge ya da ses eklemek bu iki yoldan biriyle işler. Görsel parçalara bölünüp token olarak modele girer; bu yüzden görselli bir istek metin isteğinden pahalıdır, küçük yazı ve birbirine yakın değerler okumayı zorlaştırır. Ses ya bu konudaki gibi önce yazıya dökülür ya da sesi doğrudan alan bir modele verilir. Whisper çok dilli ve çok büyük bir konuşma verisiyle eğitildi. Bu konudaki görseller ve sesler temiz ve kısadır; gerçek fotoğraflarda bulanıklık, gerçek seslerde gürültü ve aksan sonucu düşürür. Sessiz ya da gürültülü yerlerde Whisper söylenmemiş kelimeler de yazabilir. Modelin bir görselden okuduğu sayı önemli bir işte kullanılacaksa kodla ya da gözle kontrol edilir."
 hesap:
   - "görsel, doğru değer: yüzde {oran0Tr:0}"
   - "ses, bir eksi kelime hata oranı: yüzde {oran1Tr:0}"
@@ -83,7 +83,7 @@ cozumluSoru:
 sorular:
   - soru: "Görsel bir dil modeline nasıl girer?"
     secenekler:
-      - "Küçük parçalara bölünür; her parça bir token olur ve metin tokenlarıyla aynı diziye girer"
+      - "Parçalara bölünür, parçalar token olarak girer"
       - "Önce yazıya çevrilir, model yalnızca bu yazıyı okur"
       - "Modele yalnızca dosyanın adı gönderilir"
     dogru: 0
@@ -97,18 +97,18 @@ sorular:
     aciklama: "Kod kelimeleri küçük harfe çevirip noktalamayı atarak karşılaştırır. Rakamla yazılan sayı ise farklı bir kelime sayılır; anlam aynı olsa da ölçü bunu bilmez."
   - soru: "Whisper bu konuda neden soru almaz?"
     secenekler:
-      - "Bir konuşma tanıma modelidir; sesi yalnızca yazıya döker"
-      - "Türkçe soruları anlamaz"
+      - "Konuşma tanıma modelidir, yalnızca yazıya döker"
+      - "Türkçe soruları anlamaz, yalnızca İngilizce çalışır"
       - "Groq soru göndermeye izin vermez"
     dogru: 0
     aciklama: "Yazıya dökülen metin istenirse ayrıca bir dil modeline verilir. Sesi doğrudan alıp cevap veren modeller de vardır."
   - soru: "Görselli bir istek neden metin isteğinden pahalıdır?"
     secenekler:
       - "Görsel çok sayıda giriş tokenına dönüşür"
-      - "Görseller ayrı bir sunucuda saklanır"
+      - "Görseller ayrı ve daha pahalı bir sunucuda saklanır"
       - "Model görseli birkaç kez okur"
     dogru: 0
-    aciklama: "Her parça bir tokendır. Kısa bir soru birkaç on token tutarken bir görsel bunun katlarını tutar."
+    aciklama: "Bir ya da birkaç parça bir token olur. Kısa bir soru birkaç on token tutarken bir görsel bunun katlarını tutar."
 kaynaklar:
   - eser: "Radford ve diğerleri, Robust Speech Recognition via Large-Scale Weak Supervision, ICML, 2023"
     baslik: "Robust Speech Recognition via Large-Scale Weak Supervision"

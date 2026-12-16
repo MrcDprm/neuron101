@@ -18,7 +18,7 @@ adimlar:
   arama:
     baslik: "Arama"
     kisa: "Arama"
-    metin: "Sağda aramanın ilk beş makalesi ve puanları; doğru makale kırmızı. Kelime araması BM25 puanını kullanır: sorudaki kelimelerin makalede kaç kez geçtiğine bakar, nadir kelimelere daha çok ağırlık verir, uzun makaleleri biraz geri iter. Gömme araması soruyu ve makaleleri açık ağırlıklı multilingual-e5-small modeliyle 384 sayılık vektörlere çevirir ve kosinüs benzerliğiyle sıralar; kelimeler aynı olmasa da anlamca yakın metni bulabilir. Gömme puanları birbirine çok yakındır, önemli olan sıradır. İlk üç makale prompta girer; doğru makale onların arasında değilse model onu hiç görmez."
+    metin: "Sağda aramanın ilk beş makalesi ve puanları; doğru makale kırmızı. Kelime araması BM25 puanını kullanır: sorudaki kelimelerin makalede kaç kez geçtiğine bakar, nadir kelimelere daha çok ağırlık verir, uzun makaleleri biraz geri iter. Gömme araması soruyu ve makaleleri açık ağırlıklı, çok dilli küçük bir gömme modeliyle 384 sayılık vektörlere çevirir ve kosinüs benzerliğiyle sıralar; kelimeler aynı olmasa da anlamca yakın metni bulabilir. Gömme puanları birbirine çok yakındır, önemli olan sıradır. İlk üç makale prompta girer; doğru makale onların arasında değilse model onu hiç görmez."
   cevap:
     baslik: "Modelin cevabı"
     kisa: "Cevap"
@@ -84,32 +84,32 @@ cozumluSoru:
 sorular:
   - soru: "Gömme araması, kelime aramasının kaçırdığı hangi soruyu bulabilir?"
     secenekler:
-      - "Makaledeki şifre kelimesi yerine gizli sözcük diyen soruyu"
-      - "P-417 hata kodunu soran soruyu"
-      - "Makalenin başlığını aynen yazan soruyu"
+      - "Şifre yerine gizli sözcük diyen soruyu"
+      - "P-417 gibi bir hata kodunu soran soruyu"
+      - "Makalenin başlığını kelimesi kelimesine yazan soruyu"
     dogru: 0
     aciklama: "BM25 yalnızca ortak kelimelere bakar. Gömme vektörleri anlamca yakın metinleri birbirine yakın yerlere koyduğu için başka kelimelerle sorulan soruyu da doğru makaleye yaklaştırabilir."
   - soru: "Doğru makale ilk üçte değilse ne olur?"
     secenekler:
-      - "Model makaleyi kendi belleğinden bulur"
-      - "Model onu hiç görmez; doğru davranış cevabın makalelerde olmadığını söylemektir"
+      - "Model doğru makaleyi kendi belleğinden bulup cevaplar"
+      - "Model onu hiç görmez, cevabı bilmediğini söylemeli"
       - "Arama kendiliğinden yeniden yapılır"
     dogru: 1
     aciklama: "Model yalnızca promptta olanı görür. Pafta bu ünite için uydurulduğu için model makaleyi eğitiminden de bilemez."
   - soru: "BM25 nadir bir kelimeye neden daha çok ağırlık verir?"
     secenekler:
-      - "Nadir kelime makaleleri birbirinden daha iyi ayırır"
-      - "Nadir kelimeler daha uzundur"
+      - "Nadir kelime makaleleri daha iyi ayırır"
+      - "Nadir kelimeler genellikle daha uzun olduğu için"
       - "Model nadir kelimeleri daha iyi anlar"
     dogru: 0
     aciklama: "Her makalede geçen bir kelime hangi makalenin doğru olduğunu söylemez. P-417 gibi yalnızca bir makalede geçen bir ifade ise doğrudan onu gösterir; BM25'in idf çarpanı bunu sayıya çevirir."
   - soru: "Ziyaretçi burada neden kendi sorusunu gömme aramasıyla deneyemez?"
     secenekler:
-      - "Gömme araması yalnızca İngilizce çalışır"
-      - "Sorunun vektörü tarayıcıda üretilemez; vektörler önceden üretildi"
-      - "Gömme araması her soruda ücret ister"
+      - "Gömme araması yalnızca İngilizce sorularla çalışır"
+      - "Site gömme modelini tarayıcıya yüklemiyor"
+      - "Gömme araması her soru için ayrı ücret ister"
     dogru: 1
-    aciklama: "Makalelerin ve hazır soruların vektörleri gömme modeliyle bir kez hesaplanıp siteye kondu. Benzerlik tarayıcıda hesaplanır, ama yeni bir sorunun vektörü için modelin kendisi gerekir."
+    aciklama: "Makalelerin ve hazır soruların vektörleri gömme modeliyle bir kez hesaplanıp siteye kondu. Benzerlik tarayıcıda hesaplanabilir, ama yeni bir sorunun vektörü için modelin kendisi gerekir; site bu modeli sayfaya yüklemiyor."
 kaynaklar:
   - eser: "Lewis ve diğerleri, Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS, 2020"
     baslik: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"

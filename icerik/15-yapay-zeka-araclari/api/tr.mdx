@@ -18,7 +18,7 @@ adimlar:
   maliyet:
     baslik: "Bu işin maliyeti"
     kisa: "Maliyet"
-    metin: "Maliyet, giriş tokenı çarpı giriş fiyatı ile çıkış tokenı çarpı çıkış fiyatının toplamının bir milyona bölümüdür. Seçilen modelde bu iş {maliyet:4} dolar tutar; beş model arasında en ucuzu {enUcuz:4}, en pahalısı {enPahali:4} dolar. Hesap yaklaşıktır: Claude modelleri gpt-oss'tan farklı bir tokenlayıcı kullanır ve aynı metin orada başka sayıda token tutar. Her model aynı soruya farklı uzunlukta cevap da yazar; gpt-oss'un akıl yürütme tokenları da çıkışa sayıldı."
+    metin: "Maliyet, giriş tokenı çarpı giriş fiyatı ile çıkış tokenı çarpı çıkış fiyatının toplamının bir milyona bölümüdür. Seçilen modelde bu iş {maliyet:4} dolar tutar; beş model arasında en ucuzu {enUcuz:4}, en pahalısı {enPahali:4} dolar. Hesap yaklaşıktır: Claude modelleri gpt-oss'tan farklı bir tokenlayıcı kullanır ve aynı metin orada başka sayıda token tutar. Her model aynı soruya farklı uzunlukta cevap da yazar; gpt-oss'un akıl yürütme tokenları da çıkışa sayıldı. Tekrar eden giriş sağlayıcının önbelleğine düşerse daha ucuza ödenebilir; bu hesap onu saymaz."
   olcek:
     baslik: "Aynı iş {kat} kez"
     kisa: "Ölçek"
@@ -61,16 +61,16 @@ cozumluSoru:
 sorular:
   - soru: "API maliyeti nasıl hesaplanır?"
     secenekler:
-      - "Giriş ve çıkış tokenları kendi fiyatlarıyla çarpılıp toplanır"
-      - "İstek sayısı sabit bir ücretle çarpılır"
-      - "Yalnızca çıkış tokenları ödenir"
+      - "Giriş ve çıkış tokenları kendi fiyatıyla çarpılır"
+      - "İstek sayısı her model için sabit bir ücretle çarpılır"
+      - "Yalnızca çıkış tokenları ödenir, giriş ücretsizdir"
     dogru: 0
     aciklama: "Fiyat milyon token başına verilir ve giriş ile çıkış için ayrıdır. Uzun bir belge giriş tokenını, uzun bir cevap çıkış tokenını artırır."
   - soru: "Sunucu 429 durum koduyla dönerse ne yapılır?"
     secenekler:
       - "İstek hemen ve aralıksız yeniden gönderilir"
-      - "Söylenen süre ya da uzayan aralıklarla beklenip yeniden denenir"
-      - "Anahtar değiştirilir"
+      - "Belirtilen süre beklenip yeniden denenir"
+      - "Anahtar değiştirilip istek başka hesaptan gönderilir"
     dogru: 1
     aciklama: "429 hız sınırının aşıldığını söyler. Aralıksız yeniden denemek sınırı daha da zorlar; retry-after başlığındaki süre kadar ya da her denemede iki katına çıkan bir süre beklenir. Günlük sınırda beklemek yetmez, ertesi gün sürdürülür."
   - soru: "API anahtarı nerede durmalı?"
@@ -82,9 +82,9 @@ sorular:
     aciklama: "Tarayıcıya giden her şeyi sayfayı açan kişi görebilir. Anahtar sunucuda kalır, tarayıcı yalnızca senin sunucuna istek atar."
   - soru: "Bu konudaki Claude maliyetleri neden yaklaşıktır?"
     secenekler:
-      - "Claude kendi tokenlayıcısını kullanır ve farklı uzunlukta cevap yazar"
-      - "Claude token saymaz"
-      - "Claude fiyatları istek başına verilir"
+      - "Claude'un tokenlayıcısı ve cevap uzunluğu farklıdır"
+      - "Claude token saymaz, fiyatını karakter sayısına göre verir"
+      - "Claude fiyatları istek başına ve sabittir"
     dogru: 0
     aciklama: "Token sayıları gpt-oss'un tokenlayıcısıyla ve onun cevaplarıyla sayıldı. Aynı iş Claude'da başka bir giriş ve çıkış tokenı sayısı tutar; hesap bir büyüklük fikri verir."
 kaynaklar:
@@ -94,7 +94,7 @@ yardim:
   - urun: Claude
     baslik: "Get started with Claude"
     adres: "https://platform.claude.com/docs/en/get-started"
-  - urun: ChatGPT
+  - urun: OpenAI
     baslik: "Developer quickstart"
     adres: "https://developers.openai.com/api/docs/quickstart"
 ---

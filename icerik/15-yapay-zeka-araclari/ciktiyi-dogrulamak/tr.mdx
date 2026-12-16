@@ -14,7 +14,7 @@ adimlar:
   prompt:
     baslik: "Prompt"
     kisa: "Prompt"
-    metin: "Solda bu türün promptu: üç makale, soru ve talimat. Alıntısız promptta model yalnızca makalelere dayanarak tek kısa cümleyle cevap verir; bu istek RAG konusundaki gömme aramalı istekle aynıdır ve kaydı bir kez alındı. Alıntılı promptta talimata bir cümle eklenir: cevabı destekleyen cümleyi makaleden aynen kopyalayıp Alıntı: diye başlayan bir satıra yaz."
+    metin: "Solda bu türün promptu: üç makale, soru ve talimat. Alıntısız promptta model yalnızca makalelere dayanarak tek kısa cümleyle cevap verir; bu istek RAG konusundaki gömme aramalı istekle aynıdır ve kaydı bir kez alındı. Alıntılı promptta talimata bir cümle eklenir: cevabı destekleyen cümleyi makaleden aynen kopyalayıp Alıntı kelimesiyle başlayan bir satıra yaz."
   cevap:
     baslik: "Modelin cevabı"
     kisa: "Cevap"
@@ -79,30 +79,30 @@ cozumluSoru:
 sorular:
   - soru: "Kod bir alıntıyı ne zaman gerçek sayar?"
     secenekler:
-      - "Harfler sadeleştirildikten sonra alıntı bulunan makalelerden birinde aynen geçiyorsa"
-      - "Alıntı cevapla aynı anlamı taşıyorsa"
+      - "Sadeleştirilmiş alıntı bir makalede aynen geçiyorsa"
+      - "Alıntı cevapla aynı anlamı taşıyan herhangi bir cümleyse"
       - "Alıntı makaledeki bir cümleye çok benziyorsa"
     dogru: 0
     aciklama: "Denetim bir metin aramasıdır: büyük küçük harf, Türkçe harfler ve boşluklar sadeleştirilir, sonra alıntı makalelerin içinde aranır. Anlam karşılaştırılmaz; tek kelimesi değişmiş bir cümle bulunamaz."
   - soru: "Alıntı makalelerde aynen geçiyor. Bu, cevabın doğruluğunu kanıtlar mı?"
     secenekler:
-      - "Evet, alıntı gerçekse cevap da doğrudur"
-      - "Hayır, gerçek bir cümle cevabı desteklemeyebilir"
-      - "Yalnızca cevap tek cümleyse gösterir"
+      - "Evet, alıntı gerçekse cevap da her zaman doğrudur"
+      - "Hayır, cümle cevabı desteklemeyebilir"
+      - "Yalnızca cevap tek cümleyse kanıtlar"
     dogru: 1
     aciklama: "Kod yalnızca cümlenin makalelerde var olduğuna bakar. Model doğru bir cümleyi kopyalayıp ondan yanlış bir sonuç çıkarabilir; bu yüzden doğruluk ayrıca ölçülür."
   - soru: "Gömme araması doğru makaleyi bulamadıysa doğru davranış nedir?"
     secenekler:
       - "Cevabın bu makalelerde olmadığını söylemek"
-      - "Benzer bir makaledeki sayıyı söylemek"
+      - "Benzer bir makaledeki yakın bir sayıyı söylemek"
       - "Makalede olmayan bir alıntı yazmak"
     dogru: 0
     aciklama: "Model yalnızca bu üç makaleye dayanmalıydı. Cevap onlarda yoksa bunu söylemek doğrudur; bu konunun doğruluk ölçüsü yine de yanlış sayar, çünkü cevap aramanın hatasıyla kayboldu."
   - soru: "Alıntı istemenin halüsinasyona karşı yararı nedir?"
     secenekler:
-      - "Modelin hiç uydurmamasını garanti eder"
+      - "Modelin hiçbir şeyi uydurmamasını garanti eder"
       - "Modelin ağırlıklarını değiştirir"
-      - "Cevabı kodla ya da okuyarak kontrol edilebilir bir parçaya bağlar"
+      - "Cevabı kontrol edilebilir bir parçaya bağlar"
     dogru: 2
     aciklama: "Model alıntıyı da uydurabilir; ama makalede geçmeyen bir alıntı ucuz bir metin aramasıyla yakalanır. Kaynak gösteren asistanlar da aynı yolu izler."
 kaynaklar:

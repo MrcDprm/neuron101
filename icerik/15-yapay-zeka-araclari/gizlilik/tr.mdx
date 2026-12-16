@@ -42,7 +42,7 @@ adimlar:
   ozet:
     baslik: "Neden önemli"
     kisa: "Özet"
-    metin: "Kodla maskeleme ücretsizdir, mesajı hiçbir yere göndermez ve her seferinde aynı sonucu verir; ama yalnızca kuralını bildiği biçimleri bulur. Model ad ve adresi de görür, ama her seferinde aynı sonucu garanti etmez ve metni bir modele göndermeyi gerektirir: model başka bir sunucudaysa gizlenecek bilgi zaten dışarı çıkmış olur. Sohbet asistanlarında da mesaj, dosya ve geçmiş sağlayıcının sunucusuna gider. Konuşmaların ne kadar saklanacağı ve modeli eğitmek için kullanılıp kullanılmayacağı sağlayıcının ayarlarıdır; varsayılanlar hesap türüne göre değişir. 14. ünitenin prompt injection konusu öbür yönü gösterir: modelin okuduğu bir metindeki talimat, modele verilen bilgiyi başka bir yere taşımasını isteyebilir. En güvenli bilgi hiç gönderilmeyen bilgidir."
+    metin: "Kodla maskeleme ücretsizdir, mesajı hiçbir yere göndermez ve her seferinde aynı sonucu verir; ama yalnızca kuralını bildiği biçimleri bulur. Model ad ve adresi de tanır, ama her seferinde aynı sonucu garanti etmez ve metni bir modele göndermeyi gerektirir: model başka bir sunucudaysa gizlenecek bilgi zaten dışarı çıkmış olur. Sohbet asistanlarında da mesaj, dosya ve geçmiş sağlayıcının sunucusuna gider. Konuşmaların ne kadar saklanacağı ve modeli eğitmek için kullanılıp kullanılmayacağı sağlayıcının ayarlarıdır; varsayılanlar hesap türüne göre değişir. 14. ünitenin prompt injection konusu öbür yönü gösterir: modelin okuduğu bir metindeki talimat, modele verilen bilgiyi başka bir yere taşımasını isteyebilir. En güvenli bilgi hiç gönderilmeyen bilgidir."
 hesap:
   - "gizlenen kişisel parça: kodla yüzde {oran0Tr:0}, modelle yüzde {oran1Tr:0}"
   - "tamamı gizlenen mesaj: kodla yüzde {tam0Tr:0}, modelle yüzde {tam1Tr:0}"
@@ -64,7 +64,7 @@ etiketler:
   puan: "kırmızı: metinde kalan parça"
   puanIki: "sipariş numarası kalmalı"
   baslikOzet: "gizlenen kişisel parça"
-dene: "Maskeleme kaydırıcısıyla kodla ve modelle türleri arasında gidip gel ve aynı mesajın iki halini karşılaştır. 2. mesajda e-posta at ve dot diye yazılmış; 7. mesajda aynı ad iki biçimde geçiyor. İngilizce sayfada kodun sipariş numaralarını da telefon sandığına bak. Sahnenin altındaki bağlantılar promptu Claude'da ya da ChatGPT'de açar; orada gerçek kişisel bilgiyle deneme."
+dene: "Maskeleme kaydırıcısıyla kodla ve modelle türleri arasında gidip gel ve aynı mesajın iki halini karşılaştır. 2. mesajda e-posta at ve dot diye yazılmış; 7. mesajda aynı ad iki biçimde geçiyor. İngilizce sayfada kodun sipariş numaralarını da telefon sandığına bak. Sahnenin altındaki bağlantılar promptu Claude'da ya da ChatGPT'de açar; orada gerçek kişisel bilgi kullanma."
 cozumluSoru:
   soru: "Bir mesajda 5 kişisel parça var: iki ad, bir telefon, bir e-posta ve bir adres. Kod telefonu ve e-postayı gizliyor. Model iki adı, telefonu ve adresi gizliyor ama e-postayı atlıyor. İki yöntemin gizleme payı nedir, mesaj tamamen gizlenmiş mi?"
   adimlar:
@@ -75,30 +75,30 @@ cozumluSoru:
 sorular:
   - soru: "Düzenli ifadeyle maskeleme neden adları bulamaz?"
     secenekler:
-      - "Adın e-posta ya da telefon gibi sabit bir biçimi yoktur"
-      - "Adlar mesajın başında geçmez"
+      - "Adın sabit bir biçimi yoktur"
+      - "Adlar mesajın başında ya da sonunda geçmez"
       - "Kod Türkçe harfleri okuyamaz"
     dogru: 0
     aciklama: "E-postada @ işareti, telefonda rakam dizisi vardır; düzenli ifade bu biçimleri arar. Bir adı sıradan bir kelimeden ayıran böyle bir biçim yoktur."
   - soru: "İngilizce mesajlarda yedi rakamlık telefon eşiği neye yol açar?"
     secenekler:
-      - "Dokuz rakamlı sipariş numarası da telefon sanılır ve maskelenir"
-      - "Kısa telefonlar bulunamaz"
-      - "E-postalar telefon sanılır"
+      - "Sipariş numarası da telefon sanılıp maskelenir"
+      - "Yedi rakamdan kısa olan telefonlar hiç bulunamaz"
+      - "E-posta adresleri telefon sanılır"
     dogru: 0
     aciklama: "Eşik düşük tutulunca kısa telefonlar yakalanır, ama yeterince rakamı olan her dizi de yakalanır. Sipariş numarası kaybolunca destek ekibi siparişi bulamaz; ölçü bu yüzden sipariş numarasını ayrıca denetler."
   - soru: "Mesajı bir modele maskeletmenin gizlilik açısından bedeli nedir?"
     secenekler:
-      - "Model adları göremez"
-      - "Maskelenecek metnin önce modele gönderilmesi gerekir"
+      - "Model adları ve adresleri hiç tanıyamaz"
+      - "Metin önce modele gönderilmelidir"
       - "Sonuç her seferinde aynıdır"
     dogru: 1
     aciklama: "Model başka bir sunucuda çalışıyorsa gizlenmek istenen bilgi maskelenmeden önce oraya ulaşır. Yerelde çalışan bir model ya da önce kodla maskeleme bu riski azaltır. Model ayrıca her seferinde aynı sonucu garanti etmez."
   - soru: "Bir sohbet asistanına yazdığın mesaj için hangisi doğrudur?"
     secenekler:
-      - "Yalnızca senin cihazında işlenir"
+      - "Yalnızca senin cihazında işlenir, hiçbir sunucuya gitmez"
       - "Modelin ağırlıklarına hemen yazılır"
-      - "Sağlayıcının sunucusuna gider; saklanıp eğitimde kullanılması onun ayarlarına bağlıdır"
+      - "Sunucuya gider; saklanması ve eğitimi ayarlara bağlı"
     dogru: 2
     aciklama: "Model sağlayıcının sunucusunda çalışır; mesaj, yüklenen dosyalar ve geçmiş oraya gider. Model konuşma sırasında öğrenmez, mesaj ağırlıklara yazılmaz; eğitimde kullanılırsa bu daha sonraki bir eğitimde olur."
 kaynaklar:

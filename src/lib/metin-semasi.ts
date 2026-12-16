@@ -43,7 +43,7 @@ export const konuMetniSemasi = z.object({
   // Üründe nasıl yapılır: ürünü yapan şirketin kendi yardım sayfası. Ekran görüntüsü yerine; tarifi şirket güncel
   // tutar. Karar kaydı 011, bölüm 10.
   yardim: z
-    .array(z.object({ urun: z.enum(['Claude', 'ChatGPT']), baslik: dolu, adres: z.string().url().startsWith('https://') }))
+    .array(z.object({ urun: z.enum(['Claude', 'ChatGPT', 'OpenAI']), baslik: dolu, adres: z.string().url().startsWith('https://') }))
     .default([]),
 });
 

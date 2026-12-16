@@ -86,29 +86,29 @@ sorular:
   - soru: "In a tool call, who runs the function?"
     secenekler:
       - "The code that calls the model"
-      - "The model itself"
-      - "The user's browser"
+      - "The model, inside Groq's servers"
+      - "The user, by hand"
     dogru: 0
     aciklama: "The model only writes the tool's name and arguments as JSON. The code runs the function and sends the result back to the model as a new message."
   - soru: "How does the model know a tool?"
     secenekler:
-      - "From the name, description and argument schema sent with the request"
+      - "From the name, description and schema in the request"
       - "By reading the function's source code"
-      - "Because it saw the tool in its training data"
+      - "Because it saw the same tool many times in its training data"
     dogru: 0
     aciklama: "The model does not see the function's code. If the description is vague it can pick the wrong tool; a tool's description is part of the prompt too."
   - soru: "When does the tool loop end?"
     secenekler:
-      - "When the model writes plain text without a tool call, or reaches the step limit"
-      - "When every tool has been called once"
-      - "When the first tool result arrives"
+      - "When the model calls no tool, or the limit is hit"
+      - "When each of the shop's four tools has been called once"
+      - "When the first tool result comes back"
     dogru: 0
     aciklama: "After reading a result the model can call another tool. The step limit keeps the model from getting stuck in the loop and spending requests without end."
   - soru: "Why are the arguments of a tool that opens a return checked in code?"
     secenekler:
-      - "The model may write a wrong order number or reason, and the tool performs a real action"
-      - "The JSON format differs from model to model"
-      - "The check reduces the number of tokens"
+      - "Wrong arguments would trigger a real action"
+      - "Because the JSON format differs from model to model"
+      - "Because checking in code reduces the number of tokens"
     dogru: 0
     aciklama: "This shop's return tool checks every argument: does the order exist, was it delivered, have 14 days passed. An error goes back to the model as a readable message, and the model can explain it to the customer."
 kaynaklar:

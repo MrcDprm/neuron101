@@ -2,7 +2,7 @@
 baslik: "Image and audio input: the model reads a receipt and writes down speech"
 terim: "Image and audio input"
 karsilik: "Image and audio input"
-tanim: "Image and audio input means giving the model a picture or a sound recording along with the text. The image is split into small square patches and each patch becomes a token; the model reads these tokens together with the text tokens. Audio is often first turned into text by a speech recognition model."
+tanim: "Image and audio input means giving the model a picture or a sound recording along with the text. The image is split into small square patches and one or a few neighbouring patches become a token; the model reads these tokens together with the text tokens. Audio is often first turned into text by a speech recognition model."
 aciklama: "Image and audio input: values are read from receipt and chart images and speech recordings are transcribed; accuracy and word error rate are checked in code."
 zorluk: kolay
 sure: 8
@@ -14,7 +14,7 @@ adimlar:
   prompt:
     baslik: "How an image becomes tokens"
     kisa: "Prompt"
-    metin: "On the left is what goes to the model. In the image type a short question and the image itself go in one message. The vision model first splits the picture into small square patches; each patch becomes a vector, that is, a token. These tokens join the question's tokens in the same sequence and the model reads them together. The larger the image, the more patches and tokens; a single image takes far more input tokens than a short question. In the audio type the sound file goes to a speech recognition model. The scene draws the waveform; the sound itself plays in the player below the scene."
+    metin: "On the left is what goes to the model. In the image type a short question and the image itself go in one message. The vision model first splits the picture into small square patches; one or a few neighbouring patches become a vector, that is, a token. These tokens join the question's tokens in the same sequence and the model reads them together. The larger the image, the more patches and tokens; a single image takes far more input tokens than a short question. In the audio type the sound file goes to a speech recognition model. The scene draws the waveform; the sound itself plays in the player below the scene."
   cevap:
     baslik: "The model's answer"
     kisa: "Answer"
@@ -50,7 +50,7 @@ adimlar:
   ozet:
     baslik: "Why it matters"
     kisa: "Summary"
-    metin: "Adding a photo, a screenshot, a scanned document or a voice recording in chat products works in one of these two ways. An image is split into patches and enters the model as tokens; this is why a request with an image costs more than a text request, and why small print and values close to each other make reading harder. Audio is either first transcribed, as in this topic, or given to a model that takes sound directly. Whisper was trained on a very large multilingual speech dataset. The images and recordings in this topic are clean and short; blur in real photos and noise and accents in real speech lower the results. A number the model read from an image is checked in code or by eye before it is used for anything important."
+    metin: "Adding a photo, a screenshot, a scanned document or a voice recording in chat products works in one of these two ways. An image is split into patches and enters the model as tokens; this is why a request with an image costs more than a text request, and why small print and values close to each other make reading harder. Audio is either first transcribed, as in this topic, or given to a model that takes sound directly. Whisper was trained on a very large multilingual speech dataset. The images and recordings in this topic are clean and short; blur in real photos and noise and accents in real speech lower the results. In silent or noisy parts Whisper can also write words that were not said. A number the model read from an image is checked in code or by eye before it is used for anything important."
 hesap:
   - "image, right value: {oran0En:0}%"
   - "audio, one minus word error rate: {oran1En:0}%"
@@ -83,8 +83,8 @@ cozumluSoru:
 sorular:
   - soru: "How does an image enter a language model?"
     secenekler:
-      - "It is split into small patches; each becomes a token and joins the text tokens in one sequence"
-      - "It is first turned into text, and the model reads only that text"
+      - "It is split into patches that enter as tokens"
+      - "It is first turned into text, and the model reads only that"
       - "Only the file name is sent to the model"
     dogru: 0
     aciklama: "The model reads the image patch by patch as tokens. This is why it can see both the writing and the shapes, and why an image is paid for as input tokens."
@@ -97,18 +97,18 @@ sorular:
     aciklama: "The code lowercases the words and drops punctuation before comparing. A number written in digits is a different word; it means the same, but the measure does not know that."
   - soru: "Why does Whisper take no question in this topic?"
     secenekler:
-      - "It is a speech recognition model; it only writes down the audio"
-      - "It does not understand Turkish questions"
+      - "It only transcribes; it is not a chat model"
+      - "It does not understand questions in Turkish, only English"
       - "Groq does not allow sending a question"
     dogru: 0
     aciklama: "The transcribed text can be given to a language model afterwards if needed. There are also models that take sound directly and answer."
   - soru: "Why does a request with an image cost more than a text request?"
     secenekler:
       - "The image turns into many input tokens"
-      - "Images are stored on a separate server"
+      - "Images are stored on a separate, more costly server"
       - "The model reads the image several times"
     dogru: 0
-    aciklama: "Each patch is a token. A short question takes a few dozen tokens; an image takes many times more."
+    aciklama: "One or a few patches make a token. A short question takes a few dozen tokens; an image takes many times more."
 kaynaklar:
   - eser: "Radford et al., Robust Speech Recognition via Large-Scale Weak Supervision, ICML, 2023"
     baslik: "Robust Speech Recognition via Large-Scale Weak Supervision"

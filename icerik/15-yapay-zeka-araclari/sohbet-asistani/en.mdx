@@ -30,7 +30,7 @@ adimlar:
   ozet:
     baslik: "Why it matters"
     kisa: "Summary"
-    metin: "The model does not remember the chat; the application makes it read the chat again every turn. This has three consequences. In a long chat each new message costs more, because the whole history is paid for again as input tokens. The history fills the context window; topic 2 covers that limit. In a new chat the model knows nothing about the earlier one; memory and project features in products fill that gap by adding a lasting text to every chat, and topic 4 measures this."
+    metin: "The model does not remember the chat; the application makes it read the chat again every turn. This has three consequences. In a long chat each new message costs more, because the whole history is sent again as input tokens; the provider's cache can make part of it cheaper. The history fills the context window; topic 2 covers that limit. In a new chat the model knows nothing about the earlier one; memory and project features in products fill that gap by adding a lasting text to every chat, and topic 4 measures this."
 hesap:
   - "chat {sohbetNo} / {sohbetSayisi}, {turSayisiEn} turns"
   - "first turn {ilkEn} tokens, last turn {sonEn} tokens, {katEn:1} times"
@@ -44,7 +44,7 @@ etiketler:
   baslikParcalar: "the request before the chat"
   baslikIstek: "the request sent this turn"
   baslikToken: "tokens sent per turn"
-dene: "Move the chat slider through the ten sample chats. In the three-turn chats, see how many times the first bar the last one is. In the calculation box, compare the Turkish token counts of the same chat with the English ones."
+dene: "Move the chat slider through the ten sample chats. In the three-turn chats, see how many times larger the last bar is than the first. In the calculation box, compare the Turkish token counts of the same chat with the English ones."
 cozumluSoru:
   soru: "The first turn of a chat is 110 tokens. Each turn adds about 70 tokens to the history: the user's message and the assistant's answer. In a five-turn chat, how many tokens is the last request, and how many tokens are sent over the whole chat?"
   adimlar:
@@ -55,7 +55,7 @@ cozumluSoru:
 sorular:
   - soru: "How does the model know the first message on the second turn?"
     secenekler:
-      - "The app puts the first message and answer into the request again"
+      - "The app puts the history into the request again"
       - "The model saved it into its weights on the first turn"
       - "The provider keeps the chat open inside the model"
     dogru: 0
@@ -69,16 +69,16 @@ sorular:
     aciklama: "The model does not see the previous request, so the system prompt is sent again with every request and costs tokens every turn."
   - soru: "Why does the model not know an old chat when you open a new one?"
     secenekler:
-      - "The old chat has been deleted"
-      - "The new request does not contain the text of the old chat"
+      - "The old chat has been deleted from the provider's servers"
+      - "The new request lacks the old chat's text"
       - "The model is retrained every day"
     dogru: 1
     aciklama: "The old chat may still be stored in the application, but it is not sent to the model. The way to make the model remember something is to write it into the new request; memory features do this."
   - soru: "Why does a new message cost more in a long chat?"
     secenekler:
-      - "The model thinks more slowly in long chats"
+      - "The model thinks more slowly and longer in long chats"
       - "User messages get longer over time"
-      - "The whole history is sent again as input tokens"
+      - "The history is sent again every turn"
     dogru: 2
     aciklama: "Even if the new message is short, the request carries all the earlier messages. The provider counts the input tokens of every request."
 kaynaklar:

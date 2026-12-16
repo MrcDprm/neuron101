@@ -18,7 +18,7 @@ adimlar:
   arama:
     baslik: "Search"
     kisa: "Search"
-    metin: "On the right are the search's top five articles and their scores; the right article is red. Keyword search uses the BM25 score: it looks at how often the question's words appear in an article, gives rare words more weight and pushes long articles back a little. Embedding search turns the question and the articles into vectors of 384 numbers with the open-weight multilingual-e5-small model and ranks them by cosine similarity; it can find text close in meaning even when the words differ. Embedding scores are very close to each other; what matters is the order. The top three go into the prompt; if the right article is not among them, the model never sees it."
+    metin: "On the right are the search's top five articles and their scores; the right article is red. Keyword search uses the BM25 score: it looks at how often the question's words appear in an article, gives rare words more weight and pushes long articles back a little. Embedding search turns the question and the articles into vectors of 384 numbers with a small open-weight multilingual embedding model and ranks them by cosine similarity; it can find text close in meaning even when the words differ. Embedding scores are very close to each other; what matters is the order. The top three go into the prompt; if the right article is not among them, the model never sees it."
   cevap:
     baslik: "The model's answer"
     kisa: "Answer"
@@ -84,32 +84,32 @@ cozumluSoru:
 sorular:
   - soru: "Which question can embedding search find that keyword search misses?"
     secenekler:
-      - "One that says secret word where the article says password"
-      - "One that asks about error code P-417"
+      - "One that says secret word instead of password"
+      - "One that asks about an error code like P-417"
       - "One that repeats the article's title word for word"
     dogru: 0
     aciklama: "BM25 looks only at shared words. Embedding vectors place texts with similar meaning close together, so a question in other words can still land near the right article."
   - soru: "What happens if the right article is not in the top three?"
     secenekler:
-      - "The model finds the article from its own memory"
-      - "The model never sees it; the right behaviour is to say the answer is not in the articles"
+      - "The model finds the right article from its own memory"
+      - "The model never sees it and should say so"
       - "The search runs again by itself"
     dogru: 1
     aciklama: "The model sees only what is in the prompt. Pafta was made up for this unit, so the model cannot know the article from training either."
   - soru: "Why does BM25 give a rare word more weight?"
     secenekler:
-      - "A rare word tells the articles apart better"
-      - "Rare words are longer"
+      - "A rare word tells articles apart better"
+      - "Because rare words are usually longer than others"
       - "The model understands rare words better"
     dogru: 0
     aciklama: "A word that appears in every article does not say which one is right. A phrase that appears in only one article, such as P-417, points straight to it; BM25's idf factor turns this into a number."
   - soru: "Why can a visitor not try their own question with embedding search here?"
     secenekler:
-      - "Embedding search works only in English"
-      - "The question's vector cannot be made in the browser; vectors were made in advance"
+      - "Embedding search works only with English questions"
+      - "The site does not load the embedding model"
       - "Embedding search charges for every question"
     dogru: 1
-    aciklama: "The vectors of the articles and the ready questions were computed once with the embedding model and shipped with the site. Similarity is computed in the browser, but a new question's vector needs the model itself."
+    aciklama: "The vectors of the articles and the ready questions were computed once with the embedding model and shipped with the site. Similarity could be computed in the browser, but a new question's vector needs the model itself, and the site does not load that model into the page."
 kaynaklar:
   - eser: "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS, 2020"
     baslik: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"

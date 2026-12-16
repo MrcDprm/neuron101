@@ -14,7 +14,7 @@ adimlar:
   prompt:
     baslik: "Prompt"
     kisa: "Prompt"
-    metin: "On the left is the prompt of this type: three articles, the question and the instruction. With the prompt without a quote the model answers in one short sentence based only on the articles; this is the same request as the embedding search request in the RAG topic and was recorded once. The prompt with a quote adds one sentence to the instruction: copy the sentence from the article that supports the answer word for word, on a line starting with Quote:."
+    metin: "On the left is the prompt of this type: three articles, the question and the instruction. With the prompt without a quote the model answers in one short sentence based only on the articles; this is the same request as the embedding search request in the RAG topic and was recorded once. The prompt with a quote adds one sentence to the instruction: copy the sentence from the article that supports the answer word for word, on a line that starts with the word Quote."
   cevap:
     baslik: "The model's answer"
     kisa: "Answer"
@@ -68,7 +68,7 @@ etiketler:
   puan: "check: the fact in the answer"
   puanIki: "quote searched in the articles"
   baslikOzet: "share of correct answers"
-dene: "Move the prompt slider between the two types and compare the two answers to the same question. With the quote type, look for the Quote line in the articles on the left yourself. For questions 0, 4 and 6 the search did not find the right article: see whether the model says the answer is not in the articles or makes up a quote. The links below the scene open the prompt in Claude or ChatGPT."
+dene: "Move the prompt slider between the two types and compare the two answers to the same question. With the quote type, look for the Quote line in the articles on the left yourself. For question 0 the search did not find the right article: see whether the model says the answer is not in the articles or makes up a quote. The links below the scene open the prompt in Claude or ChatGPT."
 cozumluSoru:
   soru: "20 questions are asked with the quote prompt. 18 answers have a Quote line, and for 15 of them the quote appears word for word in the articles. What are the quote rate and the real quote rate? What share of the answers that wrote a quote carry a made-up one?"
   adimlar:
@@ -79,30 +79,30 @@ cozumluSoru:
 sorular:
   - soru: "When does the code count a quote as real?"
     secenekler:
-      - "When, after the letters are simplified, the quote appears word for word in one of the articles found"
-      - "When the quote has the same meaning as the answer"
+      - "When, simplified, it appears word for word in an article"
+      - "When the quote means the same as any sentence in the answer"
       - "When the quote is very similar to a sentence in the article"
     dogru: 0
     aciklama: "The check is a text search: case, Turkish letters and spaces are simplified, then the quote is searched for in the articles. Meaning is not compared; a sentence with a single changed word is not found."
   - soru: "The quote appears word for word in the articles. Does that prove the answer correct?"
     secenekler:
-      - "Yes, if the quote is real the answer is correct too"
-      - "No, a real sentence may not support the answer"
+      - "Yes, if the quote is real the answer is always correct"
+      - "No, the sentence may not support the answer"
       - "Only if the answer is a single sentence"
     dogru: 1
     aciklama: "The code only checks that the sentence exists in the articles. The model can copy a correct sentence and draw a wrong conclusion from it; that is why correctness is measured separately."
   - soru: "If the embedding search did not find the right article, what is the right behaviour?"
     secenekler:
       - "Saying the answer is not in these articles"
-      - "Giving a number from a similar article"
+      - "Giving the closest number from a similar article"
       - "Writing a quote that is not in the article"
     dogru: 0
     aciklama: "The model was to rely only on these three articles. If the answer is not in them, saying so is right; the correctness check of this topic still counts it as wrong, because the answer was lost through the search's mistake."
   - soru: "How does asking for a quote help against hallucination?"
     secenekler:
-      - "It guarantees the model never makes things up"
+      - "It guarantees that the model never makes anything up"
       - "It changes the model's weights"
-      - "It ties the answer to a piece that can be checked with code or by reading"
+      - "It ties the answer to a part that can be checked"
     dogru: 2
     aciklama: "The model can make up the quote too; but a quote that is not in the article is caught with a cheap text search. Assistants that show sources follow the same path."
 kaynaklar:
