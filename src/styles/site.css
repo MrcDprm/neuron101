@@ -17,6 +17,7 @@
   --murekkep: #22302b;
   --levha-soluk: #4e5d55;
   --levha-rota: #b5452f;
+  --levha-cizgi: #c3cbbf;
   /* Levha karanlık temada da açık kalır; üstündeki odak işareti de koyu kalır. */
   --levha-odak: #2f5f80;
   --toprak-0: #ede6cf;
@@ -2838,6 +2839,14 @@ a.dugme {
   border-radius: 6px;
   background: var(--levha);
   font-size: 0.86rem;
+  /* Levha zemini iki temada da açıktır. Sayfanın renk değişkenleri kutunun içinde levhanınkilerle değiştirilir,
+     koyu temada da yazı koyu mürekkeple okunur. */
+  color: var(--murekkep);
+  --metin: var(--murekkep);
+  --soluk: var(--levha-soluk);
+  --odak: var(--levha-odak);
+  --rota: var(--levha-rota);
+  --cizgi: var(--levha-cizgi);
 }
 
 .cevap-tamami summary {
@@ -3124,6 +3133,13 @@ a.dugme {
     border-radius: 6px;
     background: var(--levha);
     font-size: 0.86rem;
+    /* Cevabın tamamı kutusundaki gibi: açık levhanın üstündeki not, bağlantı ve düğmeler levha renkleriyle yazılır */
+    color: var(--murekkep);
+    --metin: var(--murekkep);
+    --soluk: var(--levha-soluk);
+    --odak: var(--levha-odak);
+    --rota: var(--levha-rota);
+    --cizgi: var(--levha-cizgi);
   }
 
   .sahne-ekleri > summary {
