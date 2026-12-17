@@ -1,0 +1,122 @@
+---
+baslik: "Örneklerle anlatmak: istediğini modele göster"
+terim: "Few-shot prompting"
+karsilik: "Örneklerle anlatmak"
+tanim: "Örneklerle anlatmak, promptta asıl sorudan önce birkaç çözülmüş örnek vermektir. Model örneklerden alanların ne anlama geldiğini ve cevabın biçimini çıkarır; ağırlıkları değişmez. Örneksiz prompta zero-shot, birkaç örnekli prompta few-shot denir."
+aciklama: "Örneklerle anlatmak nedir: sipariş mesajları 0, 1, 3 ve 5 örnekli promptlarla iki modele soruldu, dört alanı da doğru cevapların oranı ölçülür."
+zorluk: kolay
+sure: 7
+adimlar:
+  gorev:
+    baslik: "Görev: siparişi çıkarmak"
+    kisa: "Görev"
+    metin: "Bir kırtasiyeye gelen {ogeSayisi} mesajdan biri. Mesajdan dört alanlı bir JSON çıkarılır: ürün, adet, şehir ve iade isteği. Altta beklenen cevap var. Şehir alanına ilin adı yazılmalı, ama mesajlarda çoğu zaman yalnızca ilçe geçer: Tepebaşı Eskişehir'dedir."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "Solda bu türün promptu. Talimat dört türde de aynıdır: alanların adlarını verir, şehre il mi ilçe mi yazılacağını söylemez. Türler yalnızca talimatla mesaj arasındaki örneklerde ayrılır; bu türde {ornekSayisi} örnek var. Her örnek modele giden konuşmada iki mesajdır: müşterinin mesajı ve onun doğru JSON cevabı, sanki model daha önce böyle cevaplamış gibi."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin kayıtlı cevabı, {tokenTr:0} çıkış tokenı. Doğru alanların değerleri toprak tonunda, yanlışlar kırmızıyla yazılır. Talimat şehrin ne olduğunu söylemediği için örneksiz promptta buna model kendisi karar verir; örnekler kararı onun yerine gösterir."
+  puan-tam:
+    baslik: "Dört alan da doğru"
+    kisa: "Puan"
+    metin: "Ölçü kodla yapılır: cevaptaki JSON bulunur ve her alan beklenenle ayrı karşılaştırılır. Ürün ve şehirde büyük küçük harf ve Türkçe harfler fark etmez, adet bir sayı, iade true ya da false olmalıdır. Bu cevapta dört alanın {dogruAlanTr} tanesi doğru: sipariş olduğu gibi işlenebilir."
+  puan-eksik:
+    baslik: "Yanlış alan var"
+    kisa: "Puan"
+    metin: "Ölçü kodla yapılır: cevaptaki JSON bulunur ve her alan beklenenle ayrı karşılaştırılır. Bu cevapta dört alanın {dogruAlanTr} tanesi doğru. Tek bir yanlış alan siparişi bozar: kargo yanlış ile gider ya da iade yeni sipariş sanılır. Bu yüzden ana ölçü, dört alanın da doğru olduğu cevapların oranıdır."
+  puan-kayitsiz:
+    baslik: "Kayıt bekleniyor"
+    kisa: "Puan"
+    metin: "Büyük modelin bu isteğe verdiği cevap henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor; kayıt gelince puanı burada görünür. Küçük modelin cevabı ve oranları birkaç adım sonra, kendi adımında."
+  alanlar:
+    baslik: "Alan alan"
+    kisa: "Alanlar"
+    metin: "Çubuklar, bu türde büyük modelin her alanı doğru yazdığı cevapların oranı: ürün yüzde {alanUrunTr:0}, adet yüzde {alanAdetTr:0}, şehir yüzde {alanSehirTr:0}, iade yüzde {alanIadeTr:0}. Küçük modelde şehir yüzde {alanSehirKTr:0}. Şehir alanı ötekilerden fazlasını ister: mesajda çoğu zaman yalnızca ilçe geçer, ilin adını model kendi bilgisinden bulmalıdır."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir cevap modelin bu prompttaki davranışını göstermez; oranlar sonraki adımlarda."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu isteğin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  oranlar:
+    baslik: "Bütün türlerde"
+    kisa: "Oranlar"
+    metin: "Aynı ölçü {ogeSayisi} mesajın hepsine uygulandı. Büyük modelde dört alanı da doğru cevapların oranı örneksiz yüzde {oran0Tr:0}, 1 örnekle yüzde {oran1Tr:0}, 3 örnekle yüzde {oran2Tr:0}, 5 örnekle yüzde {oran3Tr:0}. Her mesaj tek bir cevapla ölçüldü; bir iki mesajlık fark, fark sayılmaz."
+  model:
+    baslik: "Küçük model"
+    kisa: "Küçük model"
+    metin: "Aynı promptlar aynı ailenin küçük modeline de soruldu; sağda onun cevabı. Dört alanı da doğru cevapların oranı örneksiz yüzde {oranK0Tr:0}, 1 örnekle yüzde {oranK1Tr:0}, 3 örnekle yüzde {oranK2Tr:0}, 5 örnekle yüzde {oranK3Tr:0}. Şehir alanı örneksiz yüzde {sehirK0Tr:0}, 5 örnekle yüzde {sehirK3Tr:0} doğru. Örneksiz promptta küçük model şehir alanına çoğunlukla mesajdaki ilçeyi yazıyor. Örnekler ilin istendiğini gösterir ama hangi ilçenin hangi ile bağlı olduğunu öğretmez: örnekli promptlarda da kimi ilçeleri yanlış ile bağlıyor."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Örnekler talimatta yazmayan kuralları gösterir: şehrin il olduğunu, ürünün tekil yazıldığını, iade istenmeyince false yazıldığını, JSON'un kod bloğu olmadan yazıldığını. Bedeli token sayısıdır: örnekler her istekte yeniden gönderilir, 5 örnekli prompt örneksizden ortalama {girisFarkTr:0} giriş tokenı uzundur. Örnekler gerçek girdilere benzemeli ve zor durumları kapsamalıdır; bu havuzdaki beş örneğin hepsinde ilçe geçer."
+hesap:
+  - "dört alanı da doğru: örneksiz yüzde {oran0Tr:0}, 1 örnek yüzde {oran1Tr:0}, 3 örnek yüzde {oran2Tr:0}, 5 örnek yüzde {oran3Tr:0}"
+  - "küçük model: örneksiz yüzde {oranK0Tr:0}, 1 örnek yüzde {oranK1Tr:0}, 3 örnek yüzde {oranK2Tr:0}, 5 örnek yüzde {oranK3Tr:0}"
+  - "bu türde şehir alanı: büyük yüzde {alanSehirTr:0}, küçük yüzde {alanSehirKTr:0}"
+  - "kayıtlı cevap: büyük {nTr}, küçük {nKTr}"
+girdiler:
+  tur:
+    etiket: "Örnek sayısı"
+    ipucu: "0 örneksiz; 1, 2 ve 3 sırayla 1, 3 ve 5 örnek."
+  oge:
+    etiket: "Mesaj"
+    ipucu: "0 ile 19 arası. Kayıtlı yirmi mesajdan biri."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "ölçü"
+  dogruCevap: "dört alanın dördü de doğru"
+  baslikPrompt: "prompt"
+  baslikCevap: "modelin cevabı"
+  baslikKucuk: "küçük modelin cevabı"
+  puan: "{dogruAlanTr} / 4 alan doğru"
+  puanIki: "{tokenTr:0} çıkış tokenı"
+  baslikOzet: "dört alanı da doğru cevap oranı"
+dene: "Örnek sayısı kaydırıcısıyla türler arasında gidip gel ve aynı mesajın şehir alanına bak. Mesajı değiştirince oranlar değişmez, çünkü bütün mesajlardan hesaplanır. Küçük model adımında aynı promptun küçük modeldeki cevabı görünür. Sahnenin altındaki bağlantılar promptu Claude'da ya da ChatGPT'de açar; orada örnekler ayrı mesajlar değil, tek bir metnin satırları olarak gider."
+cozumluSoru:
+  soru: "Yirmi mesajda dört alan ayrı ayrı puanlandı. Ürün, adet ve iade mesajların hepsinde doğru, şehir yalnızca 8 mesajda doğru. Alan doğruluğu ve dört alanı da doğru cevapların oranı kaç?"
+  adimlar:
+    - "Doğru alan sayısı 20 + 20 + 20 + 8 = 68, toplam alan 20 × 4 = 80."
+    - "Alan doğruluğu 68 / 80 = yüzde 85."
+    - "Dört alanı da doğru cevaplar şehri doğru olan 8 cevaptır: 8 / 20 = yüzde 40."
+  cevap: "Alan doğruluğu yüzde 85, dört alanı da doğru cevapların oranı yüzde 40. Alan ortalaması tek bir alandaki hatayı gizler; siparişi işleyecek bir program için ikinci sayı önemlidir."
+sorular:
+  - soru: "Örneksiz prompt şehir alanı için neyi söylemiyordu?"
+    secenekler:
+      - "İlin mi ilçenin mi yazılacağını"
+      - "Alanın adını"
+      - "Alanın bir yazı olacağını"
+    dogru: 0
+    aciklama: "Talimat yalnızca alanın adını verir. Mesajda ilçe geçince model hangisini yazacağına kendisi karar verir; örnekler bu kararı gösterir."
+  - soru: "Az örnekli promptta örnekler modele nasıl gider?"
+    secenekler:
+      - "Her biri bir kullanıcı mesajı ve onun model cevabı olarak, sorudan önce"
+      - "Modelin ağırlıklarını değiştiren kısa bir eğitim olarak"
+      - "Modelin bir sonraki isteğe kadar hatırladığı bir liste olarak"
+    dogru: 0
+    aciklama: "Örnekler konuşmanın bir parçasıdır, modelin ağırlıkları değişmez. Model örnekleri kendi önceki cevapları gibi okur ve aynı biçimi sürdürür."
+  - soru: "Ana ölçü neden alan ortalaması değil de dört alanın birden doğru olması?"
+    secenekler:
+      - "Tek yanlış alan siparişi bozar ve ortalama bunu gizler"
+      - "Alan ortalaması kodla hesaplanamaz"
+      - "Şehir alanı ölçüme girmez"
+    dogru: 0
+    aciklama: "Üç alanı doğru bir cevap ortalamada yüzde 75 alır, ama kargo yanlış ile gidebilir. Programın işine yarayan cevap dört alanı da doğru olandır."
+  - soru: "Örneklerin bedeli nedir?"
+    secenekler:
+      - "Her istekte yeniden gönderilir ve giriş tokenı harcar"
+      - "Bir kez gönderilir, sonra model onları hatırlar"
+      - "Cevabın biçimini bozar"
+    dogru: 0
+    aciklama: "Model istekler arasında bir şey hatırlamaz. Örnekler her istekte promptun içindedir; örnek sayısı arttıkça prompt uzar."
+kaynaklar:
+  - eser: "Brown ve diğerleri, Language Models are Few-Shot Learners, NeurIPS, 2020"
+    baslik: "Language Models are Few-Shot Learners"
+  - eser: "Min ve diğerleri, Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?, EMNLP, 2022"
+    baslik: "Rethinking the Role of Demonstrations"
+---

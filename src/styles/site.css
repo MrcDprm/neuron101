@@ -2753,6 +2753,76 @@ a.dugme {
   fill: #4e5d55;
 }
 
+/* Mesaj sahnesi: prompt bloklarının ve cevabın metni. Doğru parçalar koyu toprak tonunda, yanlışlar rota
+   kırmızısıyla ve altı çizili; renk tek başına anlam taşımasın diye yanlışın altı çizilir. */
+.mesaj-metni,
+.mesaj-kod {
+  fill: #22302b;
+}
+
+.mesaj-metni {
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+
+.mesaj-kod {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.mesaj-sahnesi .mesaj-adi {
+  font-family: var(--font-ui);
+  font-style: italic;
+  font-size: 13px;
+  fill: #4e5d55;
+}
+
+.mesaj-dogru {
+  fill: #7e6550;
+  font-weight: 700;
+}
+
+.mesaj-yanlis {
+  fill: #b5452f;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.mesaj-sahnesi .sahne-etiketi.secili {
+  fill: #b5452f;
+}
+
+/* Sahnenin altındaki Cevabın tamamı kutusu: modelin yazdığı metin olduğu gibi, satır sonları korunarak */
+.cevap-tamami {
+  margin-top: 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  background: var(--levha);
+  font-size: 0.86rem;
+}
+
+.cevap-tamami summary {
+  cursor: pointer;
+  font-style: italic;
+  color: var(--soluk);
+}
+
+.cevap-basligi {
+  margin: 8px 0 2px;
+  font-style: italic;
+  color: var(--soluk);
+}
+
+.cevap-metni pre {
+  margin: 6px 0 2px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* Görüntü işleme sahnesindeki görüntü: 64 × 64 piksel bulanıklaşmadan büyütülür. Satır içi stil sitenin içerik
    güvenliği politikasınca engellenir, kural bu yüzden burada. */
 .piksel-resmi {
@@ -2965,5 +3035,88 @@ a.dugme {
   body.masa-sayfasi {
     height: auto;
     min-height: 100dvh;
+  }
+}
+
+/* Prompt sahnelerinde Kendin dene bağlantıları. */
+.istem-notu {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--soluk);
+}
+
+.istem-dugmeleri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 10px 0 0;
+  font-size: 0.86rem;
+  color: var(--soluk);
+}
+
+.istem-dugmeleri a {
+  color: var(--metin);
+}
+
+.istem-dugmeleri button {
+  padding: 2px 12px;
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--metin);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Sahnenin altındaki ekler kutusu: geniş ekranda başlıksız ve hep açık, içindekiler eskisi gibi alt alta durur.
+   Telefonda tek satırlık kapalı bir kutudur; açılınca not, cevap ve bağlantılar sıkışık durur, bağlantıların
+   etiketi yalnızca ekran okuyucuda kalır. */
+@media (min-width: 760px) {
+  .sahne-ekleri > summary {
+    display: none;
+  }
+}
+
+@media (max-width: 759px) {
+  .sahne-ekleri {
+    margin-top: 6px;
+    padding: 3px 8px;
+    border: 1px solid var(--cizgi);
+    border-radius: 6px;
+    background: var(--levha);
+    font-size: 0.86rem;
+  }
+
+  .sahne-ekleri > summary {
+    cursor: pointer;
+    font-style: italic;
+    color: var(--soluk);
+  }
+
+  .cevap-tamami {
+    margin-top: 6px;
+    padding: 3px 8px;
+  }
+
+  .istem-notu {
+    margin-top: 4px;
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  .istem-dugmeleri {
+    margin-top: 4px;
+    gap: 4px 14px;
+    font-size: 0.82rem;
+  }
+
+  .istem-dugmeleri > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

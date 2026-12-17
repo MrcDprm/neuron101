@@ -1,0 +1,11 @@
+{
+  "_not": "scripts/prompt_defter.py bu metinlerle defter.ipynb dosyasını üretir.",
+  "giris": "# Görevi bölmek\n\nNeuron 101, 14. ünite. Bu defter sitedeki sahnenin kodudur.\n\nBir kırtasiyeyle müşterisi arasındaki on yazışmada müşteri fikrini değiştirir; istenen, son sepetin toplam tutarıdır. Toplam iki yolla bulundu. Tek promptta model sepeti bulur, toplar ve toplamı son satıra yazar. Zincirde iş iki halkaya bölünür: birinci halka modeldir ve son sepeti satır satır JSON listesi olarak yazar, ikinci halka koddur ve satır tutarlarını toplar. İki türde de modele tek istek gider. Cevaplar OpenAI'nin açık ağırlıklı büyük gpt-oss modelinden, Groq'un ücretsiz katmanı üzerinden bir kez alınıp kaydedildi. Defter bulunan toplamın setteki doğru toplama eşit olup olmadığını ölçer.",
+  "ornekler": "OGELER kırtasiyeyle müşterisi arasındaki on yazışma. yazisma alanı promptun {yazisma} yerine girer. sepet son sepetin satırlarıdır, toplam da doğru tutardır; ölçü yalnızca toplama bakar.",
+  "istek": "oge = OGELER[0]\ncevap = sor(mesajlar(\"zincir\", oge))\nprint(cevap)",
+  "sdk": "print(sor(mesajlar(\"zincir\", OGELER[0])))",
+  "puanlama": "Tek prompt türünde cevabın son sayısı okunur: son_sayi, içinde sayı geçen son satırın son sayısını alır ve 2.210 gibi binlik ayraçlı yazımı tanır. Zincir türünde ikinci halka koddur: sepet_toplami cevaptaki JSON listesini bulur ve her satırın satir_tutari alanını toplar. Liste ya da bir satırın tutarı okunamazsa toplam yoktur ve cevap yanlış sayılır. İki tür farklı okunduğu için olcu, cevabın hangi türe ait olduğuna CEVAPLAR'dan bakar.",
+  "puan_adlari": ["son_sayi", "sepet_toplami"],
+  "olcu": "def olcu(cevap, oge):\n    # Zincirin cevabını kod toplar, tek promptun cevabından son sayı okunur.\n    zincir = cevap in CEVAPLAR[\"zincir\"][oge[\"id\"]]\n    bulunan = sepet_toplami(cevap, \"tr\") if zincir else son_sayi(cevap)\n    return bulunan == oge[\"toplam\"]",
+  "dene": "Zincirin cevabını sepet_toplami ile topla, sonra OGELER'deki sepet alanıyla satır satır karşılaştır: toplam yanlışsa hangi satırın yanlış olduğu burada görünür. Tek prompta, toplamdan önce sepeti satır satır yazmasını eklemeyi dene ve son_sayi ile ölç: model ara sonucu yazınca toplam değişiyor mu, bak."
+}

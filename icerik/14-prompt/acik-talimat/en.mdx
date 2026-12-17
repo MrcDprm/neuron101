@@ -1,0 +1,112 @@
+---
+baslik: "Clear instructions: don't make the model guess"
+terim: "Clear instructions"
+karsilik: "Clear instructions"
+tanim: "Clear instructions means telling the model, besides the task, who will read the output, what format it should take and how long it should be. Anything left unsaid the model chooses on its own. That is not wrong, but its choice may not match what the person writing the prompt wanted."
+aciklama: "Clear instructions: the same emails are summarised with a vague and a clear prompt, and the share of answers in the requested format is measured."
+zorluk: kolay
+sure: 6
+adimlar:
+  gorev:
+    baslik: "Task: summarise an email"
+    kisa: "Task"
+    metin: "One of {ogeSayisi} emails sent to a stationery shop. The goal is a summary the owner can read at a glance: exactly 3 bullets, each starting with a dash and a space, at most 15 words. The same email was sent with two prompts: one just says summarise, the other spells out this format."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "On the left is the prompt of this type. The vague prompt is one sentence: summarise this email. The clear prompt adds four things: who the reader is, how many bullets, how a bullet starts and how long it is. It also says what not to write: nothing except the bullets."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model. It took {tokenEn:0} output tokens. With the vague prompt the model picks the format itself: often a heading, bold text and four or five bullets, or a paragraph. With the clear prompt there is nothing left to pick."
+  puan-uyar:
+    baslik: "Follows the format"
+    kisa: "Score"
+    metin: "The check is done in code: every non-empty line must start with a dash and a space, there must be exactly 3 lines and the longest bullet must not exceed 15 words. This answer has {maddeEn} bullets, the longest is {enUzunEn} words. It follows the format."
+  puan-uymaz:
+    baslik: "Does not follow the format"
+    kisa: "Score"
+    metin: "The check is done in code: every non-empty line must start with a dash and a space, there must be exactly 3 lines and the longest bullet must not exceed 15 words. This answer has {satirEn} non-empty lines and {maddeEn} bullets. It is not wrong, but it is not in the format the owner wanted: the model guessed what was asked."
+  puan-farkli:
+    baslik: "Results differ by language"
+    kisa: "Score"
+    metin: "The measure is applied to the answer in each language separately. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single answer does not show how the model behaves with this prompt; the rates come in the next steps."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "The answer to this request has not been recorded yet, so it has no score. Once it arrives it is scored with the same rule. A request without a recording is left out of the rates."
+  oranlar:
+    baslik: "Across all ten emails"
+    kisa: "Rates"
+    metin: "The same check was applied to all {ogeSayisi} emails. With the vague prompt {oran0En:0}% of the answers follow the format, with clear instructions {oran1En:0}%. Answers to the vague prompt average {cikis0En:0} output tokens, answers to the clear prompt {cikis1En:0}: headings and explanations nobody asked for cost tokens too."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "The model cannot know what is not in the prompt: the reader, the format and the length are either its choice or yours. A good test is to write the instruction as if for a new colleague: would they need to ask anything else after reading it? When the format can be checked in code, the prompt can be measured too; topic 12 does that with an evaluation set."
+hesap:
+  - "in format: vague {oran0En:0}%, clear {oran1En:0}%"
+  - "average output tokens: vague {cikis0En:0}, clear {cikis1En:0}"
+  - "this answer: {satirEn} lines, {maddeEn} bullets, longest bullet {enUzunEn} words"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 vague request, 1 clear instructions."
+  oge:
+    etiket: "Email"
+    ipucu: "0 to 9. One of the ten recorded emails."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "requested format"
+  dogruCevap: "3 bullets, dashes, at most 15 words"
+  baslikPrompt: "prompt"
+  baslikCevap: "the model's answer"
+  puan: "{satirEn} lines, {maddeEn} bullets"
+  puanIki: "longest bullet {enUzunEn} words"
+  baslikOzet: "share of answers in format"
+dene: "Move the prompt slider between the two types and compare the two answers to the same email. Changing the email does not change the rates, because they are computed over all ten. The links below the scene open the prompt in Claude or ChatGPT: try the vague prompt there and see which format the model picks."
+cozumluSoru:
+  soru: "A prompt says summarise this text and 2 of 10 answers follow the requested 3-bullet format. After adding the number and length of bullets, 9 of 10 follow it. By how many points did the rate rise?"
+  adimlar:
+    - "The first rate is 2 / 10 = 20%."
+    - "The second rate is 9 / 10 = 90%."
+    - "The difference is 90 − 20 = 70 points."
+  cevap: "70 points. Both rates were measured on the same 10 texts, so the difference comes from the prompt alone."
+sorular:
+  - soru: "Why did answers to the vague prompt miss the format?"
+    secenekler:
+      - "The model did not know the requested format and chose one itself"
+      - "The model did not understand the email"
+      - "The answers were cut off"
+    dogru: 0
+    aciklama: "The vague prompt only says summarise. Even when the summary is right, the model picks the heading, the number of bullets and the length."
+  - soru: "What was missing from the clear instructions?"
+    secenekler:
+      - "The language of the summary"
+      - "Who the reader is"
+      - "The number and length of bullets"
+    dogru: 0
+    aciklama: "The prompt names the reader, the number of bullets, how a bullet starts and its length. The language is not stated; the model answers in the language of the prompt."
+  - soru: "Who did the scoring in this topic?"
+    secenekler:
+      - "Code: a function that counts lines, bullets and words"
+      - "Another language model"
+      - "A person reading the text"
+    dogru: 0
+    aciklama: "Format can be checked in code. That makes the rates repeatable: the same answers always get the same score."
+  - soru: "Why did answers to the clear prompt use fewer tokens?"
+    secenekler:
+      - "No heading, bold text or extra explanation was written"
+      - "The model was smaller"
+      - "The emails were shorter"
+    dogru: 0
+    aciklama: "The model, the emails and the settings are the same. The difference comes from not writing parts nobody asked for."
+kaynaklar:
+  - eser: "Ouyang et al., Training Language Models to Follow Instructions with Human Feedback, NeurIPS, 2022"
+    baslik: "Training Language Models to Follow Instructions with Human Feedback"
+  - eser: "Anthropic, Claude documentation"
+    baslik: "Prompt engineering overview"
+---

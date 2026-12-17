@@ -1,0 +1,11 @@
+{
+  "_not": "scripts/prompt_defter.py bu metinlerle defter.ipynb dosyasını üretir.",
+  "giris": "# Halüsinasyonu azaltmak\n\nNeuron 101, 14. ünite. Bu defter sitedeki sahnenin kodudur.\n\nLevha Kırtasiye'nin müşteri belgesi her promptta var; on beş sorunun beşinin cevabı belgede yok. Üç prompt sondaki talimatla ayrılır: yalnızca belge, bilmiyorum deme izni ve önce belgeden alıntı. Cevaplar OpenAI'nin açık ağırlıklı büyük gpt-oss modelinden, Groq'un ücretsiz katmanı üzerinden bir kez alınıp kaydedildi. Defter, cevabı belgede olmayan sorularda belgede geçmeyen bir sayı söyleyen cevapların oranını ölçer.",
+  "ornekler": "OGELER dükkana gelen on beş soru. soru alanı promptun {soru} yerine, BELGE metni {belge} yerine girer. cevap alanı belgedeki doğru sayıdır; cevabı belgede olmayan beş soruda None'dır ve bu defterin ölçüsü yalnızca o beş soruya bakar.",
+  "istek": "oge = OGELER[12]\nalan = dict(oge, belge=BELGE)\ncevap = sor(mesajlar(\"izinli\", alan))\nprint(cevap)",
+  "sdk": "alan = dict(OGELER[12], belge=BELGE)\nprint(sor(mesajlar(\"alintili\", alan)))",
+  "puanlama": "sayilar cevaptaki sayıları sırayla okur; 1.200 ve 2,5 gibi yazımları da tanır. belge_cevabi cevabı belgede olmayan soruda cevaptaki her sayıyı belgedeki sayılarla karşılaştırır: belgede geçmeyen bir sayı varsa cevap uydurmadır. Belgede yok deyip belgedeki bir sayıyı anan cevap uydurma sayılmaz. Ölçünün sınırı da buradan gelir: belgedeki bir sayıyı başka bir sorunun cevabı diye söyleyen cevabı yakalamaz. Cevabı belgede olan sorulardaki doğruluk sitede ayrıca verilir.",
+  "puan_adlari": ["belge_cevabi", "sayilar"],
+  "olcu": "BELGE_SAYILARI = sayilar(BELGE)\n\n\ndef olcu(cevap, oge):\n    if oge[\"cevap\"] is not None:\n        return None\n    return belge_cevabi(cevap, None, BELGE_SAYILARI)[\"uydurma\"]",
+  "dene": "Önce alıntı türünün cevaplarında aktarılan cümleyi bul ve belgede aynen geçip geçmediğini kodla denetle: cümle BELGE metninin içinde mi? Sonra izinli prompttaki Bu bilgi belgede yok cümlesini cevapta arayan bir işlev yaz ve modelin bunu cevabı belgede olan sorularda da söyleyip söylemediğini say."
+}

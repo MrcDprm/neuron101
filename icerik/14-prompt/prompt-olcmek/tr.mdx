@@ -1,0 +1,129 @@
+---
+baslik: "Promptu ölçmek: düzeltmenin işe yaradığını nereden bilirsin"
+terim: "Prompt evaluation"
+karsilik: "Promptu ölçmek"
+tanim: "Promptu ölçmek, bir promptu cevapları bilinen bir set üzerinde çalıştırıp her cevabı aynı kuralla puanlamaktır. Promptu düzeltirken setin bir kısmına bakılır, düzeltmenin işe yarayıp yaramadığı hiç bakılmamış kısımda ölçülür. Kodla puanlanamayan cevaplar için bir modeli hakem olarak kullanmak mümkündür; hakemin kendisi de elle verilen notlarla ölçülür."
+aciklama: "Prompt nasıl ölçülür: ilk prompt ve düzeltilmiş prompt geliştirme ve deneme setinde karşılaştırılır, hakem olarak model elle verilen notlarla ölçülür."
+zorluk: orta
+sure: 9
+adimlar:
+  gorev:
+    baslik: "Cevabı bilinen bir set"
+    kisa: "Set"
+    metin: "Ölçmek için önce cevapları bilinen bir set gerekir. Burada {ogeSayisi} müşteri mesajı ve her birinden çıkması gereken sipariş elle yazıldı. Setin ilk {yari} mesajı geliştirme, kalan mesajlar deneme içindir. Altta bu mesajın beklenen cevabı var."
+  prompt:
+    baslik: "İki prompt"
+    kisa: "Prompt"
+    metin: "İlk prompt yalnızca alanların adlarını verir. Düzeltilmiş prompt, ilk promptla çıkan tipik hatalara karşı her alanın kuralını yazar: ürün tekil ve küçük harfle, düzine 12 adettir, ilçe yazıyorsa ilin adı, iade yalnızca true ya da false. Seçili prompt solda."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin kayıtlı cevabı, {tokenTr:0} çıkış tokenı. Doğru alanların değerleri toprak tonunda, yanlışlar kırmızıyla yazılır."
+  puan-tam:
+    baslik: "Kodla puanlama: dört alan da doğru"
+    kisa: "Puan"
+    metin: "Cevabın doğruluğu kodla ölçülür: JSON bulunur, her alan beklenenle karşılaştırılır. Kodla puanlama hızlıdır, ücretsizdir ve her seferinde aynı sonucu verir. Bu cevapta dört alanın {dogruAlanTr} tanesi doğru."
+  puan-eksik:
+    baslik: "Kodla puanlama: yanlış alan var"
+    kisa: "Puan"
+    metin: "Cevabın doğruluğu kodla ölçülür: JSON bulunur, her alan beklenenle karşılaştırılır. Bu cevapta dört alanın {dogruAlanTr} tanesi doğru. Hatayı görmek promptu düzeltmenin ilk adımıdır, ama tek bir cevaba bakıp düzeltilen prompt başka mesajlarda bozulabilir."
+  puan-kayitsiz:
+    baslik: "Kayıt bekleniyor"
+    kisa: "Puan"
+    metin: "Bu isteğin cevabı henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor; kayıt gelince puanı burada görünür."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir cevap modelin bu prompttaki davranışını göstermez; oranlar sonraki adımlarda."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu isteğin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  oranlar:
+    baslik: "Bütün sette"
+    kisa: "Oranlar"
+    metin: "Aynı ölçü {ogeSayisi} mesajın hepsine uygulandı. Dört alanı da doğru cevapların oranı ilk promptta yüzde {oran0Tr:0}, düzeltilmiş promptta yüzde {oran1Tr:0}. Ama promptu düzeltirken bakılan mesajlarda düzeltme her zaman iyi görünür; bu sayı tek başına düzeltmenin gerçek etkisini söylemez."
+  ayrim:
+    baslik: "Geliştirme ve deneme"
+    kisa: "Ayrım"
+    metin: "Çubuklar oranı iki yarıda ayrı gösterir. İlk prompt geliştirmede yüzde {gelis0Tr:0}, denemede yüzde {deneme0Tr:0}; düzeltilmiş prompt geliştirmede yüzde {gelis1Tr:0}, denemede yüzde {deneme1Tr:0}. Kural şudur: promptu düzeltirken yalnızca geliştirme mesajlarına bakılır, deneme mesajları ayrı tutulur. Düzeltmenin başka mesajlarda işe yarayıp yaramadığını onlar söyler. Bu, 3. ünitedeki eğitim ve test ayrımının aynısıdır: promptu düzelten de bir öğrenmedir. Her yarıda on mesaj var, birkaç puanlık fark tek bir mesaj demektir."
+  hakem:
+    baslik: "Hakem olarak model"
+    kisa: "Hakem"
+    metin: "Her cevap kodla puanlanamaz: bir özetin e-postayı doğru aktarıp aktarmadığını bir kural yazarak bulmak zordur. Bunun için aynı model hakem olarak kullanılabilir. Açık talimat konusundaki {hakemSayisi} özet önce elle notlandı, sonra solda görünen promptla hakeme soruldu. Sağ başlık bu özete elle verilen not, altında hakemin cevabı."
+  uyum:
+    baslik: "Hakemi ölçmek"
+    kisa: "Uyum"
+    metin: "Hakemin kararı elle verilen notla Türkçede yüzde {uyumTr:0}, İngilizcede yüzde {uyumEn:0} aynı. Elle yanlış bulunan {yanlisTr} Türkçe özetin {yakalananTr} tanesini, {yanlisEn} İngilizce özetin {yakalananEn} tanesini hakem de yanlış buldu. Özetlerin çoğu doğru olduğu için her şeye doğru diyen bir hakem de yüksek uyum alır; bu yüzden yanlışları yakalayıp yakalamadığına ayrıca bakılır."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Bir promptu değiştirdiğinde neyin değiştiğini ancak ölçerek bilirsin. Cevapları bilinen bir set kur, puanlamayı mümkün olduğunca kodla yap, düzeltirken bakmadığın bir kısmı ayır. Kodla ölçülemeyen işlerde hakem model kullanabilirsin, ama önce birkaç düzine cevabı elle notlayıp hakemin bu notlarla ne kadar uyuştuğunu ölç."
+hesap:
+  - "dört alanı da doğru: ilk prompt yüzde {oran0Tr:0}, düzeltilmiş yüzde {oran1Tr:0}"
+  - "geliştirme: yüzde {gelis0Tr:0} ve yüzde {gelis1Tr:0}, deneme: yüzde {deneme0Tr:0} ve yüzde {deneme1Tr:0}"
+  - "hakem uyumu yüzde {uyumTr:0}, yanlış özetlerden yakalanan {yakalananTr} / {yanlisTr}"
+  - "kayıtlı hakem kararı {hakemKayitTr}"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 ilk prompt, 1 düzeltilmiş prompt."
+  oge:
+    etiket: "Mesaj"
+    ipucu: "0 ile 9 arası geliştirme, 10 ile 19 arası deneme mesajı. Hakem adımında aynı sıradaki özet görünür."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "ölçü"
+  dogruCevap: "dört alanın dördü de doğru"
+  baslikPrompt: "prompt"
+  baslikCevap: "modelin cevabı"
+  puan: "{dogruAlanTr} / 4 alan doğru"
+  puanIki: "{tokenTr:0} çıkış tokenı"
+  baslikOzet: "dört alanı da doğru cevap oranı"
+  baslikHakem: "hakemin promptu"
+  baslikNotDogru: "elle verilen not: doğru"
+  baslikNotYanlis: "elle verilen not: yanlış"
+dene: "Mesaj kaydırıcısını 9'a getir: bu sıradaki Türkçe özet elle yanlış notlandı, çünkü dört rengi kırık seti dört renkli set diye yazıyor. Hakem adımında hakemin bunu bulup bulmadığına bak. Prompt kaydırıcısıyla iki prompt arasında gidip gel ve aynı mesajın şehir ve adet alanlarını karşılaştır."
+cozumluSoru:
+  soru: "Bir hakem 40 özetin 37'sine doğru, 3'üne yanlış diyor. Elle notlamada 37 özet doğru, 3 özet yanlış; ama hakemin yanlış dediği 3 özetin yalnızca 1'i elle yanlış bulunanlardan. Hakemin uyumu ne, yanlışların kaçını yakaladı?"
+  adimlar:
+    - "Elle yanlış bulunan 3 özetten 1'ine hakem de yanlış dedi; 2'sine doğru dedi."
+    - "Hakemin yanlış dediği öteki 2 özet elle doğruydu."
+    - "Uyuşmayan özet 2 + 2 = 4, uyum 36 / 40 = yüzde 90."
+    - "Yanlışlardan yakalanan 1 / 3."
+  cevap: "Uyum yüzde 90, ama hakem 3 yanlış özetin yalnızca 1'ini buldu. Yanlışlar az olduğunda uyum yüksek çıkar; hakemi yakaladığı yanlışlarla da ölçmek gerekir."
+sorular:
+  - soru: "Düzeltilmiş promptun etkisi neden deneme mesajlarında ölçülür?"
+    secenekler:
+      - "Düzeltme yazılırken onlara bakılmadığı için"
+      - "Deneme mesajları daha zor olduğu için"
+      - "Geliştirme mesajları kodla puanlanamadığı için"
+    dogru: 0
+    aciklama: "Geliştirme mesajlarının hatalarına göre yazılan bir prompt o mesajlarda iyi görünür. Görülmemiş mesajlardaki sonuç, düzeltmenin genel olarak işe yarayıp yaramadığını gösterir."
+  - soru: "Kodla puanlamanın hakem modele göre üstünlüğü nedir?"
+    secenekler:
+      - "Ücretsizdir ve her seferinde aynı sonucu verir"
+      - "Her türlü cevabı ölçebilir"
+      - "Elle notlamaya gerek bırakmaz çünkü model daha iyi bilir"
+    dogru: 0
+    aciklama: "Kod bir kuralı her cevaba aynı biçimde uygular. Hakem model her karar için bir istek harcar ve kararları değişebilir; ama kodla yazılamayan ölçüler için tek yol olabilir."
+  - soru: "Bir hakemin elle notlarla uyumu yüzde 95 çıktı. Bu yeterli mi?"
+    secenekler:
+      - "Yanlış özetleri yakalayıp yakalamadığına da bakmak gerekir"
+      - "Evet, yüzde 90'ın üstü her zaman yeterlidir"
+      - "Hayır, uyum hiçbir şey söylemez"
+    dogru: 0
+    aciklama: "Özetlerin çoğu doğruysa her şeye doğru diyen bir hakem de yüksek uyum alır. Asıl iş yanlışları bulmaksa, yakalanan yanlış oranı ayrıca ölçülür."
+  - soru: "Her yarıda on mesaj var ve iki prompt arasında deneme yarısında 10 puanlık fark çıktı. Bu ne demek?"
+    secenekler:
+      - "Bir mesajlık fark; daha büyük bir setle doğrulanmalı"
+      - "Düzeltilmiş prompt kesin olarak daha iyidir"
+      - "Fark ölçülemeyecek kadar büyüktür"
+    dogru: 0
+    aciklama: "On mesajda bir mesaj yüzde 10'dur. Küçük setlerdeki farklar şansa bağlı olabilir; kararı değiştirecek bir fark için set büyütülür."
+kaynaklar:
+  - eser: "Zheng ve diğerleri, Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, NeurIPS, 2023"
+    baslik: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
+  - eser: "Liang ve diğerleri, Holistic Evaluation of Language Models, TMLR, 2023"
+    baslik: "Holistic Evaluation of Language Models"
+---

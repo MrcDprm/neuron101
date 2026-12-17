@@ -12,6 +12,7 @@ import CarkSahnesi from './CarkSahnesi.tsx';
 import GrafikSahnesi from './GrafikSahnesi.tsx';
 import HaritaSahnesi from './HaritaSahnesi.tsx';
 import LabirentSahnesi, { labirentSecimi } from './LabirentSahnesi.tsx';
+import MesajSahnesi, { gorunenCevaplar, sahnedekiIstem } from './MesajSahnesi.tsx';
 import PikselSahnesi from './PikselSahnesi.tsx';
 import TezgahSahnesi from './TezgahSahnesi.tsx';
 import VeriSahnesi, { veriYerlesimi } from './VeriSahnesi.tsx';
@@ -42,6 +43,15 @@ export function secimBilgisi(sahne: SahneVerisi, frame: SceneState, secim: strin
   if (!secim) return null;
   if (sahne.tur === 'labirent') return labirentSecimi(frame, secim, sahne.sayi, ui, dil);
   return null;
+}
+
+// Mesaj sahnesinde görünen cevapların tamamı; sahne cevabın ilk satırlarını gösterir, oynatıcı tamamını altında.
+export function sahneCevaplari(sahne: SahneVerisi, frame: SceneState, dil: 'tr' | 'en'): { baslik: string; metin: string }[] {
+  return sahne.tur === 'mesaj' ? gorunenCevaplar(frame, dil) : [];
+}
+
+export function sahneIstemi(sahne: SahneVerisi, frame: SceneState, dil: 'tr' | 'en'): ReturnType<typeof sahnedekiIstem> {
+  return sahne.tur === 'mesaj' ? sahnedekiIstem(frame, dil) : null;
 }
 
 export const secilebilirMi = (sahne: SahneVerisi): boolean => sahne.tur === 'labirent';
@@ -95,6 +105,7 @@ export default function Sahne({ sahne, frame, baslik, etiketler, degerler, dil, 
   if (sahne.tur === 'harita') return <HaritaSahnesi frame={frame} baslik={baslik} etiketler={etiketler} dar={dar} kalem={kalem} onBoya={onBoya} />;
   if (sahne.tur === 'carklar') return <CarkSahnesi frame={frame} baslik={baslik} etiketler={etiketler} degerler={degerler} dil={dil} />;
   if (sahne.tur === 'yuzey') return <YuzeySahnesi yuzey={sahne.yuzey} frame={frame} baslik={baslik} etiketler={etiketler} degerler={degerler} dil={dil} />;
+  if (sahne.tur === 'mesaj') return <MesajSahnesi frame={frame} baslik={baslik} etiketler={etiketler} degerler={degerler} dil={dil} />;
   if (sahne.tur === 'bant') return <BantSahnesi frame={frame} baslik={baslik} etiketler={etiketler} degerler={degerler} dil={dil} />;
   if (sahne.tur === 'grafik') return <GrafikSahnesi frame={frame} baslik={baslik} etiketler={etiketler} degerler={degerler} dil={dil} />;
   return <DuzlemSahnesi duzlem={sahne.duzlem} frame={frame} baslik={baslik} etiketler={etiketler} degerler={degerler} dil={dil} dar={dar} tutamaclar={tutamaclar} onceki={onceki} />;

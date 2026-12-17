@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readdirSync } from 'node:fs';
+import { TOPLAM_KONU, UNITELER } from '../src/lib/yol.ts';
 
 // Yazılmış konu sayısı: icerik altındaki konu klasörleri.
 const kok = new URL('../icerik/', import.meta.url);
@@ -51,8 +52,9 @@ for (const adres of ['/', '/en']) {
     expect(t.x).toBeLessThanOrEqual(0);
 
     if (info.project.name === 'masaustu') {
-      // Geniş ekranda 130 konunun hepsi ekranda; dizin yana yeni sütun açmaz.
-      await expect(page.locator('.konu-akisi li')).toHaveCount(130);
+      // Geniş ekranda yol haritasındaki bütün konular ekranda; dizin yana yeni sütun açmaz. Sayılar yol haritasından
+      // gelir, yeni ünite eklenince test elle güncellenmez.
+      await expect(page.locator('.konu-akisi li')).toHaveCount(TOPLAM_KONU);
       expect(await ekrandaMi(page, '.konu-akisi li'), 'ekran dışında kalan konular').toEqual([]);
       const dizin = await page.locator('.pafta-dizin').evaluate((e) => e.scrollWidth - e.clientWidth);
       expect(dizin).toBeLessThanOrEqual(1);
@@ -63,8 +65,8 @@ for (const adres of ['/', '/en']) {
       expect(tasanKartlar, 'sütunundan taşan kartlar').toEqual([]);
       await expect(page.locator('.konu-akisi .hazir a')).toHaveCount(yazilmis);
     } else {
-      // Telefonda 13 ünite kutucuğu ekranda; birine dokununca konuları alttan açılan panelde.
-      await expect(page.locator('.pafta-kutular li')).toHaveCount(13);
+      // Telefonda bütün ünite kutucukları ekranda; birine dokununca konuları alttan açılan panelde.
+      await expect(page.locator('.pafta-kutular li')).toHaveCount(UNITELER.length);
       expect(await ekrandaMi(page, '.pafta-kutular li'), 'ekran dışında kalan kutucuklar').toEqual([]);
       await page.locator('.pafta-kutular a').nth(1).click();
       const panel = page.locator('#u-2');

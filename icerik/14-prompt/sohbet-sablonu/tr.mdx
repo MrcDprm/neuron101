@@ -1,0 +1,104 @@
+---
+baslik: "Sohbet şablonu: mesajlar modele nasıl ulaşır"
+terim: "Chat template"
+karsilik: "Sohbet şablonu"
+tanim: "Sohbet şablonu, API'ye giden rol ve metin çiftlerini modelin okuyacağı tek bir token dizisine çeviren biçimdir. Her mesajın başı ve sonu özel tokenlarla işaretlenir, metin cevabın başlayacağı yerde biter. Model bu diziyi önceki ünitedeki dil modeli gibi sürdürür."
+aciklama: "Sohbet şablonu nedir: sistem, kullanıcı ve asistan mesajları gpt-oss'un harmony şablonuyla tek metne, sonra tokenlara çevrilir."
+zorluk: kolay
+sure: 7
+adimlar:
+  mesajlar:
+    baslik: "API'ye giden mesajlar"
+    kisa: "Mesajlar"
+    metin: "Bir sohbet uygulaması modele {mesajSayisi} mesaj gönderiyor. Her mesajın bir rolü var: sistem, kullanıcı ya da asistan. Sağda aynı liste API'nin beklediği JSON biçiminde. Model ise rolleri ayrı ayrı görmez; önünde yalnızca bir token dizisi vardır."
+  sablon:
+    baslik: "Tek bir metin"
+    kisa: "Şablon"
+    metin: "Şablon mesajları uç uca ekler. OpenAI'nin açık ağırlıklı gpt-oss modelleri harmony adlı bir biçim kullanır: her mesaj <|start|> ile başlar, rol adı ve <|message|> gelir, metin <|end|> ile biter. Senin sistem mesajın developer mesajı olur. Metnin tamamı sahnenin altında."
+  sistem:
+    baslik: "Sağlayıcının sistem mesajı"
+    kisa: "Sistem"
+    metin: "Metnin başındaki sistem mesajını sen yazmadın: sağlayıcı her isteğe ekler. İçinde modelin bilgi kesim tarihi, bugünün tarihi ve akıl yürütme düzeyi var. Bu yüzden tek kelimelik bir soru bile {tokenTr} token tutar; bunun {sistemTr} tokenı bu mesajdır."
+  isaretler:
+    baslik: "Özel tokenlar"
+    kisa: "İşaretler"
+    metin: "Vurgulu parçalar özel tokenlardır. Her biri sözlükte tek bir tokendır. Şablonu kuran kod kullanıcının yazdığı <|end|> karakterlerini özel token olarak değil sıradan metin olarak tokenlar, böylece kullanıcı mesajını erkenden bitiremez. Model eğitimde bu işaretlerle kimin konuştuğunu ayırmayı öğrendi. Bu konuşmada {ozelTr} özel token var."
+  tokenlar:
+    baslik: "Tokenlar"
+    kisa: "Tokenlar"
+    metin: "Metin 12. ünitedeki tokenizasyonla parçalara ayrılır; noktalar token sınırlarıdır. Tokenlayıcı gpt-oss'un açık tokenlayıcısıdır ve 200 binden fazla token tanır. Toplam {tokenTr} token. Groq'un faturaladığı giriş tokenı tam olarak budur: bu şablon kayıtlı isteklerde Groq'un saydığıyla aynı sayıyı verir."
+  parcalar:
+    baslik: "Tokenlar nereye gidiyor"
+    kisa: "Parçalar"
+    metin: "{tokenTr} tokenın {sistemTr} tanesi sağlayıcının sistem mesajı, {isaretTr} tanesi şablonun işaretleri ve rol adları, {metinTr} tanesi mesajların metni. Kısa bir konuşmada metnin payı küçüktür; konuşma uzadıkça sabit kısımların payı azalır."
+  dil:
+    baslik: "Türkçe ve İngilizce"
+    kisa: "Dil"
+    metin: "Son kullanıcı mesajı Türkçede {sonTr}, İngilizcede {sonEn} token. Tokenlayıcının sözlüğü çoğunlukla İngilizce metinden öğrenildi; Türkçe ekler ve ı, ş gibi harfler daha çok parçaya bölünür, bazı harflerin baytları iki tokena bile ayrılır. Aynı konuşma Türkçede {tokenTr}, İngilizcede {tokenEn} token tutar."
+  devam:
+    baslik: "Model buradan devam eder"
+    kisa: "Devam"
+    metin: "Şablon <|start|>assistant ile bitiyordu: sıradaki tokenları model üretir. gpt-oss önce analysis kanalında akıl yürütür, sonra final kanalında cevabı yazar ve <|return|> ile durur. API sana yalnızca final kanalını gösterir, ama akıl yürütme tokenları da çıkış tokenı olarak sayılır. Bu devam elle yazılmış bir örnektir."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Prompt mühendisliğinin bütün teknikleri bu tek metnin içinde olur: sistem mesajı başa, örnekler önceki konuşma turlarına, belge kullanıcı mesajına yazılır. Model hepsini aynı token dizisinin parçası olarak görür ve onu sürdürür. Sonraki konular bu diziye neyi nasıl yazdığının cevabı nasıl değiştirdiğini ölçer."
+hesap:
+  - "toplam {tokenTr} token = sistem {sistemTr} + işaret {isaretTr} + metin {metinTr}"
+  - "metnin payı yüzde {yuzdeMetinTr:0}, özel token {ozelTr}"
+  - "aynı konuşma İngilizce: {tokenEn} token"
+girdiler:
+  konusma:
+    etiket: "Konuşma"
+    ipucu: "0 sistem mesajı yok, 1 sistem mesajı ve bir soru, 2 iki turluk konuşma."
+etiketler:
+  baslikMesajlar: "mesajlar"
+  baslikApi: "API'ye giden JSON"
+  baslikSablon: "modelin gördüğü metin"
+  baslikToken: "{tokenTr} token"
+  baslikDilTr: "Türkçe: {sonTr} token"
+  baslikDilEn: "İngilizce: {sonEn} token"
+  baslikDevam: "örnek: modelin sürdürdüğü kısım"
+dene: "Konuşma kaydırıcısını 0'a al: sistem mesajı olmadan da developer mesajı boş olarak şablonda kalır. 2'de önceki asistan cevabı final kanalıyla yazılır; modelin o turdaki akıl yürütmesi metne geri konmaz. Sahnenin altındaki tam metinde özel tokenları say."
+cozumluSoru:
+  soru: "Bir istek 79 token tutuyor ve bunun 61'i sağlayıcının sistem mesajı. Kullanıcı mesajı 2 katına çıksa ve 8 token yerine 16 token olsa toplam kaç token olur, metnin payı ne olur?"
+  adimlar:
+    - "Sistem mesajı ve işaretler değişmez: 79 − 8 = 71 token sabit."
+    - "Yeni toplam 71 + 16 = 87 token."
+    - "Metnin payı 16 / 87, yaklaşık yüzde 18."
+  cevap: "87 token, metnin payı yaklaşık yüzde 18. Kısa isteklerde ödenen tokenların çoğu şablonun sabit kısmıdır."
+sorular:
+  - soru: "API'de system rolüyle gönderilen metin gpt-oss şablonunda nereye yazılır?"
+    secenekler:
+      - "developer mesajına"
+      - "Sağlayıcının sistem mesajının yerine"
+      - "İlk kullanıcı mesajının başına"
+    dogru: 0
+    aciklama: "Sağlayıcının sistem mesajı her zaman başta kalır. Senin talimatın # Instructions başlığıyla developer mesajına yazılır."
+  - soru: "Şablon neden <|start|>assistant ile biter?"
+    secenekler:
+      - "Model sıradaki tokenları asistanın cevabı olarak üretsin diye"
+      - "Konuşmanın bittiğini göstermek için"
+      - "Asistanın önceki cevabını silmek için"
+    dogru: 0
+    aciklama: "Dil modeli bir diziyi sürdürür. Dizi asistan mesajının başında bittiği için sürdürdüğü şey asistanın cevabı olur."
+  - soru: "Doğru kurulmuş bir şablonda kullanıcı mesajına <|end|> yazılırsa ne olur?"
+    secenekler:
+      - "Sıradan karakterler olarak tokenlanır, özel token olmaz"
+      - "Mesaj orada biter"
+      - "İstek reddedilir"
+    dogru: 0
+    aciklama: "Özel tokenlar yalnızca şablonun kendisi tarafından konur. Sıradan metindeki aynı karakterler başka tokenlara bölünür."
+  - soru: "Aynı soru Türkçede neden daha çok token tutar?"
+    secenekler:
+      - "Tokenlayıcının sözlüğü çoğunlukla İngilizce metinden öğrenildi"
+      - "Türkçe cümleler her zaman daha uzundur"
+      - "Şablon Türkçe için ek işaret koyar"
+    dogru: 0
+    aciklama: "Sık görülen İngilizce kelimeler tek tokendır. Türkçe kelimeler ve ekler sözlükte daha az olduğu için daha çok parçaya bölünür."
+kaynaklar:
+  - eser: "OpenAI, gpt-oss model kartı, 2025"
+    baslik: "gpt-oss model kartı"
+  - eser: "OpenAI, harmony deposu, GitHub, 2025"
+    baslik: "OpenAI Harmony Response Format"
+---

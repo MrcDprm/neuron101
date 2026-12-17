@@ -1,0 +1,127 @@
+---
+baslik: "Görevi bölmek: model listeyi çıkarır, kod toplar"
+terim: "Prompt chaining"
+karsilik: "Görevi bölmek"
+tanim: "Görevi bölmek, birden çok işi olan bir görevi sırayla çalışan halkalara ayırmaktır: bir halkanın çıktısı sonrakinin girdisi olur. Halka bir model isteği de olabilir, bir kod parçası da. Böylece her halkanın çıktısı ayrı ayrı görülür ve denetlenir."
+aciklama: "Görevi bölmek nedir: bir yazışmadaki sepetin toplamı tek promptla ve modelin listeyi çıkarıp kodun topladığı bir zincirle bulunur, doğru toplamlar sayılır."
+zorluk: orta
+sure: 7
+adimlar:
+  gorev:
+    baslik: "Görev: sepetin toplamı"
+    kisa: "Görev"
+    metin: "Bir kırtasiyeyle müşterisi arasındaki {ogeSayisi} yazışmadan biri; müşteri siparişi sürekli değiştirir: adet, ürün, indirim, kargo. İstenen, son sepetin indirimler ve varsa kargo dahil toplamı; doğru toplam sağda görünür."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "Solda bu türün promptu. Tek promptta model iki işi birden yapar: yazışmadan son sepeti bulur ve toplamı hesaplar, toplamı da son satıra sayı olarak yazar. Zincirde iş ikiye bölünür. Birinci halka modeldir: son sepeti satır satır bir JSON listesi olarak yazar. İkinci halka koddur: listedeki satır tutarlarını toplar. İki türde de modele tek istek gider; zincirde toplamayı model yapmaz."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin kayıtlı cevabı. Tek promptta toplam cevabın son satırındadır. Zincirde cevap yalnızca listedir; toplam henüz yoktur, onu bir sonraki halka bulur."
+  tek-puan:
+    baslik: "Kod son sayıyı okur"
+    kisa: "Puan"
+    metin: "Ölçü kodla yapılır: cevapta sayı geçen son satırın son sayısı okunur. Bu cevapta okunan sayı {okunanTr}, setteki doğru toplam {toplamTr} TL. İkisi eşitse cevap doğru sayılır; sağda okunan sayı doğruysa toprak tonunda, yanlışsa kırmızı çizilir. Toplam yanlışsa tek cevaptan hatanın sepeti bulmakta mı yoksa toplamakta mı olduğu görünmez."
+  tek-okunamadi:
+    baslik: "Cevapta sayı yok"
+    kisa: "Puan"
+    metin: "Ölçü kodla yapılır: cevapta sayı geçen son satırın son sayısı okunur. Bu cevapta okunacak bir sayı yok. Prompt toplamı son satıra yazmasını istemişti; okunamayan cevap yanlış sayılır."
+  zincir-puan:
+    baslik: "Kod listeyi toplar"
+    kisa: "Puan"
+    metin: "Zincirin ikinci halkası kodun kendisidir: cevaptaki JSON listesini okur ve her satırın satir_tutari alanını toplar. Bu listenin toplamı {okunanTr} TL, setteki doğru toplam {toplamTr} TL. İkisi eşitse cevap doğru sayılır. Bir sonraki adım kodun hesabını satır satır gösterir."
+  zincir-okunamadi:
+    baslik: "Liste okunamadı"
+    kisa: "Puan"
+    metin: "Zincirin ikinci halkası kodun kendisidir ve bir JSON listesi bekler. Bu cevaptan liste okunamadı ya da bir satırın tutarı sayı değil; kodun toplayacağı bir şey yok ve cevap yanlış sayılır. Halkalar arasındaki biçim bir sözleşmedir: model ona uymazsa zincir kopar ve bu, toplamın yanlış çıkmasından daha kolay fark edilir."
+  puan-kayitsiz:
+    baslik: "Kayıt henüz yok"
+    kisa: "Puan"
+    metin: "Bu isteğin kaydı henüz yok. Kayıtlar bir betikle, Groq'un günlük sınırı içinde birkaç güne yayılarak alınıyor. Kaydı olmayan istek oranlara girmez."
+  halka:
+    baslik: "Zincirin halkaları"
+    kisa: "Halkalar"
+    metin: "Solda zincirin iki halkası. Model yazışmayı okuyup listeyi çıkardı, kod listeyi okuyup satır tutarlarını topladı. Sağda kodun hesabı: toplam doğruysa toprak tonunda, yanlışsa kırmızı. Kod toplamada hata yapmaz; toplam yanlışsa hata listenin bir satırındadır ve o satır listeden okunur. Daha uzun zincirlerde bir modelin çıktısı sonraki promptun girdisi olur; burada ikinci halka koddur, çünkü toplama kodla kesin yapılır."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir cevap modelin bu prompttaki davranışını göstermez; oranlar sonraki adımlarda."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu isteğin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  oranlar:
+    baslik: "On yazışmanın hepsinde"
+    kisa: "Oranlar"
+    metin: "Aynı ölçü {ogeSayisi} yazışmanın hepsine uygulandı. Doğru toplam oranı tek promptta yüzde {oran0Tr:0}, zincirde yüzde {oran1Tr:0}. İki oran aynı yazışmalarda ve aynı modelle ölçüldü; aradaki fark yalnızca işin nasıl bölündüğünden gelir. Sette her yazışma {puanPayi:0} puandır; bir iki yazışmalık fark tesadüf olabilir."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Bir promptta birden çok iş varsa model hepsini tek cevapta yapar ve ara adımlar görünmez. İşi halkalara bölmek her halkanın çıktısını görünür ve denetlenebilir kılar. Kodun yapabildiği işi, örneğin toplamayı, koda bırakmak modelin hata yapabileceği bir yeri kaldırır. Bedeli daha fazla parçadır: halkaların çoğu model olunca istek sayısı ve süre artar, halkalar arasındaki biçim de iki tarafın uyduğu bir sözleşme olmalıdır. Çıktı biçimi konusu bu sözleşmeyi anlatır."
+hesap:
+  - "doğru toplam: tek prompt yüzde {oran0Tr:0}, zincir yüzde {oran1Tr:0}"
+  - "ortalama çıkış tokenı: tek prompt {cikis0Tr:0}, zincir {cikis1Tr:0}"
+  - "kayıtlı cevap: tek prompt {kayitli0Tr} / {ogeSayisi}, zincir {kayitli1Tr} / {ogeSayisi}"
+  - "bu yazışmanın doğru toplamı: {toplamTr} TL"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 tek prompt, 1 zincir: model listeyi çıkarır, kod toplar."
+  oge:
+    etiket: "Yazışma"
+    ipucu: "0 ile 9 arası. Kayıtlı on yazışmadan biri."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "doğru toplam"
+  dogruCevap: "{toplamTr} TL"
+  baslikPrompt: "prompt"
+  baslikCevap: "modelin cevabı"
+  puan: "doğru toplam {toplamTr} TL"
+  puanIki: "okunan toplam buna eşitse doğru"
+  baslikZincir: "zincirin iki halkası"
+  baslikKod: "kodun hesabı"
+  baslikOzet: "doğru toplam oranı"
+dene: "Prompt kaydırıcısıyla iki tür arasında gidip gel ve aynı yazışmanın iki cevabını karşılaştır. Zincirde bir adım fazladır: kodun hesabı. Yazışmayı değiştirince oranlar değişmez, çünkü on yazışmanın hepsinden hesaplanır. Sahnenin altındaki bağlantılar promptu Claude'da ya da ChatGPT'de açar: zincir promptunun listesini kendin topla, tek promptun toplamıyla karşılaştır."
+cozumluSoru:
+  soru: "Bir sepette üç satır var: 2 defter 90 TL, 5 kalem 60 TL, 1 silgi 8 TL. Bir model bu listeyi doğru çıkarıyor ama aynı işi tek promptta yaptığında toplamı 148 yazıyor. Zincirde kod toplamı kaç bulur ve tek promptun hatası nerede?"
+  adimlar:
+    - "Kod satır tutarlarını toplar: 90 + 60 + 8 = 158."
+    - "Liste doğru olduğu için zincirin toplamı doğrudur."
+    - "Tek promptta sepet doğru bulunduysa hata toplamadadır, ama bu tek cevaptan görünmez; zincirde iki halkanın çıktısı ayrı ayrı görülür."
+  cevap: "158 TL. Toplama koda bırakıldığında toplama hatası olmaz; kalan hatalar listenin satırlarında görünür."
+sorular:
+  - soru: "Bu konudaki zincirin ikinci halkası nedir?"
+    secenekler:
+      - "Toplamı bulan ikinci bir model isteği"
+      - "Listedeki satır tutarlarını toplayan kod"
+      - "Listeyi okuyan bir insan"
+    dogru: 1
+    aciklama: "Model yalnızca listeyi çıkarır. Toplama kodla yapılır; kod aynı listeden her seferinde aynı toplamı bulur."
+  - soru: "Zincir türünde bir yazışma için modele kaç istek gider?"
+    secenekler:
+      - "Bir: modelden yalnızca liste istenir"
+      - "İki: biri liste, biri toplam için"
+      - "Listede kaç satır varsa o kadar"
+    dogru: 0
+    aciklama: "Zincirin ilk halkası tek bir model isteğidir. İkinci halka kod olduğu için ikinci bir istek gerekmez."
+  - soru: "Tek promptta toplam yanlış çıktığında neyi bilemeyiz?"
+    secenekler:
+      - "Cevabın hangi dilde yazıldığını"
+      - "Hatanın sepeti bulmakta mı toplamakta mı olduğunu"
+      - "Modelin kaç token kullandığını"
+    dogru: 1
+    aciklama: "Tek promptta iki iş tek cevapta yapılır ve ara sonuç yazılmaz. Zincirde liste ayrı bir çıktı olduğu için hata onda aranabilir."
+  - soru: "Zincirde model listeyi JSON olarak yazmazsa ne olur?"
+    secenekler:
+      - "Kod listeyi okuyamaz, toplam olmaz ve cevap yanlış sayılır"
+      - "Kod tahmin ederek toplar"
+      - "Model ikinci kez sorulur"
+    dogru: 0
+    aciklama: "Halkalar arasındaki biçim bir sözleşmedir. Kod yalnızca JSON listesini okur; liste yoksa zincir kopar."
+kaynaklar:
+  - eser: "Wu, Terry ve Cai, AI Chains: Transparent and Controllable Human-AI Interaction by Chaining Large Language Model Prompts, CHI, 2022"
+    baslik: "AI Chains"
+  - eser: "Anthropic, Claude belgeleri"
+    baslik: "Chain complex prompts for stronger performance"
+---

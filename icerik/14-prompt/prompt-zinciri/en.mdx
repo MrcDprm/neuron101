@@ -1,0 +1,127 @@
+---
+baslik: "Prompt chaining: the model lists, code adds up"
+terim: "Prompt chaining"
+karsilik: "Prompt chaining"
+tanim: "Prompt chaining splits a task with several jobs into links that run one after another: the output of one link is the input of the next. A link can be a model request or a piece of code. That way the output of each link can be seen and checked on its own."
+aciklama: "Prompt chaining: the total of a basket in a chat is found with a single prompt and with a chain where the model lists the basket and code adds it up."
+zorluk: orta
+sure: 7
+adimlar:
+  gorev:
+    baslik: "Task: the basket total"
+    kisa: "Task"
+    metin: "One of {ogeSayisi} chats between a stationery shop and a customer who keeps changing the order: quantities, items, discounts, shipping. The goal is the total of the final basket with discounts and any shipping; the correct total is shown on the right."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "On the left is the prompt of this type. With a single prompt the model does two jobs at once: it finds the final basket in the chat and adds it up, then writes the total as a number on the last line. The chain splits the work in two. The first link is the model: it writes the final basket line by line as a JSON array. The second link is code: it adds up the line totals in the array. Both types send one request to the model; in the chain the model does not do the adding."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model. With a single prompt the total is on the last line of the answer. In the chain the answer is only the list; there is no total yet, the next link finds it."
+  tek-puan:
+    baslik: "Code reads the last number"
+    kisa: "Score"
+    metin: "The check is done in code: the last number on the last line that contains a number is read. In this answer the number read is {okunanEn}, the correct total in the set is {toplamEn} TL. If the two are equal the answer counts as correct; on the right the number read is drawn in earth tone if it is right and in red if it is wrong. When the total is wrong, a single answer does not show whether the mistake was in finding the basket or in adding it up."
+  tek-okunamadi:
+    baslik: "No number in the answer"
+    kisa: "Score"
+    metin: "The check is done in code: the last number on the last line that contains a number is read. This answer has no number to read. The prompt asked for the total on the last line; an answer that cannot be read counts as wrong."
+  zincir-puan:
+    baslik: "Code adds up the list"
+    kisa: "Score"
+    metin: "The second link of the chain is the code itself: it reads the JSON array in the answer and adds up the line_total field of every line. This list adds up to {okunanEn} TL, the correct total in the set is {toplamEn} TL. If the two are equal the answer counts as correct. The next step shows the code's sum line by line."
+  zincir-okunamadi:
+    baslik: "The list could not be read"
+    kisa: "Score"
+    metin: "The second link of the chain is the code itself and it expects a JSON array. No array could be read from this answer, or the total of a line is not a number; the code has nothing to add up and the answer counts as wrong. The format between links is a contract: if the model breaks it, the chain breaks, and that is easier to notice than a wrong total."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "This request has not been recorded yet. The recordings are made by a script within Groq's daily limit, spread over several days. A request without a recording is left out of the rates."
+  halka:
+    baslik: "The links of the chain"
+    kisa: "Links"
+    metin: "On the left are the two links of the chain. The model read the chat and wrote the list, the code read the list and added up the line totals. On the right is the code's sum: in earth tone if the total is right, in red if it is wrong. Code does not make mistakes when adding; if the total is wrong, the mistake is in a line of the list and that line can be read from the list. In longer chains the output of one model becomes the input of the next prompt; here the second link is code, because adding up is exact in code."
+  puan-farkli:
+    baslik: "Results differ by language"
+    kisa: "Score"
+    metin: "The measure is applied to the answer in each language separately. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single answer does not show how the model behaves with this prompt; the rates come in the next steps."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  oranlar:
+    baslik: "Across all ten chats"
+    kisa: "Rates"
+    metin: "The same check was applied to all {ogeSayisi} chats. The share of correct totals is {oran0En:0}% with a single prompt and {oran1En:0}% with the chain. Both rates were measured on the same chats with the same model; the difference comes only from how the work was split. In the set each chat is worth {puanPayi:0} points; a difference of one or two chats may be chance."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "When a prompt holds several jobs, the model does them all in one answer and the steps in between are not visible. Splitting the work into links makes the output of every link visible and checkable. Leaving a job that code can do, such as adding up, to code removes one place where the model can make a mistake. The cost is more parts: when most links are models, the number of requests and the time grow, and the format between links must be a contract both sides keep. The output format topic covers that contract."
+hesap:
+  - "correct totals: single prompt {oran0En:0}%, chain {oran1En:0}%"
+  - "average output tokens: single prompt {cikis0En:0}, chain {cikis1En:0}"
+  - "recorded answers: single prompt {kayitli0En} / {ogeSayisi}, chain {kayitli1En} / {ogeSayisi}"
+  - "correct total of this chat: {toplamEn} TL"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 single prompt, 1 chain: the model lists, code adds up."
+  oge:
+    etiket: "Chat"
+    ipucu: "0 to 9. One of the ten recorded chats."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "correct total"
+  dogruCevap: "{toplamEn} TL"
+  baslikPrompt: "prompt"
+  baslikCevap: "the model's answer"
+  puan: "correct total {toplamEn} TL"
+  puanIki: "correct if the total read equals it"
+  baslikZincir: "the two links of the chain"
+  baslikKod: "the code's sum"
+  baslikOzet: "share of correct totals"
+dene: "Move the prompt slider between the two types and compare the two answers to the same chat. The chain has one more step: the code's sum. Changing the chat does not change the rates, because they are computed over all ten. The links below the scene open the prompt in Claude or ChatGPT: add up the list from the chain prompt yourself and compare it with the total from the single prompt."
+cozumluSoru:
+  soru: "A basket has three lines: 2 notebooks 90 TL, 5 pens 60 TL, 1 eraser 8 TL. A model writes this list correctly, but when it does the same job with a single prompt it gives the total as 148. What total does the code find in the chain, and where is the single prompt's mistake?"
+  adimlar:
+    - "The code adds up the line totals: 90 + 60 + 8 = 158."
+    - "The list is correct, so the chain's total is correct."
+    - "If the single prompt found the basket correctly, the mistake is in the adding, but a single answer does not show it; in the chain the output of each link is seen on its own."
+  cevap: "158 TL. When adding is left to code there are no adding mistakes; the remaining mistakes show up in the lines of the list."
+sorular:
+  - soru: "What is the second link of the chain in this topic?"
+    secenekler:
+      - "A second model request that finds the total"
+      - "Code that adds up the line totals in the list"
+      - "A person reading the list"
+    dogru: 1
+    aciklama: "The model only writes the list. The adding is done in code; from the same list the code finds the same total every time."
+  - soru: "How many requests go to the model for one chat in the chain type?"
+    secenekler:
+      - "One: the model is asked only for the list"
+      - "Two: one for the list, one for the total"
+      - "As many as there are lines in the list"
+    dogru: 0
+    aciklama: "The first link of the chain is a single model request. The second link is code, so no second request is needed."
+  - soru: "When the single prompt gives a wrong total, what can we not tell?"
+    secenekler:
+      - "Which language the answer is in"
+      - "Whether the mistake was in finding the basket or in adding it up"
+      - "How many tokens the model used"
+    dogru: 1
+    aciklama: "With a single prompt both jobs are done in one answer and no intermediate result is written. In the chain the list is a separate output, so the mistake can be looked for there."
+  - soru: "What happens in the chain if the model does not write the list as JSON?"
+    secenekler:
+      - "The code cannot read the list, there is no total and the answer counts as wrong"
+      - "The code guesses and adds up"
+      - "The model is asked a second time"
+    dogru: 0
+    aciklama: "The format between links is a contract. The code reads only a JSON array; without one the chain breaks."
+kaynaklar:
+  - eser: "Wu, Terry and Cai, AI Chains: Transparent and Controllable Human-AI Interaction by Chaining Large Language Model Prompts, CHI, 2022"
+    baslik: "AI Chains"
+  - eser: "Anthropic, Claude documentation"
+    baslik: "Chain complex prompts for stronger performance"
+---

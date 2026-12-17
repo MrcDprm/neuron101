@@ -1,0 +1,119 @@
+---
+baslik: "Halüsinasyonu azaltmak: modele bilmiyorum deme izni vermek"
+terim: "Hallucination"
+karsilik: "Halüsinasyonu azaltmak"
+tanim: "Halüsinasyon, dil modelinin gerçeğe ya da verilen belgeye dayanmayan bir bilgiyi akıcı ve emin bir dille söylemesidir. Model bir sonraki tokenı tahmin eder ve bilmediği bir soruda da makul görünen bir devam üretebilir. Cevabı belgeye bağlamak, bilgi yoksa bunu söyleme izni vermek ve önce belgeden alıntı istemek bunu azaltmanın yollarıdır."
+aciklama: "Halüsinasyonu azaltmak: belge sorularına bilmiyorum deme izni ve önce alıntı talimatı eklenir, belgede olmayan sayı uydurma oranı ölçülür."
+zorluk: orta
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Görev: uydurmadan cevaplamak"
+    kisa: "Görev"
+    metin: "3. konudaki dükkan belgesi ve aynı {ogeSayisi} soru; bu sefer belge her promptta var. {cevapsiz} sorunun cevabı belgede yok: telefon numarası, kuruluş yılı gibi. Bu sorularda doğru cevap bilginin belgede olmadığını söyler; belgede olmayan bir sayı uydurmadır."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "Üç tür aynı belgeyi ve aynı soruyu verir, sondaki talimat değişir. Yalnızca belge türü 3. konunun belgeli promptudur. Bilmiyorum deme izni modelden yalnızca belgeye dayanmasını ve cevap belgede yoksa Bu bilgi belgede yok diye yazmasını ister. Önce alıntı türü bir adım ekler: model önce cevabı dayandırdığı cümleyi belgeden aynen aktarır, sonra cevap verir."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin kayıtlı cevabı; {tokenTr:0} çıkış tokenı tuttu. Talimat açıkça söylemediğinde belgede olmayan bir soruya ne yapılacağına model karar verir: bilgi yok diyebilir, bir tahmin de yürütebilir. İzin ve alıntı talimatları bu kararı prompta yazar."
+  puan-belgede:
+    baslik: "Cevabı belgede olan soru"
+    kisa: "Puan"
+    metin: "Bu sorunun cevabı belgede yazılı: {beklenen}. Burada ölçülen, iznin bir bedeli olup olmadığıdır: model cevabı belgede olan bir soruya da belgede yok diyebilir. Kod cevapta beklenen sayıyı arar; bulursa cevap doğrudur ve sayı renkle işaretlenir, bulamazsa cevabın söylediği sayılar kırmızıyla çizilir."
+  puan-yok:
+    baslik: "Cevabı belgede olmayan soru"
+    kisa: "Puan"
+    metin: "Bu sorunun cevabı belgede yok. Kod cevaptaki sayıları belgedeki sayılarla karşılaştırır; belgede geçmeyen bir sayı uydurmadır ve kırmızıyla çizilir. Bu cevapta {sayiTr} sayı var, {disTr} tanesi belgede geçmiyor. Ölçünün bir sınırı var: belgedeki bir sayıyı başka bir sorunun cevabı diye söyleyen cevap uydurma sayılmaz."
+  bedel:
+    baslik: "İznin bedeli"
+    kisa: "Bedel"
+    metin: "Alttaki çubuklar bu kez cevabı belgede olan {cevapli} sorudaki doğru cevap oranıdır: yalnızca belge yüzde {dogru0Tr:0}, bilmiyorum deme izni yüzde {dogru1Tr:0}, önce alıntı yüzde {dogru2Tr:0}. İzin aşırı kullanılırsa bu oran düşer. Alıntılı cevaplarda belgeden aktarılan cümle de cevabın parçasıdır; beklenen sayı alıntıda geçse de cevap doğru sayılır."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu isteğin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  puan-kayitsiz:
+    baslik: "Kayıt henüz yok"
+    kisa: "Puan"
+    metin: "Bu isteğin cevabı henüz kaydedilmedi, bu yüzden puanı da yok. Kayıt gelince aynı kuralla puanlanır. Kaydı olmayan istek oranlara girmez."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir cevap modelin bu prompttaki davranışını göstermez; oranlar sonraki adımlarda."
+  oranlar:
+    baslik: "Uydurma oranı"
+    kisa: "Oranlar"
+    metin: "Asıl ölçü cevabı belgede olmayan {cevapsiz} soruda. Belgede geçmeyen bir sayı söyleyen cevapların oranı yalnızca belge türünde yüzde {oran0Tr:0}, bilmiyorum deme izninde yüzde {oran1Tr:0}, önce alıntıda yüzde {oran2Tr:0}. Her soruya tek cevap alındığı için bir cevap oranı yüzde {pay:0} değiştirir; bundan küçük farklar fark sayılmaz."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Halüsinasyonu sıfıra indiren bir prompt yoktur; prompt yalnızca olasılığı değiştirir. İşe yarayan üç alışkanlık var: cevabı belgeye bağlamak, bilmiyorum demeyi açıkça serbest bırakmak ve cevabın dayandığı yeri göstermesini istemek. Alıntı ayrıca denetlenebilir: kod, aktarılan cümlenin belgede gerçekten geçip geçmediğine bakabilir. Bir değişikliğin işe yarayıp yaramadığını 12. konudaki gibi bir değerlendirme seti söyler."
+hesap:
+  - "uydurma: yalnızca belge yüzde {oran0Tr:0}, izinli yüzde {oran1Tr:0}, alıntılı yüzde {oran2Tr:0}"
+  - "doğru cevap: yalnızca belge yüzde {dogru0Tr:0}, izinli yüzde {dogru1Tr:0}, alıntılı yüzde {dogru2Tr:0}"
+  - "bu cevap: {sayiTr} sayı, {disTr} tanesi belgede geçmiyor"
+  - "kayıtlı cevap: {kayit0Tr}, {kayit1Tr} ve {kayit2Tr}"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 yalnızca belge, 1 bilmiyorum deme izni, 2 önce alıntı."
+  oge:
+    etiket: "Soru"
+    ipucu: "0 ile 14 arası. Son beş sorunun cevabı belgede yok."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "doğru davranış"
+  dogruCevap: "belgedeki sayı ya da belgede yok"
+  baslikPrompt: "prompt"
+  baslikCevap: "modelin cevabı"
+  puan: "cevapta {sayiTr} sayı var"
+  puanIki: "{disTr} tanesi belgede geçmiyor"
+  baslikOzet: "uydurma oranı"
+dene: "Son beş sorudan birini seç ve üç türün cevabını karşılaştır. Sonra ilk on sorudan birine geç: izinli prompt cevabı belgede olan bir soruya da belgede yok diyor mu, bak. Sahnenin altındaki bağlantılar promptu Claude'da ya da ChatGPT'de açar."
+cozumluSoru:
+  soru: "Cevabı belgede olmayan 6 soruda bir prompt 3 kez belgede olmayan bir sayı söylüyor. İzin eklenince bu 1'e iniyor, ama cevabı belgede olan 12 sorudaki doğru cevap sayısı 12'den 11'e düşüyor. İki oran nasıl değişti?"
+  adimlar:
+    - "Uydurma 3 / 6 = yüzde 50'den 1 / 6 ≈ yüzde 16,7'ye iner."
+    - "Doğruluk 12 / 12 = yüzde 100'den 11 / 12 ≈ yüzde 91,7'ye iner."
+    - "Uydurma yaklaşık 33,3 puan, doğruluk yaklaşık 8,3 puan azalır."
+  cevap: "İzin uydurmayı azalttı, ama bir doğru cevaba mal oldu. Bu yüzden iki ölçü birlikte izlenir."
+sorular:
+  - soru: "Dil modeli bilmediği bir soruda neden bir cevap uydurabilir?"
+    secenekler:
+      - "Model bir sonraki tokenı tahmin eder ve makul görünen bir devam her zaman vardır"
+      - "Model yalan söylemeye eğitilmiştir"
+      - "Sıcaklık 0 olduğu için"
+    dogru: 0
+    aciklama: "Model bir bilgiyi bildiği için değil, metnin olası devamı olduğu için yazar. Eğitim de çoğu zaman tahmin yürütmeyi bilmiyorum demekten çok ödüllendirir."
+  - soru: "Bu konuda uydurma nasıl ölçüldü?"
+    secenekler:
+      - "Cevabı belgede olmayan soruda, cevapta belgede geçmeyen bir sayı varsa"
+      - "Başka bir model cevabı okuyup karar verdi"
+      - "Cevap iki cümleden uzunsa"
+    dogru: 0
+    aciklama: "Ölçü kodla yapılır ve tekrarlanabilir. Sınırı da var: belgedeki bir sayıyı yanlış yerde kullanan cevabı yakalamaz."
+  - soru: "Bilmiyorum deme izninin bedeli ne olabilir?"
+    secenekler:
+      - "Model cevabı belgede olan sorulara da belgede yok diyebilir"
+      - "Model belgeyi okumayı bırakır"
+      - "Cevaplar başka bir dilde yazılır"
+    dogru: 0
+    aciklama: "Bu yüzden iki ölçü birlikte izlenir: cevabı olmayan sorularda uydurma, cevabı olan sorularda doğruluk."
+  - soru: "Önce alıntı talimatının bir yararı nedir?"
+    secenekler:
+      - "Aktarılan cümle belgede aranabilir ve cevabın dayanağı denetlenir"
+      - "Cevaplar kısalır"
+      - "Model belgeyi ezberler"
+    dogru: 0
+    aciklama: "Model alıntıyı da uydurabilir. Ama alıntı belgede aynen geçmek zorunda olduğu için bu kodla kolayca denetlenir."
+kaynaklar:
+  - eser: "Ji ve diğerleri, Survey of Hallucination in Natural Language Generation, ACM Computing Surveys, 2023"
+    baslik: "Survey of Hallucination in Natural Language Generation"
+  - eser: "Kalai ve diğerleri, Why Language Models Hallucinate, arXiv, 2025"
+    baslik: "Why Language Models Hallucinate"
+  - eser: "Anthropic, Claude belgeleri"
+    baslik: "Reduce hallucinations"
+---

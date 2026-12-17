@@ -1,0 +1,123 @@
+---
+baslik: "Chain of thought: intermediate steps before the answer"
+terim: "Chain of thought"
+karsilik: "Chain of thought"
+tanim: "Chain of thought means the model writes out intermediate steps before the answer. Each intermediate result is written into the text, so the model can read it at the next step. In reasoning models this thinking has moved inside the model and become a setting of the request."
+aciklama: "Chain of thought: word problems are asked with low and high reasoning, and the share of correct answers is compared with the tokens spent."
+zorluk: orta
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Task: a word problem"
+    kisa: "Task"
+    metin: "One of {ogeSayisi} short word problems. Each problem takes a few operations and its answer is a single number. The prompt asks the model to write only the number on the last line, so the scoring can be done in code."
+  prompt:
+    baslik: "Prompt and reasoning setting"
+    kisa: "Prompt"
+    metin: "On the left is the prompt of this type. The low and high reasoning types have the same prompt; the difference is in the reasoning_effort field of the request and does not show in the prompt. The third type adds a classic instruction to low reasoning: think step by step, then write only the number on the last line."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model. gpt-oss is a reasoning model: before the answer it writes a reasoning text for itself, and Groq returns this text in a field separate from the answer. This answer took {tokenEn:0} output tokens; the reasoning text is counted in that number too."
+  puan-dogru:
+    baslik: "Correct answer"
+    kisa: "Score"
+    metin: "The code finds the last line of the answer that contains a number and reads the last number on it. The number read matches the correct answer, {beklenen}. The scoring looks only at this number; the next step shows where the arithmetic was done."
+  puan-yanlis:
+    baslik: "Wrong answer"
+    kisa: "Score"
+    metin: "The code finds the last line of the answer that contains a number and reads the last number on it. The correct answer is {beklenen} and the number read is different. Either one of the operations went wrong or another number was written on the last line; the reasoning text in the next step may show which."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "This request has not been recorded yet. Groq's free tier accepts a limited number of requests a day, so the recordings are spread over several days. The scoring will use the same rule: the last number on the last line is compared with the correct answer, {beklenen}. Only recorded answers go into the rates."
+  akil:
+    baslik: "The reasoning text"
+    kisa: "Reasoning"
+    metin: "At the top right is the start of the reasoning text the model wrote before the answer, with the answer itself below it. In classic chain of thought an instruction was added to the prompt to get the intermediate steps into the visible answer. In reasoning models this thinking has moved inside the model: it writes the intermediate steps without being told, only into a separate field. The low or high setting tells the model how long we want it to think."
+  puan-farkli:
+    baslik: "Results differ by language"
+    kisa: "Score"
+    metin: "The measure is applied to the answer in each language separately. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single answer does not show how the model behaves with this prompt; the rates come in the next steps."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  oranlar:
+    baslik: "Across all twenty problems"
+    kisa: "Rates"
+    metin: "The share of correct answers is {oran0En:0}% with low reasoning, {oran1En:0}% with the step by step instruction and {oran2En:0}% with high reasoning. Average output tokens are {cikis0En:0}, {cikis1En:0} and {cikis2En:0} respectively. The rate of the selected type comes from {nEn} recorded answers. Here is the trade-off: thinking longer means more tokens, which means more time and money. With 20 problems one problem is 5 points; a difference of a few points does not count as a difference on its own."
+  model:
+    baslik: "The small model"
+    kisa: "Small model"
+    metin: "The same requests were also sent to OpenAI's small open-weight gpt-oss model. For the small model the share of correct answers is {oranK0En:0}% with low reasoning, {oranK1En:0}% with the step by step instruction and {oranK2En:0}% with high reasoning; average output tokens are {cikisK0En:0}, {cikisK1En:0} and {cikisK2En:0}. When comparing the two models, look at this: in which model does the reasoning setting make a bigger difference?"
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "The think step by step instruction makes the model write intermediate steps before the answer; the model can read each intermediate result from its own text. In reasoning models this work has moved inside the model and become a setting. When writing a prompt the question is now this: how much thinking does this task need, and do the tokens of that thinking pay off in accuracy? Asking the same problem again can also bring a different answer; topic 9 measures this with temperature."
+hesap:
+  - "share correct: low {oran0En:0}%, step by step {oran1En:0}%, high {oran2En:0}%"
+  - "average output tokens: low {cikis0En:0}, step by step {cikis1En:0}, high {cikis2En:0}"
+  - "small model: low {oranK0En:0}%, step by step {oranK1En:0}%, high {oranK2En:0}%"
+  - "this answer: {tokenEn:0} output tokens, correct answer {beklenen}"
+girdiler:
+  tur:
+    etiket: "Prompt type"
+    ipucu: "0 low reasoning, 1 low reasoning with the think step by step instruction, 2 high reasoning."
+  oge:
+    etiket: "Problem"
+    ipucu: "0 to 19. One of the twenty recorded problems."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "correct answer"
+  dogruCevap: "{beklenen}"
+  baslikPrompt: "prompt"
+  baslikCevap: "the model's answer"
+  baslikAkil: "reasoning and answer"
+  baslikKucuk: "the small model's answer"
+  puan: "correct answer {beklenen}"
+  puanIki: "{tokenEn:0} output tokens"
+  baslikOzet: "share of correct answers"
+dene: "Move the prompt type slider between the three types; at the reasoning step look at the length of the text and the output tokens. Changing the problem does not change the rates, because they are computed over all twenty. The links below the scene open the prompt in Claude or ChatGPT: the models there reason too, and most of them have a thinking setting."
+cozumluSoru:
+  soru: "A prompt type solves 15 of 20 problems correctly and spends 200 output tokens per problem on average. With more reasoning 17 problems come out right and 800 tokens are spent on average. By how many points did accuracy rise, and by what factor did tokens grow?"
+  adimlar:
+    - "The first rate is 15 / 20 = 75%."
+    - "The second rate is 17 / 20 = 85%; the difference is 10 points, that is two problems."
+    - "Tokens grew 800 / 200 = 4 times."
+  cevap: "10 points and 4 times the tokens. Whether two problems are worth four times the tokens depends on the job; with 20 problems, two problems is a small difference."
+sorular:
+  - soru: "Where is the difference between the low and high reasoning types?"
+    secenekler:
+      - "In the reasoning_effort field of the request; the prompt is the same"
+      - "In the instruction of the prompt"
+      - "In the model used"
+    dogru: 0
+    aciklama: "The two types have word for word the same prompt. The reasoning level goes in a separate field of the request."
+  - soru: "Why can there be hundreds of output tokens when the answer is just a number?"
+    secenekler:
+      - "Output tokens also count the model's reasoning text"
+      - "Numbers take many tokens"
+      - "The prompt is counted in the output tokens too"
+    dogru: 0
+    aciklama: "The model writes a reasoning text before the answer. This text is not in the visible answer, but it is generated as tokens and billed."
+  - soru: "Which part of the answer does the scoring look at?"
+    secenekler:
+      - "The last number on the last line that contains a number"
+      - "The whole reasoning text"
+      - "The first number in the answer"
+    dogru: 0
+    aciklama: "The prompt asks for the number on the last line, and the code reads that number. Intermediate steps are not scored."
+  - soru: "What does the classic think step by step instruction do?"
+    secenekler:
+      - "It makes the model write intermediate steps before the answer"
+      - "It lowers the model's temperature"
+      - "It shortens the answer"
+    dogru: 0
+    aciklama: "Once the intermediate steps are written into the text, the model can read each intermediate result at the next step. Reasoning models do this without an instruction, in a separate field."
+kaynaklar:
+  - eser: "Wei et al., Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, NeurIPS, 2022"
+    baslik: "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models"
+  - eser: "Kojima et al., Large Language Models are Zero-Shot Reasoners, NeurIPS, 2022"
+    baslik: "Large Language Models are Zero-Shot Reasoners"
+---

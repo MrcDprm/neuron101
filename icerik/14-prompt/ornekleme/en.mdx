@@ -1,0 +1,122 @@
+---
+baslik: "Same prompt, different answers: temperature and majority vote"
+terim: "Sampling"
+karsilik: "Sampling"
+tanim: "Sampling means a language model picks each token from a probability distribution. That is why the same prompt can get different answers from the same model. Temperature sets how random this choice is."
+aciklama: "Sampling: the same word problems are asked five times at three temperatures, and the accuracy of a single answer and of the majority vote is measured."
+zorluk: orta
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Task: one problem, five runs"
+    kisa: "Task"
+    metin: "One of {ogeSayisi} word problems; its answer is a single number. In this topic every request was sent {tekrarSayisi} times with the same settings. Only the temperature changes between the types; its three values are 0, 0.7 and 1.5. The scene first shows the first run."
+  prompt:
+    baslik: "Prompt and temperature"
+    kisa: "Prompt"
+    metin: "The three types have the same prompt: the problem and an instruction to write only the number on the last line. The difference is in the temperature field of the request and does not show in the prompt. Temperature sharpens or flattens the probabilities the model computes for the next token before it picks one: at 0 the most likely token is picked at every step, above 1 less likely tokens get more of a chance."
+  cevap:
+    baslik: "The first run's answer"
+    kisa: "Answer"
+    metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model in the first run. It took {tokenEn:0} output tokens; the reasoning text the model writes before the answer is counted in that number too. The reasoning level is always low in this topic; only the temperature changes."
+  puan-dogru:
+    baslik: "Correct answer"
+    kisa: "Score"
+    metin: "The code finds the last line of the answer that contains a number and reads the last number on it. The number read matches the correct answer, {beklenen}. But this is a single try: the next step shows what happens when the same request is sent again."
+  puan-yanlis:
+    baslik: "Wrong answer"
+    kisa: "Score"
+    metin: "The code finds the last line of the answer that contains a number and reads the last number on it. The correct answer is {beklenen} and the number read is different. But this is a single try: the next step shows what happens when the same request is sent again."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "This request has not been recorded yet. Groq's free tier accepts a limited number of requests a day, so the recordings are spread over several days. The scoring will use the same rule: the last number on the last line is compared with the correct answer, {beklenen}. Only recorded answers go into the rates."
+  tekrarlar:
+    baslik: "Five runs"
+    kisa: "Runs"
+    metin: "On the right are the {tekrarSayisi} runs of the same request; each box holds the last number the code read from that answer, correct ones in earth tones, wrong ones in red. For this problem {dogruSayisiEn} of {kayitliEn} recorded runs are correct and {farkliEn} different numbers came out in total. The box at the bottom is the majority vote of the five: the number that came out most often."
+  cogunluk:
+    baslik: "The majority of five"
+    kisa: "Majority"
+    metin: "There are two rows at the bottom: the top one is the accuracy of a single answer, the bottom one the accuracy of the majority vote of five answers, across all ten problems. The majority vote is {cog0En:0}% correct at temperature 0, {cog1En:0}% at 0.7 and {cog2En:0}% at 1.5. Asking the same question several times and taking the most common answer is known as self-consistency: random errors cancel out. It costs five times the requests and five times the tokens; if the errors always go the same way, the vote does not help."
+  puan-farkli:
+    baslik: "Results differ by language"
+    kisa: "Score"
+    metin: "The measure is applied to the answer in each language separately. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single answer does not show how the model behaves with this prompt; the rates come in the next steps."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  oranlar:
+    baslik: "Accuracy of a single answer"
+    kisa: "Rates"
+    metin: "The accuracy of a single answer is the average over all runs: {oran0En:0}% at temperature 0, {oran1En:0}% at 0.7 and {oran2En:0}% at 1.5. The rate of the selected temperature comes from {nEn} recorded answers. Average output tokens are {cikis0En:0}, {cikis1En:0} and {cikis2En:0} respectively. With ten problems and five runs, one answer out of 50 is 2 points; a difference of a few points does not count as a difference on its own."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Temperature does not change what the model knows, only how it picks among the probabilities. That is why judging a prompt good or bad from a single try can mislead: take several runs when measuring. Where the correct answer matters, a low temperature or the majority vote of several answers is used. How temperature changes the probabilities is covered in the language model topic of unit 12."
+hesap:
+  - "single answer correct: at 0 {oran0En:0}%, at 0.7 {oran1En:0}%, at 1.5 {oran2En:0}%"
+  - "majority vote correct: at 0 {cog0En:0}%, at 0.7 {cog1En:0}%, at 1.5 {cog2En:0}%"
+  - "this problem: {dogruSayisiEn} of {kayitliEn} runs correct, {farkliEn} different numbers"
+  - "correct answer {beklenen}, first run {tokenEn:0} output tokens"
+girdiler:
+  tur:
+    etiket: "Temperature"
+    ipucu: "0 temperature 0, 1 temperature 0.7, 2 temperature 1.5."
+  oge:
+    etiket: "Problem"
+    ipucu: "0 to 9. One of the ten recorded problems."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "correct answer"
+  dogruCevap: "{beklenen}"
+  baslikPrompt: "prompt"
+  baslikCevap: "the first run's answer"
+  baslikTekrar: "last number of five runs"
+  puan: "correct answer {beklenen}"
+  puanIki: "{tokenEn:0} output tokens"
+  baslikOzet: "accuracy of a single answer"
+dene: "Move the temperature slider between the three values and compare the boxes at the five runs step. Changing the problem does not change the rates, because they are computed over all ten. The links below the scene open the prompt in Claude or ChatGPT: send the same prompt there a few times and see whether the answers change."
+cozumluSoru:
+  soru: "A problem is asked five times and the last numbers are 42, 42, 40, 42, 38. The correct answer is 42. What are the accuracy of a single answer and the majority vote?"
+  adimlar:
+    - "Three of the five answers are correct: single answer accuracy is 3 / 5 = 60%."
+    - "The most common number is 42, three times: the majority vote is 42."
+    - "The majority vote matches the correct answer."
+  cevap: "60% and 42. The errors went in different directions, so the majority vote found the right answer; had all the wrong answers been the same number and come out three times, the vote would have been wrong too."
+sorular:
+  - soru: "How does the model pick the next token at temperature 0?"
+    secenekler:
+      - "It picks the most likely token at every step"
+      - "It picks tokens at random with equal chances"
+      - "It picks unlikely tokens"
+    dogru: 0
+    aciklama: "Temperature 0 sharpens the probabilities to the extreme; the choice falls on the most likely token."
+  - soru: "What does temperature not change?"
+    secenekler:
+      - "The model's weights and what it knows"
+      - "How random the choice is"
+      - "The chance of unlikely tokens being picked"
+    dogru: 0
+    aciklama: "Temperature is applied only at the moment of choice. The model is the same; what changes is how it picks among the probabilities."
+  - soru: "When does a majority vote not help?"
+    secenekler:
+      - "When the model always goes to the same wrong answer"
+      - "When the answers differ from each other"
+      - "When the correct answer is a number"
+    dogru: 0
+    aciklama: "The vote cancels random errors. If the error always goes the same way, the most common answer is wrong too."
+  - soru: "What is the cost of a majority vote?"
+    secenekler:
+      - "Several requests per question and that many times the tokens"
+      - "A lower temperature"
+      - "A longer prompt"
+    dogru: 0
+    aciklama: "For a vote of five answers the same request is sent five times; time and cost grow five times."
+kaynaklar:
+  - eser: "Wang et al., Self-Consistency Improves Chain of Thought Reasoning in Language Models, ICLR, 2023"
+    baslik: "Self-Consistency Improves Chain of Thought Reasoning in Language Models"
+  - eser: "Holtzman et al., The Curious Case of Neural Text Degeneration, ICLR, 2020"
+    baslik: "The Curious Case of Neural Text Degeneration"
+---

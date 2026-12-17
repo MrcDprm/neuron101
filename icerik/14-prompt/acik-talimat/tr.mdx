@@ -1,0 +1,112 @@
+---
+baslik: "Açık talimat: model ne istediğini tahmin etmesin"
+terim: "Clear instructions"
+karsilik: "Açık talimat"
+tanim: "Açık talimat, promptta görevin yanında okuyucuyu, çıktının biçimini ve uzunluğunu da söylemektir. Söylenmeyen her şeyi model kendisi seçer. Bu yanlış değildir, ama seçim prompt yazanın istediğiyle örtüşmeyebilir."
+aciklama: "Açık talimat nedir: aynı e-postalar belirsiz ve açık iki promptla özetlenir, cevapların istenen biçime uyma oranı ölçülür."
+zorluk: kolay
+sure: 6
+adimlar:
+  gorev:
+    baslik: "Görev: bir e-postayı özetlemek"
+    kisa: "Görev"
+    metin: "Bir kırtasiye dükkanına gelen {ogeSayisi} e-postadan biri. İstenen, dükkan sahibinin bir bakışta okuyacağı bir özet: tam 3 madde, her biri tire ve boşlukla başlar, en çok 15 kelime. Aynı e-posta iki promptla soruldu: biri yalnızca özetle der, öteki bu biçimi açıkça yazar."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "Solda bu türün promptu. Belirsiz prompt tek cümledir: bu e-postayı özetle. Açık prompt dört şey ekler: okuyucu kim, kaç madde, madde nasıl başlar, ne kadar uzun. Bir de neyin yazılmayacağını söyler: maddelerden başka bir şey yazma."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin kayıtlı cevabı. Cevap {tokenTr:0} çıkış tokenı tuttu. Belirsiz promptta model biçimi kendisi seçer: çoğu zaman bir başlık, kalın yazılar ve dört beş madde ya da bir paragraf. Açık promptta seçecek bir şey kalmaz."
+  puan-uyar:
+    baslik: "Biçime uyuyor"
+    kisa: "Puan"
+    metin: "Ölçü kodla yapılır: boş olmayan her satır tire ve boşlukla başlamalı, satır tam 3 olmalı ve en uzun madde 15 kelimeyi geçmemeli. Bu cevapta {maddeTr} madde var, en uzunu {enUzunTr} kelime. Cevap biçime uyuyor."
+  puan-uymaz:
+    baslik: "Biçime uymuyor"
+    kisa: "Puan"
+    metin: "Ölçü kodla yapılır: boş olmayan her satır tire ve boşlukla başlamalı, satır tam 3 olmalı ve en uzun madde 15 kelimeyi geçmemeli. Bu cevapta {satirTr} dolu satır ve {maddeTr} madde var. Cevap yanlış değil, ama dükkan sahibinin istediği biçimde değil: model ne istendiğini tahmin etti."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir cevap modelin bu prompttaki davranışını göstermez; oranlar sonraki adımlarda."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu isteğin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  puan-kayitsiz:
+    baslik: "Kayıt henüz yok"
+    kisa: "Puan"
+    metin: "Bu isteğin cevabı henüz kaydedilmedi, bu yüzden puanı da yok. Kayıt gelince aynı kuralla puanlanır. Kaydı olmayan istek oranlara girmez."
+  oranlar:
+    baslik: "On e-postanın hepsinde"
+    kisa: "Oranlar"
+    metin: "Aynı ölçü {ogeSayisi} e-postanın hepsine uygulandı. Belirsiz promptta biçime uyan cevap oranı yüzde {oran0Tr:0}, açık talimatta yüzde {oran1Tr:0}. Belirsiz promptun cevapları ortalama {cikis0Tr:0}, açık promptunkiler {cikis1Tr:0} çıkış tokenı: istenmeyen başlık ve açıklamalar da token harcar."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Model promptta olmayanı bilemez: okuyucuyu, biçimi, uzunluğu ya kendisi seçer ya da sen söylersin. Talimatı yeni işe başlamış bir çalışana yazar gibi yazmak iyi bir denemedir: bu metni ona verince başka bir şey sorması gerekir mi? Biçim kodla ölçülebildiğinde prompt da ölçülebilir; 12. konu bunu bir değerlendirme setiyle yapar."
+hesap:
+  - "biçime uyan: belirsiz yüzde {oran0Tr:0}, açık yüzde {oran1Tr:0}"
+  - "ortalama çıkış tokenı: belirsiz {cikis0Tr:0}, açık {cikis1Tr:0}"
+  - "bu cevap: {satirTr} satır, {maddeTr} madde, en uzun madde {enUzunTr} kelime"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 belirsiz istek, 1 açık talimat."
+  oge:
+    etiket: "E-posta"
+    ipucu: "0 ile 9 arası. Kayıtlı on e-postadan biri."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "istenen biçim"
+  dogruCevap: "3 madde, tireyle, en çok 15 kelime"
+  baslikPrompt: "prompt"
+  baslikCevap: "modelin cevabı"
+  puan: "{satirTr} satır, {maddeTr} madde"
+  puanIki: "en uzun madde {enUzunTr} kelime"
+  baslikOzet: "biçime uyan cevap oranı"
+dene: "Prompt kaydırıcısıyla iki tür arasında gidip gel ve aynı e-postanın iki cevabını karşılaştır. E-postayı değiştirince oranlar değişmez, çünkü on e-postanın hepsinden hesaplanır. Sahnenin altındaki bağlantılar promptu Claude'da ya da ChatGPT'de açar: belirsiz promptu orada dene, modelin hangi biçimi seçtiğine bak."
+cozumluSoru:
+  soru: "Bir prompt bu metni özetle diyor ve 10 cevabın 2'si istenen 3 maddelik biçime uyuyor. Prompta madde sayısı ve uzunluk eklenince 10 cevabın 9'u uyuyor. Uyma oranı kaç puan arttı?"
+  adimlar:
+    - "İlk oran 2 / 10 = yüzde 20."
+    - "İkinci oran 9 / 10 = yüzde 90."
+    - "Fark 90 − 20 = 70 puan."
+  cevap: "70 puan. Oranlar aynı 10 metinde ölçüldüğü için fark yalnızca prompttan gelir."
+sorular:
+  - soru: "Belirsiz promptun cevapları neden biçime uymadı?"
+    secenekler:
+      - "Model istenen biçimi bilmiyordu ve kendisi bir biçim seçti"
+      - "Model e-postayı anlamadı"
+      - "Cevaplar yarıda kesildi"
+    dogru: 0
+    aciklama: "Belirsiz prompt yalnızca özetle der. Model özeti doğru yapsa da başlığı, madde sayısını ve uzunluğu kendisi seçer."
+  - soru: "Açık talimatta hangisi yer almıyordu?"
+    secenekler:
+      - "Özetin hangi dilde yazılacağı"
+      - "Okuyucunun kim olduğu"
+      - "Madde sayısı ve uzunluğu"
+    dogru: 0
+    aciklama: "Prompt okuyucuyu, madde sayısını, maddenin başını ve uzunluğunu söyler. Dil söylenmez; model promptun dilinde cevap verir."
+  - soru: "Bu konudaki ölçüyü kim yaptı?"
+    secenekler:
+      - "Kod: satırları, maddeleri ve kelimeleri sayan bir işlev"
+      - "Başka bir dil modeli"
+      - "Metni okuyan bir insan"
+    dogru: 0
+    aciklama: "Biçim kodla denetlenebilir. Bu yüzden oranlar tekrarlanabilir: aynı cevaplar her seferinde aynı puanı alır."
+  - soru: "Açık promptun cevapları neden daha az token tuttu?"
+    secenekler:
+      - "Başlık, kalın yazı ve fazladan açıklama yazılmadı"
+      - "Model daha küçüktü"
+      - "E-postalar daha kısaydı"
+    dogru: 0
+    aciklama: "Model, e-postalar ve ayarlar aynıdır. Fark, istenmeyen parçaların yazılmamasından gelir."
+kaynaklar:
+  - eser: "Ouyang ve diğerleri, Training Language Models to Follow Instructions with Human Feedback, NeurIPS, 2022"
+    baslik: "Training Language Models to Follow Instructions with Human Feedback"
+  - eser: "Anthropic, Claude belgeleri"
+    baslik: "Prompt engineering overview"
+---

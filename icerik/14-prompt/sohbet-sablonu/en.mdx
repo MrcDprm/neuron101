@@ -1,0 +1,104 @@
+---
+baslik: "Chat template: how messages reach the model"
+terim: "Chat template"
+karsilik: "Chat template"
+tanim: "A chat template is the format that turns the role and text pairs sent to an API into a single token sequence the model reads. The start and end of each message are marked with special tokens, and the text ends where the answer is to begin. The model continues this sequence like the language model of the previous unit."
+aciklama: "Chat template: system, user and assistant messages are turned into one text with gpt-oss's harmony template, then into tokens."
+zorluk: kolay
+sure: 7
+adimlar:
+  mesajlar:
+    baslik: "Messages sent to the API"
+    kisa: "Messages"
+    metin: "A chat app sends {mesajSayisi} messages to the model. Each message has a role: system, user or assistant. On the right is the same list in the JSON format the API expects. The model does not see the roles separately; all it has in front of it is a sequence of tokens."
+  sablon:
+    baslik: "One single text"
+    kisa: "Template"
+    metin: "The template joins the messages end to end. OpenAI's open-weight gpt-oss models use a format called harmony: each message starts with <|start|>, the role name and <|message|> follow, and the text ends with <|end|>. Your system message becomes the developer message. The full text is below the scene."
+  sistem:
+    baslik: "The provider's system message"
+    kisa: "System"
+    metin: "You did not write the system message at the top: the provider adds it to every request. It holds the model's knowledge cutoff, today's date and the reasoning level. That is why even a one-word question takes {tokenEn} tokens; {sistemEn} of them are this message."
+  isaretler:
+    baslik: "Special tokens"
+    kisa: "Markers"
+    metin: "The highlighted parts are special tokens. Each is a single token in the vocabulary. The code that builds the template tokenizes any <|end|> characters a user types as ordinary text, not as the special token, so the user cannot end their message early. During training the model learned to tell speakers apart by these markers. This conversation has {ozelEn} special tokens."
+  tokenlar:
+    baslik: "Tokens"
+    kisa: "Tokens"
+    metin: "The text is split by the tokenization of unit 12; the dots are token boundaries. The tokenizer is gpt-oss's open tokenizer and knows more than 200 thousand tokens. The total is {tokenEn} tokens. This is exactly the input Groq bills for: the template gives the same count Groq reported for the recorded requests."
+  parcalar:
+    baslik: "Where the tokens go"
+    kisa: "Parts"
+    metin: "Of the {tokenEn} tokens, {sistemEn} are the provider's system message, {isaretEn} are template markers and role names, and {metinEn} are the text of the messages. In a short conversation the text is a small share; as the conversation grows, the fixed parts weigh less."
+  dil:
+    baslik: "Turkish and English"
+    kisa: "Language"
+    metin: "The last user message takes {sonTr} tokens in Turkish and {sonEn} in English. The tokenizer's vocabulary was learned mostly from English text; Turkish suffixes and letters such as ı and ş are split into more pieces, and the bytes of some letters even end up in two tokens. The same conversation takes {tokenTr} tokens in Turkish and {tokenEn} in English."
+  devam:
+    baslik: "The model continues from here"
+    kisa: "Continue"
+    metin: "The template ended with <|start|>assistant: the model produces the next tokens. gpt-oss first reasons in the analysis channel, then writes the answer in the final channel and stops with <|return|>. The API shows you only the final channel, but the reasoning tokens count as output tokens too. This continuation is a hand-written example."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Every prompt engineering technique happens inside this one text: the system message goes at the top, examples go into earlier turns, a document goes into a user message. The model sees all of it as part of the same token sequence and continues it. The next topics measure how what you write into this sequence changes the answer."
+hesap:
+  - "total {tokenEn} tokens = system {sistemEn} + markers {isaretEn} + text {metinEn}"
+  - "text share {yuzdeMetinEn:0}%, special tokens {ozelEn}"
+  - "the same conversation in Turkish: {tokenTr} tokens"
+girdiler:
+  konusma:
+    etiket: "Conversation"
+    ipucu: "0 no system message, 1 a system message and one question, 2 a two-turn conversation."
+etiketler:
+  baslikMesajlar: "messages"
+  baslikApi: "JSON sent to the API"
+  baslikSablon: "the text the model sees"
+  baslikToken: "{tokenEn} tokens"
+  baslikDilTr: "Turkish: {sonTr} tokens"
+  baslikDilEn: "English: {sonEn} tokens"
+  baslikDevam: "example: the part the model writes"
+dene: "Set the conversation slider to 0: even without a system message, an empty developer message stays in the template. At 2 the earlier assistant answer is written in the final channel; the model's reasoning from that turn is not put back into the text. Count the special tokens in the full text below the scene."
+cozumluSoru:
+  soru: "A request takes 79 tokens and 61 of them are the provider's system message. If the user message doubled from 8 tokens to 16, what would the total be and what share would the text have?"
+  adimlar:
+    - "The system message and markers do not change: 79 − 8 = 71 tokens are fixed."
+    - "The new total is 71 + 16 = 87 tokens."
+    - "The text share is 16 / 87, about 18%."
+  cevap: "87 tokens, with the text at about 18%. In short requests most of the tokens you pay for are the fixed part of the template."
+sorular:
+  - soru: "Where does text sent with the system role go in the gpt-oss template?"
+    secenekler:
+      - "Into the developer message"
+      - "In place of the provider's system message"
+      - "At the start of the first user message"
+    dogru: 0
+    aciklama: "The provider's system message always stays at the top. Your instructions go into the developer message under the # Instructions heading."
+  - soru: "Why does the template end with <|start|>assistant?"
+    secenekler:
+      - "So that the model produces the next tokens as the assistant's answer"
+      - "To show that the conversation is over"
+      - "To delete the assistant's earlier answer"
+    dogru: 0
+    aciklama: "A language model continues a sequence. Since the sequence ends at the start of an assistant message, what it continues is the assistant's answer."
+  - soru: "In a correctly built template, what happens if a user writes <|end|> in a message?"
+    secenekler:
+      - "It is tokenized as ordinary characters, not as a special token"
+      - "The message ends there"
+      - "The request is rejected"
+    dogru: 0
+    aciklama: "Special tokens are only placed by the template itself. The same characters in ordinary text are split into other tokens."
+  - soru: "Why does the same question take more tokens in Turkish?"
+    secenekler:
+      - "The tokenizer's vocabulary was learned mostly from English text"
+      - "Turkish sentences are always longer"
+      - "The template adds extra markers for Turkish"
+    dogru: 0
+    aciklama: "Common English words are single tokens. Turkish words and suffixes appear less in the vocabulary, so they are split into more pieces."
+kaynaklar:
+  - eser: "OpenAI, gpt-oss model card, 2025"
+    baslik: "gpt-oss model card"
+  - eser: "OpenAI, harmony repository, GitHub, 2025"
+    baslik: "OpenAI Harmony Response Format"
+---
