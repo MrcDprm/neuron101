@@ -1,6 +1,6 @@
 import type { Timeline } from '@root101/cekirdek';
 import { useStepPlayer } from '@root101/cekirdek/react';
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import CozumluSoru from '@/components/konu/CozumluSoru.tsx';
 import KendiniSina, { type Soru } from '@/components/konu/KendiniSina.tsx';
 import Sahne, { sahneCevaplari, sahneEtiketleri, sahneIstemi, sahneSesleri, secilebilirMi, secimBilgisi } from '@/components/sahneler/Sahne.tsx';
@@ -99,6 +99,7 @@ export default function KonuOynatici(props: Props) {
   const kimlik = useId();
   const sahneKutusu = useRef<HTMLDivElement | null>(null);
   const panel = useRef<HTMLDivElement | null>(null);
+  const aciklamaKutusu = useRef<HTMLParagraphElement | null>(null);
   const dar = useDar(sahneKutusu);
   const [sekme, setSekme] = useState<Sekme>('kod');
   // Telefonda sekme paneli kapalı başlar, bir sekmeye dokununca alttan açılır. Geniş ekranda bu durum kullanılmaz.
@@ -152,6 +153,11 @@ export default function KonuOynatici(props: Props) {
   const son = adimlar.length - 1;
   const adim = adimlar[player.step];
   const anahtar = adimAnahtari(adim?.id ?? '');
+  // Uzun adım metni kendi kutusunda kayar. Kutu adımlar arasında aynı kaldığı için kaydırma konumu da kalır;
+  // yeni adımın metni ekrana çizilmeden en başa alınır. Düğüm değiştirilmez, aria-live duyurusu bozulmasın.
+  useLayoutEffect(() => {
+    if (aciklamaKutusu.current) aciklamaKutusu.current.scrollTop = 0;
+  }, [player.step]);
   // Sayılar adımın vardığı durumdan okunur; geçiş sırasında ara değerler gösterilmez.
   // deger kod panelinde görünen değişkenlerdir, hesap yalnızca metinlere ve hesap kutusuna girer.
   const yerler = (i: number) => ({ ...states[i]?.['deger'], ...states[i]?.['hesap'] });
@@ -462,7 +468,7 @@ export default function KonuOynatici(props: Props) {
             <span className="adim-kisa"> {kisalar[player.step]}</span>
           </p>
           <h2 id={`${kimlik}-adim`}>{baslik}</h2>
-          <p className="aciklama" aria-live="polite">
+          <p className="aciklama" aria-live="polite" ref={aciklamaKutusu}>
             {aciklama}
           </p>
           {uretim.uyari && metin.uyarilar[uretim.uyari] && (
