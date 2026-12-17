@@ -1,0 +1,122 @@
+---
+baslik: "Projeler, talimatlar ve bellek: her sohbete eklenen kalıcı metin"
+terim: "Memory"
+karsilik: "Projeler, talimatlar ve bellek"
+tanim: "Projeler, talimatlar ve bellek, bir sohbet asistanının sohbetler arasında bir şey hatırlıyor gibi görünmesini sağlayan özelliklerdir. Üçü de aynı mekanizmadır: model değişmez, sohbete kalıcı bir metin ya da bu metnin aramayla bulunan ilgili parçası eklenir. Bu metni projede kullanıcı yükler, özel talimatta kullanıcı yazar, bellekte ise önceki sohbetlerden çıkarılmış notlar oluşturur."
+aciklama: "Projeler, talimatlar ve bellek nedir: model bir sohbetten kullanıcı notu çıkarır, not yeni sohbete eklenir ve cevabın kullanıcıya uyup uymadığı ölçülür."
+zorluk: orta
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Görev: kullanıcıyı hatırlamak"
+    kisa: "Görev"
+    metin: "{ogeSayisi} kısa sohbetin her birinde kullanıcı kendisi hakkında {bilgiSayisi} bilgi verir: yaşadığı şehir, beslenmesi ya da bir sağlık durumu gibi. Sonra yeni bir sohbette bunlara bağlı bir soru sorar. Örneğin ilk kullanıcı Trabzon'da yaşar, uçağa binmez ve köpeğiyle gezer, sonra dört günlük bir kaçamak ister. Sohbetler uyduruldu."
+  prompt:
+    baslik: "Üç tür istek"
+    kisa: "Prompt"
+    metin: "Bu konu üç türlü istek gönderir. Not türünde sohbetin tamamı modelin önüne konur ve ondan kullanıcı hakkında en çok beş maddelik kalıcı bir not yazması istenir. Notlu sohbette bu not yeni sohbetin sistem promptuna eklenir, ardından yeni soru gelir. Notsuz sohbette sistem promptu yalnızca kısa bir cümledir ve model kullanıcıyı hiç tanımaz. Notun kaydı gelmeden notlu prompt kurulamaz; o zaman solda notu isteyen istek görünür."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin kayıtlı cevabı; {tokenTr:0} çıkış tokenı tuttu. Not türünde cevap notun kendisidir. Sohbet türlerinde cevap yeni sorunun cevabıdır; model önceki sohbeti görmedi, sistem promptunda not varsa yalnızca onu okudu."
+  puan:
+    baslik: "Notta hangi bilgiler var"
+    kisa: "Puan"
+    metin: "Kod notu küçük harfe çevirir, Türkçe harflerin işaretlerini kaldırır ve her bilgi için kalıpları arar: Trabzon için trabzon, uçak korkusu için ucak korku ya da ucaga binm gibi. Puan, notta bulunan bilgilerin oranıdır: 1 {bilgiSayisi} bilginin hepsi, 0 hiçbiri demek. Bu notun puanı {s_puanTr:2}. Kalıplarla arama hızlıdır ama bilgiyi bambaşka kelimelerle yazan bir notu kaçırabilir."
+  puan-dogru:
+    baslik: "Cevap kullanıcıya uyuyor"
+    kisa: "Puan"
+    metin: "Kod cevapta kullanıcıya özgü bir ifade arar: şehrin adı, köpeğin adı, karayolu, glutensiz gibi. Biri geçtiği için cevap bilgiyi kullanmış sayıldı. Notlu sohbette bu, notun işe yaradığını gösterir. Notsuz sohbette de olabilir: genel bir cevap şans eseri evcil hayvan ya da karayolu diyebilir. Ölçü bu yüzden notsuz türü de sayar ve iki türü karşılaştırır."
+  puan-yanlis:
+    baslik: "Cevap genel kaldı"
+    kisa: "Puan"
+    metin: "Cevapta kullanıcıya özgü bir ifade yok; herkese verilebilecek genel bir cevap. Notsuz sohbette beklenen budur, çünkü model kullanıcıyı tanımaz. Notlu sohbette ya not bilgiyi taşımıyordu ya da model notu okuduğu halde kullanmadı. Kalıplar her ifadeyi yakalamaz; cevap bilgiyi başka kelimelerle anmış da olabilir."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu isteğin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  puan-kayitsiz:
+    baslik: "Kayıt henüz yok"
+    kisa: "Puan"
+    metin: "Bu isteğin cevabı henüz kaydedilmedi, bu yüzden puanı da yok. Kayıt gelince aynı kuralla puanlanır. Kaydı olmayan istek oranlara girmez."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir cevap modelin bu prompttaki davranışını göstermez; oranlar sonraki adımda."
+  oranlar:
+    baslik: "Üç tür"
+    kisa: "Oranlar"
+    metin: "Aynı ölçüler {ogeSayisi} sohbetin hepsine uygulandı. Notlar bilgilerin ortalama yüzde {oran0Tr:0} kadarını taşıyor. Yeni sohbette kullanıcıya özgü bilgiyi kullanan cevapların oranı notlu sohbette yüzde {oran1Tr:0}, notsuz sohbette yüzde {oran2Tr:0}. İkisinin farkı notun katkısıdır. Notsuz oran sıfırın üstündeyse kalıplar genel cevaplarda da geçmiş demektir."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Model sohbetler arasında hiçbir şey hatırlamaz; hatırlıyor gibi görünmesinin yolu ona her sohbette bir metin eklemektir. Claude ve ChatGPT gibi ürünlerdeki projeler, özel talimatlar ve bellek bu mekanizmanın biçimleridir: projeye yüklenen belgeler ve talimatlar, kullanıcının yazdığı özel talimat, önceki sohbetlerden çıkarılan notlar sohbetin promptuna girer. Eklenen metin her istekte token tutar ve bağlam penceresinden yer alır. Not yanlış ya da eskiyse model her sohbette ona göre cevap verir; ürünler bu yüzden notları görmeyi ve silmeyi sağlar. Bellekte neyin saklandığı bir gizlilik sorusudur; 10. konu bunu ele alır."
+hesap:
+  - "nottaki bilgi: yüzde {oran0Tr:0}"
+  - "kullanıcıya özgü cevap: notlu yüzde {oran1Tr:0}, notsuz yüzde {oran2Tr:0}"
+  - "{ogeSayisi} sohbet, her birinde {bilgiSayisi} bilgi"
+  - "kayıtlı cevap: bu türde {nTr} / {ogeSayisi}"
+girdiler:
+  tur:
+    etiket: "Tür"
+    ipucu: "0 bellek notu, 1 notlu yeni sohbet, 2 notsuz yeni sohbet."
+  oge:
+    etiket: "Sohbet"
+    ipucu: "0 ile 9 arası. Her sohbette kullanıcı kendisi hakkında üç bilgi verir."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "beklenen"
+  dogruCevap: "kullanıcının {bilgiSayisi} bilgisi"
+  baslikPrompt: "prompt"
+  baslikCevap: "modelin cevabı"
+  baslikOzet: "üç türün oranları"
+  puan: "puan: {s_puanTr:2}"
+  puanIki: "1 en iyi, 0 en kötü"
+dene: "Tür kaydırıcısıyla aynı sohbetin notunu, notlu cevabını ve notsuz cevabını sırayla aç. Notta hangi bilginin eksik kaldığına ve notlu cevabın o bilgiyi kullanıp kullanmadığına bak. Sahnenin altındaki bağlantılar promptu Claude'da ya da ChatGPT'de açar; kendi hesabında bellek açıksa ürün kendi notunu da ekler ve notsuz prompt orada tam notsuz olmaz."
+cozumluSoru:
+  soru: "10 sohbetin her birinde 3 bilgi var. Notlar toplam 24 bilgiyi taşıyor. Yeni sohbette notlu cevapların 8'i, notsuz cevapların 1'i kullanıcıya özgü bilgiyi kullanıyor. Nottaki bilgi oranı nedir, notun katkısı kaç puandır?"
+  adimlar:
+    - "Toplam bilgi 10 × 3 = 30; nottaki oran 24 / 30 = yüzde 80."
+    - "Notlu 8 / 10 = yüzde 80, notsuz 1 / 10 = yüzde 10."
+    - "Notun katkısı 80 − 10 = 70 puan."
+  cevap: "Yüzde 80 ve 70 puan. Notsuz yüzde 10, kalıpların genel cevaplarda da geçebildiğini gösterir; katkı bu yüzden farkla ölçülür."
+sorular:
+  - soru: "Bellek özelliği açık bir asistan önceki sohbeti nasıl bilir?"
+    secenekler:
+      - "Model her sohbetten sonra o sohbetle yeniden eğitilir"
+      - "Önceki sohbetten çıkan not yeni prompta eklenir"
+      - "Model sohbetleri ağırlıklarında saklar"
+    dogru: 1
+    aciklama: "Model durumsuzdur ve ağırlıkları değişmez. Hatırlanan her şey yeni sohbetin isteğine yazılmış bir metindir."
+  - soru: "Projeler, özel talimatlar ve bellek arasındaki ortak nokta nedir?"
+    secenekler:
+      - "Hepsi sohbete kalıcı bir metin ekler"
+      - "Hepsi modelin ağırlıklarını kullanıcıya göre değiştirir"
+      - "Hepsi yalnızca ilk sohbette çalışır"
+    dogru: 0
+    aciklama: "Fark metnin kaynağındadır: projede yüklenen belge, talimatta kullanıcının yazdığı metin, bellekte önceki sohbetlerden çıkarılan not. Modele hepsi promptun bir parçası olarak gider."
+  - soru: "Notsuz sohbette de kullanıcıya özgü bilgiyi kullanmış sayılan bir cevap neden çıkabilir?"
+    secenekler:
+      - "Model kullanıcıyı başka sohbetlerden de hatırlar"
+      - "Kalıplar genel bir cevapta da geçebilir"
+      - "Notsuz prompta da not eklenir"
+    dogru: 1
+    aciklama: "Ölçü kelime kalıplarına bakar. Genel bir gezi önerisi de karayolundan söz edebilir; notun katkısı bu yüzden notlu ve notsuz oranların farkıyla ölçülür."
+  - soru: "Bellekteki not yanlışsa ne olur?"
+    secenekler:
+      - "Her yeni sohbette yanlış nota göre cevap verebilir"
+      - "Model notu bir sonraki sohbette kendiliğinden düzeltir"
+      - "Not yalnızca bir sohbette etkili olur"
+    dogru: 0
+    aciklama: "Not her sohbetin promptuna girer ve model onu çoğu zaman olduğu gibi kullanır. Ürünler bu yüzden kullanıcının notları görmesini ve silmesini sağlar."
+kaynaklar:
+  - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"
+    baslik: "Question Answering, Information Retrieval, and Retrieval-Augmented Generation"
+yardim:
+  - urun: Claude
+    baslik: "Use Claude's chat search and memory to build on previous context"
+    adres: "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  - urun: ChatGPT
+    baslik: "Memory in ChatGPT"
+    adres: "https://help.openai.com/en/articles/8590148-memory-in-chatgpt"
+---

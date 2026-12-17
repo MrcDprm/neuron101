@@ -1,0 +1,124 @@
+---
+baslik: "Tool use: the model writes a function call instead of an answer"
+terim: "Tool use"
+karsilik: "Tool use"
+tanim: "Tool use means the model writes a function call instead of an answer: it says which tool should run with which arguments. The code that calls the model runs the function and gives the result back to the model. This way the model looks up what it does not know, such as a product's stock, instead of guessing it."
+aciklama: "Tool use: fifteen customer requests are sent with a shop's four tools, and the share of right tools and right arguments is measured in two models."
+zorluk: orta
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Task: answer a request with a tool"
+    kisa: "Task"
+    metin: "Levha Stationery is the made-up shop from unit 14. Here it has four tools: stock lookup, shipping cost, order status and opening a return. Each is a small function running on the same fake data in the script and on the site. Each of the {ogeSayisi} customer requests needs a single tool; the set says which tool to call with which arguments."
+  prompt:
+    baslik: "The prompt and the tool definitions"
+    kisa: "Prompt"
+    metin: "On the left is the prompt: the system message, the customer's message and the list of tools. The system message asks the model not to guess stock, shipping, order or return details but to look them up with the tools. The tools travel with the request in a separate field: each one's name, a sentence on what it does and the JSON schema of its arguments. The model does not see the functions' code, only these definitions."
+  araclar:
+    baslik: "Tool calls"
+    kisa: "Tools"
+    metin: "On the right are the model's calls in order: the tool's name, its arguments and, right of the arrow, a short form of the result. The loop works like this: the model writes a tool call instead of an answer; the code runs that function and adds the result to the messages; the messages are sent to the model again with the result. The loop ends when the model writes plain text or reaches the step limit; in this topic the limit is four requests. If there is no recording yet, the right column is empty."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the final answer of OpenAI's large open-weight gpt-oss model: the text it wrote to the customer after reading the tool's result. All requests of the loop together took {tokenEn:0} output tokens. The stock count, price or date in the answer is not the model's guess; it comes from the data the tool returned."
+  puan-dogru:
+    baslik: "Right tool, right arguments"
+    kisa: "Score"
+    metin: "The check looks at the model's first call. If the tool's name matches the expected one, the right tool was chosen. The arguments are read as JSON and compared with the expected ones field by field: the fields must be the same, case does not matter in text, and numbers are compared by value. Both hold in this answer; the loop ended after {s_adimEn} requests. The check does not read the text of the final answer."
+  puan-yanlis:
+    baslik: "The first call differs from the expected one"
+    kisa: "Score"
+    metin: "The check looks at the model's first call, and here it failed: either the tool is wrong, or an argument is missing, extra or different, or the model answered without calling a tool at all. You can go back to the tool calls step to see which. The loop took {s_adimEn} requests. The two bars in the strip show choosing the tool and filling in the arguments separately."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "The answer to this request has not been recorded yet, so it has no score. Once it arrives it is scored with the same rule. A request without a recording is left out of the rates."
+  puan-farkli:
+    baslik: "Different results in the two languages"
+    kisa: "Score"
+    metin: "The measure is applied to the answer in each language separately. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single answer does not show how the model behaves; the rates come in the next steps."
+  oranlar:
+    baslik: "Across all requests"
+    kisa: "Rates"
+    metin: "The same check was applied to all {ogeSayisi} requests. In the large model, the share of first calls with the right tool is {aracEn:0}%, and the share that call the tool with the right arguments is {oranEn:0}%. The second cannot be higher than the first, because the arguments can only match when the tool is right. Average output tokens: {cikis0En:0}."
+  model:
+    baslik: "Small model"
+    kisa: "Small model"
+    metin: "The same requests were also sent to OpenAI's small open-weight gpt-oss model; on the right is its final answer and in the strip its rates. In the small model the right tool share is {aracKEn:0}% and the right arguments share is {oranKEn:0}%; average output tokens are {cikisK0En:0}. When comparing the two models, look at this: is the difference in choosing the tool or in filling in the arguments?"
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "A language model only produces text; it does not know the stock count and cannot open a return. Tool use is the way past this limit: the model writes what should be done, and the code does it. Web search, running code, reading files and connecting to other apps in chat products work with the same loop. The Toolformer study showed that a model can learn to call tools from examples it produced itself. Where a tool performs a real action, the arguments are checked in code and important actions need the user's approval. Tasks that take several steps come in the next topic."
+hesap:
+  - "large model: right tool {aracEn:0}%, right arguments {oran0En:0}%"
+  - "small model: right tool {aracKEn:0}%, right arguments {oranK0En:0}%"
+  - "average output tokens: large {cikis0En:0}, small {cikisK0En:0}"
+  - "recorded requests: {nEn} / {ogeSayisi}"
+girdiler:
+  oge:
+    etiket: "Request"
+    ipucu: "0 to 14. The first four ask about stock, the next four about shipping, the next four about orders and the last three about returns."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "expected call"
+  dogruCevap: "right tool, right arguments"
+  baslikPrompt: "prompt"
+  baslikCevap: "the large model's answer"
+  baslikKucuk: "the small model's answer"
+  puan: "check: the first tool call"
+  puanIki: "the loop took {s_adimEn} requests"
+  baslikOzet: "right tool and arguments"
+dene: "Move the request slider through the four tools' requests and, in the tool calls step, see how the model pulls the arguments out of the message. Requests 2, 10 and 14 also contain a number that has nothing to do with the arguments: which number does the model put in? The links below the scene open the prompt in Claude or ChatGPT; there the shop's tools are missing, so see what the model does then."
+cozumluSoru:
+  soru: "A model is sent 12 requests. In 10 of them the first call uses the right tool; in 7 of those the arguments also match. What are the right tool and right arguments rates?"
+  adimlar:
+    - "Right tool: 10 / 12 = 83.3%."
+    - "Right arguments: 7 / 12 = 58.3%."
+    - "In the 3 requests in between, the model chose the right tool but filled in the arguments wrongly."
+  cevap: "83.3% and 58.3%. The arguments can only match when the tool is right, so the second rate cannot be higher than the first."
+sorular:
+  - soru: "In a tool call, who runs the function?"
+    secenekler:
+      - "The code that calls the model"
+      - "The model, inside Groq's servers"
+      - "The user, by hand"
+    dogru: 0
+    aciklama: "The model only writes the tool's name and arguments as JSON. The code runs the function and sends the result back to the model as a new message."
+  - soru: "How does the model know a tool?"
+    secenekler:
+      - "From the name, description and schema in the request"
+      - "By reading the function's source code"
+      - "Because it saw the same tool many times in its training data"
+    dogru: 0
+    aciklama: "The model does not see the function's code. If the description is vague it can pick the wrong tool; a tool's description is part of the prompt too."
+  - soru: "When does the tool loop end?"
+    secenekler:
+      - "When the model calls no tool, or the limit is hit"
+      - "When each of the shop's four tools has been called once"
+      - "When the first tool result comes back"
+    dogru: 0
+    aciklama: "After reading a result the model can call another tool. The step limit keeps the model from getting stuck in the loop and spending requests without end."
+  - soru: "Why are the arguments of a tool that opens a return checked in code?"
+    secenekler:
+      - "Wrong arguments would trigger a real action"
+      - "Because the JSON format differs from model to model"
+      - "Because checking in code reduces the number of tokens"
+    dogru: 0
+    aciklama: "This shop's return tool checks every argument: does the order exist, was it delivered, have 14 days passed. An error goes back to the model as a readable message, and the model can explain it to the customer."
+kaynaklar:
+  - eser: "Schick et al., Toolformer: Language Models Can Teach Themselves to Use Tools, NeurIPS, 2023"
+    baslik: "Toolformer: Language Models Can Teach Themselves to Use Tools"
+yardim:
+  - urun: Claude
+    baslik: "Use connectors to extend Claude's capabilities"
+    adres: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+  - urun: ChatGPT
+    baslik: "Connected apps in ChatGPT"
+    adres: "https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt"
+---

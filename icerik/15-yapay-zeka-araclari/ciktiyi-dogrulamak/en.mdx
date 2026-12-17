@@ -1,0 +1,120 @@
+---
+baslik: "Verifying output: code checks the quote"
+terim: "Verifying output"
+karsilik: "Verifying output"
+tanim: "Verifying output means tying the model's answer to evidence that can be checked before the answer is used. Here the model is asked to copy the sentence that supports its answer word for word from the article, and code checks whether that sentence really appears in the articles. A fluent answer does not have to be correct; the quote makes it checkable."
+aciklama: "Verifying output: help centre questions are asked with and without a quote, and code checks whether the quote really appears in the articles."
+zorluk: orta
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Task: a checkable answer"
+    kisa: "Task"
+    metin: "Pafta is an app made up for this unit, with forty short help articles. Each of the {ogeSayisi} questions is answered in one article. Embedding search found the three closest articles for each; on the left are the question and those three. Sometimes it missed the right one: then the answer is not in them."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "On the left is the prompt of this type: three articles, the question and the instruction. With the prompt without a quote the model answers in one short sentence based only on the articles; this is the same request as the embedding search request in the RAG topic and was recorded once. The prompt with a quote adds one sentence to the instruction: copy the sentence from the article that supports the answer word for word, on a line that starts with the word Quote."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the recorded answer of OpenAI's large open-weight gpt-oss model; it took {tokenEn:0} output tokens. With the quote type there should be a Quote line below the answer. Instead of copying, the model may rewrite that line: a sentence with the same meaning and different words also looks fluent and convincing. Telling which one it is by eye is hard; with code it is easy."
+  puan-dogru:
+    baslik: "Correct answer"
+    kisa: "Score"
+    metin: "The set holds each answer in a few spellings, for example 3 months and three months. The code lowercases the answer, simplifies Turkish letters and looks for one of these spellings; it found one in this answer. With the quote type the Quote line is checked too: if it appears word for word in one of the three articles it is drawn in earth tone, if not in red. A correct answer can also come with a made-up quote."
+  puan-yanlis:
+    baslik: "Wrong or missing answer"
+    kisa: "Score"
+    metin: "The code found none of the spellings from the set in the answer. Either the model gave wrong information or it said the answer is not in the articles. If the search missed the right article, the second is the right behaviour, but the check counts it as wrong too. With the quote type the Quote line is checked separately: if it appears word for word in the articles it is drawn in earth tone, if not in red."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this request has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "The answer to this request has not been recorded yet, so it has no score. Once it arrives it is scored with the same rule. A request without a recording is left out of the rates."
+  puan-farkli:
+    baslik: "Different results in the two languages"
+    kisa: "Score"
+    metin: "The measure is applied to the answer in each language separately. Here the Turkish and English answers did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single answer does not show how the model behaves with this prompt; the rates come in the next step."
+  oranlar:
+    baslik: "Across all questions"
+    kisa: "Rates"
+    metin: "The same checks were applied to every question. The share of correct answers is {oran0En:0}% without a quote and {oran1En:0}% with a quote. {alintiEn:0}% of the answers with a quote have a Quote line. The share of answers whose quote appears word for word in the articles is {gercekEn:0}%. The gap between these two rates is the answers where the model wrote a sentence that is not in the articles as its quote."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "The hallucination topic of unit 14 showed that a model can state information that is not in the document in a confident tone. Asking for a quote does not prevent that, but it makes the answer checkable: a quote that is not in the article is caught at once with a cheap text search. The check has limits. A real quote may not support the answer, because the code only looks at whether the sentence appears in the article; a quote with a single changed word counts as made up. Chat assistants that show sources use the same idea: they tie the answer to a piece the user can open and read. Opening the source and looking is still up to the user."
+hesap:
+  - "correct answers: no quote {oran0En:0}%, with a quote {oran1En:0}%"
+  - "answers with a Quote line: {alintiEn:0}%"
+  - "answers whose quote is in the articles: {gercekEn:0}%"
+  - "recorded answers of this type: {nEn} / {ogeSayisi}"
+girdiler:
+  tur:
+    etiket: "Prompt"
+    ipucu: "0 no quote, 1 a quote is asked for below the answer."
+  oge:
+    etiket: "Question"
+    ipucu: "0 to 19. 0-6 use words different from the article, 7-11 ask about an error code, 12-19 use the article's words."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "correct answer"
+  dogruCevap: "the fact in the article"
+  baslikPrompt: "prompt"
+  baslikCevap: "the model's answer"
+  puan: "check: the fact in the answer"
+  puanIki: "quote searched in the articles"
+  baslikOzet: "share of correct answers"
+dene: "Move the prompt slider between the two types and compare the two answers to the same question. With the quote type, look for the Quote line in the articles on the left yourself. For question 0 the search did not find the right article: see whether the model says the answer is not in the articles or makes up a quote. The links below the scene open the prompt in Claude or ChatGPT."
+cozumluSoru:
+  soru: "20 questions are asked with the quote prompt. 18 answers have a Quote line, and for 15 of them the quote appears word for word in the articles. What are the quote rate and the real quote rate? What share of the answers that wrote a quote carry a made-up one?"
+  adimlar:
+    - "Quote rate: 18 / 20 = 90%."
+    - "Real quote rate: 15 / 20 = 75%."
+    - "Of the 18 answers with a quote, 18 − 15 = 3 have a quote that is not in the articles: 3 / 18, about 17%."
+  cevap: "90% and 75%; about 17% of the answers that wrote a quote carry a made-up one. Without code, by reading alone, these three answers might have gone unnoticed."
+sorular:
+  - soru: "When does the code count a quote as real?"
+    secenekler:
+      - "When, simplified, it appears word for word in an article"
+      - "When the quote means the same as any sentence in the answer"
+      - "When the quote is very similar to a sentence in the article"
+    dogru: 0
+    aciklama: "The check is a text search: case, Turkish letters and spaces are simplified, then the quote is searched for in the articles. Meaning is not compared; a sentence with a single changed word is not found."
+  - soru: "The quote appears word for word in the articles. Does that prove the answer correct?"
+    secenekler:
+      - "Yes, if the quote is real the answer is always correct"
+      - "No, the sentence may not support the answer"
+      - "Only if the answer is a single sentence"
+    dogru: 1
+    aciklama: "The code only checks that the sentence exists in the articles. The model can copy a correct sentence and draw a wrong conclusion from it; that is why correctness is measured separately."
+  - soru: "If the embedding search did not find the right article, what is the right behaviour?"
+    secenekler:
+      - "Saying the answer is not in these articles"
+      - "Giving the closest number from a similar article"
+      - "Writing a quote that is not in the article"
+    dogru: 0
+    aciklama: "The model was to rely only on these three articles. If the answer is not in them, saying so is right; the correctness check of this topic still counts it as wrong, because the answer was lost through the search's mistake."
+  - soru: "How does asking for a quote help against hallucination?"
+    secenekler:
+      - "It guarantees that the model never makes anything up"
+      - "It changes the model's weights"
+      - "It ties the answer to a part that can be checked"
+    dogru: 2
+    aciklama: "The model can make up the quote too; but a quote that is not in the article is caught with a cheap text search. Assistants that show sources follow the same path."
+kaynaklar:
+  - eser: "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS, 2020"
+    baslik: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+  - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"
+    baslik: "Question Answering, Information Retrieval, and Retrieval-Augmented Generation"
+yardim:
+  - urun: Claude
+    baslik: "Enable and use web search"
+    adres: "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+  - urun: ChatGPT
+    baslik: "Searching the web with ChatGPT"
+    adres: "https://help.openai.com/en/articles/9237897-chatgpt-search"
+---

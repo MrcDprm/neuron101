@@ -3,7 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { konuAdresi } from '../src/lib/yol.ts';
 import { ac } from './sayfa.ts';
 
-// Yazılmış konuların Türkçe adresleri, konu.ts dosyalarındaki ünite ve slug alanlarından.
+// Yazılmış konuların Türkçe adresleri, konu.ts dosyalarındaki ünite ve slug alanlarından. Ortak bir yardımcıyla
+// kurulan konularda ünite alanı dosyada yazmaz; ünite adı klasör adındaki sıra numarasından sonraki kısımdır.
 const kok = new URL('../icerik/', import.meta.url);
 const konular = readdirSync(kok, { withFileTypes: true })
   .filter((d) => d.isDirectory())
@@ -13,7 +14,7 @@ const konular = readdirSync(kok, { withFileTypes: true })
       .map((k) => {
         const dosya = `${u.name}/${k.name}/konu.ts`;
         const kaynak = readFileSync(new URL(dosya, kok), 'utf8');
-        const unite = /unite:\s*'([^']+)'/.exec(kaynak)?.[1];
+        const unite = /unite:\s*'([^']+)'/.exec(kaynak)?.[1] ?? u.name.replace(/^\d+-/, '');
         const slug = /slug:\s*'([^']+)'/.exec(kaynak)?.[1];
         if (!unite || !slug) throw new Error(`icerik/${dosya} içinde unite ya da slug alanı okunamadı`);
         return `/${unite}/${slug}/`;

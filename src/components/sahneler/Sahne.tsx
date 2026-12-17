@@ -12,7 +12,7 @@ import CarkSahnesi from './CarkSahnesi.tsx';
 import GrafikSahnesi from './GrafikSahnesi.tsx';
 import HaritaSahnesi from './HaritaSahnesi.tsx';
 import LabirentSahnesi, { labirentSecimi } from './LabirentSahnesi.tsx';
-import MesajSahnesi, { gorunenCevaplar, sahnedekiIstem } from './MesajSahnesi.tsx';
+import MesajSahnesi, { gorunenCevaplar, sahnedekiIstem, sahnedekiSesler } from './MesajSahnesi.tsx';
 import PikselSahnesi from './PikselSahnesi.tsx';
 import TezgahSahnesi from './TezgahSahnesi.tsx';
 import VeriSahnesi, { veriYerlesimi } from './VeriSahnesi.tsx';
@@ -48,6 +48,10 @@ export function secimBilgisi(sahne: SahneVerisi, frame: SceneState, secim: strin
 // Mesaj sahnesinde görünen cevapların tamamı; sahne cevabın ilk satırlarını gösterir, oynatıcı tamamını altında.
 export function sahneCevaplari(sahne: SahneVerisi, frame: SceneState, dil: 'tr' | 'en'): { baslik: string; metin: string }[] {
   return sahne.tur === 'mesaj' ? gorunenCevaplar(frame, dil) : [];
+}
+
+export function sahneSesleri(sahne: SahneVerisi, frame: SceneState, dil: 'tr' | 'en'): { baslik: string; src: string }[] {
+  return sahne.tur === 'mesaj' ? sahnedekiSesler(frame, dil) : [];
 }
 
 export function sahneIstemi(sahne: SahneVerisi, frame: SceneState, dil: 'tr' | 'en'): ReturnType<typeof sahnedekiIstem> {

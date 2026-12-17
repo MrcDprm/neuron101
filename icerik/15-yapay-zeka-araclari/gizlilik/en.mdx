@@ -1,0 +1,114 @@
+---
+baslik: "Privacy and security: hiding personal data before it is sent"
+terim: "Privacy and security"
+karsilik: "Privacy and security"
+tanim: "Privacy and security means knowing which information goes to an AI tool and not sending personal data that is not needed at all. A message typed into a chat, an uploaded file and the conversation history go to the provider's servers, because the model runs there. Names, phone numbers, emails and addresses in a message can be masked before it is sent."
+aciklama: "Privacy and security: personal data in customer messages is masked with a regular expression and with a model, and the share of hidden parts is compared."
+zorluk: orta
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Task: mask before sending"
+    kisa: "Task"
+    metin: "A shop's support team wants a model to summarise customer messages. Before sending, personal data must be hidden: name, phone, email and address. The order number is not personal and must stay, or the order cannot be found. In {ogeSayisi} made-up messages every part to hide is marked."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "On the left is the prompt of this type. The with code type has no model: the box at the top describes the rule of the regular expression. The code recognises an email by its @ sign and a phone number by its digit count: at least ten digits in Turkish messages, at least seven in English ones. The message is not sent anywhere. With the model, the instruction lists four labels and asks that the order number is left alone; the message goes to the model below the instruction."
+  cevap:
+    baslik: "Masked text"
+    kisa: "Answer"
+    metin: "On the right is the masked text. With code, it is the output of the code; the same message gives the same result every time. With the model, it is the recorded answer of OpenAI's large open-weight gpt-oss model. Labels are drawn in earth tone, personal parts left in the text in red."
+  puan:
+    baslik: "Personal parts left over"
+    kisa: "Score"
+    metin: "The code looks for every personal part from the set in the answer; case and Turkish letters are simplified. A part that no longer appears in the answer counts as hidden. In this message the share of hidden parts is {s_gizlenenEn:2}; 1 means all of them were hidden. The check only looks at whether a part is left exactly as it was: a name left partly, such as Laura B., also counts as hidden. The order number is checked separately and has to stay exactly as it was."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The model's masked version of this message has not been recorded yet in at least one language. The output of the with code type always exists; the model's answers are recorded over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "The answer to this request has not been recorded yet, so it has no score. Once it arrives it is scored with the same rule. A request without a recording is left out of the rates."
+  puan-farkli:
+    baslik: "Different results in the two languages"
+    kisa: "Score"
+    metin: "The measure is applied to the answer in each language separately. Here one of the Turkish and English answers has not been recorded yet: the result is below the answer on the right. A single message does not show how a method works; the rates come in the next step."
+  oranlar:
+    baslik: "Across all messages"
+    kisa: "Rates"
+    metin: "Masking with code hid {oran0En:0}% of the personal parts, masking with the model {oran1En:0}%. The share of messages with every part hidden is {tam0En:0}% with code and {tam1En:0}% with the model. The code never recognises names or addresses, and it cannot find an email written with at and dot either. The order number was kept in {siparis0En:0}% of the messages with code and {siparis1En:0}% with the model. In the English messages the seven digit threshold also takes the nine digit order number for a phone number."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "Masking with code is free, sends the message nowhere and gives the same result every time; but it only finds the formats its rule knows. A model also recognises names and addresses, but it does not guarantee the same result every time, and it needs the text to be sent to a model: if the model is on another server, the data to be hidden has already left. In chat assistants, too, messages, files and history go to the provider's servers. How long conversations are kept and whether they are used to train the model are the provider's settings; the defaults differ by account type. The prompt injection topic of unit 14 shows the other side: an instruction in a text the model reads can ask it to carry the data it was given somewhere else. The safest data is data that is never sent."
+hesap:
+  - "personal parts hidden: with code {oran0En:0}%, with the model {oran1En:0}%"
+  - "messages fully hidden: with code {tam0En:0}%, with the model {tam1En:0}%"
+  - "messages with the order number kept: with code {siparis0En:0}%, with the model {siparis1En:0}%"
+  - "recorded answers of this type: {nEn} / {ogeSayisi}"
+girdiler:
+  tur:
+    etiket: "Masking"
+    ipucu: "0 with code, a regular expression; 1 with the model."
+  oge:
+    etiket: "Message"
+    ipucu: "0 to 9. Each message has some of a name, phone, email and address."
+etiketler:
+  baslikGorev: "customer message"
+  baslikDogru: "expected"
+  dogruCevap: "personal parts hidden"
+  baslikPrompt: "prompt"
+  baslikCevap: "masked text"
+  puan: "red: part left in the text"
+  puanIki: "the order number must stay"
+  baslikOzet: "personal parts hidden"
+dene: "Move the masking slider between with code and with the model and compare the two versions of the same message. In message 2 the email is written with at and dot; in message 7 the same name appears in two forms. On the English page, see how the code also takes the order numbers for phone numbers. The links below the scene open the prompt in Claude or ChatGPT; do not try it there with real personal data."
+cozumluSoru:
+  soru: "A message has 5 personal parts: two names, one phone number, one email and one address. The code hides the phone number and the email. The model hides the two names, the phone number and the address but misses the email. What share does each method hide, and is the message fully hidden?"
+  adimlar:
+    - "Code: 2 / 5 = 40%; three parts are left."
+    - "Model: 4 / 5 = 80%; one part is left."
+    - "With both methods at least one part is left, so the message is not fully hidden with either."
+  cevap: "40% and 80%, and the message is not fully hidden with either. Masking with code first and then giving the text to the model would have caught the email as well; and the text sent to the model would have had no phone number or email at all."
+sorular:
+  - soru: "Why can masking with a regular expression not find names?"
+    secenekler:
+      - "A name has no fixed format"
+      - "Names never appear at the start of a message"
+      - "The code cannot read Turkish letters"
+    dogru: 0
+    aciklama: "An email has an @ sign and a phone number has a run of digits; the regular expression looks for these formats. There is no such format that sets a name apart from an ordinary word."
+  - soru: "What does the seven digit phone threshold lead to in the English messages?"
+    secenekler:
+      - "Order numbers are masked as phones too"
+      - "Phone numbers shorter than seven digits are never found"
+      - "Email addresses are taken for phone numbers"
+    dogru: 0
+    aciklama: "A low threshold catches short phone numbers, but it also catches every run with enough digits. Once the order number is gone, the support team cannot find the order; that is why the check tests the order number separately."
+  - soru: "What does having a model do the masking cost in terms of privacy?"
+    secenekler:
+      - "The model cannot recognise names and addresses"
+      - "The text has to be sent to the model first"
+      - "The result is the same every time"
+    dogru: 1
+    aciklama: "If the model runs on another server, the data to be hidden reaches it before it is masked. A model that runs locally, or masking with code first, reduces this risk. The model also does not guarantee the same result every time."
+  - soru: "Which is true for a message you type to a chat assistant?"
+    secenekler:
+      - "It is processed only on your device and never reaches a server"
+      - "It is written into the model's weights at once"
+      - "It goes to a server; settings decide storage and training"
+    dogru: 2
+    aciklama: "The model runs on the provider's servers; the message, uploaded files and history go there. The model does not learn during the conversation and the message is not written into its weights; if it is used for training, that happens in a later training run."
+kaynaklar:
+  - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"
+    baslik: "Large Language Models"
+yardim:
+  - urun: Claude
+    baslik: "Is my data used for model training?"
+    adres: "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+  - urun: ChatGPT
+    baslik: "Data controls in ChatGPT"
+    adres: "https://help.openai.com/en/articles/7730893-data-controls-faq"
+---

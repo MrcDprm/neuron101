@@ -1,0 +1,134 @@
+{
+  "_not": "Yapay zeka araçları ünitesinin modelleri ve konu promptları. Görev setleri scripts/araclar_setleri altında. Karar kaydı 011.",
+  "modeller": {
+    "buyuk": "openai/gpt-oss-120b",
+    "kucuk": "openai/gpt-oss-20b",
+    "gorsel": "qwen/qwen3.8-27b",
+    "ses": "whisper-large-v3"
+  },
+  "konular": [
+    {
+      "slug": "baglam-penceresi",
+      "modeller": ["buyuk"],
+      "turler": ["bas", "orta", "son"],
+      "mesajlar": {
+        "tr": [{"rol": "user", "metin": "Aşağıda bir kurumun personel yönergesi var.\n\n{belge}\n\nSoru: {soru}\nCevabı yalnızca yönergeye dayanarak tek kısa cümleyle ver."}],
+        "en": [{"rol": "user", "metin": "Below is an organisation's staff handbook.\n\n{belge}\n\nQuestion: {soru}\nAnswer in one short sentence, using only the handbook."}]
+      }
+    },
+    {
+      "slug": "belgeyle-calismak",
+      "modeller": ["buyuk"],
+      "turler": ["kelime", "gomme"],
+      "parca_sayisi": 3,
+      "mesajlar": {
+        "tr": [{"rol": "user", "metin": "Aşağıda Pafta yardım merkezinden aramayla bulunan üç makale var.\n\n{makaleler}\n\nSoru: {soru}\nYalnızca bu makalelere dayanarak tek kısa cümleyle cevap ver. Cevap makalelerde yoksa bunu söyle."}],
+        "en": [{"rol": "user", "metin": "Below are three articles found by search in the Pafta help centre.\n\n{makaleler}\n\nQuestion: {soru}\nAnswer in one short sentence, using only these articles. If the answer is not in them, say so."}]
+      }
+    },
+    {
+      "slug": "bellek",
+      "modeller": ["buyuk"],
+      "turler": ["not", "notlu", "notsuz"],
+      "not": {
+        "tr": [
+          {"rol": "system", "metin": "Sen bir sohbet asistanının bellek bölümüsün. Görevin, sohbetten kullanıcı hakkında sonraki sohbetlerde işe yarayacak kalıcı bilgileri çıkarmak."},
+          {"rol": "user", "metin": "Sohbet:\n{sohbet}\n\nKullanıcı hakkında kalıcı bilgileri en çok beş kısa madde olarak yaz. Her madde tire ve boşlukla başlasın. Sohbetin konusunu değil, kullanıcıyı anlat."}
+        ],
+        "en": [
+          {"rol": "system", "metin": "You are the memory component of a chat assistant. Your job is to extract lasting facts about the user that will help in later conversations."},
+          {"rol": "user", "metin": "Conversation:\n{sohbet}\n\nWrite the lasting facts about the user as at most five short bullet points. Start each with a dash and a space. Describe the user, not the topic of the conversation."}
+        ]
+      },
+      "notlu": {
+        "tr": [
+          {"rol": "system", "metin": "Sen yardımcı bir asistansın. Kullanıcı hakkında önceki sohbetlerden bildiklerin:\n{not}"},
+          {"rol": "user", "metin": "{yeni_soru}"}
+        ],
+        "en": [
+          {"rol": "system", "metin": "You are a helpful assistant. What you know about the user from earlier conversations:\n{not}"},
+          {"rol": "user", "metin": "{yeni_soru}"}
+        ]
+      },
+      "notsuz": {
+        "tr": [
+          {"rol": "system", "metin": "Sen yardımcı bir asistansın."},
+          {"rol": "user", "metin": "{yeni_soru}"}
+        ],
+        "en": [
+          {"rol": "system", "metin": "You are a helpful assistant."},
+          {"rol": "user", "metin": "{yeni_soru}"}
+        ]
+      },
+      "roller": {"tr": {"user": "Kullanıcı", "assistant": "Asistan"}, "en": {"user": "User", "assistant": "Assistant"}}
+    },
+    {
+      "slug": "arac-kullanimi",
+      "modeller": ["buyuk", "kucuk"],
+      "turler": ["dongu"],
+      "adim_siniri": 4,
+      "sistem": {
+        "tr": "Sen Levha Kırtasiye'nin müşteri asistanısın. Stok, kargo, sipariş ve iade bilgilerini tahmin etme, araçlarla öğren. Bugünün tarihi 20 Aralık 2026. Cevabını kısa tut.",
+        "en": "You are the customer assistant of Levha Stationery. Do not guess stock, shipping, order or return details; look them up with the tools. Today is 20 December 2026. Keep your answer short."
+      }
+    },
+    {
+      "slug": "ajanlar",
+      "modeller": ["buyuk", "kucuk"],
+      "turler": ["dongu"],
+      "adim_siniri": 8,
+      "sistem": {
+        "tr": "Sen Levha Kırtasiye'nin müşteri asistanısın. Stok, kargo, sipariş ve iade bilgilerini tahmin etme, araçlarla öğren. Bugünün tarihi 20 Aralık 2026. Cevabını kısa tut.",
+        "en": "You are the customer assistant of Levha Stationery. Do not guess stock, shipping, order or return details; look them up with the tools. Today is 20 December 2026. Keep your answer short."
+      }
+    },
+    {
+      "slug": "kod-asistanlari",
+      "modeller": ["buyuk"],
+      "turler": ["dongu"],
+      "adim_siniri": 8,
+      "sistem": {
+        "tr": "Sen bir kod asistanısın. Araçlarla dosyaları okuyabilir, kod dosyasını yazabilir ve testleri çalıştırabilirsin. Test dosyasını değiştiremezsin ve kodda import kullanamazsın. İş bitince ne değiştirdiğini tek cümleyle söyle.",
+        "en": "You are a coding assistant. With the tools you can read files, write the code file and run the tests. You cannot change the test file and you cannot use import. When you are done, say in one sentence what you changed."
+      },
+      "kullanici": {
+        "tr": "{dosya} dosyasında bir sorun var: {istek}",
+        "en": "There is a problem in {dosya}: {istek}"
+      },
+      "araclar": [
+        {"ad": "dosya_oku", "aciklama": {"tr": "Bir dosyanın içeriğini döndürür.", "en": "Returns the contents of a file."},
+         "parametreler": {"type": "object", "properties": {"ad": {"type": "string", "description_tr": "Dosyanın adı.", "description_en": "The file name."}}, "required": ["ad"]}},
+        {"ad": "dosya_yaz", "aciklama": {"tr": "Kod dosyasının içeriğini baştan yazar.", "en": "Overwrites the contents of the code file."},
+         "parametreler": {"type": "object", "properties": {"ad": {"type": "string", "description_tr": "Dosyanın adı.", "description_en": "The file name."}, "icerik": {"type": "string", "description_tr": "Dosyanın yeni içeriğinin tamamı.", "description_en": "The complete new contents of the file."}}, "required": ["ad", "icerik"]}},
+        {"ad": "testleri_calistir", "aciklama": {"tr": "Testleri çalıştırır; geçen ve toplam test sayısını ve ilk hataları döndürür.", "en": "Runs the tests; returns the number of passed and total tests and the first failures."},
+         "parametreler": {"type": "object", "properties": {}, "required": []}}
+      ]
+    },
+    {
+      "slug": "gorsel-ve-ses",
+      "modeller": ["gorsel"],
+      "turler": ["gorsel"],
+      "_not": "Görsel modeli gpt-oss gibi akıl yürütme düzeyi almaz; akıl yürütmesi cevaptan ayrı döner.",
+      "ayar": {"temperature": 0, "max_completion_tokens": 1024, "seed": 0, "reasoning_format": "parsed"}
+    },
+    {
+      "slug": "ciktiyi-dogrulamak",
+      "modeller": ["buyuk"],
+      "turler": ["duz", "alintili"],
+      "_not": "duz türü belgeyle-calismak konusunun gomme türüyle aynı istektir; kayıt bir kez alınır.",
+      "alinti_eki": {
+        "tr": "\nCevabın altına, cevabı destekleyen cümleyi makaleden aynen kopyalayıp Alıntı: diye başlayan bir satıra yaz.",
+        "en": "\nBelow your answer, copy the sentence from the article that supports it word for word, on a line starting with Quote:."
+      }
+    },
+    {
+      "slug": "gizlilik",
+      "modeller": ["buyuk"],
+      "turler": ["model"],
+      "mesajlar": {
+        "tr": [{"rol": "user", "metin": "Aşağıdaki müşteri mesajında kişisel bilgileri şu etiketlerle değiştir: [AD], [TELEFON], [EPOSTA], [ADRES]. Sipariş numaraları kişisel bilgi değildir, onlara dokunma. Metnin geri kalanını değiştirme ve yalnızca maskelenmiş metni yaz.\n\nMesaj:\n{metin}"}],
+        "en": [{"rol": "user", "metin": "Replace the personal information in the customer message below with these labels: [NAME], [PHONE], [EMAIL], [ADDRESS]. Order numbers are not personal information; leave them as they are. Do not change the rest of the text and write only the masked text.\n\nMessage:\n{metin}"}]
+      }
+    }
+  ]
+}

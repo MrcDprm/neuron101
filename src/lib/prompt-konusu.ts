@@ -3,7 +3,7 @@ import type { Vurgu } from '@/components/sahneler/MesajSahnesi.tsx';
 import type { Girdi, KodSekmesi, Uretim } from './konu.ts';
 import { yaziYamasi } from './bant-sahnesi.ts';
 import { METIN } from '@/components/sahneler/MesajSahnesi.tsx';
-import { blokYamasi, blokYuksekligi, cevapYamasi, MESAJ, oranYamasi, type Blok } from './mesaj-sahnesi.ts';
+import { blokYamasi, blokYuksekligi, cevapYamasi, MESAJ, oranYamasi, type Blok, type OranOgesi } from './mesaj-sahnesi.ts';
 import * as P from './prompt.ts';
 
 // Prompt mühendisliği ünitesinin konu kurucusu. Karar kaydı 010. Ünitenin ölçülen konuları aynı biçimdedir: bir
@@ -31,6 +31,8 @@ export interface Oge {
   readonly toplam?: number;
   readonly kaynak?: string;
   readonly etiket?: boolean;
+  // 15. ünitenin öğeleri başka alanlar taşır; konular kendi tipleriyle okur.
+  readonly [alan: string]: unknown;
 }
 
 export interface PromptVerisi {
@@ -53,6 +55,8 @@ export interface PromptVerisi {
   readonly oranlar: Readonly<Record<string, Readonly<Record<string, number | null>>>>;
   // Bu konunun kayıtlarının ilk ve son günü, YYYY-AA-GG; kayıt yoksa null.
   readonly tarih?: readonly [string, string] | null;
+  // Kayıt notunda modelin adı, gpt-oss dışındaki modeller için. Karar kaydı 011, bölüm 5.
+  readonly modelNotu?: Readonly<Record<Dil, string>>;
 }
 
 // JSON dosyası içe aktarılınca tipi genişler; konular veriyi bununla PromptVerisi'ne çevirir.
@@ -154,14 +158,13 @@ export function bloklar(v: PromptVerisi, tur: string, dil: Dil, oge: string): Bl
 }
 
 // Bloklar sahnenin sol sütununa sığmazsa en uzun bloklardan başlayarak satır sayıları azaltılır.
-export function sigdir(b: readonly Blok[]): Blok[] {
-  const yer = MESAJ.alt - MESAJ.ust;
-  const toplam = (x: readonly Blok[]) => x.reduce((t, y) => t + blokYuksekligi(y, MESAJ.solGenislik) + MESAJ.aralik, -MESAJ.aralik);
+export function sigdir(b: readonly Blok[], w: number = MESAJ.solGenislik, yer: number = MESAJ.alt - MESAJ.ust): Blok[] {
+  const toplam = (x: readonly Blok[]) => x.reduce((t, y) => t + blokYuksekligi(y, w) + MESAJ.aralik, -MESAJ.aralik);
   const sonuc = [...b];
   while (toplam(sonuc) > yer) {
     let en = -1;
     sonuc.forEach((y, i) => {
-      if ((y.enCok ?? 2) > 1 && (en < 0 || blokYuksekligi(y, MESAJ.solGenislik) > blokYuksekligi(sonuc[en]!, MESAJ.solGenislik))) en = i;
+      if ((y.enCok ?? 2) > 1 && (en < 0 || blokYuksekligi(y, w) > blokYuksekligi(sonuc[en]!, w))) en = i;
     });
     if (en < 0) break;
     sonuc[en] = { ...sonuc[en]!, enCok: (sonuc[en]!.enCok ?? 2) - 1 };
@@ -207,6 +210,22 @@ export interface PromptKonusuAyari {
   readonly hesapEk?: (b: Baglam) => Record<string, number>;
   // Oran şeridinde gösterilecek türler; verilmezse hepsi.
   readonly gorunenTurler?: readonly number[];
+  // 15. ünitenin kancaları, karar kaydı 011. Ölçü: verilmezse 14. ünitenin olcu fonksiyonu.
+  readonly olcuFn?: (tur: string, c: Cevap, oge: Oge, dil: Dil, model: string) => Record<string, boolean | number>;
+  // Promptun blokları; verilmezse verideki bloklar ve metinler.
+  readonly bloklarFn?: (tur: string, dil: Dil, oge: Oge) => Blok[];
+  // Prompt adımından itibaren bloklarla birlikte çizilen ek parçalar: resim, ses dalgası, şerit.
+  readonly promptEk?: (b: Baglam, dil: Dil) => StatePatch;
+  // Görev adımına eklenen varlıklar, örneğin görevdeki görsel ya da ses.
+  readonly gorevEk?: (b: Baglam, dil: Dil) => StatePatch;
+  // Cevap kutusunun başlığı; verilmezse modelin adı.
+  readonly modelAdi?: (model: string, tur: string, dil: Dil) => string;
+  // Prompt ile cevap arasına giren adımlar, örneğin aramanın sonucu ya da araç çağrıları.
+  readonly oncekiAdimlar?: (b: Baglam) => readonly EkAdim[];
+  // Oran şeridindeki çubuklar; verilmezse her tür için ana ölçü. Tek türlü konular ölçüleri yan yana gösterir.
+  readonly oranOgeleri?: (model: string) => { readonly ogeler: readonly OranOgesi[]; readonly vurgu: number };
+  // Kendin dene düğmelerinin promptu; verilmezse blokların metni.
+  readonly istemFn?: (b: Baglam, dil: Dil) => string;
 }
 
 const yuzde = (x: number | null | undefined) => 100 * (x ?? 0);
@@ -262,10 +281,20 @@ export function kayitNotu(v: PromptVerisi, d: Dil): string {
       : `The answers for this topic are being recorded through Groq: ${hazir} of ${yuvalar.length} are ready. Missing answers are left out of the rates.`;
   }
   const aralik = tarihAraligi(v.tarih[0], v.tarih[1], d);
+  if (v.modelNotu) {
+    return d === 'tr'
+      ? `Cevaplar ${v.modelNotu.tr}, Groq üzerinden ${aralik} ${v.tarih[0] === v.tarih[1] ? 'tarihinde' : 'tarihleri arasında'} bir kez alınıp kaydedildi.`
+      : `The answers were taken once from ${v.modelNotu.en} through Groq on ${aralik} and recorded.`;
+  }
   const iki = v.modeller.length > 1;
   return d === 'tr'
     ? `Cevaplar OpenAI'nin açık ağırlıklı ${iki ? 'büyük ve küçük gpt-oss modellerinden' : 'büyük gpt-oss modelinden'}, Groq üzerinden ${aralik} ${v.tarih[0] === v.tarih[1] ? 'tarihinde' : 'tarihleri arasında'} bir kez alınıp kaydedildi.`
     : `The answers were taken once from OpenAI's open-weight ${iki ? 'large and small gpt-oss models' : 'large gpt-oss model'} through Groq on ${aralik} and recorded.`;
+}
+
+// Seçilen cevabın ölçüleri: konunun kendi ölçüsü ya da 14. ünitenin olcu fonksiyonu.
+function olcuOf(a: PromptKonusuAyari, model: string, tur: string, c: Cevap, oge: Oge, d: Dil): Record<string, boolean | number> {
+  return a.olcuFn ? a.olcuFn(tur, c, oge, d, model) : olcu(a.veri.konu, tur, c.c, oge, d, belgeSayilari(a.veri, d));
 }
 
 export function promptUret(a: PromptKonusuAyari, girdi: Readonly<Record<string, number>>): Uretim {
@@ -281,9 +310,10 @@ export function promptUret(a: PromptKonusuAyari, girdi: Readonly<Record<string, 
   const kisa = (d: Dil, i: number) => a.kisaAd?.[d][i] ?? v.turler[i]!.etiket[d];
   const gorunen = a.gorunenTurler ?? v.turler.map((_, i) => i);
 
-  const promptBloklari = (d: Dil) => sigdir(bloklar(v, tur, d, ogeler[d].id));
+  const blokOf = (d: Dil) => (a.bloklarFn ? a.bloklarFn(tur, d, ogeler[d]) : bloklar(v, tur, d, ogeler[d].id));
+  const promptBloklari = (d: Dil) => sigdir(blokOf(d));
   const gorevBloklari = (d: Dil) => {
-    const tum = bloklar(v, tur, d, ogeler[d].id);
+    const tum = blokOf(d);
     // Görev adımında yalnızca görevin malzemesi görünür; ona sahnenin bütün yüksekliği kalır.
     const secili = a.gorevBloklari ? a.gorevBloklari(tum, tur) : tum.filter((x) => x.baslik !== BLOK_ADI[d]['talimat'] && x.baslik !== BLOK_ADI[d]['sistem']);
     return sigdir(secili.map((x) => ({ ...x, enCok: 14 })));
@@ -292,29 +322,32 @@ export function promptUret(a: PromptKonusuAyari, girdi: Readonly<Record<string, 
   const cevap = (d: Dil, model: string): StatePatch => {
     const c = cevapOf(v, model, tur, d, ogeler[d].id);
     const metin = c?.c ?? KAYIT_YOK[d];
-    return cevapYamasi('model', d, MODEL_ADI[d][model] ?? model, metin, { kod: a.kod?.(tur) ?? false, enCok: CEVAP_EN_COK, vurgular: c && a.vurgu ? a.vurgu(c.c, ogeler[d], d, tur) : [] });
+    return cevapYamasi('model', d, a.modelAdi?.(model, tur, d) ?? MODEL_ADI[d][model] ?? model, metin, { kod: a.kod?.(tur) ?? false, enCok: CEVAP_EN_COK, vurgular: c && a.vurgu ? a.vurgu(c.c, ogeler[d], d, tur) : [] });
   };
   const baslik = (sol: string, sag?: string): StatePatch => ({
     ...yaziYamasi('sol', MESAJ.sol, SAG.baslikY, sol, { hiza: 'start', boy: 'kucuk' }),
     ...(sag ? yaziYamasi('sag', SAG.x, SAG.baslikY, sag, { hiza: 'start', boy: 'kucuk' }) : {}),
   });
   const oran = (model: string, i: number, d: Dil) => (v.oranlar[`${model}/${v.turler[i]!.ad}/${d}`]?.[a.olcu] ?? 0) as number;
-  const oranlarIkiDil = (model: string): StatePatch =>
-    oranYamasi(
+  const oranlarIkiDil = (model: string): StatePatch => {
+    const ozel = a.oranOgeleri?.(model);
+    if (ozel) return oranYamasi('tur', ozel.ogeler, ozel.vurgu);
+    return oranYamasi(
       'tur',
       gorunen.map((i) => ({ metinTr: kisa('tr', i), metinEn: kisa('en', i), degerTr: oran(model, i, 'tr'), degerEn: oran(model, i, 'en') })),
       gorunen.indexOf(secim.tur),
     );
+  };
 
-  const gorev = { ...ikiDil((d) => blokYamasi('p', d, gorevBloklari(d))), ...baslik('baslikGorev', 'baslikDogru'), ...yaziYamasi('dogru', SAG.x, SAG.baslikY + SAG.satir, 'dogruCevap', { hiza: 'start', boy: 'kucuk' }) };
-  const prompt = { ...ikiDil((d) => blokYamasi('p', d, promptBloklari(d))), ...baslik('baslikPrompt') };
+  const gorev = { ...ikiDil((d) => ({ ...blokYamasi('p', d, gorevBloklari(d)), ...(a.gorevEk?.(b, d) ?? {}) })), ...baslik('baslikGorev', 'baslikDogru'), ...yaziYamasi('dogru', SAG.x, SAG.baslikY + SAG.satir, 'dogruCevap', { hiza: 'start', boy: 'kucuk' }) };
+  const prompt = { ...ikiDil((d) => ({ ...blokYamasi('p', d, promptBloklari(d)), ...(a.promptEk?.(b, d) ?? {}) })), ...baslik('baslikPrompt') };
   const temel = { ...prompt, ...ikiDil((d) => cevap(d, buyuk!)), ...baslik('baslikPrompt', 'baslikCevap') };
   // Kaydı olmayan cevabın puanı yoktur; adım bunu söyler, konunun seçimine gitmez.
   const kayitli = (d: Dil) => cevapOf(v, buyuk!, tur, d, ogeler[d].id) !== null;
   // Puan yazıları büyük modelin cevabının hemen altındadır; cevabın boyu dile göre değiştiği için her dilin kendi yazısı var.
   const puanYazilari = ikiDil((d) => {
     if (!kayitli(d)) return {};
-    const y = MESAJ.ust + cevapYuksekligi(MODEL_ADI[d][buyuk!] ?? '', cevapOf(v, buyuk!, tur, d, ogeler[d].id)?.c ?? KAYIT_YOK[d], a.kod?.(tur) ?? false) + SAG.satir;
+    const y = MESAJ.ust + cevapYuksekligi(a.modelAdi?.(buyuk!, tur, d) ?? MODEL_ADI[d][buyuk!] ?? '', cevapOf(v, buyuk!, tur, d, ogeler[d].id)?.c ?? KAYIT_YOK[d], a.kod?.(tur) ?? false) + SAG.satir;
     return {
       ...yaziYamasi(`puan-${d}`, SAG.x, y, 'puan', { hiza: 'start', boy: 'kucuk', dil: d }),
       ...yaziYamasi(`puanIki-${d}`, SAG.x, y + SAG.satir, 'puanIki', { hiza: 'start', boy: 'kucuk', dil: d }),
@@ -323,7 +356,7 @@ export function promptUret(a: PromptKonusuAyari, girdi: Readonly<Record<string, 
 
   const secilenOlcu = (d: Dil, model: string) => {
     const c = cevapOf(v, model, tur, d, ogeler[d].id);
-    return c ? olcu(v.konu, tur, c.c, ogeler[d], d, belgeSayilari(v, d)) : {};
+    return c ? olcuOf(a, model, tur, c, ogeler[d], d) : {};
   };
   // Adım kimliği iki dilde ortaktır. İki dilin cevabı farklı sonuç alırsa adım bunu söyler; yoksa İngilizce sayfa
   // Türkçe cevabın sonucunu anlatırdı.
@@ -335,6 +368,7 @@ export function promptUret(a: PromptKonusuAyari, girdi: Readonly<Record<string, 
   const sahneler = [
     { id: 'gorev', sure: 1000, sahne: gorev },
     { id: 'prompt', sure: 1200, sahne: prompt },
+    ...(a.oncekiAdimlar?.(b) ?? []).map((e) => ({ id: e.id, sure: e.sure ?? 1200, sahne: e.sahne ? e.sahne(b, prompt) : prompt })),
     { id: cevapId, sure: 1300, sahne: temel },
     { id: puanId, sure: 1200, sahne: { ...temel, ...puanYazilari } },
     ...ek.map((e) => ({ id: e.id, sure: e.sure ?? 1200, sahne: e.sahne ? e.sahne(b, temel) : temel })),
@@ -370,7 +404,7 @@ export function promptUret(a: PromptKonusuAyari, girdi: Readonly<Record<string, 
   // Kendin dene düğmelerinin promptu her adımda aynıdır: seçilen türün tam promptu. Yanında cevapların hangi
   // modelden ve ne zaman kaydedildiği yazar.
   const istem: StatePatch = Object.fromEntries(
-    DILLER.map((d) => [`istem-${d}`, { metin: bloklar(v, tur, d, ogeler[d].id).map((x) => x.metin).join('\n\n'), not: kayitNotu(v, d) }]),
+    DILLER.map((d) => [`istem-${d}`, { metin: a.istemFn ? a.istemFn(b, d) : blokOf(d).map((x) => x.metin).join('\n\n'), not: kayitNotu(v, d) }]),
   );
   return { timeline: { initial: { deger: { tur: secim.tur, oge: secim.oge }, hesap }, steps: adimlar(sahneler.map((s) => ({ ...s, sahne: { ...s.sahne, ...istem } }))) } };
 }
@@ -524,6 +558,6 @@ export function promptDefterSonucu(a: PromptKonusuAyari, girdi: Readonly<Record<
   const tur = v.turler[Math.round(girdi['tur'] ?? 0)]!.ad;
   const oge = ogeOf(v, 'tr', Math.round(girdi['oge'] ?? 0));
   const c = cevapOf(v, buyuk!, tur, 'tr', oge.id);
-  const o = c ? olcu(v.konu, tur, c.c, oge, 'tr', belgeSayilari(v, 'tr'))[a.olcu] : undefined;
+  const o = c ? olcuOf(a, buyuk!, tur, c, oge, 'tr')[a.olcu] : undefined;
   return [...v.turler.map((t) => (v.oranlar[`${buyuk}/${t.ad}/tr`]?.[a.olcu] ?? -1) as number), o === undefined ? -1 : Number(o)];
 }

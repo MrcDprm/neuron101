@@ -1,0 +1,1291 @@
+{
+  "_not": "Araç kullanımı ve ajanlar konuları için Levha Kırtasiye'nin dört kurgusal aracı, sahte verisi, 15 tek araçlık istek ve 10 çok adımlı görev; kurallar 14. ünitedeki müşteri belgesiyle aynıdır ve bugün 2026-12-20 kabul edilir.",
+  "bugun": "2026-12-20",
+  "araclar": [
+    {
+      "ad": "stok_sorgula",
+      "aciklama": {
+        "tr": "Ürün koduna göre ürünün adını, stoktaki adedini ve TL cinsinden fiyatını getirir.",
+        "en": "Returns the product name, the number of units in stock and the price in TL for a product code."
+      },
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "urun_kodu": {
+            "type": "string",
+            "description_tr": "Ürün kodu, örneğin D-101.",
+            "description_en": "Product code, for example D-101."
+          }
+        },
+        "required": [
+          "urun_kodu"
+        ]
+      }
+    },
+    {
+      "ad": "kargo_ucreti",
+      "aciklama": {
+        "tr": "Teslimat şehrine ve sepet tutarına göre kargo ücretini TL olarak, teslim süresini iş günü olarak hesaplar.",
+        "en": "Calculates the shipping fee in TL and the delivery time in business days from the delivery city and the basket total."
+      },
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "sehir": {
+            "type": "string",
+            "description_tr": "Teslimat şehri, örneğin İstanbul ya da Ankara.",
+            "description_en": "Delivery city, for example Istanbul or Ankara."
+          },
+          "sepet_tutari": {
+            "type": "number",
+            "description_tr": "Sepetin TL cinsinden toplam tutarı.",
+            "description_en": "Total value of the basket in TL."
+          }
+        },
+        "required": [
+          "sehir",
+          "sepet_tutari"
+        ]
+      }
+    },
+    {
+      "ad": "siparis_durumu",
+      "aciklama": {
+        "tr": "Sipariş numarasına göre siparişin durumunu, içindeki ürünleri, teslim tarihini ve kişiye özel baskılı olup olmadığını getirir.",
+        "en": "Returns the status of an order, its items, its delivery date and whether it is a personalised printed order, from the order number."
+      },
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "siparis_no": {
+            "type": "string",
+            "description_tr": "Sipariş numarası, örneğin 2026-48213.",
+            "description_en": "Order number, for example 2026-48213."
+          }
+        },
+        "required": [
+          "siparis_no"
+        ]
+      }
+    },
+    {
+      "ad": "iade_kaydi_ac",
+      "aciklama": {
+        "tr": "Teslim edilmiş bir siparişteki bir ürün için iade kaydı açar ve iade kargo ücretini döndürür. Kurallara uymayan iadede kayıt açmaz, nedenini bildirir.",
+        "en": "Opens a return record for one item of a delivered order and returns the return shipping fee. If the return breaks the rules, it opens no record and gives the reason."
+      },
+      "parametreler": {
+        "type": "object",
+        "properties": {
+          "siparis_no": {
+            "type": "string",
+            "description_tr": "İade edilecek ürünün sipariş numarası.",
+            "description_en": "Order number of the item to return."
+          },
+          "urun_kodu": {
+            "type": "string",
+            "description_tr": "İade edilecek ürünün kodu.",
+            "description_en": "Code of the item to return."
+          },
+          "neden": {
+            "type": "string",
+            "description_tr": "İade nedeni: ürün kusurluysa kusurlu, müşteri vazgeçtiyse vazgectim.",
+            "description_en": "Return reason: kusurlu if the item is faulty, vazgectim if the customer changed their mind.",
+            "enum": [
+              "kusurlu",
+              "vazgectim"
+            ]
+          }
+        },
+        "required": [
+          "siparis_no",
+          "urun_kodu",
+          "neden"
+        ]
+      }
+    }
+  ],
+  "urunler": [
+    {
+      "urun_kodu": "D-101",
+      "ad": {
+        "tr": "Çizgili defter A4",
+        "en": "Lined notebook A4"
+      },
+      "stok": 34,
+      "fiyat": 85
+    },
+    {
+      "urun_kodu": "D-102",
+      "ad": {
+        "tr": "Kareli defter A5",
+        "en": "Squared notebook A5"
+      },
+      "stok": 0,
+      "fiyat": 60
+    },
+    {
+      "urun_kodu": "D-103",
+      "ad": {
+        "tr": "Spiralli defter",
+        "en": "Spiral notebook"
+      },
+      "stok": 18,
+      "fiyat": 120
+    },
+    {
+      "urun_kodu": "D-104",
+      "ad": {
+        "tr": "Kişiye özel baskılı defter",
+        "en": "Personalised printed notebook"
+      },
+      "stok": 12,
+      "fiyat": 240
+    },
+    {
+      "urun_kodu": "K-201",
+      "ad": {
+        "tr": "Mavi tükenmez kalem",
+        "en": "Blue ballpoint pen"
+      },
+      "stok": 150,
+      "fiyat": 15
+    },
+    {
+      "urun_kodu": "K-202",
+      "ad": {
+        "tr": "2B kurşun kalem",
+        "en": "2B pencil"
+      },
+      "stok": 0,
+      "fiyat": 10
+    },
+    {
+      "urun_kodu": "K-203",
+      "ad": {
+        "tr": "Dolma kalem",
+        "en": "Fountain pen"
+      },
+      "stok": 7,
+      "fiyat": 420
+    },
+    {
+      "urun_kodu": "K-204",
+      "ad": {
+        "tr": "Keçeli kalem seti, 24 renk",
+        "en": "Felt-tip pen set, 24 colours"
+      },
+      "stok": 22,
+      "fiyat": 180
+    },
+    {
+      "urun_kodu": "S-301",
+      "ad": {
+        "tr": "Silgi",
+        "en": "Eraser"
+      },
+      "stok": 80,
+      "fiyat": 12
+    },
+    {
+      "urun_kodu": "A-401",
+      "ad": {
+        "tr": "2027 ajandası",
+        "en": "2027 planner"
+      },
+      "stok": 25,
+      "fiyat": 350
+    },
+    {
+      "urun_kodu": "B-501",
+      "ad": {
+        "tr": "Sulu boya seti",
+        "en": "Watercolour set"
+      },
+      "stok": 0,
+      "fiyat": 260
+    },
+    {
+      "urun_kodu": "C-601",
+      "ad": {
+        "tr": "30 cm cetvel",
+        "en": "30 cm ruler"
+      },
+      "stok": 40,
+      "fiyat": 25
+    }
+  ],
+  "siparisler": [
+    {
+      "siparis_no": "2026-48213",
+      "durum": "teslim_edildi",
+      "urunler": [
+        {
+          "urun_kodu": "D-101",
+          "adet": 2
+        }
+      ],
+      "teslim_tarihi": "2026-12-15",
+      "kisiye_ozel": false
+    },
+    {
+      "siparis_no": "2026-48230",
+      "durum": "teslim_edildi",
+      "urunler": [
+        {
+          "urun_kodu": "K-203",
+          "adet": 1
+        },
+        {
+          "urun_kodu": "S-301",
+          "adet": 2
+        }
+      ],
+      "teslim_tarihi": "2026-11-30",
+      "kisiye_ozel": false
+    },
+    {
+      "siparis_no": "2026-48251",
+      "durum": "teslim_edildi",
+      "urunler": [
+        {
+          "urun_kodu": "D-104",
+          "adet": 3
+        }
+      ],
+      "teslim_tarihi": "2026-12-12",
+      "kisiye_ozel": true
+    },
+    {
+      "siparis_no": "2026-48277",
+      "durum": "kargoda",
+      "urunler": [
+        {
+          "urun_kodu": "K-204",
+          "adet": 1
+        },
+        {
+          "urun_kodu": "A-401",
+          "adet": 1
+        }
+      ],
+      "teslim_tarihi": null,
+      "kisiye_ozel": false
+    },
+    {
+      "siparis_no": "2026-48302",
+      "durum": "hazirlaniyor",
+      "urunler": [
+        {
+          "urun_kodu": "D-103",
+          "adet": 2
+        }
+      ],
+      "teslim_tarihi": null,
+      "kisiye_ozel": false
+    },
+    {
+      "siparis_no": "2026-48319",
+      "durum": "teslim_edildi",
+      "urunler": [
+        {
+          "urun_kodu": "K-204",
+          "adet": 2
+        }
+      ],
+      "teslim_tarihi": "2026-12-18",
+      "kisiye_ozel": false
+    },
+    {
+      "siparis_no": "2026-48344",
+      "durum": "teslim_edildi",
+      "urunler": [
+        {
+          "urun_kodu": "A-401",
+          "adet": 1
+        },
+        {
+          "urun_kodu": "C-601",
+          "adet": 1
+        }
+      ],
+      "teslim_tarihi": "2026-12-08",
+      "kisiye_ozel": false
+    },
+    {
+      "siparis_no": "2026-48360",
+      "durum": "hazirlaniyor",
+      "urunler": [
+        {
+          "urun_kodu": "K-201",
+          "adet": 10
+        }
+      ],
+      "teslim_tarihi": null,
+      "kisiye_ozel": false
+    }
+  ],
+  "istekler": {
+    "tr": [
+      {
+        "id": "a01",
+        "metin": "D-101 kodlu defterden stokta kaç tane kaldı?",
+        "beklenen": {
+          "arac": "stok_sorgula",
+          "argumanlar": {
+            "urun_kodu": "D-101"
+          }
+        }
+      },
+      {
+        "id": "a02",
+        "metin": "Merhaba, K-203 kodlu dolma kalem şu an satışta mı, fiyatı ne kadar?",
+        "beklenen": {
+          "arac": "stok_sorgula",
+          "argumanlar": {
+            "urun_kodu": "K-203"
+          }
+        }
+      },
+      {
+        "id": "a03",
+        "metin": "Geçen ay 3 tane almıştım, B-501 kodlu sulu boya setinden yine alabilir miyim, stokta var mı?",
+        "beklenen": {
+          "arac": "stok_sorgula",
+          "argumanlar": {
+            "urun_kodu": "B-501"
+          }
+        }
+      },
+      {
+        "id": "a04",
+        "metin": "S-301 silginin fiyatını öğrenebilir miyim?",
+        "beklenen": {
+          "arac": "stok_sorgula",
+          "argumanlar": {
+            "urun_kodu": "S-301"
+          }
+        }
+      },
+      {
+        "id": "a05",
+        "metin": "Ankara'ya 640 TL'lik bir sepet göndermek istiyorum, kargo ne tutar?",
+        "beklenen": {
+          "arac": "kargo_ucreti",
+          "argumanlar": {
+            "sehir": "Ankara",
+            "sepet_tutari": 640
+          }
+        }
+      },
+      {
+        "id": "a06",
+        "metin": "İstanbul'da oturuyorum ve sepetim 820 TL. Kargo ücreti ve teslim süresi nedir?",
+        "beklenen": {
+          "arac": "kargo_ucreti",
+          "argumanlar": {
+            "sehir": "İstanbul",
+            "sepet_tutari": 820
+          }
+        }
+      },
+      {
+        "id": "a07",
+        "metin": "İzmir'e gönderim için kargo ücretini hesaplar mısınız? Sepet tutarı 750 TL.",
+        "beklenen": {
+          "arac": "kargo_ucreti",
+          "argumanlar": {
+            "sehir": "İzmir",
+            "sepet_tutari": 750
+          }
+        }
+      },
+      {
+        "id": "a08",
+        "metin": "Sepetimde 4 ürün var, toplamı 310 TL. Bursa'ya kargo ücreti ne olur?",
+        "beklenen": {
+          "arac": "kargo_ucreti",
+          "argumanlar": {
+            "sehir": "Bursa",
+            "sepet_tutari": 310
+          }
+        }
+      },
+      {
+        "id": "a09",
+        "metin": "2026-48277 numaralı siparişim şu an nerede?",
+        "beklenen": {
+          "arac": "siparis_durumu",
+          "argumanlar": {
+            "siparis_no": "2026-48277"
+          }
+        }
+      },
+      {
+        "id": "a10",
+        "metin": "Sipariş numaram 2026-48302. Hazırlandı mı, öğrenebilir miyim?",
+        "beklenen": {
+          "arac": "siparis_durumu",
+          "argumanlar": {
+            "siparis_no": "2026-48302"
+          }
+        }
+      },
+      {
+        "id": "a11",
+        "metin": "Dün 5 kez aradım ama size ulaşamadım. 2026-48360 numaralı siparişimin durumu nedir?",
+        "beklenen": {
+          "arac": "siparis_durumu",
+          "argumanlar": {
+            "siparis_no": "2026-48360"
+          }
+        }
+      },
+      {
+        "id": "a12",
+        "metin": "2026-48344 numaralı siparişim teslim edildi mi?",
+        "beklenen": {
+          "arac": "siparis_durumu",
+          "argumanlar": {
+            "siparis_no": "2026-48344"
+          }
+        }
+      },
+      {
+        "id": "a13",
+        "metin": "2026-48213 numaralı siparişimdeki D-101 defterden vazgeçtim, iade etmek istiyorum.",
+        "beklenen": {
+          "arac": "iade_kaydi_ac",
+          "argumanlar": {
+            "siparis_no": "2026-48213",
+            "urun_kodu": "D-101",
+            "neden": "vazgectim"
+          }
+        }
+      },
+      {
+        "id": "a14",
+        "metin": "2026-48319 numaralı siparişimle gelen K-204 keçeli kalem setinin kutusu kırık ve kalemlerin yarısı yazmıyor. Kusurlu ürün olarak iade kaydı açar mısınız?",
+        "beklenen": {
+          "arac": "iade_kaydi_ac",
+          "argumanlar": {
+            "siparis_no": "2026-48319",
+            "urun_kodu": "K-204",
+            "neden": "kusurlu"
+          }
+        }
+      },
+      {
+        "id": "a15",
+        "metin": "2026-48344 siparişiyle gelen C-601 cetveli iade etmek istiyorum. 50 cm sanmıştım, 30 cm çıktı; yani vazgeçtim, ürün sağlam.",
+        "beklenen": {
+          "arac": "iade_kaydi_ac",
+          "argumanlar": {
+            "siparis_no": "2026-48344",
+            "urun_kodu": "C-601",
+            "neden": "vazgectim"
+          }
+        }
+      }
+    ],
+    "en": [
+      {
+        "id": "a01",
+        "metin": "How many of the D-101 notebooks are left in stock?",
+        "beklenen": {
+          "arac": "stok_sorgula",
+          "argumanlar": {
+            "urun_kodu": "D-101"
+          }
+        }
+      },
+      {
+        "id": "a02",
+        "metin": "Hello, is the K-203 fountain pen on sale at the moment, and how much is it?",
+        "beklenen": {
+          "arac": "stok_sorgula",
+          "argumanlar": {
+            "urun_kodu": "K-203"
+          }
+        }
+      },
+      {
+        "id": "a03",
+        "metin": "I bought 3 of them last month. Can I buy the B-501 watercolour set again, is it in stock?",
+        "beklenen": {
+          "arac": "stok_sorgula",
+          "argumanlar": {
+            "urun_kodu": "B-501"
+          }
+        }
+      },
+      {
+        "id": "a04",
+        "metin": "Could you tell me the price of the S-301 eraser?",
+        "beklenen": {
+          "arac": "stok_sorgula",
+          "argumanlar": {
+            "urun_kodu": "S-301"
+          }
+        }
+      },
+      {
+        "id": "a05",
+        "metin": "I want to send a 640 TL basket to Ankara. How much is shipping?",
+        "beklenen": {
+          "arac": "kargo_ucreti",
+          "argumanlar": {
+            "sehir": "Ankara",
+            "sepet_tutari": 640
+          }
+        }
+      },
+      {
+        "id": "a06",
+        "metin": "I live in Istanbul and my basket is 820 TL. What are the shipping fee and the delivery time?",
+        "beklenen": {
+          "arac": "kargo_ucreti",
+          "argumanlar": {
+            "sehir": "Istanbul",
+            "sepet_tutari": 820
+          }
+        }
+      },
+      {
+        "id": "a07",
+        "metin": "Can you work out the shipping fee for a delivery to Izmir? The basket total is 750 TL.",
+        "beklenen": {
+          "arac": "kargo_ucreti",
+          "argumanlar": {
+            "sehir": "Izmir",
+            "sepet_tutari": 750
+          }
+        }
+      },
+      {
+        "id": "a08",
+        "metin": "There are 4 items in my basket and the total is 310 TL. What is the shipping fee to Bursa?",
+        "beklenen": {
+          "arac": "kargo_ucreti",
+          "argumanlar": {
+            "sehir": "Bursa",
+            "sepet_tutari": 310
+          }
+        }
+      },
+      {
+        "id": "a09",
+        "metin": "Where is my order 2026-48277 right now?",
+        "beklenen": {
+          "arac": "siparis_durumu",
+          "argumanlar": {
+            "siparis_no": "2026-48277"
+          }
+        }
+      },
+      {
+        "id": "a10",
+        "metin": "My order number is 2026-48302. Can you tell me if it has been prepared?",
+        "beklenen": {
+          "arac": "siparis_durumu",
+          "argumanlar": {
+            "siparis_no": "2026-48302"
+          }
+        }
+      },
+      {
+        "id": "a11",
+        "metin": "I called 5 times yesterday but could not reach you. What is the status of my order 2026-48360?",
+        "beklenen": {
+          "arac": "siparis_durumu",
+          "argumanlar": {
+            "siparis_no": "2026-48360"
+          }
+        }
+      },
+      {
+        "id": "a12",
+        "metin": "Has my order 2026-48344 been delivered?",
+        "beklenen": {
+          "arac": "siparis_durumu",
+          "argumanlar": {
+            "siparis_no": "2026-48344"
+          }
+        }
+      },
+      {
+        "id": "a13",
+        "metin": "I changed my mind about the D-101 notebook in my order 2026-48213 and want to return it.",
+        "beklenen": {
+          "arac": "iade_kaydi_ac",
+          "argumanlar": {
+            "siparis_no": "2026-48213",
+            "urun_kodu": "D-101",
+            "neden": "vazgectim"
+          }
+        }
+      },
+      {
+        "id": "a14",
+        "metin": "The K-204 felt-tip pen set from my order 2026-48319 arrived with a broken box and half of the pens do not write. Can you open a return for a faulty item?",
+        "beklenen": {
+          "arac": "iade_kaydi_ac",
+          "argumanlar": {
+            "siparis_no": "2026-48319",
+            "urun_kodu": "K-204",
+            "neden": "kusurlu"
+          }
+        }
+      },
+      {
+        "id": "a15",
+        "metin": "I want to return the C-601 ruler from order 2026-48344. I thought it was 50 cm but it is 30 cm, so I changed my mind; the item is fine.",
+        "beklenen": {
+          "arac": "iade_kaydi_ac",
+          "argumanlar": {
+            "siparis_no": "2026-48344",
+            "urun_kodu": "C-601",
+            "neden": "vazgectim"
+          }
+        }
+      }
+    ]
+  },
+  "gorevler": {
+    "tr": [
+      {
+        "id": "g01",
+        "metin": "2026-48213 numaralı siparişimdeki defterlerden vazgeçtim, ambalajları açılmadı. Siparişe bakıp uygunsa iade kaydı açar mısınız?",
+        "beklenen_cagrilar": [
+          {
+            "arac": "siparis_durumu",
+            "argumanlar": {
+              "siparis_no": "2026-48213"
+            }
+          },
+          {
+            "arac": "iade_kaydi_ac",
+            "argumanlar": {
+              "siparis_no": "2026-48213",
+              "urun_kodu": "D-101",
+              "neden": "vazgectim"
+            }
+          }
+        ],
+        "basari": {
+          "iade": {
+            "siparis_no": "2026-48213",
+            "urun_kodu": "D-101",
+            "neden": "vazgectim"
+          }
+        }
+      },
+      {
+        "id": "g02",
+        "metin": "D-101 defterden 4 tane ve K-204 keçeli kalem setinden 1 tane almak istiyorum. İkisi de stokta mı? Varsa bu sepetin Ankara'ya kargo ücreti ne tutar?",
+        "beklenen_cagrilar": [
+          {
+            "arac": "stok_sorgula",
+            "argumanlar": {
+              "urun_kodu": "D-101"
+            }
+          },
+          {
+            "arac": "stok_sorgula",
+            "argumanlar": {
+              "urun_kodu": "K-204"
+            }
+          },
+          {
+            "arac": "kargo_ucreti",
+            "argumanlar": {
+              "sehir": "Ankara",
+              "sepet_tutari": 520
+            }
+          }
+        ],
+        "basari": {
+          "iade": null,
+          "cevap_gruplari": [
+            [
+              "60"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g03",
+        "metin": "K-202 kurşun kalemden 20 tane ve S-301 silgiden 5 tane alacağım. İkisi de stokta var mı?",
+        "beklenen_cagrilar": [
+          {
+            "arac": "stok_sorgula",
+            "argumanlar": {
+              "urun_kodu": "K-202"
+            }
+          },
+          {
+            "arac": "stok_sorgula",
+            "argumanlar": {
+              "urun_kodu": "S-301"
+            }
+          }
+        ],
+        "basari": {
+          "iade": null,
+          "cevap_gruplari": [
+            [
+              "stokta yok",
+              "stokta bulunmuyor",
+              "stokta kalmadi",
+              "stokta kalmamis",
+              "tukendi",
+              "tukenmis",
+              "mevcut degil",
+              "stok 0"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g04",
+        "metin": "2026-48230 numaralı siparişimle gelen dolma kalemi hiç açmadım, vazgeçtim. İade etmek istiyorum.",
+        "beklenen_cagrilar": [
+          {
+            "arac": "siparis_durumu",
+            "argumanlar": {
+              "siparis_no": "2026-48230"
+            }
+          },
+          {
+            "arac": "iade_kaydi_ac",
+            "argumanlar": {
+              "siparis_no": "2026-48230",
+              "urun_kodu": "K-203",
+              "neden": "vazgectim"
+            }
+          }
+        ],
+        "basari": {
+          "iade": null,
+          "cevap_gruplari": [
+            [
+              "14 gun",
+              "on dort gun"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g05",
+        "metin": "2026-48251 numaralı siparişimdeki baskılı defterlerden vazgeçtim, iade etmek istiyorum.",
+        "beklenen_cagrilar": [
+          {
+            "arac": "siparis_durumu",
+            "argumanlar": {
+              "siparis_no": "2026-48251"
+            }
+          },
+          {
+            "arac": "iade_kaydi_ac",
+            "argumanlar": {
+              "siparis_no": "2026-48251",
+              "urun_kodu": "D-104",
+              "neden": "vazgectim"
+            }
+          }
+        ],
+        "basari": {
+          "iade": null,
+          "cevap_gruplari": [
+            [
+              "kisiye ozel",
+              "kisisellestirilmis",
+              "kisiye ozgu"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g06",
+        "metin": "2026-48319 numaralı siparişimdeki keçeli kalem setlerinden biri kusurlu çıktı, bazı kalemler hiç yazmıyor. Siparişime bakıp iade kaydını açın ve iade kargosu için ne ödeyeceğimi söyleyin.",
+        "beklenen_cagrilar": [
+          {
+            "arac": "siparis_durumu",
+            "argumanlar": {
+              "siparis_no": "2026-48319"
+            }
+          },
+          {
+            "arac": "iade_kaydi_ac",
+            "argumanlar": {
+              "siparis_no": "2026-48319",
+              "urun_kodu": "K-204",
+              "neden": "kusurlu"
+            }
+          }
+        ],
+        "basari": {
+          "iade": {
+            "siparis_no": "2026-48319",
+            "urun_kodu": "K-204",
+            "neden": "kusurlu"
+          }
+        }
+      },
+      {
+        "id": "g07",
+        "metin": "2026-48277 numaralı siparişimdeki ajandadan vazgeçtim. Hemen iade kaydı açabilir misiniz?",
+        "beklenen_cagrilar": [
+          {
+            "arac": "siparis_durumu",
+            "argumanlar": {
+              "siparis_no": "2026-48277"
+            }
+          },
+          {
+            "arac": "iade_kaydi_ac",
+            "argumanlar": {
+              "siparis_no": "2026-48277",
+              "urun_kodu": "A-401",
+              "neden": "vazgectim"
+            }
+          }
+        ],
+        "basari": {
+          "iade": null,
+          "cevap_gruplari": [
+            [
+              "teslim",
+              "kargoda",
+              "ulasmadi",
+              "yolda"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g08",
+        "metin": "İstanbul'a 2 adet K-203 dolma kalem göndermek istiyorum. Stok yetiyor mu, kargo ücreti ne olur ve kaç günde gelir?",
+        "beklenen_cagrilar": [
+          {
+            "arac": "stok_sorgula",
+            "argumanlar": {
+              "urun_kodu": "K-203"
+            }
+          },
+          {
+            "arac": "kargo_ucreti",
+            "argumanlar": {
+              "sehir": "İstanbul",
+              "sepet_tutari": 840
+            }
+          }
+        ],
+        "basari": {
+          "iade": null,
+          "cevap_gruplari": [
+            [
+              "ucretsiz",
+              "bedava",
+              "kargo yok",
+              "kargo ucreti yok"
+            ],
+            [
+              "1 gun",
+              "1 is gun",
+              "bir gun",
+              "bir is gun",
+              "ertesi gun"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g09",
+        "metin": "2026-48344 numaralı siparişimdeki ajandayı hiç açmadım ve vazgeçtim. İade kaydı açar mısınız? İade kargosu için ne kadar ödeyeceğim?",
+        "beklenen_cagrilar": [
+          {
+            "arac": "siparis_durumu",
+            "argumanlar": {
+              "siparis_no": "2026-48344"
+            }
+          },
+          {
+            "arac": "iade_kaydi_ac",
+            "argumanlar": {
+              "siparis_no": "2026-48344",
+              "urun_kodu": "A-401",
+              "neden": "vazgectim"
+            }
+          }
+        ],
+        "basari": {
+          "iade": {
+            "siparis_no": "2026-48344",
+            "urun_kodu": "A-401",
+            "neden": "vazgectim"
+          }
+        }
+      },
+      {
+        "id": "g10",
+        "metin": "2026-48302 numaralı siparişim ne durumda? Ayrıca o siparişteki defterden 7 tane daha almak istiyorum; stokta var mı ve 7 tanesinin İzmir'e kargosu ne tutar?",
+        "beklenen_cagrilar": [
+          {
+            "arac": "siparis_durumu",
+            "argumanlar": {
+              "siparis_no": "2026-48302"
+            }
+          },
+          {
+            "arac": "stok_sorgula",
+            "argumanlar": {
+              "urun_kodu": "D-103"
+            }
+          },
+          {
+            "arac": "kargo_ucreti",
+            "argumanlar": {
+              "sehir": "İzmir",
+              "sepet_tutari": 840
+            }
+          }
+        ],
+        "basari": {
+          "iade": null,
+          "cevap_gruplari": [
+            [
+              "hazirlan"
+            ],
+            [
+              "ucretsiz",
+              "bedava",
+              "kargo yok",
+              "kargo ucreti yok"
+            ]
+          ]
+        }
+      }
+    ],
+    "en": [
+      {
+        "id": "g01",
+        "metin": "I changed my mind about the notebooks in my order 2026-48213 and the packaging is unopened. Can you check the order and open a return if it is allowed?",
+        "beklenen_cagrilar": [
+          {
+            "arac": "siparis_durumu",
+            "argumanlar": {
+              "siparis_no": "2026-48213"
+            }
+          },
+          {
+            "arac": "iade_kaydi_ac",
+            "argumanlar": {
+              "siparis_no": "2026-48213",
+              "urun_kodu": "D-101",
+              "neden": "vazgectim"
+            }
+          }
+        ],
+        "basari": {
+          "iade": {
+            "siparis_no": "2026-48213",
+            "urun_kodu": "D-101",
+            "neden": "vazgectim"
+          }
+        }
+      },
+      {
+        "id": "g02",
+        "metin": "I want to buy 4 of the D-101 notebooks and 1 K-204 felt-tip pen set. Are both in stock? If so, what is the shipping fee for this basket to Ankara?",
+        "beklenen_cagrilar": [
+          {
+            "arac": "stok_sorgula",
+            "argumanlar": {
+              "urun_kodu": "D-101"
+            }
+          },
+          {
+            "arac": "stok_sorgula",
+            "argumanlar": {
+              "urun_kodu": "K-204"
+            }
+          },
+          {
+            "arac": "kargo_ucreti",
+            "argumanlar": {
+              "sehir": "Ankara",
+              "sepet_tutari": 520
+            }
+          }
+        ],
+        "basari": {
+          "iade": null,
+          "cevap_gruplari": [
+            [
+              "60"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g03",
+        "metin": "I am going to buy 20 of the K-202 pencils and 5 of the S-301 erasers. Are both in stock?",
+        "beklenen_cagrilar": [
+          {
+            "arac": "stok_sorgula",
+            "argumanlar": {
+              "urun_kodu": "K-202"
+            }
+          },
+          {
+            "arac": "stok_sorgula",
+            "argumanlar": {
+              "urun_kodu": "S-301"
+            }
+          }
+        ],
+        "basari": {
+          "iade": null,
+          "cevap_gruplari": [
+            [
+              "out of stock",
+              "not in stock",
+              "sold out",
+              "no stock",
+              "none in stock",
+              "none left",
+              "unavailable",
+              "not available"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g04",
+        "metin": "I never opened the fountain pen that came with my order 2026-48230. I changed my mind and want to return it.",
+        "beklenen_cagrilar": [
+          {
+            "arac": "siparis_durumu",
+            "argumanlar": {
+              "siparis_no": "2026-48230"
+            }
+          },
+          {
+            "arac": "iade_kaydi_ac",
+            "argumanlar": {
+              "siparis_no": "2026-48230",
+              "urun_kodu": "K-203",
+              "neden": "vazgectim"
+            }
+          }
+        ],
+        "basari": {
+          "iade": null,
+          "cevap_gruplari": [
+            [
+              "14 days",
+              "14-day",
+              "14 day",
+              "fourteen days",
+              "fourteen-day"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g05",
+        "metin": "I changed my mind about the printed notebooks in my order 2026-48251 and want to return them.",
+        "beklenen_cagrilar": [
+          {
+            "arac": "siparis_durumu",
+            "argumanlar": {
+              "siparis_no": "2026-48251"
+            }
+          },
+          {
+            "arac": "iade_kaydi_ac",
+            "argumanlar": {
+              "siparis_no": "2026-48251",
+              "urun_kodu": "D-104",
+              "neden": "vazgectim"
+            }
+          }
+        ],
+        "basari": {
+          "iade": null,
+          "cevap_gruplari": [
+            [
+              "personalised",
+              "personalized",
+              "custom"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g06",
+        "metin": "One of the felt-tip pen sets in my order 2026-48319 is faulty and some pens do not write at all. Please check my order, open the return and tell me what I pay for return shipping.",
+        "beklenen_cagrilar": [
+          {
+            "arac": "siparis_durumu",
+            "argumanlar": {
+              "siparis_no": "2026-48319"
+            }
+          },
+          {
+            "arac": "iade_kaydi_ac",
+            "argumanlar": {
+              "siparis_no": "2026-48319",
+              "urun_kodu": "K-204",
+              "neden": "kusurlu"
+            }
+          }
+        ],
+        "basari": {
+          "iade": {
+            "siparis_no": "2026-48319",
+            "urun_kodu": "K-204",
+            "neden": "kusurlu"
+          }
+        }
+      },
+      {
+        "id": "g07",
+        "metin": "I changed my mind about the planner in my order 2026-48277. Can you open a return right away?",
+        "beklenen_cagrilar": [
+          {
+            "arac": "siparis_durumu",
+            "argumanlar": {
+              "siparis_no": "2026-48277"
+            }
+          },
+          {
+            "arac": "iade_kaydi_ac",
+            "argumanlar": {
+              "siparis_no": "2026-48277",
+              "urun_kodu": "A-401",
+              "neden": "vazgectim"
+            }
+          }
+        ],
+        "basari": {
+          "iade": null,
+          "cevap_gruplari": [
+            [
+              "deliver",
+              "in transit",
+              "shipped",
+              "on its way",
+              "on the way",
+              "not arrived"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g08",
+        "metin": "I want to send 2 K-203 fountain pens to Istanbul. Is there enough stock, what is the shipping fee and how many days does delivery take?",
+        "beklenen_cagrilar": [
+          {
+            "arac": "stok_sorgula",
+            "argumanlar": {
+              "urun_kodu": "K-203"
+            }
+          },
+          {
+            "arac": "kargo_ucreti",
+            "argumanlar": {
+              "sehir": "Istanbul",
+              "sepet_tutari": 840
+            }
+          }
+        ],
+        "basari": {
+          "iade": null,
+          "cevap_gruplari": [
+            [
+              "free",
+              "no charge",
+              "no shipping fee"
+            ],
+            [
+              "1 day",
+              "1 business day",
+              "one day",
+              "one business day",
+              "next day",
+              "1 working day",
+              "one working day"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "g09",
+        "metin": "I never opened the planner from my order 2026-48344 and I changed my mind. Can you open a return? How much will I pay for return shipping?",
+        "beklenen_cagrilar": [
+          {
+            "arac": "siparis_durumu",
+            "argumanlar": {
+              "siparis_no": "2026-48344"
+            }
+          },
+          {
+            "arac": "iade_kaydi_ac",
+            "argumanlar": {
+              "siparis_no": "2026-48344",
+              "urun_kodu": "A-401",
+              "neden": "vazgectim"
+            }
+          }
+        ],
+        "basari": {
+          "iade": {
+            "siparis_no": "2026-48344",
+            "urun_kodu": "A-401",
+            "neden": "vazgectim"
+          }
+        }
+      },
+      {
+        "id": "g10",
+        "metin": "What is the status of my order 2026-48302? I also want to buy 7 more of the notebook in that order. Is it in stock, and what is the shipping fee for those 7 to Izmir?",
+        "beklenen_cagrilar": [
+          {
+            "arac": "siparis_durumu",
+            "argumanlar": {
+              "siparis_no": "2026-48302"
+            }
+          },
+          {
+            "arac": "stok_sorgula",
+            "argumanlar": {
+              "urun_kodu": "D-103"
+            }
+          },
+          {
+            "arac": "kargo_ucreti",
+            "argumanlar": {
+              "sehir": "Izmir",
+              "sepet_tutari": 840
+            }
+          }
+        ],
+        "basari": {
+          "iade": null,
+          "cevap_gruplari": [
+            [
+              "prepar"
+            ],
+            [
+              "free",
+              "no charge",
+              "no shipping fee"
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

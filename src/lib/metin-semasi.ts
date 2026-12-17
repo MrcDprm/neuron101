@@ -40,6 +40,11 @@ export const konuMetniSemasi = z.object({
   sorular: z.array(soru).min(3).max(5),
   // Kitapta nerede: bölüm numarası baskısıyla doğrulanarak yazılır.
   kaynaklar: z.array(z.object({ eser: dolu, bolum: dolu.optional(), baslik: dolu })).min(1),
+  // Üründe nasıl yapılır: ürünü yapan şirketin kendi yardım sayfası. Ekran görüntüsü yerine; tarifi şirket güncel
+  // tutar. Karar kaydı 011, bölüm 10.
+  yardim: z
+    .array(z.object({ urun: z.enum(['Claude', 'ChatGPT', 'OpenAI']), baslik: dolu, adres: z.string().url().startsWith('https://') }))
+    .default([]),
 });
 
 export type KonuMetni = z.infer<typeof konuMetniSemasi>;

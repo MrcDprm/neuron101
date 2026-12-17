@@ -148,6 +148,17 @@ export const UNITELER: readonly Unite[] = [
       k('prompt-injection', 'Prompt injection', 'prompt-injection', 'Prompt injection'), k('prompt-olcmek', 'Promptu ölçmek', 'prompt-evaluation', 'Evaluating prompts'),
     ],
   },
+  {
+    no: 15, slug: 'yapay-zeka-araclari', slugEn: 'ai-tools', ad: 'Yapay zeka araçlarıyla çalışmak', adEn: 'Working with AI tools',
+    konular: [
+      k('sohbet-asistani', 'Sohbet asistanı neyden oluşur', 'chat-assistant', 'What a chat assistant is made of'), k('baglam-penceresi', 'Bağlam penceresi', 'context-window', 'Context window'),
+      k('belgeyle-calismak', 'Belgeyle çalışmak ve RAG', 'rag', 'Working with documents and RAG'), k('bellek', 'Projeler, talimatlar ve bellek', 'memory', 'Projects, instructions and memory'),
+      k('arac-kullanimi', 'Araç kullanımı', 'tool-use', 'Tool use'), k('ajanlar', 'Ajanlar', 'agents', 'Agents'),
+      k('kod-asistanlari', 'Kod asistanları', 'coding-assistants', 'Coding assistants'), k('gorsel-ve-ses', 'Görsel ve ses girdisi', 'images-and-audio', 'Image and audio input'),
+      k('ciktiyi-dogrulamak', 'Çıktıyı doğrulamak', 'verifying-output', 'Verifying output'), k('gizlilik', 'Gizlilik ve güvenlik', 'privacy', 'Privacy and security'),
+      k('api', 'API ile kendi uygulaman', 'api', 'Your own app with the API'),
+    ],
+  },
 ];
 
 export const TOPLAM_KONU = UNITELER.reduce((t, u) => t + u.konular.length, 0);

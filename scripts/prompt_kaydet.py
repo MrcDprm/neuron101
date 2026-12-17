@@ -13,6 +13,7 @@ dolunca o model bırakılır, öteki sürer; ertesi gün betik yeniden çalışt
 """
 
 import argparse
+import http.client
 import json
 import os
 import sys
@@ -91,8 +92,9 @@ def gonder(istek, anahtar: str) -> dict:
                 continue
             # 400 gibi bir hata isteğin kendisindedir; yeniden denemek aynı sonucu verir.
             raise RuntimeError(f"HTTP {h.code}: {govde[:500]}") from None
-        except (urllib.error.URLError, TimeoutError) as h:
-            print(f"  bağlantı hatası: {h}; yeniden denenecek")
+        except (OSError, http.client.HTTPException) as h:
+            # URLError ve zaman aşımı da OSError'dır; cevap okunurken kopan bağlantı da yeniden denenir.
+            print(f"  bağlantı hatası: {h!r}; yeniden denenecek")
             time.sleep(10 * (deneme + 1))
     raise RuntimeError(f"{DENEME} denemede cevap alınamadı")
 

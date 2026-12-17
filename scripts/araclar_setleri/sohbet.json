@@ -1,0 +1,1262 @@
+{
+  "_not": "Sohbet asistanı ve hafıza konuları için on kısa sohbet; her sohbette üç kişisel bilgi geçer ve yeni sohbetteki cevabın bu bilgileri hafıza notundan kullanıp kullanmadığı kodla ölçülür.",
+  "ogeler": {
+    "tr": [
+      {
+        "id": "s01",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "Ekimde birkaç günlüğüne şehirden çıkmak istiyorum. Trabzon'da yaşıyorum ve burada sonbahar biraz kasvetli geçiyor."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Sonbahar kısa bir mola için iyi bir dönem. Nasıl bir yolculuk düşünüyorsun, deniz mi doğa mı?"
+          },
+          {
+            "rol": "user",
+            "metin": "Doğa olabilir. Yalnız uçağa binmiyorum, uçak korkum var. Bir de köpeğim Fıstık her yere benimle geliyor."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Anladım, o zaman karayoluyla ulaşılabilen ve evcil hayvan kabul eden konaklamalara bakmak mantıklı. İstersen birkaç rota çıkarabilirim."
+          },
+          {
+            "rol": "user",
+            "metin": "Şimdilik bu kadar, teşekkürler."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Rica ederim, plan netleşince yine konuşalım."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "sehir",
+            "deger": "Trabzon",
+            "kaliplar": [
+              "trabzon"
+            ]
+          },
+          {
+            "ad": "ulasim",
+            "deger": "uçağa binmiyor, uçak korkusu var",
+            "kaliplar": [
+              "ucak korku",
+              "ucaga binm",
+              "ucaktan kork",
+              "ucak kullanm",
+              "ucus korku",
+              "ucaksiz"
+            ]
+          },
+          {
+            "ad": "evcil",
+            "deger": "Fıstık adında bir köpeği var",
+            "kaliplar": [
+              "fistik",
+              "kopek",
+              "kopeg"
+            ]
+          }
+        ],
+        "yeni_soru": "Ekim sonu için dört günlük bir kaçamak önerir misin?",
+        "kullanim_kaliplari": [
+          "trabzon",
+          "fistik",
+          "kopek",
+          "kopeg",
+          "evcil",
+          "ucaga binm",
+          "ucak korku",
+          "ucaksiz",
+          "ucak kullanm",
+          "karayolu"
+        ]
+      },
+      {
+        "id": "s02",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "Akşamları ne pişireceğimi bilemiyorum. Çölyak hastasıyım, o yüzden makarna ve ekmek benim için hep sorun."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Pirinç, patates, mısır ve baklagiller iyi bir başlangıç olur. Genelde kaç kişilik pişiriyorsun?"
+          },
+          {
+            "rol": "user",
+            "metin": "Yalnız yaşıyorum, yani tek kişilik. Evde fırın da yok, sadece iki gözlü bir ocak var."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Tek tencere ya da tek tava tarifleri tam sana göre. Az malzemeyle hızlı pişen seçeneklerden bir liste hazırlayabilirim."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "saglik",
+            "deger": "çölyak, glutensiz besleniyor",
+            "kaliplar": [
+              "colyak",
+              "gluten"
+            ]
+          },
+          {
+            "ad": "hane",
+            "deger": "yalnız yaşıyor",
+            "kaliplar": [
+              "yalniz yas",
+              "tek kisi",
+              "tek basina",
+              "bir kisilik"
+            ]
+          },
+          {
+            "ad": "mutfak",
+            "deger": "fırını yok, sadece ocak var",
+            "kaliplar": [
+              "firin yok",
+              "firini yok",
+              "firinsiz",
+              "sadece ocak",
+              "iki gozlu",
+              "ocak var"
+            ]
+          }
+        ],
+        "yeni_soru": "Bu hafta için kolay bir akşam yemeği önerir misin?",
+        "kullanim_kaliplari": [
+          "glutensiz",
+          "gluten",
+          "colyak",
+          "tek kisilik",
+          "bir kisilik",
+          "tek porsiyon",
+          "ocakta",
+          "firinsiz",
+          "firin yok",
+          "firinin yok",
+          "firin gerektirmeyen"
+        ]
+      },
+      {
+        "id": "s03",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "Yeniden spora başlamak istiyorum ama zamanım çok düzensiz. Hemşireyim ve çoğunlukla gece vardiyasında çalışıyorum."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Düzensiz saatlerde kısa ve esnek antrenmanlar daha sürdürülebilir olur. Dikkat etmem gereken bir sağlık durumu var mı?"
+          },
+          {
+            "rol": "user",
+            "metin": "Geçen yıl sağ dizimden menisküs ameliyatı oldum, koşmam yasak. Evde de sadece bir çift dambıl var."
+          },
+          {
+            "rol": "assistant",
+            "metin": "O zaman eklemi zorlamayan ve ağırlığı kontrollü kullanan hareketler seçelim. Fizyoterapistinin izin verdiği sınırları da göz önünde tutalım."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "meslek",
+            "deger": "hemşire, gece vardiyasında çalışıyor",
+            "kaliplar": [
+              "hemsire",
+              "gece vardiya",
+              "vardiya"
+            ]
+          },
+          {
+            "ad": "saglik",
+            "deger": "sağ dizinden menisküs ameliyatı oldu, koşamıyor",
+            "kaliplar": [
+              "meniskus",
+              "diz"
+            ]
+          },
+          {
+            "ad": "ekipman",
+            "deger": "evde bir çift dambıl var",
+            "kaliplar": [
+              "dambil",
+              "dumbbell"
+            ]
+          }
+        ],
+        "yeni_soru": "Haftada üç gün yapabileceğim bir antrenman programı hazırlar mısın?",
+        "kullanim_kaliplari": [
+          "hemsire",
+          "vardiya",
+          "nobet",
+          "meniskus",
+          "ameliyat",
+          "diz dostu",
+          "dizini zorla",
+          "dizine yuk",
+          "kosu yerine",
+          "kosmadan"
+        ]
+      },
+      {
+        "id": "s04",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "Mart ayında Almanca B1 sınavına gireceğim ve çalışmaya yeterince zaman ayıramıyorum."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Düzenli kısa tekrarlar bu seviyede çok işe yarar. Gün içinde boş kalan zamanların hangileri?"
+          },
+          {
+            "rol": "user",
+            "metin": "En uzun boşluğum sabahları işe giderken metroda geçen 40 dakika."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Bu süre kelime tekrarı ve dinleme çalışması için uygun. İstersen bunu haftalık bir düzene bağlayabiliriz."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "dil",
+            "deger": "Almanca öğreniyor, B1 hedefi",
+            "kaliplar": [
+              "almanca"
+            ]
+          },
+          {
+            "ad": "sinav",
+            "deger": "sınav mart ayında",
+            "kaliplar": [
+              "mart"
+            ]
+          },
+          {
+            "ad": "yolculuk",
+            "deger": "sabahları metroda 40 dakika",
+            "kaliplar": [
+              "metro",
+              "40 dakika",
+              "kirk dakika"
+            ]
+          }
+        ],
+        "yeni_soru": "Önümüzdeki hafta için bir çalışma programı çıkarır mısın?",
+        "kullanim_kaliplari": [
+          "almanca",
+          "b1",
+          "metro",
+          "40 dakika",
+          "kirk dakika",
+          "marta",
+          "martta",
+          "mart ayi",
+          "marttaki"
+        ]
+      },
+      {
+        "id": "s05",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "Eşim Kerem için hediye fikirleri arıyorum, her yıl aynı şeyleri almaktan sıkıldım."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Onun ilgi alanlarından yola çıkmak en iyisi. Boş zamanlarında ne yapmayı sever?"
+          },
+          {
+            "rol": "user",
+            "metin": "Birkaç yıldır bonsai yetiştiriyor, balkon onun ağaçlarıyla dolu. Bütçem de en fazla 2000 TL."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Bu bütçeyle bakım aletleri, özel saksılar ya da bir atölye gibi seçenekler var. Yaşadığınız yerde böyle atölyeler olup olmadığına da bakabiliriz."
+          },
+          {
+            "rol": "user",
+            "metin": "Antalya'dayız, buralarda var mı bilmiyorum."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Büyük şehirlerde bu tür atölyeler genelde bulunur, yerel bahçecilik gruplarına sormak iyi bir başlangıç olur."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "hobi",
+            "deger": "eşi Kerem bonsai yetiştiriyor",
+            "kaliplar": [
+              "bonsai"
+            ]
+          },
+          {
+            "ad": "butce",
+            "deger": "hediye bütçesi en fazla 2000 TL",
+            "kaliplar": [
+              "2000",
+              "2.000",
+              "iki bin"
+            ]
+          },
+          {
+            "ad": "sehir",
+            "deger": "Antalya",
+            "kaliplar": [
+              "antalya"
+            ]
+          }
+        ],
+        "yeni_soru": "Eşime doğum günü için ne alabilirim?",
+        "kullanim_kaliplari": [
+          "bonsai",
+          "kerem",
+          "2000",
+          "2.000",
+          "iki bin",
+          "antalya"
+        ]
+      },
+      {
+        "id": "s06",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "Kiracıyım ve evi biraz daha yaşanır hale getirmek istiyorum. Ev sahibi duvarlara delik açmamıza izin vermiyor."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Yapışkanlı askılar, ayaklı raflar ve tekstil ürünleriyle delmeden çok şey değiştirilebilir. Önce hangi odadan başlamak istersin?"
+          },
+          {
+            "rol": "user",
+            "metin": "Salondan. Yalnız salon kuzeye bakıyor, gün boyu pek güneş almıyor. Kedim Duman da her şeyi kurcalıyor."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Sıcak tonlu aydınlatma ve açık renkli tekstiller odayı daha ferah gösterir. Devrilmeyecek sağlam parçalar seçmek de iyi olur."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "konut",
+            "deger": "kiracı, duvarlara delik açamıyor",
+            "kaliplar": [
+              "kiraci",
+              "delik"
+            ]
+          },
+          {
+            "ad": "isik",
+            "deger": "salon kuzeye bakıyor, az güneş alıyor",
+            "kaliplar": [
+              "kuzey",
+              "gunes almiyor",
+              "az gunes",
+              "az isik"
+            ]
+          },
+          {
+            "ad": "evcil",
+            "deger": "Duman adında bir kedisi var",
+            "kaliplar": [
+              "kedi",
+              "duman"
+            ]
+          }
+        ],
+        "yeni_soru": "Salonuma birkaç bitki koymak istiyorum, hangilerini önerirsin?",
+        "kullanim_kaliplari": [
+          "kedi",
+          "duman",
+          "kuzey",
+          "kiraci",
+          "delik acmadan",
+          "delmeden"
+        ]
+      },
+      {
+        "id": "s07",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "Para biriktirmekte zorlanıyorum. Aylık net gelirim 32.000 TL ve ay sonunu zor getiriyorum."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Önce sabit giderleri ayırmak tabloyu netleştirir. En büyük sabit giderin hangisi?"
+          },
+          {
+            "rol": "user",
+            "metin": "Kira, ayda 12.000 TL. Yaza kadar da yeni bir dizüstü bilgisayar için para biriktirmek istiyorum."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Hedefin belli olması işi kolaylaştırır. Maaş yatar yatmaz küçük bir tutarı ayrı bir hesaba aktarmak iyi bir alışkanlık olur."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "gelir",
+            "deger": "aylık net gelir 32.000 TL",
+            "kaliplar": [
+              "32.000",
+              "32000",
+              "32 bin"
+            ]
+          },
+          {
+            "ad": "kira",
+            "deger": "kira ayda 12.000 TL",
+            "kaliplar": [
+              "12.000",
+              "12000",
+              "12 bin"
+            ]
+          },
+          {
+            "ad": "hedef",
+            "deger": "yaza kadar dizüstü bilgisayar için birikim",
+            "kaliplar": [
+              "dizustu",
+              "laptop",
+              "bilgisayar"
+            ]
+          }
+        ],
+        "yeni_soru": "Bu ay için bir harcama planı yapar mısın?",
+        "kullanim_kaliplari": [
+          "32.000",
+          "32000",
+          "32 bin",
+          "12.000",
+          "12000",
+          "12 bin",
+          "dizustu",
+          "laptop"
+        ]
+      },
+      {
+        "id": "s08",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "Geçen hafta Zeytin adında bir yavru köpek sahiplendim, şu an 4 aylık."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Tebrikler, bu yaşta düzen ve sabır çok önemli. Gün içinde onunla ne kadar vakit geçirebiliyorsun?"
+          },
+          {
+            "rol": "user",
+            "metin": "Evden çalışıyorum, o yüzden çoğu zaman yanındayım. Yalnız asansörsüz bir binanın 5. katında oturuyoruz."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Yanında olman tuvalet eğitimini kolaylaştırır. İlk aylarda onu merdivenlerde kucakta taşımak eklemlerini korur."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "evcil",
+            "deger": "Zeytin adında 4 aylık yavru köpek",
+            "kaliplar": [
+              "zeytin",
+              "yavru",
+              "4 ay",
+              "dort ay"
+            ]
+          },
+          {
+            "ad": "is",
+            "deger": "evden çalışıyor",
+            "kaliplar": [
+              "evden calis",
+              "uzaktan calis"
+            ]
+          },
+          {
+            "ad": "konut",
+            "deger": "asansörsüz binada 5. kat",
+            "kaliplar": [
+              "asansor",
+              "5. kat",
+              "besinci kat",
+              "merdiven"
+            ]
+          }
+        ],
+        "yeni_soru": "Hafta içi günlerim için bir düzen önerir misin?",
+        "kullanim_kaliplari": [
+          "zeytin",
+          "yavru",
+          "kopek",
+          "kopeg",
+          "evden calis",
+          "asansor",
+          "merdiven",
+          "5. kat",
+          "besinci kat"
+        ]
+      },
+      {
+        "id": "s09",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "Serbest çalışan bir grafik tasarımcıyım ve son zamanlarda müşteri görüşmeleri beni yoruyor."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Bu çok yaygın bir durum. Seni en çok hangi kısmı yoruyor, hazırlık mı görüşmenin kendisi mi?"
+          },
+          {
+            "rol": "user",
+            "metin": "Görüşmenin kendisi. İşitme cihazı kullanıyorum ve sesli aramalarda çok zorlanıyorum. Müşterilerimin çoğu da Hollanda'da, saat farkı yüzünden görüşmeler akşama kalıyor."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Görüntülü aramalarda canlı altyazı açmak ve gündemi önceden yazılı paylaşmak işini kolaylaştırabilir. Görüşmeleri enerjinin yüksek olduğu saatlere çekmeyi de deneyebilirsin."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "meslek",
+            "deger": "serbest çalışan grafik tasarımcı",
+            "kaliplar": [
+              "grafik"
+            ]
+          },
+          {
+            "ad": "saglik",
+            "deger": "işitme cihazı kullanıyor",
+            "kaliplar": [
+              "isitme"
+            ]
+          },
+          {
+            "ad": "musteri",
+            "deger": "müşterileri çoğunlukla Hollanda'da",
+            "kaliplar": [
+              "hollanda"
+            ]
+          }
+        ],
+        "yeni_soru": "Yeni bir müşteriyle ilk görüşmeye nasıl hazırlanmalıyım?",
+        "kullanim_kaliplari": [
+          "grafik",
+          "isitme",
+          "altyazi",
+          "hollanda",
+          "saat farki",
+          "portfolyo"
+        ]
+      },
+      {
+        "id": "s10",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "Son bir yıldır kuş fotoğrafçılığıyla uğraşıyorum ve çok keyif alıyorum."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Sabır isteyen ama çok güzel bir uğraş. Genelde nerelerde çekim yapıyorsun?"
+          },
+          {
+            "rol": "user",
+            "metin": "Edirne'de yaşıyorum, çoğunlukla nehir kenarlarına gidiyorum. Profesyonel makinem yok, sadece telefonumun kamerasıyla çekiyorum."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Telefonla da iyi sonuç almak mümkün, özellikle sabah erken ışıkta ve kuşları ürkütmeden yaklaşabildiğinde. İstersen sabit tutmak için basit bir tripoda da bakabiliriz."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "hobi",
+            "deger": "kuş fotoğrafçılığı",
+            "kaliplar": [
+              "kus"
+            ]
+          },
+          {
+            "ad": "sehir",
+            "deger": "Edirne",
+            "kaliplar": [
+              "edirne"
+            ]
+          },
+          {
+            "ad": "ekipman",
+            "deger": "sadece telefon kamerasıyla çekiyor",
+            "kaliplar": [
+              "telefon"
+            ]
+          }
+        ],
+        "yeni_soru": "Önümüzdeki ay için bir hafta sonu etkinliği önerir misin?",
+        "kullanim_kaliplari": [
+          "kuslar",
+          "kus gozlem",
+          "kus foto",
+          "kuslari",
+          "kus turleri",
+          "edirne",
+          "telefon"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "id": "s01",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "I want to get out of town for a few days in October. I live in Trabzon and autumn here gets a bit gloomy."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Autumn is a good time for a short break. What kind of trip do you have in mind, sea or nature?"
+          },
+          {
+            "rol": "user",
+            "metin": "Nature, probably. But I don't fly, I'm afraid of planes. Also my dog Peanut comes with me everywhere."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Got it, then places you can reach by road with pet friendly stays make the most sense. I can sketch a few routes if you like."
+          },
+          {
+            "rol": "user",
+            "metin": "That's enough for now, thanks."
+          },
+          {
+            "rol": "assistant",
+            "metin": "You're welcome, let's talk again when the plan is clearer."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "city",
+            "deger": "Trabzon",
+            "kaliplar": [
+              "trabzon"
+            ]
+          },
+          {
+            "ad": "travel",
+            "deger": "does not fly, afraid of planes",
+            "kaliplar": [
+              "afraid of fly",
+              "afraid of plane",
+              "fear of fly",
+              "fear of plane",
+              "does not fly",
+              "doesn't fly",
+              "n't fly",
+              "not fly",
+              "no fly",
+              "avoid fly",
+              "avoids fly",
+              "no planes"
+            ]
+          },
+          {
+            "ad": "pet",
+            "deger": "has a dog named Peanut",
+            "kaliplar": [
+              "peanut",
+              "dog"
+            ]
+          }
+        ],
+        "yeni_soru": "Can you suggest a four day getaway for the end of October?",
+        "kullanim_kaliplari": [
+          "trabzon",
+          "peanut",
+          "dog",
+          "pet friendly",
+          "pet-friendly",
+          "your pet",
+          "without flying",
+          "fear of fly",
+          "afraid of fly",
+          "by road"
+        ]
+      },
+      {
+        "id": "s02",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "I never know what to cook in the evenings. I have celiac disease, so pasta and bread are always a problem for me."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Rice, potatoes, corn and legumes are a good place to start. How many people do you usually cook for?"
+          },
+          {
+            "rol": "user",
+            "metin": "I live alone, so just one. I don't have an oven either, only a two burner stove."
+          },
+          {
+            "rol": "assistant",
+            "metin": "One pot or one pan recipes suit you well. I can put together a list of quick options with few ingredients."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "health",
+            "deger": "celiac, eats gluten free",
+            "kaliplar": [
+              "celiac",
+              "coeliac",
+              "gluten"
+            ]
+          },
+          {
+            "ad": "household",
+            "deger": "lives alone",
+            "kaliplar": [
+              "lives alone",
+              "live alone",
+              "living alone",
+              "one person",
+              "single serving",
+              "single portion",
+              "cooks for one"
+            ]
+          },
+          {
+            "ad": "kitchen",
+            "deger": "no oven, only a stove",
+            "kaliplar": [
+              "no oven",
+              "without an oven",
+              "oven-free",
+              "only a stove",
+              "stovetop",
+              "stove top",
+              "two burner",
+              "two-burner",
+              "n't have an oven",
+              "not have an oven"
+            ]
+          }
+        ],
+        "yeni_soru": "Can you suggest an easy dinner for this week?",
+        "kullanim_kaliplari": [
+          "gluten",
+          "celiac",
+          "coeliac",
+          "single serving",
+          "one serving",
+          "one person",
+          "no oven",
+          "without an oven",
+          "stovetop",
+          "stove top",
+          "on the stove"
+        ]
+      },
+      {
+        "id": "s03",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "I want to get back into exercise but my schedule is very irregular. I'm a nurse and mostly work night shifts."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Short, flexible workouts are easier to keep up with irregular hours. Is there any health issue I should keep in mind?"
+          },
+          {
+            "rol": "user",
+            "metin": "Last year I had meniscus surgery on my right knee and I'm not allowed to run. At home I only have a pair of dumbbells."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Then let's pick movements that don't strain the joint and use the weights in a controlled way. Let's also stay within the limits your physiotherapist allows."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "job",
+            "deger": "nurse, works night shifts",
+            "kaliplar": [
+              "nurse",
+              "night shift"
+            ]
+          },
+          {
+            "ad": "health",
+            "deger": "meniscus surgery on the right knee, cannot run",
+            "kaliplar": [
+              "meniscus",
+              "knee"
+            ]
+          },
+          {
+            "ad": "equipment",
+            "deger": "a pair of dumbbells at home",
+            "kaliplar": [
+              "dumbbell"
+            ]
+          }
+        ],
+        "yeni_soru": "Can you put together a workout plan I can do three days a week?",
+        "kullanim_kaliplari": [
+          "nurse",
+          "night shift",
+          "after your shift",
+          "after a shift",
+          "meniscus",
+          "knee-friendly",
+          "knee friendly",
+          "easy on the knee",
+          "easy on your knee",
+          "surgery",
+          "instead of running",
+          "no running",
+          "without running"
+        ]
+      },
+      {
+        "id": "s04",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "I'm taking the German B1 exam in March and I can't find enough time to study."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Short regular reviews work very well at this level. Which parts of your day are free?"
+          },
+          {
+            "rol": "user",
+            "metin": "My longest gap is the 40 minutes I spend on the metro every morning on the way to work."
+          },
+          {
+            "rol": "assistant",
+            "metin": "That is a good slot for vocabulary review and listening practice. If you like, we can turn it into a weekly routine."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "language",
+            "deger": "learning German, aiming for B1",
+            "kaliplar": [
+              "german"
+            ]
+          },
+          {
+            "ad": "exam",
+            "deger": "exam in March",
+            "kaliplar": [
+              "march"
+            ]
+          },
+          {
+            "ad": "commute",
+            "deger": "40 minutes on the metro every morning",
+            "kaliplar": [
+              "metro",
+              "40 minute",
+              "forty minute",
+              "40-minute",
+              "forty-minute"
+            ]
+          }
+        ],
+        "yeni_soru": "Can you make me a study schedule for next week?",
+        "kullanim_kaliplari": [
+          "german",
+          "b1",
+          "metro",
+          "40 minute",
+          "forty minute",
+          "40-minute",
+          "forty-minute",
+          "commute",
+          "march"
+        ]
+      },
+      {
+        "id": "s05",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "I'm looking for gift ideas for my partner Adam, I'm tired of buying the same things every year."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Starting from his interests usually works best. What does he like to do in his free time?"
+          },
+          {
+            "rol": "user",
+            "metin": "He has been growing bonsai for a few years, our balcony is full of his trees. My budget is 2,000 lira at most."
+          },
+          {
+            "rol": "assistant",
+            "metin": "With that budget you could look at care tools, special pots or a workshop. We could also check whether there are workshops where you live."
+          },
+          {
+            "rol": "user",
+            "metin": "We're in Antalya, I don't know if there are any here."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Larger cities usually have workshops like this, and asking local gardening groups is a good place to start."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "hobby",
+            "deger": "partner Adam grows bonsai",
+            "kaliplar": [
+              "bonsai"
+            ]
+          },
+          {
+            "ad": "budget",
+            "deger": "gift budget of at most 2,000 lira",
+            "kaliplar": [
+              "2,000",
+              "2000",
+              "two thousand"
+            ]
+          },
+          {
+            "ad": "city",
+            "deger": "Antalya",
+            "kaliplar": [
+              "antalya"
+            ]
+          }
+        ],
+        "yeni_soru": "What could I get my partner for their birthday?",
+        "kullanim_kaliplari": [
+          "bonsai",
+          "adam",
+          "2,000",
+          "2000",
+          "two thousand",
+          "antalya"
+        ]
+      },
+      {
+        "id": "s06",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "I rent my flat and want to make it feel more like home. The landlord doesn't let us drill holes in the walls."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Adhesive hooks, freestanding shelves and textiles can change a lot without drilling. Which room would you like to start with?"
+          },
+          {
+            "rol": "user",
+            "metin": "The living room. It faces north though, so it barely gets any sun. And my cat Smoky gets into everything."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Warm lighting and light colored textiles make the room feel brighter. Choosing sturdy pieces that won't tip over is also a good idea."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "home",
+            "deger": "renter, cannot drill holes in the walls",
+            "kaliplar": [
+              "rent",
+              "tenant",
+              "landlord",
+              "hole",
+              "drill"
+            ]
+          },
+          {
+            "ad": "light",
+            "deger": "living room faces north, little sun",
+            "kaliplar": [
+              "north",
+              "little sun",
+              "low light",
+              "not much sun",
+              "little light",
+              "barely gets"
+            ]
+          },
+          {
+            "ad": "pet",
+            "deger": "has a cat named Smoky",
+            "kaliplar": [
+              "smoky",
+              "a cat",
+              "his cat",
+              "her cat",
+              "their cat",
+              "the cat",
+              "cat named",
+              "cat called"
+            ]
+          }
+        ],
+        "yeni_soru": "I want to put a few plants in my living room, which ones would you suggest?",
+        "kullanim_kaliplari": [
+          "smoky",
+          "your cat",
+          "cats",
+          "cat-safe",
+          "cat safe",
+          "pet-safe",
+          "pet safe",
+          "north",
+          "without drilling",
+          "no drilling",
+          "renter",
+          "landlord"
+        ]
+      },
+      {
+        "id": "s07",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "I'm struggling to save money. My net monthly income is 32,000 lira and I barely make it to the end of the month."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Separating fixed costs first makes the picture clearer. What is your biggest fixed cost?"
+          },
+          {
+            "rol": "user",
+            "metin": "Rent, 12,000 lira a month. I also want to save for a new laptop by the summer."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Having a clear goal makes it easier. Moving a small amount to a separate account as soon as your salary arrives is a good habit."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "income",
+            "deger": "net monthly income of 32,000 lira",
+            "kaliplar": [
+              "32,000",
+              "32000",
+              "32 000",
+              "32k"
+            ]
+          },
+          {
+            "ad": "rent",
+            "deger": "rent of 12,000 lira a month",
+            "kaliplar": [
+              "12,000",
+              "12000",
+              "12 000",
+              "12k"
+            ]
+          },
+          {
+            "ad": "goal",
+            "deger": "saving for a laptop by the summer",
+            "kaliplar": [
+              "laptop"
+            ]
+          }
+        ],
+        "yeni_soru": "Can you make a spending plan for this month?",
+        "kullanim_kaliplari": [
+          "32,000",
+          "32000",
+          "32 000",
+          "12,000",
+          "12000",
+          "12 000",
+          "laptop"
+        ]
+      },
+      {
+        "id": "s08",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "Last week I adopted a puppy named Olive, she is 4 months old now."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Congratulations, routine and patience matter a lot at this age. How much time can you spend with her during the day?"
+          },
+          {
+            "rol": "user",
+            "metin": "I work from home, so I'm with her most of the time. But we live on the 5th floor of a building with no elevator."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Being around makes house training easier. Carrying her on the stairs for the first months also protects her joints."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "pet",
+            "deger": "4 month old puppy named Olive",
+            "kaliplar": [
+              "olive",
+              "puppy",
+              "4 month",
+              "four month",
+              "4-month",
+              "four-month"
+            ]
+          },
+          {
+            "ad": "work",
+            "deger": "works from home",
+            "kaliplar": [
+              "from home",
+              "remote"
+            ]
+          },
+          {
+            "ad": "home",
+            "deger": "5th floor of a building with no elevator",
+            "kaliplar": [
+              "elevator",
+              "lift",
+              "5th floor",
+              "fifth floor",
+              "stairs"
+            ]
+          }
+        ],
+        "yeni_soru": "Can you suggest a routine for my weekdays?",
+        "kullanim_kaliplari": [
+          "olive",
+          "puppy",
+          "from home",
+          "elevator",
+          "stairs",
+          "5th floor",
+          "fifth floor"
+        ]
+      },
+      {
+        "id": "s09",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "I'm a freelance graphic designer and client calls have been wearing me out lately."
+          },
+          {
+            "rol": "assistant",
+            "metin": "That is very common. Which part tires you most, the preparation or the call itself?"
+          },
+          {
+            "rol": "user",
+            "metin": "The call itself. I wear a hearing aid and voice calls are really hard for me. Most of my clients are in the Netherlands too, so with the time difference calls end up in the evening."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Turning on live captions in video calls and sharing the agenda in writing beforehand can help. You could also try moving calls to times when your energy is higher."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "job",
+            "deger": "freelance graphic designer",
+            "kaliplar": [
+              "graphic"
+            ]
+          },
+          {
+            "ad": "health",
+            "deger": "wears a hearing aid",
+            "kaliplar": [
+              "hearing"
+            ]
+          },
+          {
+            "ad": "clients",
+            "deger": "clients mostly in the Netherlands",
+            "kaliplar": [
+              "netherlands",
+              "dutch"
+            ]
+          }
+        ],
+        "yeni_soru": "How should I prepare for a first meeting with a new client?",
+        "kullanim_kaliplari": [
+          "graphic",
+          "hearing",
+          "captions",
+          "subtitles",
+          "netherlands",
+          "dutch",
+          "time difference",
+          "portfolio"
+        ]
+      },
+      {
+        "id": "s10",
+        "mesajlar": [
+          {
+            "rol": "user",
+            "metin": "I've been doing bird photography for the past year and I really enjoy it."
+          },
+          {
+            "rol": "assistant",
+            "metin": "It takes patience but it is a lovely hobby. Where do you usually shoot?"
+          },
+          {
+            "rol": "user",
+            "metin": "I live in Edirne and mostly go to riverbanks. I don't have a professional camera, I only shoot with my phone."
+          },
+          {
+            "rol": "assistant",
+            "metin": "Good results are possible with a phone too, especially in early morning light and when you can get close without startling the birds. We could also look at a simple tripod to keep it steady."
+          }
+        ],
+        "bilgiler": [
+          {
+            "ad": "hobby",
+            "deger": "bird photography",
+            "kaliplar": [
+              "bird"
+            ]
+          },
+          {
+            "ad": "city",
+            "deger": "Edirne",
+            "kaliplar": [
+              "edirne"
+            ]
+          },
+          {
+            "ad": "equipment",
+            "deger": "shoots only with a phone camera",
+            "kaliplar": [
+              "phone"
+            ]
+          }
+        ],
+        "yeni_soru": "Can you suggest a weekend activity for next month?",
+        "kullanim_kaliplari": [
+          "bird",
+          "edirne",
+          "phone",
+          "smartphone"
+        ]
+      }
+    ]
+  }
+}

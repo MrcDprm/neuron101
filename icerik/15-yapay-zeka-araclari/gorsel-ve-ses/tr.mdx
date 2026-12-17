@@ -1,0 +1,127 @@
+---
+baslik: "Görsel ve ses girdisi: model fişi okur, konuşmayı yazar"
+terim: "Image and audio input"
+karsilik: "Görsel ve ses girdisi"
+tanim: "Görsel ve ses girdisi, modele metnin yanında bir resim ya da ses kaydı vermektir. Görsel küçük kare parçalara bölünür ve bir ya da birkaç komşu parça bir tokena çevrilir; model bu tokenları metin tokenlarıyla birlikte okur. Ses çoğu zaman önce bir konuşma tanıma modeliyle yazıya dökülür."
+aciklama: "Görsel ve ses girdisi nedir: fiş ve grafik görsellerinden değer okunur, konuşma kayıtları yazıya dökülür; doğruluk ve kelime hata oranı kodla ölçülür."
+zorluk: kolay
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Görev: fiş, grafik ve ses"
+    kisa: "Görev"
+    metin: "Bu konunun iki türü var. Görsel türünde her dilde betikle çizilmiş {ogeSayisi} görsel var: beşi alışveriş fişi, beşi çubuk grafiği. Model fişin toplamını ya da en yüksek çubuğun etiketini yazmalı. Ses türünde her dilde {ogeSayisi} kısa konuşma kaydı var; model söyleneni yazıya dökmeli. Doğru değerler bilindiği için puanlama kodla yapılır."
+  prompt:
+    baslik: "Görsel nasıl token olur"
+    kisa: "Prompt"
+    metin: "Solda modele giden içerik. Görsel türünde kısa bir soru ve görselin kendisi tek mesajda gider. Görsel model resmi önce küçük kare parçalara böler; bir ya da birkaç komşu parça bir vektöre, yani bir tokena çevrilir. Bu tokenlar sorunun tokenlarıyla aynı diziye girer ve model ikisini birlikte okur. Görsel büyüdükçe parça sayısı ve token sayısı da artar; tek bir görsel kısa bir sorudan çok daha fazla giriş tokenı tutar. Ses türünde ses dosyası bir konuşma tanıma modeline gider. Sahnede ses dalgası çizilir; sesin kendisi sahnenin altındaki çalarda dinlenir."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda kayıtlı cevap. Görsel türünde cevap Alibaba'nın açık ağırlıklı Qwen modelinden, ses türünde OpenAI'nin açık ağırlıklı Whisper modelinden geldi. Görsel model soru öyle istediği için yalnızca sayıyı ya da etiketi yazar. Whisper bir sohbet modeli değildir: soru almaz, yalnızca duyduğunu yazar. Sesi kısa parçalara böler, her parçanın frekanslarını bir spektrograma çevirir ve metni token token üretir."
+  puan-dogru:
+    baslik: "Değer doğru"
+    kisa: "Puan"
+    metin: "Görsel türünde ölçü doğru ya da yanlıştır. Fişte kod cevaptaki son sayıyı okur ve fişin toplamıyla karşılaştırır; bir kuruşluk fark bile yanlış sayılır. Grafikte en yüksek çubuğun etiketi cevapta geçmelidir; büyük küçük harf ve Türkçe harf farkı sayılmaz. Bu cevap doğru: model görseldeki değeri okudu."
+  puan-yanlis:
+    baslik: "Değer yanlış"
+    kisa: "Puan"
+    metin: "Görsel türünde ölçü doğru ya da yanlıştır. Fişte kod cevaptaki son sayıyı fişin toplamıyla, grafikte cevaptaki etiketi en yüksek çubuğun etiketiyle karşılaştırır. Bu cevap tutmadı. Fişte model toplam yerine bir ara tutarı okumuş, grafikte boyları yakın iki çubuğu karıştırmış olabilir. Görseli prompt adımında açıp kendin karşılaştır."
+  puan:
+    baslik: "Kelime hata oranı"
+    kisa: "Puan"
+    metin: "Ses türünde ölçü bir orandır: kelime hata oranı. Kod modelin yazdığı metni gerçek metinle kelime kelime hizalar ve birini ötekine çevirmek için en az kaç kelimenin eklenmesi, silinmesi ya da değiştirilmesi gerektiğini sayar. Bu sayı gerçek metnin kelime sayısına bölünür; büyük küçük harf ve noktalama sayılmaz. Puan bir eksi bu orandır ve sıfırın altına inmez. Bu kaydın puanı {s_puanTr:2}. Rakamla yazılmış bir sayı, örneğin dokuz yerine 9, anlamı aynı olsa da hata sayılır."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu örneğin cevabı en az bir dilde henüz kaydedilmedi. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  puan-kayitsiz:
+    baslik: "Kayıt henüz yok"
+    kisa: "Puan"
+    metin: "Bu örneğin cevabı henüz kaydedilmedi, bu yüzden puanı da yok. Kayıt gelince aynı kuralla puanlanır. Kaydı olmayan örnek oranlara girmez."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır; görseller ve sesler de iki dilde ayrı üretildi. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. Tek bir örnek modelin davranışını göstermez; oranlar sonraki adımda."
+  oranlar:
+    baslik: "Bütün görsellerde ve seslerde"
+    kisa: "Oranlar"
+    metin: "Görsel türünde doğru değer oranı yüzde {oran0Tr:0}. Ses türünde bir eksi kelime hata oranının ortalaması yüzde {oran1Tr:0}. Görselde ortalama çıkış tokenı {cikis0Tr:0}: model yalnızca sayıyı ya da etiketi yazdı. İki oran farklı şeyler ölçer; biri bir değeri doğru okumak, öteki söyleneni kelime kelime yazmaktır."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "Sohbet ürünlerine fotoğraf, ekran görüntüsü, taranmış belge ya da ses eklemek bu iki yoldan biriyle işler. Görsel parçalara bölünüp token olarak modele girer; bu yüzden görselli bir istek metin isteğinden pahalıdır, küçük yazı ve birbirine yakın değerler okumayı zorlaştırır. Ses ya bu konudaki gibi önce yazıya dökülür ya da sesi doğrudan alan bir modele verilir. Whisper çok dilli ve çok büyük bir konuşma verisiyle eğitildi. Bu konudaki görseller ve sesler temiz ve kısadır; gerçek fotoğraflarda bulanıklık, gerçek seslerde gürültü ve aksan sonucu düşürür. Sessiz ya da gürültülü yerlerde Whisper söylenmemiş kelimeler de yazabilir. Modelin bir görselden okuduğu sayı önemli bir işte kullanılacaksa kodla ya da gözle kontrol edilir."
+hesap:
+  - "görsel, doğru değer: yüzde {oran0Tr:0}"
+  - "ses, bir eksi kelime hata oranı: yüzde {oran1Tr:0}"
+  - "görselde ortalama çıkış tokenı {cikis0Tr:0}"
+  - "bu türde kayıtlı cevap: {nTr} / {ogeSayisi}"
+girdiler:
+  tur:
+    etiket: "Tür"
+    ipucu: "0 görsel, 1 ses."
+  oge:
+    etiket: "Örnek"
+    ipucu: "0 ile 9 arası. Görselde ilk beşi fiş, son beşi çubuk grafiği; seste her biri ayrı bir konuşma."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "doğru cevap"
+  dogruCevap: "fiş toplamı, etiket ya da metin"
+  baslikPrompt: "modele giden"
+  baslikCevap: "modelin cevabı"
+  puan: "puan {s_puanTr:2} / 1"
+  puanIki: "seste 1 eksi kelime hata oranı"
+  baslikOzet: "görselde ve seste oranlar"
+dene: "Tür kaydırıcısıyla görselden sese geç. Seste sahnenin altındaki çalarla kaydı dinle ve modelin yazdığıyla karşılaştır; sayıların rakamla yazılması ya da bir yer adının yanlış duyulması puanı nasıl etkiliyor, bak. Görselde sahnenin altındaki bağlantılar soruyu Claude'da ya da ChatGPT'de açar; görseli sen ekleyip aynı soruyu sorabilirsin."
+cozumluSoru:
+  soru: "Gerçek metin 10 kelime. Model bir kelimeyi yanlış yazıyor, bir kelimeyi atlıyor ve fazladan bir kelime ekliyor. Kelime hata oranı ve puan kaçtır?"
+  adimlar:
+    - "Hata sayısı: 1 değiştirme + 1 silme + 1 ekleme = 3."
+    - "Kelime hata oranı 3 / 10 = 0,3."
+    - "Puan 1 − 0,3 = 0,7."
+  cevap: "Kelime hata oranı 0,3, puan 0,7. Fazladan eklenen kelimeler de hata sayıldığı için oran 1'i geçebilir; puan bu yüzden sıfırda kesilir."
+sorular:
+  - soru: "Görsel bir dil modeline nasıl girer?"
+    secenekler:
+      - "Parçalara bölünür, parçalar token olarak girer"
+      - "Önce yazıya çevrilir, model yalnızca bu yazıyı okur"
+      - "Modele yalnızca dosyanın adı gönderilir"
+    dogru: 0
+    aciklama: "Model görseli parça parça token olarak okur. Bu yüzden yazıyı da şekli de görebilir ve görsel giriş tokenı olarak ödenir."
+  - soru: "Kelime hata oranında hangisi hata sayılmaz?"
+    secenekler:
+      - "Büyük küçük harf farkı"
+      - "Bir kelimenin atlanması"
+      - "Dokuz yerine 9 yazılması"
+    dogru: 0
+    aciklama: "Kod kelimeleri küçük harfe çevirip noktalamayı atarak karşılaştırır. Rakamla yazılan sayı ise farklı bir kelime sayılır; anlam aynı olsa da ölçü bunu bilmez."
+  - soru: "Whisper bu konuda neden soru almaz?"
+    secenekler:
+      - "Konuşma tanıma modelidir, yalnızca yazıya döker"
+      - "Türkçe soruları anlamaz, yalnızca İngilizce çalışır"
+      - "Groq soru göndermeye izin vermez"
+    dogru: 0
+    aciklama: "Yazıya dökülen metin istenirse ayrıca bir dil modeline verilir. Sesi doğrudan alıp cevap veren modeller de vardır."
+  - soru: "Görselli bir istek neden metin isteğinden pahalıdır?"
+    secenekler:
+      - "Görsel çok sayıda giriş tokenına dönüşür"
+      - "Görseller ayrı ve daha pahalı bir sunucuda saklanır"
+      - "Model görseli birkaç kez okur"
+    dogru: 0
+    aciklama: "Bir ya da birkaç parça bir token olur. Kısa bir soru birkaç on token tutarken bir görsel bunun katlarını tutar."
+kaynaklar:
+  - eser: "Radford ve diğerleri, Robust Speech Recognition via Large-Scale Weak Supervision, ICML, 2023"
+    baslik: "Robust Speech Recognition via Large-Scale Weak Supervision"
+  - eser: "Piper dfki sesi, lisansı CC BY-NC-SA 4.0, kaynak https://github.com/marytts/dfki-ot-data"
+    baslik: "Türkçe konuşma kayıtlarının sesi"
+yardim:
+  - urun: Claude
+    baslik: "Upload files to Claude"
+    adres: "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+  - urun: Claude
+    baslik: "Use voice mode"
+    adres: "https://support.claude.com/en/articles/11101966-use-voice-mode"
+  - urun: ChatGPT
+    baslik: "ChatGPT Voice"
+    adres: "https://help.openai.com/en/articles/20001274"
+---

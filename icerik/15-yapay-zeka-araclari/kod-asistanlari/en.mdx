@@ -1,0 +1,119 @@
+---
+baslik: "Coding assistants: read the file, fix it, run the tests"
+terim: "Coding assistants"
+karsilik: "Coding assistants"
+tanim: "Coding assistants are the tool loop built with tools that read files, write code and run tests. The model reads the code, changes it, runs the tests and tries again based on the result. Whether the job is done is decided by the tests, not by the model's sentence."
+aciklama: "Coding assistants: eight small Python bugs are fixed with three tools; the share of tasks where all tests pass and the number of steps are measured."
+zorluk: orta
+sure: 9
+adimlar:
+  gorev:
+    baslik: "Task: fix a Python bug"
+    kisa: "Task"
+    metin: "There are {ogeSayisi} small Python tasks. Each consists of a code file, its test file and a user's message describing the bug: paging that shows one page too few, a division by zero on an empty list, a wrong unit, a split bill that loses a cent. Each file has a single bug that the tests catch. When the task is done, all tests must pass."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "On the left is the prompt: the system message, the user's message and the names of the three tools. The tools read a file, overwrite the code file and run the tests. The system message says the test file cannot be changed and that the code cannot use import. The model starts without seeing the code; reading the file is also a tool call."
+  araclar:
+    baslik: "Read, write, test"
+    kisa: "Tools"
+    metin: "On the right are the model's calls in order. A file read is shortened to its number of lines, a test run to the passed and total tests. The code the model wrote ran only during recording, on the author's computer. First its syntax tree was checked: if it had import, double underscore names, attributes that lead to frames or built-ins such as open or eval, it was never run. Code that passed ran in a separate process with a time limit and restricted built-ins. The site and the notebook run no code; they read the recorded test result. If there is no recording yet, the right column is empty."
+  cevap:
+    baslik: "The model's answer"
+    kisa: "Answer"
+    metin: "On the right is the final answer of OpenAI's large open-weight gpt-oss model: the sentence describing what it changed. All requests of the loop together took {tokenEn:0} output tokens; the new version of the file is part of the tokens the model wrote. The change the model describes and the code it actually wrote may not be the same; the tests decide the result."
+  puan-dogru:
+    baslik: "Tests passed"
+    kisa: "Score"
+    metin: "When the loop ended, the final version of the code was run against the tests once more: {gecenEn} / {toplamEn} tests passed. The check is that all tests pass; even if the model did not run the tests itself during the loop, the result comes from this final run. The loop took {s_adimEn} steps."
+  puan-yanlis:
+    baslik: "Tests did not pass"
+    kisa: "Score"
+    metin: "When the loop ended, the final version of the code was run against the tests once more: {gecenEn} / {toplamEn} tests passed. Even one failing test makes the task a failure. There can be other reasons too: the loop reached the limit of {sinir} steps, the code did not pass the syntax check, or the model never wrote the file. The loop took {s_adimEn} steps."
+  cevap-kayitsiz:
+    baslik: "Answer not recorded yet"
+    kisa: "Answer"
+    metin: "The answer to this task has not been recorded yet in at least one language. Recording is spread over several days because of Groq's daily request limit. A recorded answer is on the right; where there is none, a note says so."
+  puan-kayitsiz:
+    baslik: "Not recorded yet"
+    kisa: "Score"
+    metin: "The answer to this task has not been recorded yet, so it has no score. Once it arrives it is scored with the same rule. A task without a recording is left out of the rates."
+  puan-farkli:
+    baslik: "Different results in the two languages"
+    kisa: "Score"
+    metin: "The code and the tests are the same in both languages; only the user's message changes. Here the Turkish and English loops did not get the same result, or one has not been recorded yet: the result is below the answer on the right. A single task does not show how the model behaves; the rates come in the next step."
+  oranlar:
+    baslik: "Across all tasks"
+    kisa: "Rates"
+    metin: "The same check was applied to all {ogeSayisi} tasks. In the large model all tests passed in {oranEn:0}% of the tasks, with {adimEn:1} steps on average; the limit is {sinir} steps. Average output tokens: {cikis0En:0}."
+  ozet:
+    baslik: "Why it matters"
+    kisa: "Summary"
+    metin: "A coding assistant is the agent loop working on code. The tests check the model's work in code: even if the model says the job is done, the tests give the result. The tasks in this topic are small, one file and one bug. In a real project the assistant searches many files, has to find the bug on its own, and the tests may be incomplete. Benchmarks such as SWE-bench test models on bugs taken from real open source projects. Running the code a model wrote is a security decision: the code should run in a sandbox with limited access, and a person should read the change before it is merged."
+hesap:
+  - "all tests passed: {oran0En:0}%"
+  - "average steps: {adimEn:1}, limit {sinir}"
+  - "this task: {gecenEn} / {toplamEn} tests passed"
+  - "average output tokens {cikis0En:0}, recorded tasks {nEn} / {ogeSayisi}"
+girdiler:
+  oge:
+    etiket: "Task"
+    ipucu: "0 to 7: pagination, grade average, delivery time, progress bar, shipping cost, leaderboard, city search, bill split."
+etiketler:
+  baslikGorev: "task"
+  baslikDogru: "expected outcome"
+  dogruCevap: "all tests must pass"
+  baslikPrompt: "prompt"
+  baslikCevap: "the model's answer"
+  puan: "{gecenEn} / {toplamEn} tests passed"
+  puanIki: "{s_adimEn} steps, limit {sinir}"
+  baslikOzet: "tests passing and steps"
+dene: "Open the tasks one by one with the task slider. In the tool calls step, see whether the model reads the file first, whether it also looks at the test file, and whether it runs the tests after writing the code. If a task did not pass, read the code of the same loop in the code panel and find the step where the model stopped."
+cozumluSoru:
+  soru: "A coding assistant makes all tests pass in 6 of 8 tasks. The passing tasks take 3, 3, 4, 4, 5 and 5 steps; the two failing tasks reach the limit of 8 steps. What are the success rate and the average number of steps over all tasks?"
+  adimlar:
+    - "Success rate: 6 / 8 = 75%."
+    - "Total steps: 3 + 3 + 4 + 4 + 5 + 5 + 8 + 8 = 40."
+    - "Average steps: 40 / 8 = 5."
+  cevap: "75% and 5 steps on average. Tasks that reach the limit pull the average up: an unfinished task uses the most steps."
+sorular:
+  - soru: "In this topic, when does a task count as a success?"
+    secenekler:
+      - "When the final code passes all tests"
+      - "When the model says in its answer that it fixed the bug"
+      - "When the model writes the file at least once"
+    dogru: 0
+    aciklama: "The model's sentence is a claim. The result is decided by running the final version of the code against the tests once more."
+  - soru: "Why is the syntax tree checked before the model's code is run?"
+    secenekler:
+      - "So code that reaches files, network or system never runs"
+      - "So that the checked code runs faster and with less memory use"
+      - "To count the tests in advance"
+    dogru: 0
+    aciklama: "The check rejects code with import, double underscore names, attributes that lead to frames and built-ins such as open or eval. It is not a full sandbox; code that passes also runs in a separate process with a time limit."
+  - soru: "Why does the system message forbid changing the test file?"
+    secenekler:
+      - "Edited tests would stop catching the bug"
+      - "Because the test file is too long for the model to read"
+      - "Because Python does not allow writing test files"
+    dogru: 0
+    aciklama: "Making tests pass by editing them is an easy shortcut. In this topic the write tool also accepts only the code file."
+  - soru: "What do the results in this topic say about a coding assistant in a real project?"
+    secenekler:
+      - "They show the loop, but the tasks are smaller than real work"
+      - "They give the exact success rate you can expect in real projects"
+      - "Nothing, because the code never really ran"
+    dogru: 0
+    aciklama: "Each task is one file and one bug, and the tests are ready and catch it. Benchmarks such as SWE-bench test on bugs taken from real projects."
+kaynaklar:
+  - eser: "Jimenez et al., SWE-bench: Can Language Models Resolve Real-World GitHub Issues?, ICLR, 2024"
+    baslik: "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?"
+yardim:
+  - urun: Claude
+    baslik: "Claude Code overview"
+    adres: "https://code.claude.com/docs/en/overview"
+  - urun: ChatGPT
+    baslik: "Using Codex with your ChatGPT plan"
+    adres: "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+---

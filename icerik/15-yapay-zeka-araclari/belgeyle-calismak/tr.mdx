@@ -1,0 +1,125 @@
+---
+baslik: "Belgeyle çalışmak ve RAG: önce ara, sonra cevapla"
+terim: "Retrieval-augmented generation"
+karsilik: "Belgeyle çalışmak ve RAG"
+tanim: "Belgeyle çalışmak ve RAG, yani erişimle zenginleştirilmiş üretim, soruyu modele sormadan önce bir belge koleksiyonunda arama yapıp bulunan parçaları prompta koymaktır. Bütün belgeler bir prompta sığmaz ve her soruda hepsini göndermek pahalıdır. Cevabın kalitesi önce aramanın doğru parçayı bulmasına bağlıdır."
+aciklama: "Belgeyle çalışmak ve RAG nedir: 40 yardım makalesinde kelime ve gömme aramasının bulduğu ilk üç makale prompta konur, cevabın doğruluğu ölçülür."
+zorluk: orta
+sure: 8
+adimlar:
+  gorev:
+    baslik: "Görev: makaleden cevap vermek"
+    kisa: "Görev"
+    metin: "Pafta bu ünite için uydurulmuş bir planlama uygulaması; yardım merkezinde hesap, fatura, abonelik ve hata kodları üzerine {makaleSayisi} kısa makale var. {ogeSayisi} sorunun her birinin cevabı tek bir makalede. Bir kısmı şifre yerine gizli sözcük der, bir kısmı P-417 gibi bir hata kodunu sorar, geri kalanı makalenin kendi kelimelerini kullanır."
+  prompt:
+    baslik: "Prompt"
+    kisa: "Prompt"
+    metin: "Solda modele giden mesaj: aramanın bulduğu ilk üç makale, soru ve cevabı yalnızca bu makalelere dayanarak verme isteği. Cevap makalelerde yoksa model bunu söylemelidir. Makalelerin hepsi prompta konmaz; {makaleSayisi} makale birkaç bin token tutar ve her soruda yeniden gönderilmesi gerekirdi."
+  arama:
+    baslik: "Arama"
+    kisa: "Arama"
+    metin: "Sağda aramanın ilk beş makalesi ve puanları; doğru makale kırmızı. Kelime araması BM25 puanını kullanır: sorudaki kelimelerin makalede kaç kez geçtiğine bakar, nadir kelimelere daha çok ağırlık verir, uzun makaleleri biraz geri iter. Gömme araması soruyu ve makaleleri açık ağırlıklı, çok dilli küçük bir gömme modeliyle 384 sayılık vektörlere çevirir ve kosinüs benzerliğiyle sıralar; kelimeler aynı olmasa da anlamca yakın metni bulabilir. Gömme puanları birbirine çok yakındır, önemli olan sıradır. İlk üç makale prompta girer; doğru makale onların arasında değilse model onu hiç görmez."
+  cevap:
+    baslik: "Modelin cevabı"
+    kisa: "Cevap"
+    metin: "Sağda OpenAI'nin açık ağırlıklı büyük gpt-oss modelinin kayıtlı cevabı; {tokenTr:0} çıkış tokenı tuttu. Model yalnızca bulunan üç makaleyi görür. Doğru makale aralarındaysa cevap oradan okunabilir. Değilse doğru davranış cevabın makalelerde olmadığını söylemektir; kötü bir cevap benzer bir makaledeki sayıyı verir."
+  puan-dogru:
+    baslik: "Doğru cevap"
+    kisa: "Puan"
+    metin: "Kod cevabı küçük harfe çevirir, Türkçe harflerin işaretlerini kaldırır ve beklenen parçayı arar: 2 saat ya da iki saat gibi. Parça geçtiği için cevap doğru sayıldı. Sağdaki iki yazıda 1 evet, 0 hayır demektir: ilki doğru makalenin bulunan üç makale arasında olup olmadığı, ikincisi cevabın doğruluğu. Bu cevapta ilk yazının değeri {s_bulunduTr}."
+  puan-yanlis:
+    baslik: "Yanlış cevap"
+    kisa: "Puan"
+    metin: "Beklenen parça cevapta yok. İki neden olabilir: arama doğru makaleyi bulamadı, ya da makale prompttaydı ve model yine de yanlış ya da eksik cevap verdi. Sağdaki ilk yazı hangisi olduğunu söyler: 1 ise makale prompttaydı, 0 ise model onu hiç görmedi. Bu cevapta değer {s_bulunduTr}. Ölçü yalnızca beklenen parçaya bakar; cevabın makalelerde olmadığını söyleyen dürüst bir cevap da yanlış sayılır."
+  cevap-kayitsiz:
+    baslik: "Cevap henüz kaydedilmedi"
+    kisa: "Cevap"
+    metin: "Bu isteğin cevabı en az bir dilde henüz kaydedilmedi. Kayıtlar Groq'un günlük istek sınırı yüzünden birkaç güne yayılıyor. Kaydı olan cevap sağda; olmayanın yerinde bunu söyleyen bir not var."
+  puan-kayitsiz:
+    baslik: "Kayıt henüz yok"
+    kisa: "Puan"
+    metin: "Bu isteğin cevabı henüz kaydedilmedi, bu yüzden puanı da yok. Kayıt gelince aynı kuralla puanlanır. Kaydı olmayan istek oranlara girmez."
+  puan-farkli:
+    baslik: "İki dilde farklı sonuç"
+    kisa: "Puan"
+    metin: "Ölçü her dilin cevabına ayrı uygulanır. Bu örnekte Türkçe ve İngilizce cevaplar aynı sonucu almadı ya da biri henüz kaydedilmedi: sonuç sağdaki cevabın altında. İki dilde arama da farklı makaleler bulabilir, çünkü sorular ve makaleler her dilde ayrı yazıldı."
+  oranlar:
+    baslik: "İki arama"
+    kisa: "Oranlar"
+    metin: "Aynı ölçü {ogeSayisi} sorunun hepsine uygulandı. Doğru cevap oranı kelime aramasıyla yüzde {oran0Tr:0}, gömme aramasıyla yüzde {oran1Tr:0}. Doğru makalenin ilk üçte bulunma oranı kelime aramasında yüzde {bulma0Tr:0}, gömme aramasında yüzde {bulma1Tr:0}. Model görmediği makaledeki bilgiyi bilemez; bu yüzden doğru cevap oranı çoğunlukla bulma oranının altında kalır."
+  ozet:
+    baslik: "Neden önemli"
+    kisa: "Özet"
+    metin: "RAG'de iki ayrı iş vardır: aramak ve cevaplamak. Arama yanlış makaleyi getirirse en iyi model de doğru cevap veremez; cevaplar kötüyse ilk bakılacak yer aramadır. Kelime araması hata kodu gibi birebir geçen ifadelerde güçlüdür, aynı şeyi başka kelimelerle soran sorularda zayıftır. Gömme araması anlamı yakalar ama birebir kodları karıştırabilir; gerçek sistemler ikisini çoğu zaman birlikte kullanır. Claude ve ChatGPT gibi ürünlerde bir projeye ya da sohbete dosya yüklemek bu mekanizmanın bir biçimidir: ürüne ve dosyanın boyuna göre dosya ya doğrudan prompta konur ya da ilgili parçaları aranıp eklenir."
+hesap:
+  - "doğru cevap: kelime yüzde {oran0Tr:0}, gömme yüzde {oran1Tr:0}"
+  - "doğru makale ilk üçte: kelime yüzde {bulma0Tr:0}, gömme yüzde {bulma1Tr:0}"
+  - "bu soruda doğru makale ilk üçte mi, 1 evet 0 hayır: {bulunduTr}"
+  - "kayıtlı cevap: bu aramada {nTr} / {ogeSayisi}"
+girdiler:
+  tur:
+    etiket: "Arama"
+    ipucu: "0 kelime araması, 1 gömme araması."
+  oge:
+    etiket: "Soru"
+    ipucu: "0 ile 19 arası. İlk yedisi makaledeki kelimeleri kullanmaz, sonraki beşi hata kodu sorar, son sekizi makaleyle aynı kelimeleri kullanır."
+etiketler:
+  baslikGorev: "görev"
+  baslikDogru: "doğru cevap"
+  dogruCevap: "makalede yazılı bilgi"
+  baslikPrompt: "prompt"
+  baslikArama: "ilk beş makale, kırmızı doğru"
+  baslikCevap: "modelin cevabı"
+  baslikOzet: "doğru cevap oranı"
+  puan: "doğru makale ilk üçte: {s_bulunduTr}"
+  puanIki: "cevap doğru: {s_dogruTr}"
+dene: "Arama kaydırıcısıyla iki aramayı aynı soruda karşılaştır. İlk yedi soruda kelime aramasının doğru makaleyi bulup bulmadığına, hata kodu soran sorularda gömme puanlarının ne kadar birbirine yakın olduğuna bak. Sahnenin altındaki bağlantılar üç makaleyi ve soruyu Claude'da ya da ChatGPT'de açar."
+cozumluSoru:
+  soru: "Bir yardım merkezinde 40 makale var, her biri ortalama 150 token. Her soruda bütün makaleleri prompta koymak yerine aramanın bulduğu ilk 3 makale konuyor. Soru başına kaç token gönderilir, kaç kat az? Günde 500 soru gelirse fark kaç token olur?"
+  adimlar:
+    - "Bütün makaleler: 40 × 150 = 6000 token."
+    - "İlk üç makale: 3 × 150 = 450 token; 6000 / 450 ≈ 13 kat az."
+    - "Günlük fark: 500 × 5550 = 2.775.000 token."
+  cevap: "450 token, yaklaşık 13 kat az; günde 2.775.000 token. Bedeli, aramanın doğru makaleyi kaçırabilmesidir."
+sorular:
+  - soru: "Gömme araması, kelime aramasının kaçırdığı hangi soruyu bulabilir?"
+    secenekler:
+      - "Şifre yerine gizli sözcük diyen soruyu"
+      - "P-417 gibi bir hata kodunu soran soruyu"
+      - "Makalenin başlığını kelimesi kelimesine yazan soruyu"
+    dogru: 0
+    aciklama: "BM25 yalnızca ortak kelimelere bakar. Gömme vektörleri anlamca yakın metinleri birbirine yakın yerlere koyduğu için başka kelimelerle sorulan soruyu da doğru makaleye yaklaştırabilir."
+  - soru: "Doğru makale ilk üçte değilse ne olur?"
+    secenekler:
+      - "Model doğru makaleyi kendi belleğinden bulup cevaplar"
+      - "Model onu hiç görmez, cevabı bilmediğini söylemeli"
+      - "Arama kendiliğinden yeniden yapılır"
+    dogru: 1
+    aciklama: "Model yalnızca promptta olanı görür. Pafta bu ünite için uydurulduğu için model makaleyi eğitiminden de bilemez."
+  - soru: "BM25 nadir bir kelimeye neden daha çok ağırlık verir?"
+    secenekler:
+      - "Nadir kelime makaleleri daha iyi ayırır"
+      - "Nadir kelimeler genellikle daha uzun olduğu için"
+      - "Model nadir kelimeleri daha iyi anlar"
+    dogru: 0
+    aciklama: "Her makalede geçen bir kelime hangi makalenin doğru olduğunu söylemez. P-417 gibi yalnızca bir makalede geçen bir ifade ise doğrudan onu gösterir; BM25'in idf çarpanı bunu sayıya çevirir."
+  - soru: "Ziyaretçi burada neden kendi sorusunu gömme aramasıyla deneyemez?"
+    secenekler:
+      - "Gömme araması yalnızca İngilizce sorularla çalışır"
+      - "Site gömme modelini tarayıcıya yüklemiyor"
+      - "Gömme araması her soru için ayrı ücret ister"
+    dogru: 1
+    aciklama: "Makalelerin ve hazır soruların vektörleri gömme modeliyle bir kez hesaplanıp siteye kondu. Benzerlik tarayıcıda hesaplanabilir, ama yeni bir sorunun vektörü için modelin kendisi gerekir; site bu modeli sayfaya yüklemiyor."
+kaynaklar:
+  - eser: "Lewis ve diğerleri, Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS, 2020"
+    baslik: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+  - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"
+    baslik: "Question Answering, Information Retrieval, and Retrieval-Augmented Generation"
+yardim:
+  - urun: Claude
+    baslik: "Upload files to Claude"
+    adres: "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+  - urun: ChatGPT
+    baslik: "Uploading files, audio, and videos to ChatGPT"
+    adres: "https://help.openai.com/en/articles/8555545-file-uploads-faq"
+---

@@ -1,0 +1,301 @@
+{
+ "_not": "Görsel ve ses girdisi konusunun görselleri; scripts/araclar_medya.py üretir, elle düzenlenmez.",
+ "ogeler": {
+  "tr": [
+   {
+    "id": "f01",
+    "tur": "fis",
+    "dosya": "public/araclar/gorsel/tr-f01.png",
+    "soru": "Bu fişte ödenecek toplam tutar kaç TL? Yalnızca sayıyı yaz.",
+    "toplam": 321
+   },
+   {
+    "id": "f02",
+    "tur": "fis",
+    "dosya": "public/araclar/gorsel/tr-f02.png",
+    "soru": "Bu fişte ödenecek toplam tutar kaç TL? Yalnızca sayıyı yaz.",
+    "toplam": 242
+   },
+   {
+    "id": "f03",
+    "tur": "fis",
+    "dosya": "public/araclar/gorsel/tr-f03.png",
+    "soru": "Bu fişte ödenecek toplam tutar kaç TL? Yalnızca sayıyı yaz.",
+    "toplam": 411.65
+   },
+   {
+    "id": "f04",
+    "tur": "fis",
+    "dosya": "public/araclar/gorsel/tr-f04.png",
+    "soru": "Bu fişte ödenecek toplam tutar kaç TL? Yalnızca sayıyı yaz.",
+    "toplam": 575
+   },
+   {
+    "id": "f05",
+    "tur": "fis",
+    "dosya": "public/araclar/gorsel/tr-f05.png",
+    "soru": "Bu fişte ödenecek toplam tutar kaç TL? Yalnızca sayıyı yaz.",
+    "toplam": 377.75
+   },
+   {
+    "id": "g01",
+    "tur": "grafik",
+    "dosya": "public/araclar/gorsel/tr-g01.png",
+    "soru": "Bu grafikte en yüksek çubuk hangisi? Yalnızca etiketini yaz.",
+    "etiketler": [
+     "Ocak",
+     "Şubat",
+     "Mart",
+     "Nisan",
+     "Mayıs",
+     "Haziran"
+    ],
+    "degerler": [
+     120,
+     95,
+     140,
+     180,
+     160,
+     110
+    ],
+    "en_yuksek": "Nisan"
+   },
+   {
+    "id": "g02",
+    "tur": "grafik",
+    "dosya": "public/araclar/gorsel/tr-g02.png",
+    "soru": "Bu grafikte en yüksek çubuk hangisi? Yalnızca etiketini yaz.",
+    "etiketler": [
+     "Ankara",
+     "İzmir",
+     "Bursa",
+     "Konya",
+     "Samsun"
+    ],
+    "degerler": [
+     340,
+     410,
+     290,
+     385,
+     260
+    ],
+    "en_yuksek": "İzmir"
+   },
+   {
+    "id": "g03",
+    "tur": "grafik",
+    "dosya": "public/araclar/gorsel/tr-g03.png",
+    "soru": "Bu grafikte en yüksek çubuk hangisi? Yalnızca etiketini yaz.",
+    "etiketler": [
+     "Ocak",
+     "Şubat",
+     "Mart",
+     "Nisan",
+     "Mayıs",
+     "Haziran"
+    ],
+    "degerler": [
+     14,
+     22,
+     9,
+     17,
+     12,
+     20
+    ],
+    "en_yuksek": "Şubat"
+   },
+   {
+    "id": "g04",
+    "tur": "grafik",
+    "dosya": "public/araclar/gorsel/tr-g04.png",
+    "soru": "Bu grafikte en yüksek çubuk hangisi? Yalnızca etiketini yaz.",
+    "etiketler": [
+     "Ankara",
+     "İzmir",
+     "Bursa",
+     "Konya",
+     "Samsun"
+    ],
+    "degerler": [
+     2.1,
+     1.8,
+     2.6,
+     3.0,
+     2.4
+    ],
+    "en_yuksek": "Konya"
+   },
+   {
+    "id": "g05",
+    "tur": "grafik",
+    "dosya": "public/araclar/gorsel/tr-g05.png",
+    "soru": "Bu grafikte en yüksek çubuk hangisi? Yalnızca etiketini yaz.",
+    "etiketler": [
+     "Ocak",
+     "Şubat",
+     "Mart",
+     "Nisan",
+     "Mayıs",
+     "Haziran"
+    ],
+    "degerler": [
+     48,
+     52,
+     47,
+     50,
+     61,
+     58
+    ],
+    "en_yuksek": "Mayıs"
+   }
+  ],
+  "en": [
+   {
+    "id": "f01",
+    "tur": "fis",
+    "dosya": "public/araclar/gorsel/en-f01.png",
+    "soru": "What is the total amount to pay on this receipt, in TL? Write only the number.",
+    "toplam": 321
+   },
+   {
+    "id": "f02",
+    "tur": "fis",
+    "dosya": "public/araclar/gorsel/en-f02.png",
+    "soru": "What is the total amount to pay on this receipt, in TL? Write only the number.",
+    "toplam": 242
+   },
+   {
+    "id": "f03",
+    "tur": "fis",
+    "dosya": "public/araclar/gorsel/en-f03.png",
+    "soru": "What is the total amount to pay on this receipt, in TL? Write only the number.",
+    "toplam": 411.65
+   },
+   {
+    "id": "f04",
+    "tur": "fis",
+    "dosya": "public/araclar/gorsel/en-f04.png",
+    "soru": "What is the total amount to pay on this receipt, in TL? Write only the number.",
+    "toplam": 575
+   },
+   {
+    "id": "f05",
+    "tur": "fis",
+    "dosya": "public/araclar/gorsel/en-f05.png",
+    "soru": "What is the total amount to pay on this receipt, in TL? Write only the number.",
+    "toplam": 377.75
+   },
+   {
+    "id": "g01",
+    "tur": "grafik",
+    "dosya": "public/araclar/gorsel/en-g01.png",
+    "soru": "Which bar is the highest in this chart? Write only its label.",
+    "etiketler": [
+     "January",
+     "February",
+     "March",
+     "April",
+     "May",
+     "June"
+    ],
+    "degerler": [
+     120,
+     95,
+     140,
+     180,
+     160,
+     110
+    ],
+    "en_yuksek": "April"
+   },
+   {
+    "id": "g02",
+    "tur": "grafik",
+    "dosya": "public/araclar/gorsel/en-g02.png",
+    "soru": "Which bar is the highest in this chart? Write only its label.",
+    "etiketler": [
+     "Ankara",
+     "Izmir",
+     "Bursa",
+     "Konya",
+     "Samsun"
+    ],
+    "degerler": [
+     340,
+     410,
+     290,
+     385,
+     260
+    ],
+    "en_yuksek": "Izmir"
+   },
+   {
+    "id": "g03",
+    "tur": "grafik",
+    "dosya": "public/araclar/gorsel/en-g03.png",
+    "soru": "Which bar is the highest in this chart? Write only its label.",
+    "etiketler": [
+     "January",
+     "February",
+     "March",
+     "April",
+     "May",
+     "June"
+    ],
+    "degerler": [
+     14,
+     22,
+     9,
+     17,
+     12,
+     20
+    ],
+    "en_yuksek": "February"
+   },
+   {
+    "id": "g04",
+    "tur": "grafik",
+    "dosya": "public/araclar/gorsel/en-g04.png",
+    "soru": "Which bar is the highest in this chart? Write only its label.",
+    "etiketler": [
+     "Ankara",
+     "Izmir",
+     "Bursa",
+     "Konya",
+     "Samsun"
+    ],
+    "degerler": [
+     2.1,
+     1.8,
+     2.6,
+     3.0,
+     2.4
+    ],
+    "en_yuksek": "Konya"
+   },
+   {
+    "id": "g05",
+    "tur": "grafik",
+    "dosya": "public/araclar/gorsel/en-g05.png",
+    "soru": "Which bar is the highest in this chart? Write only its label.",
+    "etiketler": [
+     "January",
+     "February",
+     "March",
+     "April",
+     "May",
+     "June"
+    ],
+    "degerler": [
+     48,
+     52,
+     47,
+     50,
+     61,
+     58
+    ],
+    "en_yuksek": "May"
+   }
+  ]
+ }
+}
