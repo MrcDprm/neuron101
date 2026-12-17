@@ -52,6 +52,14 @@ const kaymaz = (page: Page) =>
     x: document.documentElement.scrollWidth - window.innerWidth,
   }));
 
+// Adım kartının düğmeleri sekme panelinin üstünde kalır: panel sonra çizildiği için altına giren düğmeyi örter.
+const dugmelerPanelUstunde = (page: Page) =>
+  page.evaluate(
+    () =>
+      document.querySelector('.adim-dugmeleri')!.getBoundingClientRect().bottom <=
+      document.querySelector('.sekme-karti')!.getBoundingClientRect().top + 1,
+  );
+
 async function gorunur(page: Page, secici: string) {
   const kutu = await page.locator(secici).first().boundingBox();
   const vp = page.viewportSize();
@@ -134,6 +142,50 @@ for (const adres of [...konular, ...ingilizce]) {
     expect(hatalar).toEqual([]);
   });
 }
+
+// Bu adımın metni sitedeki en uzunlardandır. Masaüstünde sekme paneli sütunun en az yüzde 42'sini alır; uzun metin
+// kendi kutusunda kayar, düğmeler ekranda kalır. Telefonda sekmeler alttan açılan ayrı bir paneldir.
+test('uzun adım metni sekme panelini ezmez', async ({ page }, info) => {
+  test.skip(info.project.name === 'telefon', 'telefonda sekmeler alttan açılır');
+  await ac(page, '/en/cnn/resnet/');
+  await page.locator('.adim-cizgisi .adim-no').nth(5).click();
+  await expect(page.locator('.adim-cizgisi button').nth(5)).toHaveAttribute('aria-current', 'step');
+  const o = await page.evaluate(() => {
+    const sag = document.querySelector('.sag')!.getBoundingClientRect().height;
+    const sekme = document.querySelector('.sekme-karti')!.getBoundingClientRect().height;
+    const metin = document.querySelector('.adim-karti .aciklama')!;
+    return { oran: sekme / sag, kayar: metin.scrollHeight > metin.clientHeight };
+  });
+  expect(o.oran, 'sekme panelinin sütundaki payı').toBeGreaterThanOrEqual(0.4);
+  expect(o.kayar, 'uzun metin kendi kutusunda kayar').toBe(true);
+  expect(await gorunur(page, '.adim-dugmeleri'), 'ileri ve geri düğmeleri').toBe(true);
+  expect(await dugmelerPanelUstunde(page), 'düğmeler panelin üstünde').toBe(true);
+  expect(await gorunur(page, '.sekme-satiri'), 'sekmeler').toBe(true);
+  expect((await kaymaz(page)).y).toBeLessThanOrEqual(0);
+
+  // Metin sonuna kadar kaydırılıp sıradaki adıma geçilince yeni metin baştan başlar.
+  await page.locator('.adim-karti .aciklama').evaluate((e) => (e.scrollTop = e.scrollHeight));
+  await page.locator('.adim-karti .ileri').click();
+  await expect(page.locator('.adim-cizgisi button').nth(6)).toHaveAttribute('aria-current', 'step');
+  expect(await page.locator('.adim-karti .aciklama').evaluate((e) => e.scrollTop)).toBe(0);
+});
+
+// Alçak bir masaüstü ekranda labirentte hücre seçilince kartta kalemler ve seçim kutusu da durur. Kutu kendi
+// içinde kayar; düğmeler panelin altına girmez.
+test('alçak masaüstünde seçim kutusu düğmeleri örtmez', async ({ page }, info) => {
+  test.skip(info.project.name === 'telefon', 'telefonda sekmeler alttan açılır');
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await ac(page, '/arama/uniform-cost/');
+  const nokta = await page.locator('.labirent-sahnesi').evaluate((svg) => {
+    const p = new DOMPoint(40 + 3 * 40 + 20, 36 + 20).matrixTransform((svg as SVGSVGElement).getScreenCTM()!);
+    return { x: p.x, y: p.y };
+  });
+  await page.mouse.click(nokta.x, nokta.y);
+  await expect(page.locator('.secim-kutusu')).toContainText('Satır 1, sütun 4');
+  expect(await dugmelerPanelUstunde(page), 'düğmeler panelin üstünde').toBe(true);
+  expect(await gorunur(page, '.adim-dugmeleri'), 'ileri ve geri düğmeleri').toBe(true);
+  expect((await kaymaz(page)).y).toBeLessThanOrEqual(0);
+});
 
 test('son adımda ileri düğmesi sıradaki konuya gider', async ({ page }) => {
   await ac(page, '/arama/bfs/');
