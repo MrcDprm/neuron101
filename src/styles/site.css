@@ -1506,9 +1506,11 @@ body.masa-sayfasi .ust .nasil-dugmesi + .dil {
 }
 
 /* Metin sayfası: soldan cilde doğru hafif bir gölge, iki sayfanın birleştiği yer */
+/* Sekme paneline sütunun en az yüzde 42'si ayrılır, en çok 300 piksel: uzun bir adım metni sekmeleri tek satıra
+   ezmez. Adım metni kalan yere sığmazsa kendi kutusunda kayar. */
 .sag {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(min(42%, 300px), 1fr);
   gap: 14px;
   min-width: 0;
   min-height: 0;
@@ -1845,8 +1847,11 @@ body.masa-sayfasi .ust .nasil-dugmesi + .dil {
 }
 
 .adim-karti .aciklama {
+  flex: 0 1 auto;
+  min-height: 3em;
   margin: 0;
   max-width: 48ch;
+  overflow-y: auto;
   font-size: 1rem;
   line-height: 1.55;
 }

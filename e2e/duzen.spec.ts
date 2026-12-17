@@ -135,6 +135,26 @@ for (const adres of [...konular, ...ingilizce]) {
   });
 }
 
+// Bu adımın metni sitedeki en uzunlardandır. Masaüstünde sekme paneli sütunun en az yüzde 42'sini alır; uzun metin
+// kendi kutusunda kayar, düğmeler ekranda kalır. Telefonda sekmeler alttan açılan ayrı bir paneldir.
+test('uzun adım metni sekme panelini ezmez', async ({ page }, info) => {
+  test.skip(info.project.name === 'telefon', 'telefonda sekmeler alttan açılır');
+  await ac(page, '/en/cnn/resnet/');
+  await page.locator('.adim-cizgisi .adim-no').nth(5).click();
+  await expect(page.locator('.adim-cizgisi button').nth(5)).toHaveAttribute('aria-current', 'step');
+  const o = await page.evaluate(() => {
+    const sag = document.querySelector('.sag')!.getBoundingClientRect().height;
+    const sekme = document.querySelector('.sekme-karti')!.getBoundingClientRect().height;
+    const metin = document.querySelector('.adim-karti .aciklama')!;
+    return { oran: sekme / sag, kayar: metin.scrollHeight > metin.clientHeight };
+  });
+  expect(o.oran, 'sekme panelinin sütundaki payı').toBeGreaterThanOrEqual(0.4);
+  expect(o.kayar, 'uzun metin kendi kutusunda kayar').toBe(true);
+  expect(await gorunur(page, '.adim-dugmeleri'), 'ileri ve geri düğmeleri').toBe(true);
+  expect(await gorunur(page, '.sekme-satiri'), 'sekmeler').toBe(true);
+  expect((await kaymaz(page)).y).toBeLessThanOrEqual(0);
+});
+
 test('son adımda ileri düğmesi sıradaki konuya gider', async ({ page }) => {
   await ac(page, '/arama/bfs/');
   await page.locator('.adim-cizgisi button').last().click();
