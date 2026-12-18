@@ -1,4 +1,7 @@
+import { resolveStates } from '@root101/cekirdek';
 import { describe, expect, it } from 'vitest';
+import { YAZILMIS } from '@/lib/katalog';
+import { varsayilanGirdi } from '@/lib/konu';
 import { cevapMetni, oranlariHesapla, tarihAraligi, veriOku, type Cevap } from '@/lib/prompt-konusu';
 import adimAdim from '../icerik/14-prompt/adim-adim/konu';
 
@@ -52,14 +55,23 @@ describe('cevap metni', () => {
     expect(cevapMetni(kayit('', 'length', null), 'tr')).toBe('Model cevaba geçmeden çıkış sınırını doldurdu; tokenların hepsi akıl yürütmeye gitti.');
   });
 
-  it('kayıtlardaki hiçbir cevap sahnede boş görünmez', () => {
-    for (const modul of Object.values(DOSYALAR)) {
-      const v = veriOku(modul.default);
-      for (const turler of Object.values(v.cevaplar))
-        for (const diller of Object.values(turler))
-          for (const [dil, ogeler] of Object.entries(diller))
-            for (const tekrarlar of Object.values(ogeler)) for (const c of tekrarlar) if (c) expect(cevapMetni(c, dil as 'tr' | 'en').trim()).not.toBe('');
-    }
+  // Hesap boş metin döndürmese de bir konu cevabı kendi yolundan çizebilir. 14. ve 15. ünitenin mesaj sahnelerinde
+  // her türün her örneğinin her adımı taranır: metni olan hiçbir blok ya da balon boş kalmamalı.
+  const mesajKonulari = YAZILMIS.filter((y) => /^(14-prompt|15-yapay-zeka-araclari)\//.test(y.klasor) && y.konu.sahne.tur === 'mesaj');
+  it.each(mesajKonulari.map((y) => [y.yol, y.konu] as const))('%s sahnesinde boş blok ya da balon yok', (_, konu) => {
+    // Tür ve örnek gibi sayılı girdilerin her değeri denenir; API konusundaki kat gibi uzun bir aralıktan 11 değer.
+    const degerler = konu.girdiler.map((g) => {
+      const n = Math.round((g.max - g.min) / g.adim) + 1;
+      return n <= 50 ? Array.from({ length: n }, (_, k) => g.min + k * g.adim) : Array.from({ length: 11 }, (_, k) => g.min + Math.round(((n - 1) * k) / 10) * g.adim);
+    });
+    const girdiler = degerler.reduce<Record<string, number>[]>((liste, d, j) => liste.flatMap((o) => d.map((x) => ({ ...o, [konu.girdiler[j]!.id]: x }))), [{}]);
+    const boslar: string[] = [];
+    for (const girdi of girdiler)
+      resolveStates(konu.uret({ ...varsayilanGirdi(konu), ...girdi }).timeline).forEach((durum, adim) => {
+        for (const [id, x] of Object.entries(durum))
+          if (/^(cevap|mesaj)-/.test(id) && x && typeof x === 'object' && 'metin' in x && String(x.metin).trim() === '') boslar.push(`${JSON.stringify(girdi)} adım ${adim} ${id}`);
+      });
+    expect(boslar).toEqual([]);
   });
 
   it('adım adım konusunda sınıra takılan küçük modelin balonu nedeni söyler', () => {

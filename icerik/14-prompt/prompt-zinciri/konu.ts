@@ -5,6 +5,7 @@ import { konuTanimla } from '@/lib/konu.ts';
 import { blokYamasi, cevapYamasi, MESAJ } from '@/lib/mesaj-sahnesi.ts';
 import { ALANLAR, jsonBul, sayilar, sepetToplami, sonSayi, type Dil } from '@/lib/prompt.ts';
 import {
+  cevapMetni,
   cevapOf,
   ISTEK_SATIRLARI,
   kodSekmesi,
@@ -70,12 +71,13 @@ function hesapMetni(cevap: string | undefined, toplam: number, dil: Dil): { meti
 function halkaSahnesi(b: Baglam): StatePatch {
   const sahne: StatePatch[] = DILLER.map((d) => {
     const oge = b.ogeler[d];
-    const c = cevapOf(b.v, 'buyuk', b.tur, d, oge.id)?.c;
+    const kayit = cevapOf(b.v, 'buyuk', b.tur, d, oge.id);
+    const c = kayit?.c;
     const toplam = oge.toplam ?? 0;
     const h = hesapMetni(c, toplam, d);
     const [model, kod, sag] = HALKA_ADI[d];
     const bloklar = sigdir([
-      { baslik: model, metin: c ?? KAYIT_YOK[d], kod: true, enCok: 10 },
+      { baslik: model, metin: cevapMetni(kayit, d), kod: true, enCok: 10 },
       { baslik: kod, metin: KOD_BLOGU[d], kod: true, enCok: 4 },
     ]);
     const dogru = h.sonuc !== null && sepetToplami(c ?? '', d) === toplam;

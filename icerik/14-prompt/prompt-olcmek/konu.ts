@@ -5,6 +5,7 @@ import { blokYamasi, cevapYamasi, MESAJ, oranYamasi } from '@/lib/mesaj-sahnesi.
 import {
   bloklar,
   CEVAP_EN_COK,
+  cevapMetni,
   cevapOf,
   ISTEK_SATIRLARI,
   kodSekmesi,
@@ -68,7 +69,7 @@ function hakemSahnesi(i: number): StatePatch {
     Object.assign(
       yama,
       blokYamasi('p', d, b),
-      cevapYamasi('model', d, HAKEM_ADI[d], c?.c ?? (d === 'tr' ? 'Bu isteğin kaydı henüz yok.' : 'This request has not been recorded yet.'), { enCok: CEVAP_EN_COK }),
+      cevapYamasi('model', d, HAKEM_ADI[d], cevapMetni(c, d), { enCok: CEVAP_EN_COK }),
       yaziYamasi(`sag-${d}`, SAG.x, SAG.baslikY, o.etiket ? 'baslikNotDogru' : 'baslikNotYanlis', { hiza: 'start', boy: 'kucuk', dil: d }),
     );
   }
