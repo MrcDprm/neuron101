@@ -165,6 +165,76 @@ for (const [kok, kaymaz] of [[20, true], [24, false]] as const) {
   });
 }
 
+// Yazı boyutu büyütülmüş tarayıcıda harita açılırken de bir an bile taşmaz. Küçültme eskiden yazı tipi inince
+// yapılıyordu; o ana kadar sayfa taşıyor, kaydırma çubuğu görünüp kayboluyordu. Yazı tipi burada bilerek geç iner.
+// Sayfa her karenin çiziminden hemen sonra ölçülür: rAF içinde gönderilen mesaj o karenin çiziminden sonra işlenir.
+// Yazı tipi çizimle ölçüm arasında inerse ölçüm henüz çizilmemiş düzeni görür; o kare sayılmaz, sonraki karede
+// betik düzeni çizimden önce düzeltir. Test hem yazı tipi inerken hem indikten sonra ölçüm görmeden geçmez.
+// Yazı tipi inene kadar işletim sisteminin yedek yazı tipi kullanılır; Linux'takiler Windows'takilerden geniştir ve
+// harita en küçük ölçekte bile sığmayabilir. Betiğin sözü şudur: küçültme payı kalmışken taşan bir kare çizilmez.
+// Yazı tipi indikten sonra sayfa bu boyutlarda hiç taşmaz.
+// Önizleme sunucusu önce ısıtılır, ilk açılışın yavaşlığı ilk çizimi yazı tipinin inişine kaydırmasın.
+// Boyutlar, üstteki testte o yazı boyutunda tek ekrana sığması beklenen en küçük ekranlardır.
+for (const [kok, width, height] of [[18, 1536, 695], [20, 1920, 870]] as const) {
+  test(`kök yazı ${kok} piksel olunca ana sayfa açılırken taşmaz`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'masaustu', 'boyutlar elle veriliyor');
+    await page.setViewportSize({ width, height });
+    for (const adres of ['/', '/en']) expect((await page.request.get(adres)).ok()).toBe(true);
+    // Yönlendirme açıkken tarayıcı önbelleği kapalıdır; yazı tipi her açılışta gecikmeyle iner.
+    await page.route(/\.woff2$/, async (r) => {
+      await new Promise((bitti) => setTimeout(bitti, 1000));
+      await r.continue();
+    });
+    await page.addInitScript((px) => {
+      new MutationObserver((_, o) => {
+        if (!document.documentElement) return;
+        document.documentElement.style.fontSize = `${px}px`;
+        o.disconnect();
+      }).observe(document, { childList: true });
+      const olcumler: { tasma: number; olcek: number; iniyor: boolean }[] = [];
+      // ResizeObserver loop uyarısı konsola düşmez, yalnızca penceredeki hata olayı olarak görünür.
+      const hatalar: string[] = [];
+      Object.assign(window, { olcumler, hatalar });
+      addEventListener('error', (o) => hatalar.push(o.message));
+      const inen = () => [...document.fonts].filter((f) => f.status === 'loaded').length;
+      let kareBasi = 0;
+      const kanal = new MessageChannel();
+      kanal.port1.onmessage = () => {
+        const dizin = document.querySelector<HTMLElement>('.pafta-dizin');
+        if (!dizin || inen() !== kareBasi) return;
+        olcumler.push({
+          tasma: document.documentElement.scrollHeight - innerHeight,
+          olcek: Number(dizin.style.getPropertyValue('--olcek') || 1),
+          iniyor: document.fonts.status === 'loading',
+        });
+      };
+      const bas = performance.now();
+      const dongu = () => {
+        kareBasi = inen();
+        kanal.port2.postMessage(0);
+        if (performance.now() - bas < 3000) requestAnimationFrame(dongu);
+      };
+      requestAnimationFrame(dongu);
+    }, kok);
+    type Sayfa = { olcumler: { tasma: number; olcek: number; iniyor: boolean }[]; hatalar: string[] };
+    for (const adres of ['/', '/en']) {
+      await page.goto(adres);
+      await page.waitForFunction(() => document.fonts.status === 'loaded');
+      await page.waitForTimeout(300);
+      const { olcumler, hatalar } = await page.evaluate(() => {
+        const { olcumler, hatalar } = window as unknown as Sayfa;
+        return { olcumler, hatalar };
+      });
+      expect(olcumler.filter((o) => o.iniyor).length, `${adres} yazı tipi inerken ölçülen kare`).toBeGreaterThan(0);
+      expect(olcumler.filter((o) => !o.iniyor).length, `${adres} yazı tipi indikten sonra ölçülen kare`).toBeGreaterThan(0);
+      const payVarkenTasan = olcumler.filter((o) => o.tasma > 0 && o.olcek > 0.801);
+      expect(payVarkenTasan, `${adres} küçültme payı varken taşan kareler`).toEqual([]);
+      expect(olcumler.at(-1)?.tasma, `${adres} yazı tipi indikten sonra taşma`).toBeLessThanOrEqual(0);
+      expect(hatalar, `${adres} penceredeki hatalar`).toEqual([]);
+    }
+  });
+}
+
 test('telefonda kutucuk yazıları üst üste binmez', async ({ page }, info) => {
   test.skip(info.project.name !== 'telefon', 'yalnızca telefon');
   await page.goto('/');

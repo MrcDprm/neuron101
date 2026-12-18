@@ -5,6 +5,8 @@ import { YAZILMIS, yazildiMi } from '@/lib/katalog.ts';
 import { siteAdresi } from '@/lib/adres.ts';
 import { anaSayfaVerisi } from '@/lib/yapisalVeri.ts';
 import { konuAdresi, TOPLAM_KONU, UNITELER, type Dil } from '@/lib/yol.ts';
+import { createHash } from 'node:crypto';
+import sigdirHam from '@/lib/pafta-sigdir.js?raw';
 
 interface Props {
   dil: Dil;
@@ -14,6 +16,11 @@ interface Props {
 // ve bütün konular tek ekranda, kaydırmadan görünür. Dar ekranda paftalar kutucuk olur; birine dokununca konuları
 // alttan açılan bir panelde çıkar. Panel :target ile açılır, JavaScript gerekmez.
 const { dil } = Astro.props;
+// Satır içi betiğin özeti sayfanın CSP'sine eklenir; Astro yalnızca kendi işlediği betiklerin özetini kendisi yazar.
+// Tarayıcı özeti satır sonlarını LF'ye çevirerek hesaplar. Windows'ta git dosyayı CRLF ile çıkarabildiği için
+// metin önce LF'ye çevrilir; yoksa iki özet tutmaz ve betik engellenir.
+const sigdirBetigi = sigdirHam.replace(/\r\n?/g, '\n');
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(sigdirBetigi).digest('base64')}`);
 
 const METIN = {
   tr: {
@@ -231,28 +238,7 @@ const esyukselti = [...tepe(260, 300, 300, 200, 7, 0.3), ...tepe(980, 160, 330, 
     </div>
     <a class="pafta-perdesi" href="#" tabindex="-1" aria-hidden="true"></a>
   </main>
+
+  {/* Haritayı ilk çizimden önce ekrana sığdıran betik; ayrıntısı dosyanın başında */}
+  <script is:inline slot="sayfa-sonu" set:html={sigdirBetigi} />
 </Temel>
-
-<script>
-  // Düzen 16 piksellik varsayılan yazı boyutuna göre ölçüldü. Tarayıcıda yazı boyutu büyütülmüşse, ör. Chrome'da
-  // Büyük ya da Windows'ta metin boyutu, konular tek ekrana sığmayabilir. O zaman harita yazısı yüzde 2'lik
-  // adımlarla en fazla yüzde 20 küçültülür. Yine sığmazsa sayfa kayar; çerçeve yazıyla birlikte büyür.
-  const dizin = document.querySelector<HTMLElement>('.pafta-dizin');
-  const kutular = document.querySelector<HTMLElement>('.pafta-kutular');
-  const tasiyor = () => document.documentElement.scrollHeight > window.innerHeight;
-
-  function sigdir() {
-    if (!dizin || !kutular) return;
-    dizin.style.removeProperty('--olcek');
-    // Kutucuk düzeninde konular alttan açılan panelde, ölçek gerekmez.
-    if (getComputedStyle(kutular).display !== 'none') return;
-    for (let adim = 1; adim <= 10 && tasiyor(); adim++) dizin.style.setProperty('--olcek', (1 - adim * 0.02).toFixed(2));
-  }
-
-  void document.fonts.ready.then(sigdir);
-  let bekleyen = 0;
-  window.addEventListener('resize', () => {
-    cancelAnimationFrame(bekleyen);
-    bekleyen = requestAnimationFrame(sigdir);
-  });
-</script>

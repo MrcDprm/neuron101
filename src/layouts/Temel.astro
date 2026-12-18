@@ -110,6 +110,8 @@ const DIL_ADI = { tr: 'Türkçe', en: 'English' } as const;
     <footer class="alt-bilgi">
       © <span data-yil>2026</span> <a href="https://www.miracdeprem.com" target="_blank" rel="noopener">Miraç Deprem</a>
     </footer>
+    {/* Sayfanın bütün içeriği ayrıştırıldıktan sonra, ilk çizimden önce çalışması gereken satır içi betikler */}
+    <slot name="sayfa-sonu" />
     <script>
       // Alt bilgideki yıl sayfanın açıldığı yıldan gelir.
       for (const yil of document.querySelectorAll('[data-yil]')) yil.textContent = String(new Date().getFullYear());
