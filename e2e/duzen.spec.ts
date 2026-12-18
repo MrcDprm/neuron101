@@ -187,6 +187,65 @@ test('alçak masaüstünde seçim kutusu düğmeleri örtmez', async ({ page }, 
   expect((await kaymaz(page)).y).toBeLessThanOrEqual(0);
 });
 
+// Sahnenin altındaki ekler iki temada da okunur. Her yazı, gerçekte üstünde durduğu zemine göre ölçülür: zemin,
+// yazının atalarındaki boyalı arka planlar dıştan içe üst üste çizilerek bulunur. Renkler 1 piksellik bir tuvale
+// boyanıp geri okunur; tarayıcı her renk biçimini ve yarı saydamlığı kendisi çözer. Yazı için en az 4,5 kat,
+// bağlantı alt çizgisi için en az 3 kat kontrast istenir.
+for (const tema of ['light', 'dark'] as const) {
+  test(`${tema === 'dark' ? 'koyu' : 'açık'} temada cevabın tamamı ve ekler okunur`, async ({ page }, info) => {
+    await page.emulateMedia({ colorScheme: tema });
+    await ac(page, '/prompt/acik-talimat/');
+    // Cevabı olan ilk adıma gidilir; telefonda ekler kutusu kapalı gelir, önce o açılır.
+    const adimlar = page.locator('.adim-cizgisi button');
+    const sayi = await adimlar.count();
+    for (let i = 0; i < sayi && (await page.locator('.cevap-tamami').count()) === 0; i++) await adimlar.nth(i).click();
+    if (info.project.name === 'telefon') await page.locator('.sahne-ekleri > summary').click();
+    await page.locator('.cevap-tamami > summary').click();
+    await expect(page.locator('.cevap-metni pre').first()).toBeVisible();
+    const sonuc = await page.evaluate(() => {
+      const tuval = document.createElement('canvas');
+      tuval.width = tuval.height = 1;
+      const c = tuval.getContext('2d', { willReadFrequently: true })!;
+      // Verilen renkler sırayla, alttakinin üstüne boyanır; ortaya çıkan pikselin bağıl parlaklığı döner.
+      const boya = (renkler: string[]) => {
+        c.fillStyle = '#fff';
+        c.fillRect(0, 0, 1, 1);
+        for (const r of renkler) {
+          c.fillStyle = r;
+          c.fillRect(0, 0, 1, 1);
+        }
+        const [r, g, b] = c.getImageData(0, 0, 1, 1).data;
+        const k = (v: number) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * k(r) + 0.7152 * k(g) + 0.0722 * k(b);
+      };
+      const zeminler = (o: Element) => {
+        const z: string[] = [];
+        for (let e: Element | null = o; e; e = e.parentElement) z.unshift(getComputedStyle(e).backgroundColor);
+        return z;
+      };
+      const oran = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      const secici = '.cevap-tamami summary, .cevap-metni pre, .cevap-basligi, .sahne-ekleri > summary, .istem-notu, .istem-dugmeleri a, .istem-dugmeleri button';
+      const ogeler = [...document.querySelectorAll<HTMLElement>(secici)].filter((o) => o.getClientRects().length > 0);
+      const zayif: { o: string; olcu: string; oran: number }[] = [];
+      for (const o of ogeler) {
+        const z = zeminler(o);
+        const zemin = boya(z);
+        const s = getComputedStyle(o);
+        const yazi = oran(boya([...z, s.color]), zemin);
+        if (yazi < 4.5) zayif.push({ o: o.className || o.tagName, olcu: 'yazı', oran: yazi });
+        if (o.tagName === 'A' && s.textDecorationLine.includes('underline')) {
+          const cizgi = oran(boya([...z, s.textDecorationColor]), zemin);
+          if (cizgi < 3) zayif.push({ o: o.className || o.tagName, olcu: 'alt çizgi', oran: cizgi });
+        }
+      }
+      return { sayi: ogeler.length, zayif };
+    });
+    // Not, iki bağlantı ve düğme hiç ölçülmeden test geçmesin diye ölçülen parça sayısına da bakılır.
+    expect(sonuc.sayi, 'ölçülen parça sayısı').toBeGreaterThanOrEqual(6);
+    expect(sonuc.zayif, 'yazı ve alt çizgi zeminine karşı okunur').toEqual([]);
+  });
+}
+
 test('son adımda ileri düğmesi sıradaki konuya gider', async ({ page }) => {
   await ac(page, '/arama/bfs/');
   await page.locator('.adim-cizgisi button').last().click();
