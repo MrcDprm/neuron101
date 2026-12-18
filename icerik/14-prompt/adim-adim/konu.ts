@@ -5,6 +5,7 @@ import { konuTanimla } from '@/lib/konu.ts';
 import { blokYuksekligi, cevapYamasi, MESAJ } from '@/lib/mesaj-sahnesi.ts';
 import { sayilar, sonSayi, type Dil } from '@/lib/prompt.ts';
 import {
+  cevapMetni,
   cevapOf,
   ISTEK_SATIRLARI,
   kodSekmesi,
@@ -52,17 +53,17 @@ function akilSahnesi({ v, tur, ogeler }: Baglam, temel: StatePatch): StatePatch 
   const sahne: StatePatch = Object.fromEntries(Object.entries(temel).filter(([id]) => !id.startsWith('cevap-')));
   for (const d of DILLER) {
     const c = cevapOf(v, BUYUK, tur, d, ogeler[d].id);
-    const cevapMetni = c?.c ?? KAYIT_YOK[d];
+    const cevapYazisi = cevapMetni(c, d);
     const akilMetni = c ? c.a || AKIL_YOK[d] : KAYIT_YOK[d];
     const modelAdi = MODEL_ADI[d][BUYUK] ?? BUYUK;
-    const cevapH = blokYuksekligi({ baslik: modelAdi, metin: cevapMetni, enCok: 3 }, MESAJ.sagGenislik);
+    const cevapH = blokYuksekligi({ baslik: modelAdi, metin: cevapYazisi, enCok: 3 }, MESAJ.sagGenislik);
     const yer = MESAJ.alt - MESAJ.ust - MESAJ.aralik - cevapH;
     const enCok = Math.max(1, Math.floor((yer - 2 * METIN.pay) / METIN.satir));
     const akilH = blokYuksekligi({ baslik: AKIL_ADI[d], metin: akilMetni, enCok }, MESAJ.sagGenislik);
     Object.assign(
       sahne,
       cevapYamasi('akil', d, AKIL_ADI[d], akilMetni, { enCok }),
-      cevapYamasi('model', d, modelAdi, cevapMetni, { y: MESAJ.ust + akilH + MESAJ.aralik, enCok: 3, vurgular: c ? vurgu(c.c, ogeler[d]) : [] }),
+      cevapYamasi('model', d, modelAdi, cevapYazisi, { y: MESAJ.ust + akilH + MESAJ.aralik, enCok: 3, vurgular: c ? vurgu(c.c, ogeler[d]) : [] }),
     );
   }
   return { ...sahne, ...yaziYamasi('sag', MESAJ.sag, 22, 'baslikAkil', { hiza: 'start', boy: 'kucuk' }) };
