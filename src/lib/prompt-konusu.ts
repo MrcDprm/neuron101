@@ -3,6 +3,7 @@ import type { Vurgu } from '@/components/sahneler/MesajSahnesi.tsx';
 import type { Girdi, KodSekmesi, Uretim } from './konu.ts';
 import { yaziYamasi } from './bant-sahnesi.ts';
 import { METIN } from '@/components/sahneler/MesajSahnesi.tsx';
+import { doldur } from './bicim.ts';
 import { blokYamasi, blokYuksekligi, cevapYamasi, MESAJ, oranYamasi, type Blok, type OranOgesi } from './mesaj-sahnesi.ts';
 import * as P from './prompt.ts';
 
@@ -71,6 +72,29 @@ export const MODEL_ADI: Readonly<Record<Dil, Readonly<Record<string, string>>>> 
   en: { buyuk: 'Large model', kucuk: 'Small model' },
 };
 const KAYIT_YOK: Readonly<Record<Dil, string>> = { tr: 'Bu isteğin kaydı henüz yok.', en: 'This request has not been recorded yet.' };
+
+// Cevabı boş kayıtların yerine yazılan metinler. Akıl yürüten model çıkış sınırını cevaba geçmeden doldurabilir;
+// API o zaman boş cevapla length döndürür. Boş balon yerine bu söylenir.
+const BOS_CEVAP: Readonly<Record<Dil, { readonly sinir: string; readonly sinirSayisiz: string; readonly bos: string }>> = {
+  tr: {
+    sinir: 'Model cevaba geçmeden {k:b} tokenlık çıkış sınırını doldurdu; tokenların hepsi akıl yürütmeye gitti.',
+    sinirSayisiz: 'Model cevaba geçmeden çıkış sınırını doldurdu; tokenların hepsi akıl yürütmeye gitti.',
+    bos: 'Model boş bir cevap döndürdü.',
+  },
+  en: {
+    sinir: 'The model filled its output limit of {k:b} tokens before it started the answer; all of them went to reasoning.',
+    sinirSayisiz: 'The model filled its output limit before it started the answer; all of its tokens went to reasoning.',
+    bos: 'The model returned an empty answer.',
+  },
+};
+
+// Sahnede gösterilen cevap metni: kayıt yoksa bunu, cevap boşsa nedenini söyler. Puanlama her zaman ham cevabı okur.
+export function cevapMetni(c: Cevap | null, d: Dil): string {
+  if (!c) return KAYIT_YOK[d];
+  if (c.c.trim()) return c.c;
+  if (c.b !== 'length') return BOS_CEVAP[d].bos;
+  return c.k === null ? BOS_CEVAP[d].sinirSayisiz : doldur(BOS_CEVAP[d].sinir, { k: c.k }, d);
+}
 
 // Ölçüler: scripts/prompt_ozetle.py'deki olcu'nun eşi. Bir ölçü bir örnek için anlamsızsa sözlüğe girmez.
 export function olcu(slug: string, tur: string, cevap: string, oge: Oge, dil: Dil, belgeSayilari: readonly number[]): Record<string, boolean | number> {
@@ -321,7 +345,7 @@ export function promptUret(a: PromptKonusuAyari, girdi: Readonly<Record<string, 
   const ikiDil = (f: (d: Dil) => StatePatch): StatePatch => Object.assign({}, ...DILLER.map(f));
   const cevap = (d: Dil, model: string): StatePatch => {
     const c = cevapOf(v, model, tur, d, ogeler[d].id);
-    const metin = c?.c ?? KAYIT_YOK[d];
+    const metin = cevapMetni(c, d);
     return cevapYamasi('model', d, a.modelAdi?.(model, tur, d) ?? MODEL_ADI[d][model] ?? model, metin, { kod: a.kod?.(tur) ?? false, enCok: CEVAP_EN_COK, vurgular: c && a.vurgu ? a.vurgu(c.c, ogeler[d], d, tur) : [] });
   };
   const baslik = (sol: string, sag?: string): StatePatch => ({
@@ -347,7 +371,7 @@ export function promptUret(a: PromptKonusuAyari, girdi: Readonly<Record<string, 
   // Puan yazıları büyük modelin cevabının hemen altındadır; cevabın boyu dile göre değiştiği için her dilin kendi yazısı var.
   const puanYazilari = ikiDil((d) => {
     if (!kayitli(d)) return {};
-    const y = MESAJ.ust + cevapYuksekligi(a.modelAdi?.(buyuk!, tur, d) ?? MODEL_ADI[d][buyuk!] ?? '', cevapOf(v, buyuk!, tur, d, ogeler[d].id)?.c ?? KAYIT_YOK[d], a.kod?.(tur) ?? false) + SAG.satir;
+    const y = MESAJ.ust + cevapYuksekligi(a.modelAdi?.(buyuk!, tur, d) ?? MODEL_ADI[d][buyuk!] ?? '', cevapMetni(cevapOf(v, buyuk!, tur, d, ogeler[d].id), d), a.kod?.(tur) ?? false) + SAG.satir;
     return {
       ...yaziYamasi(`puan-${d}`, SAG.x, y, 'puan', { hiza: 'start', boy: 'kucuk', dil: d }),
       ...yaziYamasi(`puanIki-${d}`, SAG.x, y + SAG.satir, 'puanIki', { hiza: 'start', boy: 'kucuk', dil: d }),
