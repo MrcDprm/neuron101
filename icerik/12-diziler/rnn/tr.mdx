@@ -68,31 +68,31 @@ cozumluSoru:
 sorular:
   - soru: "RNN'de ağırlıklar adımdan adıma nasıl değişir?"
     secenekler:
+      - Her adımda öğrenme oranı kadar küçülür
       - "Değişmez, her adımda aynı ağırlıklar kullanılır"
-      - "Her adımın kendi ağırlıkları vardır"
-      - "Her adımda yarıya iner"
-    dogru: 0
+      - Her adımın dizideki yerine göre kendi ağırlıkları vardır
+    dogru: 1
     aciklama: "Aynı hücre her adımda çalışır. Parametre sayısı bu yüzden dizinin uzunluğuna bağlı değildir."
   - soru: "Gizli durum ne taşır?"
     secenekler:
+      - Yalnızca en son okunan kelimenin gömme vektörünü
+      - Sözlükteki her kelime için bir olasılığı
       - "O ana kadar okunan kelimelerden süzülmüş bilgiyi"
-      - "Yalnızca son kelimeyi"
-      - "Sözlüğün tamamını"
-    dogru: 0
+    dogru: 2
     aciklama: "Gizli durum her adımda önceki gizli durumdan ve yeni kelimeden hesaplanır; aynı kelime farklı bağlamda farklı gizli durum verir."
   - soru: "İlk adımda önceki gizli durum nedir?"
     secenekler:
-      - "Sıfır vektörü"
       - "Rastgele bir vektör"
+      - "Sıfır vektörü"
       - "Son kelimenin gömmesi"
-    dogru: 0
+    dogru: 1
     aciklama: "PyTorch'un nn.RNN'i de başlangıç durumu verilmezse sıfırla başlar."
   - soru: "Dil modeli olarak RNN her adımda ne üretir?"
     secenekler:
+      - Cümlenin o ana kadarki çevirisi
       - "Sözlükteki her kelime için bir olasılık"
-      - "Tek bir kelime"
-      - "Cümlenin çevirisi"
-    dogru: 0
+      - Sözlükten seçilmiş tek bir sonraki kelime
+    dogru: 1
     aciklama: "Çıkış katmanı ve softmax sözlüğün tamamı üstünde bir dağılım verir. Kelime seçmek ayrı bir adımdır; ünitenin sonundaki dil modeli konusu bunu anlatır."
 kaynaklar:
   - eser: "Elman, Cognitive Science, 1990"

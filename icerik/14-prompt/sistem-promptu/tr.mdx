@@ -75,31 +75,31 @@ cozumluSoru:
 sorular:
   - soru: "Bir uygulamada sistem promptunu kim yazar?"
     secenekler:
+      - Sohbet eden kullanıcı, ilk mesajında
+      - Model kendisi, ilk cevabından önce
       - "Uygulamayı yapan geliştirici"
-      - "Sohbet eden kullanıcı"
-      - "Model kendisi"
-    dogru: 0
+    dogru: 2
     aciklama: "Sistem promptu uygulamanın parçasıdır ve her sohbetin başına konur. Kullanıcı yalnızca kendi mesajlarını yazar."
   - soru: "Model sistem mesajını kullanıcı mesajından nasıl ayırır?"
     secenekler:
-      - "Sohbet şablonu rolleri özel tokenlarla işaretler ve model bu işaretlerle eğitilmiştir"
-      - "Sistem mesajı ayrı bir modele gider"
-      - "Sistem mesajı modelin ağırlıklarına yazılır"
-    dogru: 0
+      - Sistem mesajı her istekte modelin ağırlıklarına yazılır
+      - Şablon rolleri özel tokenlarla işaretler, model bu işaretlerle eğitilir
+      - Sistem mesajı önce ayrı bir modele gider, onun çıktısı sonra cevaba eklenir
+    dogru: 1
     aciklama: "1. konudaki gibi bütün mesajlar tek bir token dizisi olur. Rolleri şablonun özel tokenları ayırır; sistem talimatına öncelik vermek eğitimde öğrenilir."
   - soru: "Bu konuda kod cevabın dilini nasıl buldu?"
     secenekler:
       - "İki dilin sık kelimelerini ve Türkçe harfleri sayarak"
-      - "Cevabı başka bir dil modeline sorarak"
-      - "Cevabın ilk kelimesine bakarak"
+      - Cevabın ilk kelimesine ve noktalama işaretlerine bakarak
+      - Cevabı başka bir dil modeline sorup onun kararını alarak
     dogru: 0
     aciklama: "Kısa cevaplar için yeterli, basit bir kuraldır. Genel bir dil tanıyıcı değildir; iki dilin karıştığı bir cevapta yanılabilir."
   - soru: "Kuralı sistem promptuna yazmanın bir uygulamadaki yararı nedir?"
     secenekler:
-      - "Kural bir kez yazılır, her sohbete uygulanır ve kullanıcının mesajlarıyla karışmaz"
-      - "Model daha hızlı cevap verir"
-      - "Kural modelin ağırlıklarına kalıcı olarak girer"
-    dogru: 0
+      - Kural modelin ağırlıklarına kalıcı olarak girer ve unutulmaz
+      - Kural bir kez yazılır, her sohbete uygulanır, kullanıcı mesajıyla karışmaz
+      - Model sistem promptunu önceden okuduğu için her mesaja daha hızlı cevap verir
+    dogru: 1
     aciklama: "Sistem promptu her istekte yeniden gönderilir ve ağırlıkları değiştirmez. Yararı, kuralın yerinin ve sahibinin belli olmasıdır."
 kaynaklar:
   - eser: "Wallace ve diğerleri, The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions, arXiv, 2024"

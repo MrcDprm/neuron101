@@ -70,29 +70,29 @@ sorular:
   - soru: "What does the attention decoder get from the encoder at every step?"
     secenekler:
       - "A weighted average of all hidden states"
-      - "Only the last hidden state"
-      - "The next word of the Turkish sentence"
+      - The embedding of the next Turkish word
+      - Only the last hidden state of the encoder
     dogru: 0
     aciklama: "The weights are computed again at every step; the context vector is the average of all encoder states with these weights."
   - soru: "What do the values in one row of the heat map add up to?"
     secenekler:
-      - "100, because the weights come from softmax and are multiplied by 100"
-      - "The number of Turkish tokens in the row"
-      - "Something different in every row"
+      - 100, because the softmax output is multiplied by 100 for display
+      - The number of Turkish tokens in the row, as each token adds one point
+      - It differs per row, because the scores are not normalized
     dogru: 0
     aciklama: "The output of softmax adds up to 1; the cells show it multiplied by 100. Because of rounding the written numbers may add up to 99 or 101."
   - soru: "Why does the weight in a verb row often fall on the token right after the Turkish verb?"
     secenekler:
-      - "The encoder runs in one direction, so that token's state also holds the verb"
-      - "Because softmax gives extra weight to the rightmost token"
-      - "Because every sentence ends with a full stop"
+      - The encoder reads left to right, so the state there also holds the verb
+      - Because the decoder shifts one token right of where it looked at the previous step
+      - Because softmax gives extra weight to tokens on the right by their position
     dogru: 0
     aciklama: "The encoder state at a token summarises all words read up to that token. The state of the conjunction or the full stop after the verb also carries the verb."
   - soru: "Why is Bahdanau's attention called additive attention?"
     secenekler:
-      - "The score adds the two transformed states and passes them through tanh"
-      - "Because the weights add up to 1"
-      - "Because the decoder adds one word at every step"
+      - The score is computed from the sum of the two transformed states
+      - Because the decoder adds one word to the translation at every step
+      - Because the attention weights in every row add up to 1
     dogru: 0
     aciklama: "The score is v · tanh(W s + U h + b). The attention in the transformer uses the dot product of two vectors instead."
 kaynaklar:

@@ -68,24 +68,24 @@ cozumluSoru:
 sorular:
   - soru: "Öğrenme oranı çok küçük seçilirse ne olur?"
     secenekler:
-      - "Kayıp patlar"
+      - Kayıp her adımda büyüyerek patlar
       - "Eğitim çok yavaş ilerler"
       - "Model hiç değişmez"
     dogru: 1
     aciklama: "Her adım kısa olur; dibe varmak için çok sayıda adım gerekir."
   - soru: "Kayıp eğitim boyunca büyüyorsa ilk şüphelenilecek şey nedir?"
     secenekler:
+      - "Öğrenme oranı çok küçük"
       - "Öğrenme oranı çok büyük"
       - "Veri çok fazla"
-      - "Öğrenme oranı çok küçük"
-    dogru: 0
+    dogru: 1
     aciklama: "Büyük adımlar dibi aşıp karşı yamaçta daha yükseğe çıkar, kayıp her adımda artar."
   - soru: "Bu konudaki kayıpta lr = 0,5 ne olur?"
     secenekler:
-      - "Ağırlık tek adımda dibe iner"
-      - "Ağırlık uzaklaşır"
+      - Ağırlık her adımda dipten uzaklaşır
       - "Ağırlık hiç hareket etmez"
-    dogru: 0
+      - "Ağırlık tek adımda dibe iner"
+    dogru: 2
     aciklama: "Çarpan 1 − 2 · 0,5 = 0. İlk adımdan sonra dibe uzaklık sıfır olur."
 kaynaklar:
   - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"

@@ -97,10 +97,10 @@ cozumluSoru:
 sorular:
   - soru: "If a 3 × 3 convolution without padding is applied to a 16 × 16 input, how big is the map?"
     secenekler:
-      - "14 × 14"
       - "16 × 16"
+      - "14 × 14"
       - "13 × 13"
-    dogru: 0
+    dogru: 1
     aciklama: "A 3 × 3 filter fits in only 16 − 3 + 1 = 14 positions in a row."
   - soru: "Where do the weights of the filters in a convolutional layer come from?"
     secenekler:
@@ -111,16 +111,16 @@ sorular:
     aciklama: "Filters are updated to reduce the loss like the network's other weights. Learned filters often look like hand-written edge filters."
   - soru: "What does weight sharing mean?"
     secenekler:
+      - All filters in the layer share exactly the same weight values
+      - Neighboring layers copy their weights to each other
       - "The same filter is used at every position in the image"
-      - "All filters have the same weights"
-      - "Layers copy their weights to each other"
-    dogru: 0
+    dogru: 2
     aciklama: "That is why the parameter count does not depend on the input size, and a pattern is found by the same filter wherever it is."
   - soru: "What does ReLU do to a map?"
     secenekler:
-      - "It zeroes negative values and leaves positive ones unchanged"
-      - "It halves the map's size"
-      - "It squeezes values between 0 and 1"
+      - It zeroes negative values and keeps positive ones
+      - It halves both the width and the height of the map
+      - It squeezes all values smoothly between 0 and 1
     dogru: 0
     aciklama: "Shrinking the size is pooling; squeezing between 0 and 1 is the sigmoid."
 kaynaklar:

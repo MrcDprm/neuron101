@@ -113,30 +113,30 @@ cozumluSoru:
 sorular:
   - soru: "Hatırlama görevinde kayıp hangi adımda hesaplanır?"
     secenekler:
-      - "Yalnızca son adımda"
       - "Her adımda"
       - "Yalnızca ilk adımda"
-    dogru: 0
+      - "Yalnızca son adımda"
+    dogru: 2
     aciklama: "Cevap yalnızca soru adımında istenir. İlk adımın ağırlıklara etkisi, gradyanın son adımdan oraya kadar geri akmasıyla ölçülür."
   - soru: "Gradyan bir adım geri giderken hangi iki şeyle çarpılır?"
     secenekler:
+      - Girdi ağırlıkları W_ih ve çıkış katmanının ağırlıkları
+      - Öğrenme oranı ve o adımdaki kaybın değeri
       - "tanh'ın türevi 1 − h² ve W_hh'nin devriği"
-      - "Öğrenme oranı ve kayıp"
-      - "Girdi ve çıkış ağırlıkları"
-    dogru: 0
+    dogru: 2
     aciklama: "δh_t−1 = W_hhᵀ ((1 − h_t²) ⊙ δh_t). İkisi de her adımda yeniden çarpılır; çarpan 1'den küçükse gradyan söner, büyükse büyür."
   - soru: "Bu konudaki RNN'de W_hh'yi 2 ile çarpmak gradyana ne yapar?"
     secenekler:
       - "tanh daha çok doyduğu için gradyan daha hızlı söner"
-      - "Gradyan patlar"
-      - "Hiçbir şey değişmez"
+      - Ağırlık büyüdüğü için gradyan her adımda iki katına çıkıp patlar
+      - Hiçbir şey değişmez, tanh bu büyüklüğü dengeler
     dogru: 0
     aciklama: "Büyük ağırlık gizli durumu artı ya da eksi 1'e iter; 1 − h² sıfıra yaklaşır ve bu çarpan matrisin büyümesinden daha hızlı küçülür. Patlama yalnızca ağ doyumda değilken olur."
   - soru: "Gradyan kırpma ne yapar?"
     secenekler:
       - "Normu eşiği aşan gradyanı aynı yönde eşiğe kadar küçültür"
-      - "Küçük gradyanları büyütür"
-      - "Gradyanın işaretini çevirir"
+      - Eşiği aşan gradyanın işaretini çevirip adımı tersine çevirir
+      - Normu eşiğin altında kalan gradyanları eşiğe kadar büyütür
     dogru: 0
     aciklama: "Kırpma yalnızca adımın boyunu sınırlar. Kaybolan gradyanı düzeltmez; onun için LSTM ve GRU gibi yapılar gerekir."
 kaynaklar:

@@ -74,24 +74,24 @@ cozumluSoru:
 sorular:
   - soru: How is mutation done on a chromosome made of numbers?
     secenekler:
-      - The gene is flipped
+      - The gene is set to zero, switching the weight off
+      - The gene is flipped like a bit, 0 becomes 1
       - A small random number is added to the gene
-      - The gene is set to zero
-    dogru: 1
+    dogru: 2
     aciklama: Flipping only makes sense for bits. A number gene is shifted a little.
   - soru: What is the advantage of training by evolution over backpropagation?
     secenekler:
-      - It is always faster
-      - It needs no derivative
-      - It uses fewer weights
+      - It needs fewer weights in the network
+      - It needs no derivative of the loss
+      - It reaches a good network in fewer steps
     dogru: 1
     aciklama: Evolution only looks at fitness. A model or a reward that cannot be differentiated can still be trained by evolution.
   - soru: Why does elitism stop the best fitness from dropping?
     secenekler:
-      - Because the best individual passes to the next generation unchanged
-      - Because it turns off mutation
-      - Because it grows the population
-    dogru: 0
+      - Because it deletes weak individuals before each selection
+      - Because the best one moves to the next generation unchanged
+      - Because it lowers the mutation rate across the whole generation
+    dogru: 1
     aciklama: Crossover and mutation can ruin a good individual. Elitism keeps an untouched copy of the best one.
 kaynaklar:
   - eser: "Montana and Davis, Training feedforward neural networks using genetic algorithms, IJCAI, 1989"

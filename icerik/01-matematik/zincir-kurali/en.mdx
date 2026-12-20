@@ -61,22 +61,22 @@ sorular:
   - soru: If du/dx = 2 and dy/du = 5, what is dy/dx?
     secenekler:
       - "7"
-      - "10"
       - "2.5"
-    dogru: 1
+      - "10"
+    dogru: 2
     aciklama: In the chain rule the rates multiply, they do not add, 5 · 2 = 10.
   - soru: How does backpropagation use the chain rule?
     secenekler:
-      - It carries the derivative of the loss through the layers from the end back, multiplying as it goes
-      - It changes every weight at random
-      - It only updates the last layer
+      - It multiplies the loss derivative back through the layers
+      - It only differentiates the last layer and leaves earlier ones alone
+      - It changes each weight at random and keeps the change if loss drops
     dogru: 0
     aciklama: The local derivative of each layer is multiplied by the next one; that way the derivative of the loss with respect to the first layer's weights is found too.
   - soru: What happens if the ratio of the middle gear is 0?
     secenekler:
-      - y still turns
       - y does not turn at all, dy/dx = 0
-    dogru: 1
+      - y still turns as fast as x, dy/dx = 1
+    dogru: 0
     aciklama: If any rate in the product is zero the result is zero. The vanishing gradient problem in neural networks is similar.
 kaynaklar:
   - eser: Deisenroth, Faisal and Ong, Mathematics for Machine Learning, Cambridge University Press, 2020

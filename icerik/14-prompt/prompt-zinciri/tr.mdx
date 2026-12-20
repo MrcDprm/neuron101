@@ -93,31 +93,31 @@ cozumluSoru:
 sorular:
   - soru: "Bu konudaki zincirin ikinci halkası nedir?"
     secenekler:
-      - "Toplamı bulan ikinci bir model isteği"
       - "Listedeki satır tutarlarını toplayan kod"
-      - "Listeyi okuyan bir insan"
-    dogru: 1
+      - Listeye bakıp toplamı bulan ikinci bir model isteği
+      - Listeyi okuyup toplamı elle hesaplayan bir insan
+    dogru: 0
     aciklama: "Model yalnızca listeyi çıkarır. Toplama kodla yapılır; kod aynı listeden her seferinde aynı toplamı bulur."
   - soru: "Zincir türünde bir yazışma için modele kaç istek gider?"
     secenekler:
       - "Bir: modelden yalnızca liste istenir"
-      - "İki: biri liste, biri toplam için"
-      - "Listede kaç satır varsa o kadar"
+      - "İki: biri listeyi, biri toplamı bulmak için"
+      - Listede kaç satır varsa o kadar istek
     dogru: 0
     aciklama: "Zincirin ilk halkası tek bir model isteğidir. İkinci halka kod olduğu için ikinci bir istek gerekmez."
   - soru: "Tek promptta toplam yanlış çıktığında neyi bilemeyiz?"
     secenekler:
-      - "Cevabın hangi dilde yazıldığını"
-      - "Hatanın sepeti bulmakta mı toplamakta mı olduğunu"
-      - "Modelin kaç token kullandığını"
+      - Cevabın Türkçe mi İngilizce mi yazıldığını
+      - Hatanın sepette mi toplamada mı olduğunu
+      - Modelin bu cevap için kaç token kullandığını
     dogru: 1
     aciklama: "Tek promptta iki iş tek cevapta yapılır ve ara sonuç yazılmaz. Zincirde liste ayrı bir çıktı olduğu için hata onda aranabilir."
   - soru: "Zincirde model listeyi JSON olarak yazmazsa ne olur?"
     secenekler:
+      - Modelden aynı listeyi yeniden yazması ikinci kez istenir
       - "Kod listeyi okuyamaz, toplam olmaz ve cevap yanlış sayılır"
-      - "Kod tahmin ederek toplar"
-      - "Model ikinci kez sorulur"
-    dogru: 0
+      - Kod metindeki sayıları kendisi tahmin ederek yine de toplar
+    dogru: 1
     aciklama: "Halkalar arasındaki biçim bir sözleşmedir. Kod yalnızca JSON listesini okur; liste yoksa zincir kopar."
 kaynaklar:
   - eser: "Wu, Terry ve Cai, AI Chains: Transparent and Controllable Human-AI Interaction by Chaining Large Language Model Prompts, CHI, 2022"

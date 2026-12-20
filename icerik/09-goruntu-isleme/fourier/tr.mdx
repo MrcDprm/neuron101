@@ -82,23 +82,23 @@ sorular:
   - soru: "Spektrumda merkezden uzaklaşan bir noktanın dalgası nasıl değişir?"
     secenekler:
       - "Sıklaşır, çizgileri incelir"
-      - "Seyrekleşir"
-      - "Yönü tersine döner"
+      - Yönü tersine döner, sıklığı aynı kalır
+      - Seyrekleşir, çizgileri kalınlaşır
     dogru: 0
     aciklama: "Merkezden uzaklık sıklıktır; uzak noktalar birkaç pikselde bir tekrarlanan ince çizgilerdir."
   - soru: "Alçak geçiren süzgeç görüntüye ne yapar?"
     secenekler:
+      - "Görüntüyü döndürür"
       - "Bulanıklaştırır"
       - "Kenarları belirginleştirir"
-      - "Görüntüyü döndürür"
-    dogru: 0
+    dogru: 1
     aciklama: "Keskin kenarlar ve gürültü yüksek frekanslardadır. Onlar silinince yalnızca yavaş değişimler kalır."
   - soru: "Spektrumun merkezindeki değer neyi verir?"
     secenekler:
-      - "Piksellerin toplamını, yani ortalama parlaklığın 4096 katını"
-      - "En parlak pikseli"
-      - "Görüntüdeki kenar sayısını"
-    dogru: 0
+      - Görüntüdeki kenar piksellerinin sayısını
+      - Piksellerin toplamını, ortalama parlaklığın 4096 katını
+      - Ortadaki pikselin parlaklığını, yani görüntünün merkez değerini
+    dogru: 1
     aciklama: "Sıfır frekansta dalga hiç değişmez; dönüşüm her pikseli 1 ile çarpıp toplar."
   - soru: "Uzaydaki evrişim frekansta neye dönüşür?"
     secenekler:

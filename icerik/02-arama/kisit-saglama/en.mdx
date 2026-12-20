@@ -61,23 +61,23 @@ cozumluSoru:
 sorular:
   - soru: "What is the constraint in map colouring?"
     secenekler:
+      - Every colour is used only once across the whole map
       - "Two neighbouring regions have different colours"
-      - "Every colour is used once"
       - "Regions are coloured in alphabetical order"
-    dogru: 0
+    dogru: 1
     aciklama: "Every neighbourship is a constraint; every edge of the graph is one."
   - soru: "What does backtracking do when no value fits a variable?"
     secenekler:
-      - "It stops the program"
-      - "It goes back to the previous variable and tries its next value"
-      - "It ignores the constraint"
-    dogru: 1
+      - It ignores that constraint and assigns the first value anyway
+      - It stops the search there and reports that there is no solution
+      - It steps back to the last variable and tries its next value
+    dogru: 2
     aciklama: "That is where the name comes from: when a wrong choice is noticed, the search goes back."
   - soru: "Starting from which region needs fewer steps back?"
     secenekler:
       - "The region with the most neighbours"
-      - "The island"
       - "A random region"
+      - The island region with no neighbours
     dogru: 0
     aciklama: "If the most constrained variable is chosen first, dead ends are noticed early."
 kaynaklar:

@@ -61,23 +61,23 @@ cozumluSoru:
 sorular:
   - soru: "Harita boyamada kısıt nedir?"
     secenekler:
+      - Her rengin haritada yalnızca bir kez kullanılması
       - "Komşu iki bölgenin farklı renkte olması"
-      - "Her rengin bir kez kullanılması"
       - "Bölgelerin alfabetik sırayla boyanması"
-    dogru: 0
+    dogru: 1
     aciklama: "Her komşuluk bir kısıttır; grafın her kenarı bir kısıt."
   - soru: "Geri izleme bir değişkene hiçbir değer uymazsa ne yapar?"
     secenekler:
-      - "Programı durdurur"
-      - "Bir önceki değişkene dönüp onun bir sonraki değerini dener"
-      - "Kısıtı yok sayar"
-    dogru: 1
+      - O kısıtı yok sayıp ilk değeri yine de atar
+      - Aramayı orada durdurur ve hiç çözüm olmadığını bildirir
+      - Önceki değişkene dönüp onun sıradaki değerini dener
+    dogru: 2
     aciklama: "Adı da buradan gelir: yanlış bir seçim fark edilince geri dönülür."
   - soru: "Hangi bölgeden başlamak daha az geri dönüş gerektirir?"
     secenekler:
       - "En çok komşusu olan bölgeden"
-      - "Ada olan bölgeden"
       - "Rastgele bir bölgeden"
+      - Hiç komşusu olmayan ada bölgeden
     dogru: 0
     aciklama: "En çok kısıtlanan değişken önce seçilirse çıkmazlar erken fark edilir."
 kaynaklar:

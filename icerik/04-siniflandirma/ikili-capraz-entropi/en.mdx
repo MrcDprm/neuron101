@@ -72,24 +72,24 @@ cozumluSoru:
 sorular:
   - soru: "If the real class is 1 and the model gives 0.01, what is the loss roughly?"
     secenekler:
-      - "0.01"
       - "0.99"
       - "4.6"
-    dogru: 2
+      - "0.01"
+    dogru: 1
     aciklama: "−ln 0.01 ≈ 4.6. A confident but wrong prediction is punished very hard."
   - soru: "When is the loss 0?"
     secenekler:
-      - "When the model gives every day probability 1 for its right class"
-      - "When the model gives every day 0.5"
-      - "Never"
+      - When the model gives the right class of each day probability 1
+      - When the model gives the right class of each day probability 0.5
+      - When the model gives the wrong class of each day probability 1
     dogru: 0
     aciklama: "−ln 1 = 0. If the model is fully sure of every day's right class, the loss is zero."
   - soru: "With a sigmoid and cross-entropy, what is one day's gradient equal to?"
     secenekler:
-      - "Prediction minus truth"
-      - "The square of the prediction"
       - "Always 1"
-    dogru: 0
+      - "The square of the prediction"
+      - "Prediction minus truth"
+    dogru: 2
     aciklama: "Taking the derivative, the sigmoid's slope cancels out; the gradient with respect to the score is p − y."
 kaynaklar:
   - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"

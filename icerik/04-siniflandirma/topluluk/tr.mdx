@@ -79,24 +79,24 @@ cozumluSoru:
 sorular:
   - soru: "Bootstrap örnekleminde bir gün kaç kez bulunabilir?"
     secenekler:
-      - "Yalnızca bir kez"
-      - "Hiç ya da birkaç kez"
       - "Her zaman iki kez"
-    dogru: 1
+      - Tam bir kez, tekrarsız
+      - "Hiç ya da birkaç kez"
+    dogru: 2
     aciklama: "Çekiliş yerine koyarak yapılır; bazı günler birkaç kez gelir, bazıları hiç gelmez."
   - soru: "Topluluk yöntemleri neden tek bir ağaçtan daha kararlıdır?"
     secenekler:
-      - "Her ağaç daha derindir"
+      - Topluluktaki her ağaç tek bir ağaçtan çok daha derindir
+      - Her ağaç ayrı veri topladığı için veri miktarı artar
       - "Ağaçların farklı hataları oylamada birbirini götürür"
-      - "Veri artar"
-    dogru: 1
+    dogru: 2
     aciklama: "Hatalar birbirinden bağımsız oldukça çoğunluk oyu tek bir modelden daha az yanılır."
   - soru: "Gradyan artırmayı torbalamadan ayıran nedir?"
     secenekler:
-      - "Ağaçlar sırayla kurulur, her biri öncekilerin hatalarına odaklanır"
-      - "Tek bir ağaç kullanır"
-      - "Örneklem çekmez ama ağaçları paralel kurar"
-    dogru: 0
+      - Örneklem çekmez, bütün ağaçları birbirinden habersiz paralel kurar
+      - Tek bir derin ağaç kullanır, topluluk kurmaz
+      - Ağaçlar sırayla kurulur ve öncekilerin hatalarını düzeltir
+    dogru: 2
     aciklama: "Torbalamada ağaçlar birbirinden habersiz kurulur; artırmada her ağaç bir öncekini düzeltir."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

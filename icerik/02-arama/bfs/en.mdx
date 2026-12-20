@@ -45,23 +45,23 @@ cozumluSoru:
 sorular:
   - soru: "Which structure does BFS keep the waiting cells in?"
     secenekler:
-      - "A stack"
       - "A queue"
+      - "A stack"
       - "A priority queue"
-    dogru: 1
+    dogru: 0
     aciklama: "First in, first out; that is why the search spreads layer by layer."
   - soru: "Does BFS always find the cheapest path?"
     secenekler:
-      - "Yes, always"
       - "No, only when every step costs the same"
-    dogru: 1
+      - Yes, the first path it finds is always the cheapest
+    dogru: 0
     aciklama: "BFS counts steps. If there are expensive cells like mud, the path with the fewest steps may not be the cheapest."
   - soru: "What is the problem with BFS when the goal is far away?"
     secenekler:
+      - It does not stop even after finding the goal
       - "It keeps a lot of cells in memory"
-      - "It finds a wrong path"
-      - "It never stops"
-    dogru: 0
+      - It computes a wrong path to the goal
+    dogru: 1
     aciklama: "Every cell of a layer waits in the queue; on large maps memory grows quickly."
 kaynaklar:
   - eser: "Russell and Norvig, Artificial Intelligence: A Modern Approach, 4th edition, Pearson, 2020"

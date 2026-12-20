@@ -96,22 +96,22 @@ sorular:
   - soru: "What do the softmax outputs add up to?"
     secenekler:
       - "1"
-      - "The sum of the logits"
       - "The number of classes"
+      - "The sum of the logits"
     dogru: 0
     aciklama: "Every exponential is divided by the same sum, so the probabilities add up to 1."
   - soru: "What happens to the cross-entropy loss as the correct class's probability approaches 1?"
     secenekler:
+      - "It grows without bound"
       - "It approaches 0"
       - "It approaches 1"
-      - "It grows without bound"
-    dogru: 0
+    dogru: 1
     aciklama: "−log 1 = 0."
   - soru: "With softmax and cross-entropy together and T = 1, what is the gradient with respect to the logits?"
     secenekler:
       - "p − y, probability minus the one-hot target"
-      - "log p"
-      - "The logit itself"
+      - log p, the logarithm of the correct class probability
+      - z, the logit itself, passed back unchanged
     dogru: 0
     aciklama: "p − 1 for the correct class and p for the others: because the derivative is this simple, the two are always used together."
 kaynaklar:

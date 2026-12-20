@@ -77,17 +77,17 @@ cozumluSoru:
 sorular:
   - soru: What would happen without evaporation?
     secenekler:
-      - Trails laid in the first rounds would never fade, so bad tours would leave permanent trails too
-      - The ants could never finish a tour
-      - The algorithm would turn into brute force
-    dogru: 0
+      - The ants could not tell the edges apart and would never finish a tour
+      - The algorithm would turn into brute force and try every tour one by one
+      - Early trails would not fade, and bad tours would keep their trails
+    dogru: 2
     aciklama: Evaporation wipes out old and bad trails over time, so the colony can turn to the short tours it finds later.
   - soru: Why do the edges of a short tour get more pheromone?
     secenekler:
-      - Because more ants use a short tour
+      - Because the short tour is found first and its trail stays the longest
+      - Because ants walk more slowly on a short tour and leave more trail
       - Because the pheromone laid is 1 / L, and L is small on a short tour
-      - Because a short tour is always found first
-    dogru: 1
+    dogru: 2
     aciklama: Each ant lays pheromone in inverse proportion to its tour length. A short tour means a stronger trail per edge.
   - soru: With β at zero, how does an ant choose the next city?
     secenekler:

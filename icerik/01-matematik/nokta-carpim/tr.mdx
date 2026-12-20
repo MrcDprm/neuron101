@@ -59,24 +59,24 @@ cozumluSoru:
 sorular:
   - soru: İki vektörün nokta çarpımı 0 ise ne söylenebilir?
     secenekler:
-      - Aynı yöne bakıyorlar
-      - Birbirlerine dikler
       - İkisinin boyu da sıfır
+      - Birbirlerine dikler
+      - Aynı yöne bakıyorlar
     dogru: 1
     aciklama: cos 90° = 0 olduğu için dik iki vektörün nokta çarpımı sıfırdır. Boyu sıfır olan bir vektör de 0 verir ama bu tek açıklama değildir.
   - soru: Açı 0 derece iken a · b neye eşittir?
     secenekler:
-      - "|a| · |b|"
       - "0"
+      - "|a| · |b|"
       - −|a| · |b|
-    dogru: 0
+    dogru: 1
     aciklama: cos 0° = 1. İki vektör aynı yöne baktığında gölge b'nin tamamıdır ve çarpım boylarının çarpımı olur.
   - soru: Bir nöron girdileriyle ağırlıklarını nasıl birleştirir?
     secenekler:
-      - Girdi vektörü ile ağırlık vektörünün nokta çarpımını alır
-      - Girdileri sıralar
-      - En büyük girdiyi seçer
-    dogru: 0
+      - Girdi ve ağırlık vektörlerini uç uca ekleyip uzatır
+      - Ağırlığı en büyük olan girdiyi seçip onu aynen iletir
+      - Girdi ve ağırlık vektörlerinin nokta çarpımını alır
+    dogru: 2
     aciklama: Nöronun toplamı, girdi vektörüyle ağırlık vektörünün nokta çarpımıdır. Ağırlıklar hangi girdinin ne kadar sayılacağını belirler.
 kaynaklar:
   - eser: Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016

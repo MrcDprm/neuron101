@@ -73,24 +73,24 @@ cozumluSoru:
 sorular:
   - soru: "What is the restriction in an RBM?"
     secenekler:
+      - The weights between the layers can only be greater than zero
+      - Only one hidden unit can be switched on at the same time
       - "Units in the same layer are not connected to each other"
-      - "Weights can only be positive"
-      - "Only one hidden unit can be on"
-    dogru: 0
+    dogru: 2
     aciklama: "Thanks to this restriction, once the visible units are known the hidden units are independent and all of them are sampled at once."
   - soru: "What does contrastive divergence stand in for?"
     secenekler:
-      - "Sampling from the model's own distribution with a long chain"
-      - "The chain rule of backpropagation"
-      - "Labeled data"
+      - Sampling from the distribution of the model itself with a long chain
+      - The chain rule that carries the gradient back through the layers one by one
+      - The hand labeled data that training would otherwise need
     dogru: 0
     aciklama: "The second term of the gradient needs samples from the model distribution; CD-1 approximates them with a one-step chain started from the data."
   - soru: "What can be said about an image with low free energy?"
     secenekler:
+      - The image has almost no ink in it
       - "The model gives it a high probability"
-      - "The model has never seen it"
-      - "The image has no ink"
-    dogru: 0
+      - The model has never seen it in training
+    dogru: 1
     aciklama: "The probability is proportional to exp(−F); as the energy drops, the probability rises."
 kaynaklar:
   - eser: "Hinton, Neural Computation, 2002"

@@ -95,24 +95,24 @@ sorular:
     aciklama: "Sıcaklık 0 olasılıkları en uç noktaya kadar keskinleştirir; seçim en olası tokena düşer."
   - soru: "Sıcaklık hangisini değiştirmez?"
     secenekler:
+      - "Az olası tokenların seçilme şansını"
       - "Modelin ağırlıklarını ve bildiğini"
       - "Seçimin ne kadar rastgele olduğunu"
-      - "Az olası tokenların seçilme şansını"
-    dogru: 0
+    dogru: 1
     aciklama: "Sıcaklık yalnızca seçim anında uygulanır. Model aynıdır; olasılıklar arasından nasıl seçileceği değişir."
   - soru: "Çoğunluk oyu ne zaman yardımcı olmaz?"
     secenekler:
+      - Her cevaptaki hata rastgele ve birbirinden bağımsızsa
       - "Model hep aynı yanlış cevaba gidiyorsa"
-      - "Cevaplar birbirinden farklıysa"
-      - "Doğru cevap bir sayıysa"
-    dogru: 0
+      - Sorunun doğru cevabı tek bir sayıysa
+    dogru: 1
     aciklama: "Oy rastgele hataları götürür. Hata hep aynı yöndeyse en sık çıkan cevap da yanlıştır."
   - soru: "Çoğunluk oyunun bedeli nedir?"
     secenekler:
+      - Her istek için daha düşük bir sıcaklık seçme zorunluluğu
       - "Her soru için birkaç istek ve o kadar kat token"
-      - "Daha düşük sıcaklık"
-      - "Daha uzun bir prompt"
-    dogru: 0
+      - Her soruda daha uzun ve ayrıntılı bir prompt
+    dogru: 1
     aciklama: "Beş cevabın oyu için aynı istek beş kez gönderilir; süre ve maliyet beş katına çıkar."
 kaynaklar:
   - eser: "Wang ve diğerleri, Self-Consistency Improves Chain of Thought Reasoning in Language Models, ICLR, 2023"

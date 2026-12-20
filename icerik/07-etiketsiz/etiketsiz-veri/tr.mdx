@@ -67,31 +67,31 @@ cozumluSoru:
 sorular:
   - soru: "Etiketsiz veriyi etiketli veriden ayıran nedir?"
     secenekler:
-      - "Özellikleri yoktur"
+      - Örneklerin hiçbir özelliği ölçülmemiştir
+      - Yalnızca tam sayılardan oluşur, ondalık değer içermez
       - "Örneklerin doğru cevabı yazılı değildir"
-      - "Yalnızca tam sayılardan oluşur"
-    dogru: 1
+    dogru: 2
     aciklama: "Etiketsiz veride özellikler vardır ama örneklerin sınıfı ya da hedef değeri yoktur."
   - soru: "Etiket yokken iki örneğin ne kadar benzediği neyle ölçülür?"
     secenekler:
+      - Veri setindeki toplam örnek sayısıyla
       - "Özellikleri arasındaki uzaklıkla"
-      - "Sınıflarının aynı olmasıyla"
-      - "Veri setindeki örnek sayısıyla"
-    dogru: 0
+      - İki örneğin sınıflarının aynı olup olmamasıyla
+    dogru: 1
     aciklama: "Özellikleri birbirine yakın iki örnek benzer sayılır; kümeleme algoritmalarının hepsi bir uzaklık ölçüsüne dayanır."
   - soru: "Bir özellik metre, öteki santimetre cinsindense kümelemeden önce ne yapılır?"
     secenekler:
-      - "Hiçbir şey yapılmaz"
+      - Santimetreli özellik veriden silinir
       - "Özellikler aynı ölçeğe getirilir"
-      - "Santimetreli özellik silinir"
+      - Hiçbir şey yapılmaz, uzaklık birimden etkilenmez
     dogru: 1
     aciklama: "Sayıları büyük olan özellik uzaklığı tek başına belirler. Özellikler aynı ölçeğe getirilince ikisi de hesaba girer."
   - soru: "Aşağıdakilerden hangisi etiketsiz öğrenmenin işi değildir?"
     secenekler:
-      - "Müşterileri alışkanlıklarına göre gruplara ayırmak"
+      - Etiketli örneklerden spam e-postayı ayırmayı öğrenmek
       - "Kart işlemleri arasında aykırı olanı bulmak"
-      - "Etiketli örneklerden bir e-postanın spam olup olmadığını öğrenmek"
-    dogru: 2
+      - Müşterileri alışveriş alışkanlıklarına göre gruplara ayırmak
+    dogru: 0
     aciklama: "Spam örnekleri etiketlidir; bu bir sınıflandırma, yani gözetimli öğrenme işidir."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

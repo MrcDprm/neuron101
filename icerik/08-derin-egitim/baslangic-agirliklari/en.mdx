@@ -85,29 +85,29 @@ sorular:
   - soru: "What happens in a deep network if the spread of the weights is chosen too small?"
     secenekler:
       - "The outputs of the layers approach zero and the gradient vanishes"
-      - "The network learns faster"
-      - "The neurons saturate"
+      - The neurons saturate and the outputs stick to ±1
+      - The network learns faster, because the steps are small and stable
     dogru: 0
     aciklama: "Each layer multiplies the spread of the sum by about σ · √n. If this factor is below 1, the signal shrinks layer by layer; the backward pass uses the same weights, so the gradient vanishes as well."
   - soru: "Why does He initialization use √(2/n) instead of √(1/n)?"
     secenekler:
-      - "Because the slope of ReLU is 2"
+      - Because the slope of ReLU is 2 for positive inputs
+      - Because layers with ReLU are built twice as wide
       - "Because ReLU sets about half of the sums to zero"
-      - "Because the layers are twice as wide"
-    dogru: 1
+    dogru: 2
     aciklama: "Negative sums come out of ReLU as 0, so the variance of the next layer's sum halves. Multiplying the variance of the weights by 2 makes up for this loss."
   - soru: "With weights at σ = 1 and 32 inputs per tanh neuron, what happens in the forward pass?"
     secenekler:
-      - "The spread holds and training starts without trouble"
-      - "The sums grow very large, tanh saturates and the outputs stick to ±1"
-      - "All outputs become zero"
+      - The sums shrink and all outputs move close to zero
+      - The sums grow too large, tanh saturates and outputs stick to ±1
+      - The spread holds from layer to layer and training starts smoothly
     dogru: 1
     aciklama: "The spread of the sum becomes about √32 ≈ 5.7. For sums this large tanh sticks to ±1 and its slope is almost zero. Because the spread of the outputs stays around 1, the problem is not visible at first sight."
   - soru: "What is wrong with initializing every weight with the same number, say 0.1?"
     secenekler:
-      - "The loss cannot be computed"
-      - "The network can only learn linear functions"
-      - "All neurons in a layer compute the same thing and always get the same gradient"
+      - The loss cannot be computed, because every output comes out as zero
+      - The network can only learn linear functions and draws no curved border
+      - Neurons in a layer compute the same thing and get the same gradient
     dogru: 2
     aciklama: "Neurons that start with the same weights give the same output, get the same gradient and are updated the same way; the symmetry never breaks. The first job of random initialization is to break this symmetry."
 kaynaklar:

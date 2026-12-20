@@ -86,24 +86,24 @@ sorular:
     aciklama: "Denetim bir metin aramasıdır: büyük küçük harf, Türkçe harfler ve boşluklar sadeleştirilir, sonra alıntı makalelerin içinde aranır. Anlam karşılaştırılmaz; tek kelimesi değişmiş bir cümle bulunamaz."
   - soru: "Alıntı makalelerde aynen geçiyor. Bu, cevabın doğruluğunu kanıtlar mı?"
     secenekler:
-      - "Evet, alıntı gerçekse cevap da her zaman doğrudur"
       - "Hayır, cümle cevabı desteklemeyebilir"
       - "Yalnızca cevap tek cümleyse kanıtlar"
-    dogru: 1
+      - "Evet, alıntı gerçekse cevap da her zaman doğrudur"
+    dogru: 0
     aciklama: "Kod yalnızca cümlenin makalelerde var olduğuna bakar. Model doğru bir cümleyi kopyalayıp ondan yanlış bir sonuç çıkarabilir; bu yüzden doğruluk ayrıca ölçülür."
   - soru: "Gömme araması doğru makaleyi bulamadıysa doğru davranış nedir?"
     secenekler:
       - "Cevabın bu makalelerde olmadığını söylemek"
-      - "Benzer bir makaledeki yakın bir sayıyı söylemek"
       - "Makalede olmayan bir alıntı yazmak"
+      - "Benzer bir makaledeki yakın bir sayıyı söylemek"
     dogru: 0
     aciklama: "Model yalnızca bu üç makaleye dayanmalıydı. Cevap onlarda yoksa bunu söylemek doğrudur; bu konunun doğruluk ölçüsü yine de yanlış sayar, çünkü cevap aramanın hatasıyla kayboldu."
   - soru: "Alıntı istemenin halüsinasyona karşı yararı nedir?"
     secenekler:
+      - "Cevabı kontrol edilebilir bir parçaya bağlar"
       - "Modelin hiçbir şeyi uydurmamasını garanti eder"
       - "Modelin ağırlıklarını değiştirir"
-      - "Cevabı kontrol edilebilir bir parçaya bağlar"
-    dogru: 2
+    dogru: 0
     aciklama: "Model alıntıyı da uydurabilir; ama makalede geçmeyen bir alıntı ucuz bir metin aramasıyla yakalanır. Kaynak gösteren asistanlar da aynı yolu izler."
 kaynaklar:
   - eser: "Lewis ve diğerleri, Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS, 2020"

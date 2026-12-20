@@ -97,29 +97,29 @@ sorular:
     secenekler:
       - "Because they were not looked at while writing the revision"
       - "Because the test messages are harder"
-      - "Because development messages cannot be scored with code"
+      - Because the development messages cannot be scored with code at all
     dogru: 0
     aciklama: "A prompt written against the errors of the development messages looks good on those messages. The result on unseen messages shows whether the revision works in general."
   - soru: "What is the advantage of scoring with code over a model judge?"
     secenekler:
+      - "It needs no hand labels because the model knows better"
       - "It is free and gives the same result every time"
       - "It can measure any kind of answer"
-      - "It needs no hand labels because the model knows better"
-    dogru: 0
+    dogru: 1
     aciklama: "Code applies one rule to every answer in the same way. A model judge spends a request on every verdict and its verdicts can vary; but for measures that cannot be written as code it may be the only way."
   - soru: "A judge agrees with the hand labels 95% of the time. Is that enough?"
     secenekler:
+      - Yes, agreement above 90% is enough to start relying on the judge
+      - No, agreement only shows how fast the judge works
       - "You also need to check whether it catches the wrong summaries"
-      - "Yes, anything above 90% is always enough"
-      - "No, agreement tells you nothing"
-    dogru: 0
+    dogru: 2
     aciklama: "If most summaries are correct, a judge that calls everything correct also gets high agreement. If the real job is to find the wrong ones, the share of wrong ones caught is measured separately."
   - soru: "Each half has ten messages and the two prompts differ by 10 points on the test half. What does that mean?"
     secenekler:
+      - The difference is too large to be explained by noise
       - "A one-message difference; it should be checked on a larger set"
-      - "The revised prompt is certainly better"
-      - "The difference is too large to measure"
-    dogru: 0
+      - It shows for certain that the revised prompt is the better one
+    dogru: 1
     aciklama: "In ten messages one message is 10%. Differences on small sets can be down to chance; for a difference that changes a decision, the set is made larger."
 kaynaklar:
   - eser: "Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, NeurIPS, 2023"

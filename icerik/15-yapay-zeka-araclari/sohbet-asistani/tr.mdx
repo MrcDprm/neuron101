@@ -55,31 +55,31 @@ cozumluSoru:
 sorular:
   - soru: "Model ikinci turda ilk mesajı nereden bilir?"
     secenekler:
+      - "Sağlayıcı sohbeti modelin içinde açık tutar"
       - "Uygulama geçmişi isteğe yeniden koyar"
       - "Model ilk turda onu ağırlıklarına kaydetti"
-      - "Sağlayıcı sohbeti modelin içinde açık tutar"
-    dogru: 0
+    dogru: 1
     aciklama: "Model durumsuzdur. İkinci turda bildiği her şey o istekte yazılıdır: sistem promptu, ilk mesaj, ilk cevap ve yeni mesaj."
   - soru: "Sistem promptu hangi turlarda gönderilir?"
     secenekler:
+      - "Yalnızca kullanıcı isterse"
       - "Yalnızca ilk turda"
       - "Her turda"
-      - "Yalnızca kullanıcı isterse"
-    dogru: 1
+    dogru: 2
     aciklama: "Model bir önceki isteği görmediği için sistem promptu da her istekte yeniden gönderilir ve her turda token tutar."
   - soru: "Yeni bir sohbet açınca model eski sohbeti neden bilmez?"
     secenekler:
       - "Eski sohbet sağlayıcının sunucusundan silinmiştir"
-      - "Yeni istekte eski sohbetin metni yoktur"
       - "Model her gün yeniden eğitilir"
-    dogru: 1
+      - "Yeni istekte eski sohbetin metni yoktur"
+    dogru: 2
     aciklama: "Eski sohbet uygulamada durabilir, ama modele gitmez. Bir şeyi hatırlatmanın yolu onu yeni isteğe yazmaktır; bellek özellikleri bunu yapar."
   - soru: "Uzun bir sohbette yeni bir mesajın maliyeti neden artar?"
     secenekler:
+      - "Geçmiş her turda yeniden gönderilir"
       - "Model uzun sohbetlerde daha yavaş ve uzun düşünür"
       - "Kullanıcı mesajları zamanla uzar"
-      - "Geçmiş her turda yeniden gönderilir"
-    dogru: 2
+    dogru: 0
     aciklama: "Yeni mesaj kısa olsa da istek, önceki bütün mesajları taşır. Sağlayıcı giriş tokenlarını her istekte sayar."
 kaynaklar:
   - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"

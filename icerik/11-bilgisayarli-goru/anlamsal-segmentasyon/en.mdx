@@ -135,24 +135,24 @@ sorular:
     aciklama: "Every input pixel spreads to a 2 × 2 square in the output: 12 × 2 = 24."
   - soru: "What does a skip connection carry to the expanding path?"
     secenekler:
-      - "The detailed maps of the same size from the contracting path"
-      - "The true labels"
-      - "The final scores of the network"
-    dogru: 0
+      - The class scores that come out of the final layer
+      - The detailed same-size maps from the contracting path
+      - A copy of the true label masks taken from the training set
+    dogru: 1
     aciklama: "The maps of e1 and e2 are concatenated to the channels of the maps on the expanding path; the exact place of the boundary comes along the short path."
   - soru: "On a canvas where 90 percent of the pixels are paper, what is the pixel accuracy of a network that calls every pixel paper?"
     secenekler:
+      - "0.5"
       - "0.9"
       - "0"
-      - "0.5"
-    dogru: 0
+    dogru: 1
     aciklama: "All paper pixels count as correct; the digit and letter IoU are 0. This is why IoU per class is needed."
   - soru: "What is the difference between semantic and instance segmentation?"
     secenekler:
-      - "Instance segmentation separates objects of the same class from each other"
-      - "Semantic segmentation draws a box around each object"
-      - "They are the same thing"
-    dogru: 0
+      - Semantic segmentation also draws a box around each object
+      - Instance segmentation tells apart objects of the same class
+      - Instance segmentation gives no class, only the object outline
+    dogru: 1
     aciklama: "In semantic segmentation two digits fall into the same digit mask; instance segmentation gives each its own mask."
 kaynaklar:
   - eser: "Ronneberger, Fischer and Brox, U-Net: Convolutional Networks for Biomedical Image Segmentation, MICCAI, 2015"

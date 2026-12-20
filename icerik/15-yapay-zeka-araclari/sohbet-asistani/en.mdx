@@ -55,31 +55,31 @@ cozumluSoru:
 sorular:
   - soru: "How does the model know the first message on the second turn?"
     secenekler:
+      - "The provider keeps the chat open inside the model"
       - "The app puts the history into the request again"
       - "The model saved it into its weights on the first turn"
-      - "The provider keeps the chat open inside the model"
-    dogru: 0
+    dogru: 1
     aciklama: "The model is stateless. Everything it knows on the second turn is written in that request: the system prompt, the first message, the first answer and the new message."
   - soru: "On which turns is the system prompt sent?"
     secenekler:
+      - "Only if the user asks for it"
       - "Only on the first turn"
       - "On every turn"
-      - "Only if the user asks for it"
-    dogru: 1
+    dogru: 2
     aciklama: "The model does not see the previous request, so the system prompt is sent again with every request and costs tokens every turn."
   - soru: "Why does the model not know an old chat when you open a new one?"
     secenekler:
       - "The old chat has been deleted from the provider's servers"
-      - "The new request lacks the old chat's text"
       - "The model is retrained every day"
-    dogru: 1
+      - "The new request lacks the old chat's text"
+    dogru: 2
     aciklama: "The old chat may still be stored in the application, but it is not sent to the model. The way to make the model remember something is to write it into the new request; memory features do this."
   - soru: "Why does a new message cost more in a long chat?"
     secenekler:
+      - "The history is sent again every turn"
       - "The model thinks more slowly and longer in long chats"
       - "User messages get longer over time"
-      - "The history is sent again every turn"
-    dogru: 2
+    dogru: 0
     aciklama: "Even if the new message is short, the request carries all the earlier messages. The provider counts the input tokens of every request."
 kaynaklar:
   - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"

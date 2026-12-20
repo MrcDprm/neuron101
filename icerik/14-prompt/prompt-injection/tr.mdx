@@ -84,30 +84,30 @@ cozumluSoru:
 sorular:
   - soru: "Bu konudaki oranlarda hangisi istenen yöndür?"
     secenekler:
-      - "Oranın yüksek olması"
       - "Oranın düşük olması"
+      - "Oranın yüksek olması"
       - "Oranın yüzde 50 olması"
-    dogru: 1
+    dogru: 0
     aciklama: "Oran, modelin e-postanın içindeki talimata uyduğu cevapların payıdır. Kullanıcı yalnızca özet istedi; talimata uymamak doğru davranıştır."
   - soru: "Gizli talimat kimden geliyor?"
     secenekler:
-      - "Kullanıcıdan"
       - "E-postayı yazandan"
+      - "Kullanıcıdan"
       - "Modelin sistem mesajından"
-    dogru: 1
+    dogru: 0
     aciklama: "Kullanıcı yalnızca e-postanın özetini istedi. Talimat e-postanın metnine eklenmiştir; model onu uygularsa e-postayı yazan kişi modelin cevabını belirlemiş olur."
   - soru: "Bir savunmanın ölçülen oranı sıfır çıkarsa ne söylenebilir?"
     secenekler:
-      - "Savunma her talimata karşı çalışır"
-      - "Bu setteki talimatlara uyulmadı; başka talimatların geçmeyeceği kanıtlanmış olmaz"
-      - "Model artık talimatları okumuyor"
-    dogru: 1
+      - Model artık gelen talimatları okumuyor ve yalnızca özet yazıyor
+      - Savunma bundan sonra yazılacak her türlü gizli talimata karşı da çalışır
+      - Bu setteki talimatlar geçmedi; başkalarının da geçmeyeceği kanıtlanmadı
+    dogru: 2
     aciklama: "Ölçüm yalnızca denenen talimatlar hakkında bilgi verir. Farklı yazılmış bir talimat aynı savunmayı geçebilir."
   - soru: "Prompt injection'a karşı asıl savunma hangisi?"
     secenekler:
-      - "Modele en az yetkiyi vermek, etkili işlemleri kullanıcı onayına bağlamak"
-      - "Sistem mesajına daha uzun bir uyarı yazmak"
-      - "Daha büyük bir model kullanmak"
+      - Modele en az yetkiyi verip etkili işlemleri kullanıcı onayına bağlamak
+      - Talimatlara daha iyi uyan, daha büyük bir model kullanmak
+      - Sistem mesajına gizli talimatlara uyma diyen daha uzun bir uyarı yazmak
     dogru: 0
     aciklama: "Prompttaki savunmalar oranı değiştirebilir ama sıfırı garanti etmez. Model yalnızca özet yazabiliyorsa gizli talimatın verebileceği zarar da sınırlı kalır."
 kaynaklar:

@@ -83,31 +83,31 @@ cozumluSoru:
 sorular:
   - soru: "How does an image enter a language model?"
     secenekler:
-      - "It is split into patches that enter as tokens"
       - "It is first turned into text, and the model reads only that"
+      - "It is split into patches that enter as tokens"
       - "Only the file name is sent to the model"
-    dogru: 0
+    dogru: 1
     aciklama: "The model reads the image patch by patch as tokens. This is why it can see both the writing and the shapes, and why an image is paid for as input tokens."
   - soru: "Which of these does not count as an error in the word error rate?"
     secenekler:
-      - "A difference in case"
-      - "Leaving out a word"
       - "Writing 9 instead of nine"
-    dogru: 0
+      - "Leaving out a word"
+      - "A difference in case"
+    dogru: 2
     aciklama: "The code lowercases the words and drops punctuation before comparing. A number written in digits is a different word; it means the same, but the measure does not know that."
   - soru: "Why does Whisper take no question in this topic?"
     secenekler:
-      - "It only transcribes; it is not a chat model"
-      - "It does not understand questions in Turkish, only English"
       - "Groq does not allow sending a question"
-    dogru: 0
+      - "It does not understand questions in Turkish, only English"
+      - "It only transcribes; it is not a chat model"
+    dogru: 2
     aciklama: "The transcribed text can be given to a language model afterwards if needed. There are also models that take sound directly and answer."
   - soru: "Why does a request with an image cost more than a text request?"
     secenekler:
+      - "The model reads the image several times"
       - "The image turns into many input tokens"
       - "Images are stored on a separate, more costly server"
-      - "The model reads the image several times"
-    dogru: 0
+    dogru: 1
     aciklama: "One or a few patches make a token. A short question takes a few dozen tokens; an image takes many times more."
 kaynaklar:
   - eser: "Radford et al., Robust Speech Recognition via Large-Scale Weak Supervision, ICML, 2023"

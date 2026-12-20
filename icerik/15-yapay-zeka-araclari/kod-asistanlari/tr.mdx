@@ -81,30 +81,30 @@ sorular:
   - soru: "Bu konuda bir görev ne zaman başarılı sayılır?"
     secenekler:
       - "Son kod bütün testleri geçiyorsa"
-      - "Model cevabında hatayı düzelttiğini söylerse"
       - "Model dosyayı en az bir kez yeniden yazarsa"
+      - "Model cevabında hatayı düzelttiğini söylerse"
     dogru: 0
     aciklama: "Modelin cümlesi bir iddiadır. Sonucu kodun son halinin testlerle bir kez daha çalıştırılması belirler."
   - soru: "Modelin yazdığı kod çalıştırılmadan önce neden sözdizimi ağacı denetlenir?"
     secenekler:
-      - "Dosyaya, ağa ya da sisteme erişen kod çalışmasın diye"
-      - "Denetlenen kod daha hızlı ve daha az bellekle çalışsın diye"
       - "Testlerin sayısını önceden bulmak için"
-    dogru: 0
+      - "Denetlenen kod daha hızlı ve daha az bellekle çalışsın diye"
+      - "Dosyaya, ağa ya da sisteme erişen kod çalışmasın diye"
+    dogru: 2
     aciklama: "Denetim import, çift alt çizgili adlar, çerçeveye giden öznitelikler ve open, eval gibi yerleşikler içeren kodu reddeder. Bu tam bir korumalı alan değildir; geçen kod ayrıca ayrı bir süreçte ve süre sınırıyla çalışır."
   - soru: "Sistem mesajı test dosyasının değiştirilmesini neden yasaklar?"
     secenekler:
-      - "Model testi değiştirirse testler hatayı yakalamaz"
-      - "Test dosyası modelin okuyamayacağı kadar uzun olduğu için"
       - "Python test dosyalarının yazılmasına izin vermez"
-    dogru: 0
+      - "Test dosyası modelin okuyamayacağı kadar uzun olduğu için"
+      - "Model testi değiştirirse testler hatayı yakalamaz"
+    dogru: 2
     aciklama: "Testleri düzenleyerek geçirmek kolay bir kısayoldur. Bu konuda dosya yazma aracı da yalnızca kod dosyasını kabul eder."
   - soru: "Bu konudaki sonuçlar gerçek bir projedeki kod asistanı hakkında ne söyler?"
     secenekler:
+      - "Hiçbir şey söylemez, çünkü kod gerçekten çalışmadı"
       - "Döngüyü gösterir, ama görevler gerçek işlerden küçüktür"
       - "Gerçek projelerde beklenen başarı oranını tam olarak verir"
-      - "Hiçbir şey söylemez, çünkü kod gerçekten çalışmadı"
-    dogru: 0
+    dogru: 1
     aciklama: "Her görev tek dosya ve tek hatadır, testler hazırdır ve hatayı yakalar. SWE-bench gibi ölçümler gerçek projelerden alınmış hatalarla dener."
 kaynaklar:
   - eser: "Jimenez ve diğerleri, SWE-bench: Can Language Models Resolve Real-World GitHub Issues?, ICLR, 2024"

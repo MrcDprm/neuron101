@@ -72,24 +72,24 @@ cozumluSoru:
 sorular:
   - soru: "Which point does the least squares line always pass through?"
     secenekler:
+      - "The point with the largest value"
       - "The origin, (0, 0)"
       - "The mean point, (x̄, ȳ)"
-      - "The point with the largest value"
-    dogru: 1
+    dogru: 2
     aciklama: "Since b = ȳ − w · x̄, the prediction at x = x̄ is exactly ȳ."
   - soru: "What does the line look like if Sxy is negative?"
     secenekler:
-      - "It falls to the right"
-      - "It rises to the right"
       - "It is flat"
-    dogru: 0
+      - "It rises to the right"
+      - "It falls to the right"
+    dogru: 2
     aciklama: "w = Sxy / Sxx and Sxx is always positive. If Sxy is negative, so is the slope."
   - soru: "Why learn least squares when gradient descent exists?"
     secenekler:
-      - "Because it is slower"
-      - "Because for linear regression it gives the exact result in one step"
-      - "Because it works for every model"
-    dogru: 1
+      - Because it solves linear regression in one step
+      - Because it works for every model, large neural networks too
+      - Because it needs more steps than gradient descent
+    dogru: 0
     aciklama: "A closed-form solution needs no trial. But it exists only for some models; large models use gradient descent."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

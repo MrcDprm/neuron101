@@ -135,24 +135,24 @@ sorular:
     aciklama: "Her girdi pikseli çıktıda 2 × 2'lik bir kareye yayılır: 12 × 2 = 24."
   - soru: "Atlama bağlantısı genişleyen yola ne taşır?"
     secenekler:
+      - Ağın en son katmanında çıkan sınıf skorlarını
       - "Daralan yolun aynı boydaki ayrıntılı haritalarını"
-      - "Gerçek etiketleri"
-      - "Ağın son skorlarını"
-    dogru: 0
+      - Eğitim kümesindeki gerçek etiket maskelerinin kopyasını
+    dogru: 1
     aciklama: "e1 ve e2'nin haritaları genişleyen yoldaki haritaların kanallarına eklenir; sınırın tam yeri kısa yoldan gelir."
   - soru: "Piksellerin yüzde 90'ı kağıt olan bir tuvalde her piksele kağıt diyen ağın piksel doğruluğu kaçtır?"
     secenekler:
+      - "0,5"
       - "0,9"
       - "0"
-      - "0,5"
-    dogru: 0
+    dogru: 1
     aciklama: "Kağıt piksellerin hepsi doğru sayılır; rakam ve harf IoU'su ise 0 olur. Sınıf başına IoU bu yüzden gerekir."
   - soru: "Anlamsal segmentasyonla örnek segmentasyonu arasındaki fark nedir?"
     secenekler:
+      - Anlamsal segmentasyon her nesnenin çevresine ayrıca bir kutu çizer
       - "Örnek segmentasyonu aynı sınıftaki nesneleri birbirinden ayırır"
-      - "Anlamsal segmentasyon her nesneye kutu çizer"
-      - "İkisi aynı şeydir"
-    dogru: 0
+      - Örnek segmentasyonu sınıf vermez, yalnızca nesne sınırını çizer
+    dogru: 1
     aciklama: "Anlamsal segmentasyonda iki rakam aynı rakam maskesine düşer; örnek segmentasyonu her birine ayrı maske verir."
 kaynaklar:
   - eser: "Ronneberger, Fischer ve Brox, U-Net: Convolutional Networks for Biomedical Image Segmentation, MICCAI, 2015"

@@ -96,31 +96,31 @@ cozumluSoru:
 sorular:
   - soru: "How many weights does a 3 × 3 filter applied to a 3-channel input have?"
     secenekler:
+      - "81"
       - "27"
-      - "9"
-      - "3"
-    dogru: 0
+      - "12"
+    dogru: 1
     aciklama: "A separate 3 × 3 table for each input channel: 3 × 3 × 3 = 27. The bias is one more on top of these."
   - soru: "How many maps does one filter produce from a 3-channel input?"
     secenekler:
-      - "One"
-      - "Three"
       - "Nine"
-    dogru: 0
+      - "Three"
+      - "One"
+    dogru: 2
     aciklama: "The results of the three channels are added; each filter gives a single map. The number of output channels is the number of filters."
   - soru: "What does a 1 × 1 convolution do?"
     secenekler:
+      - It blurs the image with neighboring pixels
       - "It mixes the channels at each pixel"
-      - "It blurs the image"
-      - "It halves the map"
-    dogru: 0
+      - It halves the width and height of the map
+    dogru: 1
     aciklama: "Its kernel is a single pixel, so it does not look at the neighborhood; it takes a weighted sum of the channels of the same pixel. Converting RGB to gray is such an operation."
   - soru: "Where did the weights of the four filters in this topic come from?"
     secenekler:
+      - "They were taken from a network trained on ImageNet"
       - "They were chosen by hand, not trained"
       - "They were learned in training"
-      - "They were taken from a network trained on ImageNet"
-    dogru: 0
+    dogru: 1
     aciklama: "They were written by hand so that what they look for is easy to read. In a real network these weights are learned in training as well."
 kaynaklar:
   - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"

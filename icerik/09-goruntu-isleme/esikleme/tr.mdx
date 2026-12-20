@@ -79,30 +79,30 @@ sorular:
   - soru: "Otsu hangi eşiği seçer?"
     secenekler:
       - "Sınıflar arası varyansı en büyük yapan eşiği"
-      - "Histogramın en yüksek tepesindeki düzeyi"
-      - "Bütün piksellerin ortalamasını"
+      - Histogramın en yüksek tepesine denk gelen düzeyi
+      - Bütün piksellerin ortalama parlaklığını
     dogru: 0
     aciklama: "Otsu iki sınıfın ortalamalarını en iyi ayıran eşiği arar; bunu q₁ q₂ (μ₁ − μ₂)² ölçer."
   - soru: "Eşik 150 iken değeri tam 150 olan piksel ne olur?"
     secenekler:
       - "0 olur, çünkü eşikten büyük değildir"
-      - "255 olur"
-      - "150 olarak kalır"
+      - 255 olur, çünkü eşik değerine ulaşmıştır
+      - 150 olarak kalır, eşikteki değer korunur
     dogru: 0
     aciklama: "Kural piksel > eşik ise 255'tir; eşiğe eşit olan piksel 0 olur."
   - soru: "Işık görüntünün bir yanından öbür yanına değişiyorsa tek bir eşik neden yetmez?"
     secenekler:
-      - "Aynı nesne bir yerde açık, bir yerde koyu görünür; tek sayı ikisini birden ayıramaz"
-      - "Eşik 255'i geçemez"
-      - "Otsu yalnızca kare görüntülerde çalışır"
-    dogru: 0
+      - Eşik 255'i geçemediği için açık taraf hep beyaz kalır
+      - Otsu yalnızca kare görüntülerde ve gri tonlarda çalışır
+      - Aynı nesne bir yerde açık, bir yerde koyu görünür
+    dogru: 2
     aciklama: "Bu durumda her bölge için ayrı eşik hesaplayan uyarlamalı eşikleme kullanılır."
   - soru: "Bir eşik bütün pikselleri tek sınıfa koyarsa sınıflar arası varyans kaç olur?"
     secenekler:
+      - 255, en büyük gri düzey kadar
+      - En büyük değer, bütün pikseller aynı sınıftadır
       - "0, bu eşik hiçbir şeyi ayırmaz"
-      - "En büyük değer"
-      - "255"
-    dogru: 0
+    dogru: 2
     aciklama: "Boş sınıfın payı q = 0'dır; çarpım sıfır olur."
 kaynaklar:
   - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"

@@ -102,31 +102,31 @@ cozumluSoru:
 sorular:
   - soru: "If 2 × 2 pooling with stride 2 is applied to a 14 × 14 map, how big is the output?"
     secenekler:
-      - "7 × 7"
       - "13 × 13"
+      - "7 × 7"
       - "14 × 14"
-    dogru: 0
+    dogru: 1
     aciklama: "⌊(14 − 2) / 2⌋ + 1 = 7. Each side is halved."
   - soru: "How many learned parameters does a max pooling layer have?"
     secenekler:
       - "None"
-      - "One per window"
       - "Four per channel"
+      - "One per window"
     dogru: 0
     aciklama: "Max and average are fixed rules; they have no numbers that change in training."
   - soru: "How does pooling change the number of channels?"
     secenekler:
-      - "It does not change it"
       - "It halves it"
+      - "It does not change it"
       - "It cuts it to a quarter"
-    dogru: 0
+    dogru: 1
     aciklama: "Each channel is shrunk separately; only the height and width change."
   - soru: "Why is max pooling robust to small shifts?"
     secenekler:
-      - "As long as the strongest response stays in the same window, the result does not change"
-      - "It computes the shift and undoes it"
-      - "It blurs the map"
-    dogru: 0
+      - It works out how far the map has shifted and moves it back by that
+      - It blurs the map by averaging neighboring values
+      - The result holds while the strongest response stays in the window
+    dogru: 2
     aciklama: "When the response moves from one cell of the window to another, the largest value is still the same. If the shift is larger than the window, the response moves to the neighboring window and the result changes."
 kaynaklar:
   - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"

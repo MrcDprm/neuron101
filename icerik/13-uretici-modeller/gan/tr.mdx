@@ -77,24 +77,24 @@ cozumluSoru:
 sorular:
   - soru: "GAN'da üretici neyi küçültmeye çalışır?"
     secenekler:
+      - Ayırıcının ağırlıklarının büyüklüğünü
+      - Gerçek rakamla kendi ürettiği çıktı arasındaki piksel farkını
       - "Ayırıcının üretilen örneklere sahte deme olasılığını"
-      - "Gerçek rakamla kendi çıktısı arasındaki piksel farkını"
-      - "Ayırıcının ağırlıklarını"
-    dogru: 0
+    dogru: 2
     aciklama: "Üretici hiçbir gerçek rakamla piksel piksel karşılaştırılmaz; tek öğretmeni ayırıcıdır."
   - soru: "Eğitim iyi gittiğinde ayırıcının çıktısı neye yaklaşır?"
     secenekler:
+      - Gerçek ya da üretilen, her örnekte 1'e
+      - Gerçeklerde 1'e, üretilen örneklerde ise 0'a
       - "Hem gerçek hem üretilen örneklerde 0,5'e"
-      - "Gerçeklerde 1'e, üretilenlerde 0'a"
-      - "Her örnekte 1'e"
-    dogru: 0
+    dogru: 2
     aciklama: "Üretici gerçek dağılımı yakalarsa ayırıcı ikisini ayıramaz ve en iyi tahmini 0,5 olur."
   - soru: "GAN'ın kayıp eğrisi neden sınıflandırmadaki gibi sürekli düşmez?"
     secenekler:
-      - "İki ağ birbirine karşı eğitildiği için biri iyileşince ötekinin kaybı artar"
-      - "Öğrenme oranı çok büyük olduğu için"
-      - "Veri kümesi küçük olduğu için"
-    dogru: 0
+      - Veri kümesi küçük olduğu için ağlar aynı örnekleri ezberler
+      - İki ağ birbirine karşı eğitilir, biri iyileşince ötekinin kaybı artar
+      - GAN'larda öğrenme oranı çok büyük seçildiği için kayıp her adımda zıplar
+    dogru: 1
     aciklama: "Bu bir küçültme değil, iki oyunculu bir oyundur; kayıplar bir dengeye oturur."
 kaynaklar:
   - eser: "Goodfellow ve arkadaşları, NeurIPS, 2014"

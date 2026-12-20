@@ -77,24 +77,24 @@ cozumluSoru:
 sorular:
   - soru: "What does the generator try to reduce in a GAN?"
     secenekler:
+      - The size of the weights of the discriminator
+      - The pixel difference between a real digit and the output it makes
       - "The probability that the discriminator calls its samples fake"
-      - "The pixel difference between a real digit and its output"
-      - "The discriminator's weights"
-    dogru: 0
+    dogru: 2
     aciklama: "The generator is never compared pixel by pixel with a real digit; its only teacher is the discriminator."
   - soru: "When training goes well, what does the discriminator's output approach?"
     secenekler:
-      - "0.5, for both real and generated samples"
+      - 1 for every sample, real or generated
       - "1 for real ones and 0 for generated ones"
-      - "1 for every sample"
-    dogru: 0
+      - "0.5, for both real and generated samples"
+    dogru: 2
     aciklama: "If the generator captures the real distribution, the discriminator cannot tell them apart and its best guess is 0.5."
   - soru: "Why does the loss curve of a GAN not fall steadily as in classification?"
     secenekler:
-      - "The two networks are trained against each other, so when one improves the other's loss rises"
-      - "Because the learning rate is too large"
-      - "Because the dataset is small"
-    dogru: 0
+      - The dataset is small, so both networks memorize the same examples
+      - The two networks play against each other; when one gets better the other loses
+      - The learning rate of a GAN is set too large, so the loss jumps up at every step
+    dogru: 1
     aciklama: "This is not a minimization but a two-player game; the losses settle into a balance."
 kaynaklar:
   - eser: "Goodfellow and colleagues, NeurIPS, 2014"

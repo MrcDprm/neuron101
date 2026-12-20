@@ -72,24 +72,24 @@ cozumluSoru:
 sorular:
   - soru: "Gerçek sınıf 1 iken model 0,01 olasılık verirse kayıp yaklaşık kaçtır?"
     secenekler:
-      - "0,01"
       - "0,99"
       - "4,6"
-    dogru: 2
+      - "0,01"
+    dogru: 1
     aciklama: "−ln 0,01 ≈ 4,6. Emin ama yanlış tahmin çok ağır cezalandırılır."
   - soru: "Kayıp ne zaman 0 olur?"
     secenekler:
-      - "Model her güne doğru sınıf için olasılık 1 verince"
-      - "Model her güne 0,5 verince"
-      - "Hiçbir zaman"
+      - Model her günün doğru sınıfına 1 verince
+      - Model her günün doğru sınıfına 0,5 verince
+      - Model her günün yanlış sınıfına 1 verince
     dogru: 0
     aciklama: "−ln 1 = 0. Model her günün doğru sınıfından tamamen eminse kayıp sıfırdır."
   - soru: "Sigmoid ile birlikte çapraz entropi kullanılınca bir günün gradyanı neye eşit olur?"
     secenekler:
-      - "Tahmin eksi gerçek"
-      - "Tahminin karesi"
       - "Her zaman 1"
-    dogru: 0
+      - Tahminin ikinci kuvveti
+      - "Tahmin eksi gerçek"
+    dogru: 2
     aciklama: "Türev alınınca sigmoidin eğimi sadeleşir; puana göre gradyan p − y kalır."
 kaynaklar:
   - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"

@@ -83,30 +83,30 @@ sorular:
   - soru: "Why is inverse mapping preferred over forward mapping?"
     secenekler:
       - "Every output pixel gets a value, no holes are left"
-      - "It uses less memory"
-      - "It sharpens the image"
+      - It sharpens the image, so the edges get crisper
+      - It uses less memory, since it needs no extra lookup table
     dogru: 0
     aciklama: "In forward mapping the moved points do not land on the grid; some output pixels stay empty."
   - soru: "What is special about nearest neighbor interpolation?"
     secenekler:
+      - It takes the distance weighted mean of the four neighbors
+      - It softens the edges and reduces the staircase look
       - "It creates no new values, it copies values from the input"
-      - "It takes the weighted mean of four neighbors"
-      - "It softens edges"
-    dogru: 0
+    dogru: 2
     aciklama: "The value of the pixel closest to the point is taken as it is."
   - soru: "What does a third row of 0, 0, 1 in the matrix allow?"
     secenekler:
+      - Keeping the scale at 1 during rotation
       - "Writing the shift as a matrix product too"
-      - "Keeping the image in color"
-      - "Keeping the scale at 1"
-    dogru: 0
+      - Keeping all three color channels after the transform
+    dogru: 1
     aciklama: "Multiplying by the vector [x, y, 1] adds the third column as a shift."
   - soru: "Which method is chosen when rotating a segmentation mask?"
     secenekler:
+      - Bilinear interpolation
       - "Nearest neighbor"
-      - "Bilinear"
       - "It does not matter"
-    dogru: 0
+    dogru: 1
     aciklama: "Bilinear creates meaningless in-between values between two labels."
 kaynaklar:
   - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"

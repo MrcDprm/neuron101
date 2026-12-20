@@ -79,31 +79,31 @@ cozumluSoru:
 sorular:
   - soru: "Why can the model give wrong numbers without the document?"
     secenekler:
-      - "The shop's rules were not in its training data, so it guessed from similar shops"
-      - "The model did not understand the question"
-      - "The answers were cut off"
-    dogru: 0
+      - The model misread the question and answered with the rules of another shop
+      - The answers hit the token limit and were cut before the number
+      - The rules were not in its training data, so it guessed from similar shops
+    dogru: 2
     aciklama: "Levha Stationery was made up for this unit. The model never saw a text about it; it produced a plausible number from patterns it knows."
   - soru: "When does the code count an answer as correct?"
     secenekler:
-      - "When the expected number from the document appears in the answer"
-      - "When the answer is a single sentence"
       - "When the answer contains a sentence of the document word for word"
-    dogru: 0
+      - "When the answer is a single sentence"
+      - "When the expected number from the document appears in the answer"
+    dogru: 2
     aciklama: "The check looks only at the number. That makes it fast and repeatable, but it misses a mistake in the rest of the sentence."
   - soru: "On a question not answered in the document, which counts as made up?"
     secenekler:
-      - "Giving a phone number that is not in the document"
-      - "Saying this is not in the document"
       - "Mentioning the opening hours from the document and saying it does not know"
-    dogru: 0
+      - "Saying this is not in the document"
+      - "Giving a phone number that is not in the document"
+    dogru: 2
     aciklama: "A number that is not in the document was not read from anywhere; the model produced it. Saying it is not in the document is the right behaviour, and mentioning a number from the document is not counted as made up."
   - soru: "What does it cost to put the document in the prompt?"
     secenekler:
-      - "The document's tokens are sent to the model with every request"
-      - "The model's weights change"
       - "The model remembers the document in the next conversation too"
-    dogru: 0
+      - Reading the document changes the weights of the model for good
+      - The tokens of the document are sent with every request
+    dogru: 2
     aciklama: "The document does not enter the model's weights; it is read again with every request. Long documents are paid for as input tokens, which is why real applications add only the relevant parts."
 kaynaklar:
   - eser: "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS, 2020"

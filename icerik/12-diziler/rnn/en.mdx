@@ -68,31 +68,31 @@ cozumluSoru:
 sorular:
   - soru: "How do the weights of an RNN change from step to step?"
     secenekler:
+      - They shrink by the learning rate at every step
       - "They do not change, every step uses the same weights"
-      - "Every step has its own weights"
-      - "They halve at every step"
-    dogru: 0
+      - Every step has its own weights, chosen by its position
+    dogru: 1
     aciklama: "The same cell runs at every step. That is why the number of parameters does not depend on the length of the sequence."
   - soru: "What does the hidden state carry?"
     secenekler:
+      - Only the embedding vector of the very last word read
+      - A probability for each word in the vocabulary
       - "Information distilled from the words read so far"
-      - "Only the last word"
-      - "The whole vocabulary"
-    dogru: 0
+    dogru: 2
     aciklama: "At every step the hidden state is computed from the previous hidden state and the new word; the same word in a different context gives a different hidden state."
   - soru: "What is the previous hidden state at the first step?"
     secenekler:
-      - "The zero vector"
       - "A random vector"
+      - "The zero vector"
       - "The embedding of the last word"
-    dogru: 0
+    dogru: 1
     aciklama: "PyTorch's nn.RNN also starts from zero when no initial state is given."
   - soru: "What does an RNN produce at each step as a language model?"
     secenekler:
+      - The translation of the sentence so far
       - "A probability for every word in the vocabulary"
-      - "A single word"
-      - "A translation of the sentence"
-    dogru: 0
+      - A single next word already picked from the vocabulary
+    dogru: 1
     aciklama: "The output layer and softmax give a distribution over the whole vocabulary. Picking a word is a separate step; the language model topic at the end of the unit covers it."
 kaynaklar:
   - eser: "Elman, Cognitive Science, 1990"

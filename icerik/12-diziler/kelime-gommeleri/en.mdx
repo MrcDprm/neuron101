@@ -68,31 +68,31 @@ cozumluSoru:
 sorular:
   - soru: "What is the cosine similarity of two different words in one-hot encoding?"
     secenekler:
+      - "It depends on the meaning of the words"
       - "0"
       - "1"
-      - "It depends on the meaning of the words"
-    dogru: 0
+    dogru: 1
     aciklama: "Two different one-hot vectors have their 1 in different places, so their dot product is 0. This encoding carries no similarity between words."
   - soru: "How does skip-gram learn the vector of a word?"
     secenekler:
       - "By predicting the words that appear next to it"
-      - "By counting its letters"
-      - "From meanings written by hand"
+      - By counting the letters and syllables of the word
+      - From meanings written by hand in a dictionary
     dogru: 0
     aciklama: "Every word is paired with its neighbours inside the window. Words that appear with the same neighbours get similar vectors."
   - soru: "Why does cats minus cat plus dog find dogs?"
     secenekler:
-      - "The difference from singular to plural points roughly the same way for both animals"
-      - "The model was trained on analogy examples"
-      - "Dogs comes right after dog in the vocabulary"
+      - Because the singular to plural step points roughly the same way for both
+      - Because the model was also trained on analogy examples like cats and dogs
+      - Because dogs comes right after dog in the vocabulary
     dogru: 0
     aciklama: "The model only predicted neighbouring words. A regular difference appeared by itself as a fixed direction in the vector space."
   - soru: "Why are distances in the plane only approximate?"
     secenekler:
+      - PCA adds random noise to the distances on every draw
       - "Only two of the 16 directions are shown"
-      - "PCA changes distances at random"
-      - "The cosine is not defined in a plane"
-    dogru: 0
+      - Cosine similarity is not defined in a two dimensional plane
+    dogru: 1
     aciklama: "PCA picks the two directions with the largest variance; differences along the other directions do not show in the plane. That is why neighbours are searched in 16 dimensions."
 kaynaklar:
   - eser: "Mikolov and others, NeurIPS, 2013"

@@ -96,22 +96,22 @@ sorular:
   - soru: "Softmax çıktılarının toplamı kaçtır?"
     secenekler:
       - "1"
-      - "Logitlerin toplamı"
       - "Sınıf sayısı"
+      - "Logitlerin toplamı"
     dogru: 0
     aciklama: "Her üstel aynı toplama bölündüğü için olasılıkların toplamı 1'dir."
   - soru: "Doğru sınıfın olasılığı 1'e yaklaşırsa çapraz entropi kaybı ne olur?"
     secenekler:
+      - "Sınırsız büyür"
       - "0'a yaklaşır"
       - "1'e yaklaşır"
-      - "Sınırsız büyür"
-    dogru: 0
+    dogru: 1
     aciklama: "−log 1 = 0."
   - soru: "Softmax ve çapraz entropi birlikte, T = 1 iken, logite göre gradyan nedir?"
     secenekler:
       - "p − y, olasılık eksi tek sıcak hedef"
-      - "log p"
-      - "Logitin kendisi"
+      - log p, doğru sınıfın olasılığının logaritması
+      - z, logitin kendisi, değişmeden geri döner
     dogru: 0
     aciklama: "Doğru sınıfta p − 1, ötekilerde p: türev bu kadar sade olduğu için ikisi hep birlikte kullanılır."
 kaynaklar:

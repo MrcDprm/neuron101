@@ -59,23 +59,23 @@ cozumluSoru:
 sorular:
   - soru: "What does AUC = 0.5 mean?"
     secenekler:
-      - "The model is no better than a coin flip"
       - "The model is perfect"
-      - "The model is always wrong"
-    dogru: 0
+      - "The model is no better than a coin flip"
+      - The model classifies every example wrongly
+    dogru: 1
     aciklama: "The area under the diagonal is 0.5; it is the value of a random ranking."
   - soru: "Where does the ROC point move when the threshold is lowered?"
     secenekler:
       - "Right and up"
-      - "Left and down"
       - "It stays in place"
+      - "Left and down"
     dogru: 0
     aciklama: "More examples are called positive: both rates rise or stay the same."
   - soru: "What is one advantage of AUC over accuracy?"
     secenekler:
       - "It does not depend on a single threshold"
-      - "It is always larger"
       - "It is easier to compute"
+      - Its value is always larger than the accuracy
     dogru: 0
     aciklama: "AUC sums up every threshold; accuracy is measured at one."
 kaynaklar:

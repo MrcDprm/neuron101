@@ -89,23 +89,23 @@ sorular:
     aciklama: "Çıktı girdiye benzetilmeye çalışılır; bu yüzden etiket gerekmez."
   - soru: "Darboğaz neden girdiden küçük seçilir?"
     secenekler:
-      - "Ağ girdiyi olduğu gibi kopyalayamasın, önemli yapıyı öğrensin diye"
-      - "Eğitim daha hızlı bitsin diye"
-      - "Çıktı daha parlak olsun diye"
+      - Ağ girdiyi aynen kopyalayamasın, önemli yapıyı öğrensin diye
+      - Parametre sayısı azalsın, eğitim daha az bellekle hızlı bitsin diye
+      - Çözücünün çıktısı daha keskin ve parlak olsun diye
     dogru: 0
     aciklama: "Kod girdi kadar büyük olsaydı ağ her pikseli taşıyıp kopyalayabilirdi ve hiçbir şey öğrenmezdi."
   - soru: "Aynı boyutta autoencoder PCA'dan neden daha az hata yapabilir?"
     secenekler:
+      - Aynı boyutta PCA'dan daha çok bileşen kullandığı için
+      - Eğitimde rakamların etiketlerini de gördüğü için
       - "Kodlayıcısı ve çözücüsü doğrusal olmadığı için"
-      - "Daha çok bileşen kullandığı için"
-      - "Etiketleri gördüğü için"
-    dogru: 0
+    dogru: 2
     aciklama: "PCA rakamı bileşenlerin doğrusal toplamı olarak kurar. Doğrusal aktivasyonlu bir autoencoder PCA'nın bulduğu alt uzayı bulur; ReLU'lar ona daha esnek bir yüzey verir."
   - soru: "Gizli uzayda hiçbir kodun düşmediği uzak bir nokta çözülünce ne olur?"
     secenekler:
       - "Çoğu zaman hiçbir rakama benzemeyen bir şekil çıkar"
-      - "Her zaman iki rakamın ortalaması çıkar"
-      - "Çözücü hata verir"
+      - En yakın iki rakamın piksel ortalaması gibi bir şekil çıkar
+      - Çözücü bu noktayı tanımadığı için hata verip durur
     dogru: 0
     aciklama: "Eğitimde o bölgeye hiçbir kod düşmediği için çözücü orada ne üreteceğini öğrenmedi. VAE bu yüzden kodları standart normale yaklaştırır."
 kaynaklar:

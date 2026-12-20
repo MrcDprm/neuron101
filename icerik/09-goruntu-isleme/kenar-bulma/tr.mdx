@@ -89,16 +89,16 @@ cozumluSoru:
 sorular:
   - soru: "x türevi hangi kenarlarda büyüktür?"
     secenekler:
-      - "Dikey kenarlarda"
       - "Yatay kenarlarda"
+      - "Dikey kenarlarda"
       - "Düz bölgelerde"
-    dogru: 0
+    dogru: 1
     aciklama: "x türevi soldan sağa değişimi ölçer. Dikey bir kenarı soldan sağa geçerken parlaklık birden değişir."
   - soru: "Sobel çekirdeği farkı neden üç satırda alır ve ortadakine iki kat ağırlık verir?"
     secenekler:
-      - "Türevle birlikte dik yönde yumuşatıp gürültüyü azaltmak için"
-      - "Görüntüyü parlatmak için"
-      - "Kenarları inceltmek için"
+      - Türev alırken dik yönde yumuşatıp gürültüyü azaltmak için
+      - Kenarları tek piksel inceliğine indirip netleştirmek için
+      - Farkı büyütüp zayıf kenarları daha parlak göstermek için
     dogru: 0
     aciklama: "Tek satırın farkı tek tek piksellerdeki gürültüye çok duyarlıdır. 1, 2, 1 ağırlıkları küçük bir Gauss yumuşatmasıdır."
   - soru: "Eşik çok düşük seçilirse ne olur?"
@@ -110,10 +110,10 @@ sorular:
     aciklama: "Gürültülü düz bir bölgede de türev tam sıfır değildir. Eşik bu küçük değerlerin altına inerse onlar da kenar olur."
   - soru: "Gradyanın yönü kenara göre nasıldır?"
     secenekler:
+      - Kenara paraleldir ve kenar boyunca uzanır
       - "Kenara diktir ve parlak tarafa bakar"
-      - "Kenara paraleldir"
-      - "Her zaman sağa bakar"
-    dogru: 0
+      - Kenara diktir ve koyu tarafa bakar
+    dogru: 1
     aciklama: "Gradyan parlaklığın en hızlı arttığı yönü gösterir. Kenar boyunca parlaklık değişmez, değişim kenarın dik yönündedir."
 kaynaklar:
   - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"

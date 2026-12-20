@@ -45,23 +45,23 @@ cozumluSoru:
 sorular:
   - soru: "BFS bekleyen hücreleri hangi yapıda tutar?"
     secenekler:
-      - "Yığın"
       - "Kuyruk"
+      - "Yığın"
       - "Öncelikli kuyruk"
-    dogru: 1
+    dogru: 0
     aciklama: "İlk eklenen ilk çıkar; bu yüzden arama katman katman yayılır."
   - soru: "BFS her zaman en düşük maliyetli yolu bulur mu?"
     secenekler:
-      - "Evet, her durumda"
       - "Hayır, yalnızca bütün adımların maliyeti eşitse"
-    dogru: 1
+      - Evet, ilk bulduğu yol her durumda en ucuz yoldur
+    dogru: 0
     aciklama: "BFS adım sayar. Çamur gibi pahalı hücreler varsa en az adımlı yol en ucuz yol olmayabilir."
   - soru: "Hedef çok uzaktaysa BFS'nin sorunu nedir?"
     secenekler:
+      - Hedefi bulsa bile aramayı bitirmez
       - "Çok fazla hücreyi bellekte tutar"
-      - "Yanlış yol bulur"
-      - "Hiç durmaz"
-    dogru: 0
+      - Hedefe giden yolu yanlış hesaplar
+    dogru: 1
     aciklama: "Her katmandaki bütün hücreler kuyrukta bekler; geniş haritalarda bellek hızla büyür."
 kaynaklar:
   - eser: "Russell ve Norvig, Artificial Intelligence: A Modern Approach, 4. baskı, Pearson, 2020"

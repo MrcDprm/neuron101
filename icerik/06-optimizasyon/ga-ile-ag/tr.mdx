@@ -74,24 +74,24 @@ cozumluSoru:
 sorular:
   - soru: Sayılardan oluşan bir kromozomda mutasyon nasıl yapılır?
     secenekler:
-      - Gen ters çevrilir
+      - Gen sıfırlanır ve ağırlık devre dışı kalır
+      - Gen bit gibi ters çevrilir, 0 ise 1 olur
       - Gene küçük rastgele bir sayı eklenir
-      - Gen sıfırlanır
-    dogru: 1
+    dogru: 2
     aciklama: Ters çevirmek yalnızca bitlerde anlamlıdır. Sayılarda gen biraz kaydırılır.
   - soru: Evrimle eğitimin geri yayılıma göre üstünlüğü nedir?
     secenekler:
-      - Her zaman daha hızlıdır
-      - Türev gerektirmez
-      - Daha az ağırlık kullanır
+      - Ağda daha az ağırlık kullanır
+      - Kaybın türevini gerektirmez
+      - Daha az adımda iyi bir ağa ulaşır
     dogru: 1
     aciklama: Evrim yalnızca uygunluğa bakar. Türevi alınamayan bir model ya da ödül de evrimle eğitilebilir.
   - soru: Elitizm en iyi uygunluğun düşmesini neden engeller?
     secenekler:
+      - Zayıf bireyleri her nesilde seçimden önce nüfustan sildiği için
       - En iyi birey bir sonraki nesle olduğu gibi geçtiği için
-      - Mutasyonu kapattığı için
-      - Nüfusu büyüttüğü için
-    dogru: 0
+      - Bütün nesilde mutasyon oranını düşürdüğü için
+    dogru: 1
     aciklama: Çaprazlama ve mutasyon iyi bir bireyi bozabilir. Elitizm en iyisinin bir kopyasını dokunmadan saklar.
 kaynaklar:
   - eser: "Montana ve Davis, Training feedforward neural networks using genetic algorithms, IJCAI, 1989"

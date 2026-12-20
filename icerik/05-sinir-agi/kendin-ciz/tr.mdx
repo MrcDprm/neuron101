@@ -65,17 +65,17 @@ cozumluSoru:
 sorular:
   - soru: "Çizim ağa verilmeden önce neden ortalanır?"
     secenekler:
-      - "Eğitim çizimleri de ortalandı; ağ hep aynı yerde ve boyda bir rakam bekler"
-      - "Ağ daha hızlı çalışsın diye"
-      - "Pikseller daha koyu olsun diye"
-    dogru: 0
+      - Ortalama sırasında pikseller koyulaşır, mürekkep daha belirgin olur
+      - Eğitim çizimleri de ortalıydı, ağ rakamı hep aynı yerde bekler
+      - Ortalanmış çizim daha az piksel içerir, ağ daha hızlı çalışır
+    dogru: 1
     aciklama: "Girdi eğitim verisi gibi hazırlanmazsa ağ hiç görmediği bir şeyle karşılaşır."
   - soru: "Ağa bir harf çizersen ne olur?"
     secenekler:
+      - Harfi tanır ve adını yazar
       - "On rakamdan birini söyler"
-      - "Harfi tanır"
-      - "Tahmin yapmaz"
-    dogru: 0
+      - Tahmin yapmadan boş döner
+    dogru: 1
     aciklama: "Ağın yalnızca on çıktısı vardır ve softmax olasılığı hep bu on çıktıya dağıtır."
   - soru: "Eğitim verisiyle gerçek girdiler birbirinden farklıysa ne beklenir?"
     secenekler:

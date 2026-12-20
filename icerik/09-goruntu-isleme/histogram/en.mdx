@@ -68,31 +68,31 @@ cozumluSoru:
 sorular:
   - soru: "How does equalization change the number of different levels?"
     secenekler:
-      - "It does not increase it; it stays the same or drops"
-      - "It doubles it"
-      - "It always makes it 256"
+      - It does not raise it; it stays or drops
+      - It always brings it up to 256 different levels
+      - It doubles it by filling the gaps between bars
     dogru: 0
     aciklama: "The table sends each level to a single level. Bars are not split; they only move or merge."
   - soru: "What does a histogram with one narrow, tall peak show?"
     secenekler:
       - "Low contrast: the pixels are gathered in a few close tones"
-      - "The image has many edges"
-      - "The image is in color"
+      - The image is in color and its channels overlap
+      - "High contrast: the pixels are gathered at the dark and light ends"
     dogru: 0
     aciklama: "If all pixels have tones close to each other, the image looks faded."
   - soru: "Which one approaches a straight line after equalization?"
     secenekler:
       - "The cumulative distribution"
-      - "The bars of the histogram"
-      - "The rows of the image"
+      - The heights of the histogram bars
+      - The pixel rows of the image
     dogru: 0
     aciklama: "Since bars cannot be split, the histogram cannot be fully flat; the cumulative curve approaches the diagonal."
   - soru: "What does equalization do to the small noise in the sky?"
     secenekler:
+      - Removes most of it
+      - Does not affect it at all
       - "Makes it more visible"
-      - "Removes it"
-      - "Does not affect it"
-    dogru: 0
+    dogru: 2
     aciklama: "The table pushes crowded levels apart; noisy tones close to each other are pulled apart as well."
 kaynaklar:
   - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"

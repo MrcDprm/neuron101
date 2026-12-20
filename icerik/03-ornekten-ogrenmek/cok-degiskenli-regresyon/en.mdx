@@ -90,22 +90,22 @@ sorular:
   - soru: "What does a negative w₂ mean?"
     secenekler:
       - "At the same temperature, less is sold on weekends"
-      - "The model is broken"
-      - "Temperature has no effect"
+      - At the same temperature, more is sold on weekends
+      - Sales fall as the temperature rises
     dogru: 0
     aciklama: "w₂ is how much the prediction changes when weekend becomes 1 and the other features stay the same."
   - soru: "What does adding a new feature to the training data do to the least squares loss?"
     secenekler:
-      - "It can raise it"
-      - "It does not raise it"
       - "It always makes it zero"
+      - "It does not raise it"
+      - "It can raise it"
     dogru: 1
     aciklama: "The model can set the new feature's weight to 0 and go back to the old model, so the training loss stays the same at most."
   - soru: "What is the column of ones at the front of X for?"
     secenekler:
       - "For learning b, the intercept"
-      - "For counting the examples"
       - "For scaling the features"
+      - For keeping n, the number of examples
     dogru: 0
     aciklama: "That column's weight is added to every prediction as it is; that is b."
 kaynaklar:

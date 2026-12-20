@@ -78,22 +78,22 @@ cozumluSoru:
 sorular:
   - soru: "Alfa-beta budama minimax’tan farklı bir hamle seçebilir mi?"
     secenekler:
-      - "Evet"
+      - Evet, budanan dallar yüzünden başka hamle seçebilir
       - "Hayır, her zaman aynı hamleyi seçer"
     dogru: 1
     aciklama: "Yalnızca sonucu değiştiremeyecek dallar budanır; kökün değeri aynı kalır."
   - soru: "Bir MIN düğümünde ne zaman budama yapılır?"
     secenekler:
+      - Beta alfadan büyük kaldığı sürece her adımda
       - "Beta alfaya eşit ya da ondan küçük olunca"
-      - "Alfa sonsuz olunca"
-      - "Her zaman ilk yapraktan sonra"
-    dogru: 0
+      - İlk yaprak değerlendirildikten hemen sonra
+    dogru: 1
     aciklama: "O noktadan sonra bu dal MAX için elindeki seçenekten iyi olamaz."
   - soru: "Budamanın ne kadar işe yaradığı neye bağlıdır?"
     secenekler:
       - "Hamlelerin hangi sırayla denendiğine"
-      - "Yaprakların renklerine"
-      - "Bilgisayarın hızına"
+      - Bilgisayarın işlemci hızına ve belleğine
+      - Yaprakların ekranda hangi renkte çizildiğine
     dogru: 0
     aciklama: "İyi hamleler önce denenirse alfa erkenden yükselir ve daha çok dal budanır."
 kaynaklar:

@@ -89,16 +89,16 @@ sorular:
   - soru: "Artık blokta çıktı nasıl hesaplanır?"
     secenekler:
       - "relu(x + F(x)): hesap artı girdi"
-      - "relu(F(x)): yalnızca hesap"
+      - "relu(F(x)): yalnızca hesap, girdi eklenmez"
       - "x × F(x): girdi ile hesabın çarpımı"
     dogru: 0
     aciklama: "Kısayol girdiyi hiçbir katmandan geçirmeden toplamaya taşır. Blok yalnızca girdiye eklenecek düzeltmeyi öğrenir."
   - soru: "Deneyde 40 katmanlı düz ağın kaybı neden 2,30 civarında kaldı?"
     secenekler:
-      - "Ağ hiçbir şey öğrenemedi; ln 10, on sınıfa eşit olasılığın kaybıdır"
-      - "Ağ eğitim rakamlarını ezberledi"
-      - "Öğrenme oranı sıfırdı"
-    dogru: 0
+      - Ağ eğitim rakamlarını ezberledi, yeni rakamlarda şaşırdı
+      - Öğrenme oranı yanlışlıkla sıfır seçilmişti
+      - Ağ öğrenemedi; ln 10 on sınıfa eşit olasılığın kaybıdır
+    dogru: 2
     aciklama: "Sinyal 40 katmandan geçerken söndü, gradyanlar çok küçük kaldı. Aynı derinlikteki artık ağ 0,1 civarına indi."
   - soru: "Girdi ve çıktı aynı şekildeyse kısayol ağa kaç parametre ekler?"
     secenekler:
@@ -110,8 +110,8 @@ sorular:
   - soru: "Derin düz ağın eğitim kaybının sığ ağınkinden yüksek kalması neyi gösterir?"
     secenekler:
       - "Sorun ezber değil, derin ağı eğitmenin kendisidir"
-      - "Derin ağ ezber yapıyor"
-      - "Veri kümesi çok büyük"
+      - Veri kümesi derin ağın öğrenebileceğinden çok büyük
+      - Derin ağ eğitim verisini ezberliyor, genelleme yapamıyor
     dogru: 0
     aciklama: "Ezber eğitim kaybını düşürür, deneme kaybını yükseltir. Burada eğitim kaybının kendisi yüksek: optimizasyon zorlaşmış."
 kaynaklar:

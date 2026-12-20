@@ -90,29 +90,29 @@ sorular:
   - soru: "Az ve çok akıl yürütme türlerinin farkı nerede?"
     secenekler:
       - "İsteğin reasoning_effort alanında; prompt aynı"
-      - "Promptun talimatında"
-      - "Kullanılan modelde"
+      - İki türde kullanılan modelin boyutunda
+      - Promptun başına eklenen adım adım düşün talimatında
     dogru: 0
     aciklama: "İki türün promptu kelimesi kelimesine aynıdır. Akıl yürütme düzeyi isteğin ayrı bir alanıyla gider."
   - soru: "Cevap yalnızca bir sayıyken çıkış tokenı neden yüzlerce olabilir?"
     secenekler:
       - "Çıkış tokenı modelin akıl yürütme metnini de sayar"
-      - "Sayılar çok token tutar"
-      - "Prompt da çıkış tokenına girer"
+      - Sayılar her basamak için ayrı bir token tutar
+      - Prompttaki tokenlar da çıkış tokenı olarak sayılır
     dogru: 0
     aciklama: "Model cevaptan önce bir akıl yürütme metni yazar. Bu metin görünen cevapta yoktur ama token olarak üretilir ve faturaya girer."
   - soru: "Puanlama cevabın hangi kısmına bakar?"
     secenekler:
+      - Cevabın ilk satırında geçen ilk sayıya
+      - Akıl yürütme metninin tamamına ve ara adımlara
       - "Sayı geçen son satırın son sayısına"
-      - "Akıl yürütme metninin tamamına"
-      - "Cevaptaki ilk sayıya"
-    dogru: 0
+    dogru: 2
     aciklama: "Prompt sayıyı son satıra yazdırır, kod da o sayıyı okur. Ara adımlar puanlanmaz."
   - soru: "Klasik adım adım düşün talimatı ne işe yarar?"
     secenekler:
       - "Modele cevaptan önce ara adımları yazdırır"
-      - "Modelin sıcaklığını düşürür"
-      - "Cevabı kısaltır"
+      - Ara adımları atlatıp cevabı kısaltır
+      - Modelin sıcaklığını düşürüp cevabı kararlı yapar
     dogru: 0
     aciklama: "Ara adımlar metne yazılınca model her ara sonucu sonraki adımda okuyabilir. Akıl yürüten modeller bunu talimat olmadan, ayrı bir alanda yapar."
 kaynaklar:

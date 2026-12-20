@@ -93,31 +93,31 @@ cozumluSoru:
 sorular:
   - soru: "What is the second link of the chain in this topic?"
     secenekler:
-      - "A second model request that finds the total"
       - "Code that adds up the line totals in the list"
-      - "A person reading the list"
-    dogru: 1
+      - A second model request that reads the list and finds the total
+      - A person who reads the list and adds it up by hand
+    dogru: 0
     aciklama: "The model only writes the list. The adding is done in code; from the same list the code finds the same total every time."
   - soru: "How many requests go to the model for one chat in the chain type?"
     secenekler:
       - "One: the model is asked only for the list"
-      - "Two: one for the list, one for the total"
+      - "Two: one for the list and one for the total"
       - "As many as there are lines in the list"
     dogru: 0
     aciklama: "The first link of the chain is a single model request. The second link is code, so no second request is needed."
   - soru: "When the single prompt gives a wrong total, what can we not tell?"
     secenekler:
-      - "Which language the answer is in"
-      - "Whether the mistake was in finding the basket or in adding it up"
-      - "How many tokens the model used"
+      - Whether the answer was written in Turkish or in English
+      - Whether the mistake was in the basket or in the adding
+      - How many tokens the model used to write this answer
     dogru: 1
     aciklama: "With a single prompt both jobs are done in one answer and no intermediate result is written. In the chain the list is a separate output, so the mistake can be looked for there."
   - soru: "What happens in the chain if the model does not write the list as JSON?"
     secenekler:
-      - "The code cannot read the list, there is no total and the answer counts as wrong"
-      - "The code guesses and adds up"
-      - "The model is asked a second time"
-    dogru: 0
+      - The model is asked a second time to write the same list again
+      - The code cannot read the list, no total comes out and the answer is wrong
+      - The code guesses the numbers from the plain text itself and adds them up anyway
+    dogru: 1
     aciklama: "The format between links is a contract. The code reads only a JSON array; without one the chain breaks."
 kaynaklar:
   - eser: "Wu, Terry and Cai, AI Chains: Transparent and Controllable Human-AI Interaction by Chaining Large Language Model Prompts, CHI, 2022"

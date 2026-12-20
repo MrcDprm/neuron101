@@ -113,30 +113,30 @@ cozumluSoru:
 sorular:
   - soru: "At which step is the loss computed in the recall task?"
     secenekler:
-      - "Only at the last step"
       - "At every step"
       - "Only at the first step"
-    dogru: 0
+      - "Only at the last step"
+    dogru: 2
     aciklama: "The answer is asked only at the question step. The effect of the first step on the weights is measured by the gradient flowing back from the last step to it."
   - soru: "Going one step back, the gradient is multiplied by which two things?"
     secenekler:
+      - The input weights W_ih and the output layer weights
+      - The learning rate and the value of the loss at that step
       - "The tanh derivative 1 − h² and the transpose of W_hh"
-      - "The learning rate and the loss"
-      - "The input and output weights"
-    dogru: 0
+    dogru: 2
     aciklama: "δh_t−1 = W_hhᵀ ((1 − h_t²) ⊙ δh_t). Both are applied again at every step; if the factor is below 1 the gradient fades, if above it grows."
   - soru: "In the RNN of this topic, what does multiplying W_hh by 2 do to the gradient?"
     secenekler:
       - "It fades faster because tanh saturates more"
-      - "It explodes"
-      - "Nothing changes"
+      - Because the weights are larger, it doubles at every step and explodes
+      - Nothing changes, because tanh balances the larger weights
     dogru: 0
     aciklama: "Larger weights push the hidden state to plus or minus 1; 1 − h² approaches zero, and this factor shrinks faster than the matrix grows. An explosion only happens when the network is not saturated."
   - soru: "What does gradient clipping do?"
     secenekler:
-      - "It shrinks a gradient whose norm exceeds the threshold down to the threshold, keeping its direction"
-      - "It enlarges small gradients"
-      - "It flips the sign of the gradient"
+      - It scales a gradient above the threshold down to it, keeping its direction
+      - It flips the sign of a gradient above the threshold so the step goes back
+      - It enlarges any gradient whose norm is below the threshold up to the threshold
     dogru: 0
     aciklama: "Clipping only limits the size of the step. It does not fix a vanishing gradient; that needs structures such as LSTM and GRU."
 kaynaklar:

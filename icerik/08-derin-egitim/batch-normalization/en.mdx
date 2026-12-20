@@ -80,31 +80,31 @@ cozumluSoru:
 sorular:
   - soru: "Over what does batch normalization compute the mean and the standard deviation?"
     secenekler:
+      - For each example, over all the features of that example
       - "For each feature, over the examples in the batch"
-      - "For each example, over that example's features"
       - "Over all the training data, at every step"
-    dogru: 0
+    dogru: 1
     aciklama: "Each column, that is each feature, is normalized with the values of the examples in the batch. Normalizing an example over its own features is layer normalization."
   - soru: "What are γ and β for?"
     secenekler:
-      - "They prevent division by zero"
-      - "They let the network rescale and shift the normalized values as it needs"
-      - "They store the batch's mean"
-    dogru: 1
+      - They prevent division by zero when the variance is near zero
+      - They store the mean and variance of the batch for use at prediction time
+      - They let the network rescale and shift the normalized values
+    dogru: 2
     aciklama: "γ and β are learned parameters. With γ = σ and β = μ the network can undo the normalization completely, so normalization does not limit what the network can learn. Division by zero is prevented by ε."
   - soru: "Which statistics does batch normalization use when making predictions?"
     secenekler:
-      - "The mean and variance of the incoming batch"
-      - "The mean and variance gathered during training"
       - "None, it is turned off at prediction time"
+      - "The mean and variance gathered during training"
+      - The mean and variance of the batch that comes in at that moment
     dogru: 1
     aciklama: "At prediction time a single example may come in, and the output should not depend on the examples next to it. So the statistics gathered during training are used; in PyTorch model.eval() switches to them."
   - soru: "Why does batch normalization not work well with very small batches?"
     secenekler:
-      - "The mean and variance are computed from a few examples, so they are noisy"
-      - "γ and β cannot be learned"
-      - "The gradient cannot be computed"
-    dogru: 0
+      - The normalization stops being differentiable and gives no gradient
+      - A mean and variance from a few examples are noisy
+      - Small batches give too little gradient for γ and β to be learned
+    dogru: 1
     aciklama: "The mean of two or four examples can be far from the true mean of the data; the normalization shifts in a different direction at every step. In that case methods that do not depend on the batch, such as layer normalization, are used."
 kaynaklar:
   - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"

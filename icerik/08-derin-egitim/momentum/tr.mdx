@@ -99,30 +99,30 @@ cozumluSoru:
 sorular:
   - soru: "Momentum gradyan inişinin hangi sorununu hafifletir?"
     secenekler:
+      - Bazı ağırlıklar için gradyanın hesaplanamamasını
+      - Ağırlıkların başlangıçta sıfır olup simetrik kalmasını
       - "Dik yönde salınıp yatık yönde yavaş ilerlemesini"
-      - "Gradyanın hesaplanamamasını"
-      - "Ağırlıkların başlangıçta sıfır olmasını"
-    dogru: 0
+    dogru: 2
     aciklama: "Salınan yönde ardışık gradyanların işaretleri zıttır ve hızda birbirini götürür; tutarlı yönde ise toplanır. Böylece dik yönde salınım azalır, yatık yönde adım uzar."
   - soru: "β = 0 olursa momentum nasıl davranır?"
     secenekler:
+      - Adımlarını her güncellemede iki katına çıkarır
       - "Gradyan inişiyle aynı adımları atar"
       - "Hiç hareket etmez"
-      - "Adımları her seferinde iki katına çıkar"
-    dogru: 0
+    dogru: 1
     aciklama: "v = 0 · v + ∇L = ∇L olur; eski hız unutulur ve adım gradyan inişininkiyle aynıdır."
   - soru: "Gradyan hep aynı kalırsa momentumun adımı zamanla neye yaklaşır?"
     secenekler:
-      - "η · g"
+      - η · g − η · g · β
+      - η · g + η · g · β
       - "η · g / (1 − β)"
-      - "η · g · β"
-    dogru: 1
+    dogru: 2
     aciklama: "Hız v = β v + g sabit bir değere oturur: v = g / (1 − β). β = 0,9 ile adım gradyan inişininkinin 10 katıdır."
   - soru: "β çok büyük seçilirse ne olabilir?"
     secenekler:
       - "Top dibi geçip uzun süre salınır"
-      - "Kayıp hiç değişmez"
-      - "Gradyan sıfır olur"
+      - Gradyan sıfır olur ve top hemen durur
+      - Kayıp hiç değişmez, top yerinde durur
     dogru: 0
     aciklama: "Hız yavaş söner; top dibe vardığında da hızını korur ve öbür tarafa geçer. Bu sahnede β = 0,9 ile görülebilir."
 kaynaklar:

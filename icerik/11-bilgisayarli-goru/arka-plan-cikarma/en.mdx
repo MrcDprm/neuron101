@@ -144,38 +144,38 @@ cozumluSoru:
 sorular:
   - soru: "Why does an object that stands still disappear in frame difference?"
     secenekler:
-      - "Its pixels are the same in both frames, so the difference is close to zero"
-      - "Because the threshold is too large"
-      - "Because the median filter removes it"
+      - Its pixels match in both frames, so the difference is near zero
+      - Because the threshold is set above the brightness of the object
+      - Because the median filter treats still pixels as noise and removes them
     dogru: 0
     aciklama: "Frame difference only finds pixels that change between two frames; the pixels of a standing object do not change."
   - soru: "What happens when the learning rate α of a running average grows?"
     secenekler:
-      - "The background adapts to change quickly, and standing objects blend in quickly too"
-      - "The background never changes"
-      - "The threshold grows by itself"
-    dogru: 0
+      - The threshold grows by itself, so fewer pixels count as foreground
+      - The background adapts slowly, and old traces stay for a long time
+      - The background adapts fast, and a still object blends in fast too
+    dogru: 2
     aciklama: "Each new frame enters the background with weight α; with a large α the background reaches the new state within a few frames."
   - soru: "Why does a slow light change not count as foreground in a running average?"
     secenekler:
-      - "The background is updated every frame too, so it follows the light with a small lag"
-      - "The light change is always above the threshold"
-      - "The median filter removes the light change"
-    dogru: 0
+      - The median filter removes light changes that spread over a wide area
+      - The background updates each frame and follows the light with a lag
+      - The threshold is recomputed from the light in every frame by itself
+    dogru: 1
     aciklama: "The light difference between frame and background is only as large as the lag and stays below the threshold."
   - soru: "What appears where an object stood for a long time, once it starts walking?"
     secenekler:
+      - Only the edge lines of the object
+      - Nothing, since the background updates right away
       - "A ghost that counts as foreground for a while"
-      - "Nothing"
-      - "The edges of the object"
-    dogru: 0
+    dogru: 2
     aciklama: "The background has learned the object in its old place; the empty ground differs from this background, so it counts as foreground and fades as the background forgets."
   - soru: "Why was a 3 × 3 median used instead of a 3 × 3 opening to clean the mask in this video?"
     secenekler:
-      - "Opening also removes strokes two pixels thick, the median mostly keeps them"
-      - "The median does not remove noise at all"
-      - "Opening only works on colour images"
-    dogru: 0
+      - The median does not remove noise pixels, it only makes the strokes thicker
+      - Opening only works on colour images, and the mask is binary
+      - Opening also removes strokes two pixels thick, the median keeps most
+    dogru: 2
     aciklama: "Opening removes everything a 3 × 3 square does not fit into. The median is a majority vote: on a stroke two pixels thick six pixels of the window are full, so the stroke stays and a lone noise pixel goes."
 kaynaklar:
   - eser: "Stauffer and Grimson, Adaptive Background Mixture Models for Real-Time Tracking, CVPR, 1999"

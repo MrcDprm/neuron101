@@ -114,30 +114,30 @@ sorular:
   - soru: "Why are training and test data split by time for sequences?"
     secenekler:
       - "Because in use the model will also predict a future it does not know"
-      - "So that training finishes faster"
-      - "Because shuffling changes the mean of the series"
+      - Because a split by time takes less memory and makes training finish faster
+      - Because shuffling changes the mean and the variance of the series
     dogru: 0
     aciklama: "The test set should imitate how the model will be used. In a shuffled split the test targets lie inside neighbouring training windows and the test error looks better than it is."
   - soru: "With a window size of 7, a horizon of 1 and a step of 1, how many days do two neighbouring windows share?"
     secenekler:
+      - "8"
       - "7"
       - "1"
-      - "8"
-    dogru: 0
+    dogru: 1
     aciklama: "A window covers 8 days; after moving one day, 7 days are shared."
   - soru: "What is the target in the training examples of a language model?"
     secenekler:
+      - A label that gives the topic of the window sentence
       - "The word that comes after the words in the window"
-      - "The topic of the sentence"
-      - "A label written by hand"
-    dogru: 0
+      - A sentiment label written by hand for every window
+    dogru: 1
     aciklama: "With a horizon of 1 the target is the next token; the label comes from the text itself."
   - soru: "What happens when the step grows?"
     secenekler:
+      - The target points to a day further after the window
+      - The window gets longer and each example covers more days
       - "There are fewer examples and windows share fewer days"
-      - "The window gets longer"
-      - "The target points to a later day"
-    dogru: 0
+    dogru: 2
     aciklama: "The step is only the distance between the starts of the windows; it does not change the window size or the horizon."
 kaynaklar:
   - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"

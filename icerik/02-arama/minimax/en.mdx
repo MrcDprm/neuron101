@@ -74,23 +74,23 @@ cozumluSoru:
 sorular:
   - soru: "Which leaf does a MIN node pick?"
     secenekler:
-      - "The largest"
+      - Their average
+      - The largest one
       - "The smallest"
-      - "The average"
-    dogru: 1
+    dogru: 2
     aciklama: "MIN is the opponent; it tries to make our score as small as possible."
   - soru: "How does minimax assume the opponent plays?"
     secenekler:
-      - "At random"
       - "Always making its best move"
-    dogru: 1
+      - Choosing its moves at random with equal chance
+    dogru: 0
     aciklama: "If the opponent makes a mistake the result can only get better; that is why the minimax value is a guarantee."
   - soru: "What is done when the tree is too large?"
     secenekler:
-      - "The search stops at a certain depth and scores the position with a function"
-      - "The game cannot be played"
-      - "Only the first leaf is looked at"
-    dogru: 0
+      - The whole tree is expanded first, then the move is played
+      - Only the leftmost first leaf is checked and chosen
+      - The search stops at some depth and scores the position
+    dogru: 2
     aciklama: "Chess programs work this way too: they look a few moves ahead and score the position there."
 kaynaklar:
   - eser: "Russell and Norvig, Artificial Intelligence: A Modern Approach, 4th edition, Pearson, 2020"

@@ -85,10 +85,10 @@ cozumluSoru:
 sorular:
   - soru: "Ajanı tek araçlık bir çağrıdan ayıran nedir?"
     secenekler:
-      - "Her adımı önceki sonuçlara bakarak seçer"
       - "Ajan daha büyük ve daha yetenekli bir modeldir"
+      - "Her adımı önceki sonuçlara bakarak seçer"
       - "Ajan bütün araçları aynı anda çağırmak zorundadır"
-    dogru: 0
+    dogru: 1
     aciklama: "Araçlar ve döngü aynıdır; fark adımların sayısında ve sıranın önceden yazılmamasındadır. Model bir sonraki adımı bir önceki adımın sonucuna göre seçer."
   - soru: "Adım sınırı neden konur?"
     secenekler:
@@ -99,17 +99,17 @@ sorular:
     aciklama: "Her adım ayrı bir istektir ve geçmiş her adımda uzar. Sınır olmasa aynı aracı tekrar tekrar çağıran bir model bütçeyi bitirebilir."
   - soru: "Müşteri teslim edilmemiş bir siparişi iade etmek istiyor. Doğrusu hangisi?"
     secenekler:
+      - "Önce iade kaydını açmak, sonra siparişin durumuna bakmak"
       - "Siparişe bakıp iadeyi açmamak, nedenini söylemek"
       - "Siparişe bakmadan iade kaydının açıldığını söylemek"
-      - "Önce iade kaydını açmak, sonra siparişin durumuna bakmak"
-    dogru: 0
+    dogru: 1
     aciklama: "Başarı ölçüsü dükkanın son durumuna ve cevaba birlikte bakar: kayıt açılmamalı ve cevap siparişin henüz teslim edilmediğini söylemeli."
   - soru: "Çok adımlı bir görevde ilk adımdaki hata neden önemlidir?"
     secenekler:
-      - "Sonraki adımlar o sonucun üstüne kurulur"
-      - "Model ilk adımı sonraki adımlarda hatırlamaz"
       - "İlk adım görevin en çok tokenını harcar"
-    dogru: 0
+      - "Model ilk adımı sonraki adımlarda hatırlamaz"
+      - "Sonraki adımlar o sonucun üstüne kurulur"
+    dogru: 2
     aciklama: "Yanlış bir sipariş numarasıyla başlayan bir döngü, sonraki her adımda yanlış siparişin bilgisiyle ilerler."
 kaynaklar:
   - eser: "Yao ve diğerleri, ReAct: Synergizing Reasoning and Acting in Language Models, ICLR, 2023"

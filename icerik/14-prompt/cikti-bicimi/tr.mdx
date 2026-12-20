@@ -87,31 +87,31 @@ cozumluSoru:
 sorular:
   - soru: "JSON isteyen ikinci promptun eksiği neydi?"
     secenekler:
+      - Müşterinin mesajını promptun içine koymuyordu
       - "Alanların adını ve türünü vermiyordu"
-      - "JSON istemiyordu"
-      - "Müşteri mesajını içermiyordu"
-    dogru: 0
+      - Cevabın JSON olması gerektiğini söylemiyordu
+    dogru: 1
     aciklama: "Prompt JSON ister ama urun, adet, sehir ve iade adlarını söylemez. Model adları kendisi seçer; program beklediği adı bulamazsa JSON ayrışsa da alan yanlış sayılır."
   - soru: "Bir cevabın yalnızca JSON sayılması ne demek?"
     secenekler:
-      - "Cevabın tamamı JSON, öncesinde ve sonrasında başka bir şey yok"
-      - "JSON bir kod bloğunun içinde"
-      - "JSON'daki alanların hepsi doğru"
-    dogru: 0
+      - JSON'daki alanların hepsi doğru adla ve doğru değerle yazılmış
+      - JSON bir kod bloğunun içinde, çevresinde kısa bir açıklama var
+      - Cevap baştan sona JSON, önünde ve arkasında başka metin yok
+    dogru: 2
     aciklama: "Bu cevap hiç ayıklanmadan json.loads ile okunur. Kod bloğundaki ya da açıklamanın arasındaki JSON da bulunabilir, ama onu bulmak için ayrı bir adım gerekir."
   - soru: "Şema promptundaki örnek cevap ne işe yarar?"
     secenekler:
+      - Modele bu müşteri mesajının doğru cevabını önceden söyler
+      - Cevabın uzunluğunu örnekteki satır sayısıyla sınırlar
       - "Alan adlarını, yazımı ve değerlerin türünü somut gösterir"
-      - "Modele bu mesajın doğru cevabını söyler"
-      - "Cevabın uzunluğunu sınırlar"
-    dogru: 0
+    dogru: 2
     aciklama: "Örnek başka bir mesajın cevabıdır. Şemanın tarif ettiğini tek satırda gösterir: alan adları, çift tırnak, sayı ve true ya da false."
   - soru: "Serbest cevapta JSON bulunamazsa ne olur?"
     secenekler:
-      - "Dört alan da yanlış sayılır"
-      - "Alanlar metnin içinden tek tek aranır"
       - "Cevap ölçüme girmez"
-    dogru: 0
+      - "Alanlar metnin içinden tek tek aranır"
+      - "Dört alan da yanlış sayılır"
+    dogru: 2
     aciklama: "Puanlama alanları yalnızca JSON'da arar. Serbest cevap siparişi doğru anlatıyor olabilir, ama bir program düz yazıdan alanları güvenle okuyamaz."
 kaynaklar:
   - eser: "ECMA International, ECMA-404, 2. baskı, 2017"

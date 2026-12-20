@@ -68,31 +68,31 @@ cozumluSoru:
 sorular:
   - soru: "One-hot gösterimde iki farklı kelimenin kosinüs benzerliği kaçtır?"
     secenekler:
+      - "Kelimelerin anlamına göre değişir"
       - "0"
       - "1"
-      - "Kelimelerin anlamına göre değişir"
-    dogru: 0
+    dogru: 1
     aciklama: "İki farklı one-hot vektörün 1'i farklı yerdedir, nokta çarpımları 0 olur. Bu gösterim kelimeler arasında hiçbir benzerlik taşımaz."
   - soru: "Skip-gram bir kelimenin vektörünü neyle öğrenir?"
     secenekler:
       - "Yanında geçen kelimeleri tahmin ederek"
-      - "Harflerini sayarak"
-      - "Elle yazılmış anlamlarından"
+      - Kelimenin harflerini ve hecelerini sayarak
+      - Sözlükte elle yazılmış anlamlarından
     dogru: 0
     aciklama: "Her kelime pencere içindeki komşularıyla çift olur. Aynı komşularla geçen kelimeler benzer vektörler alır."
   - soru: "Kediler eksi kedi artı köpek hesabı neden köpekleri bulur?"
     secenekler:
-      - "Tekilden çoğula giden fark iki hayvanda da aşağı yukarı aynı yöndedir"
-      - "Model benzetme örnekleriyle eğitildi"
-      - "Köpekler sözlükte köpekten hemen sonra gelir"
+      - "Tekilden çoğula fark iki hayvanda da aşağı yukarı aynı yönde olduğu için"
+      - Model eğitimde kediler ve köpekler gibi benzetme örnekleriyle beslendiği için
+      - Köpekler sözlükte köpek kelimesinden hemen sonra geldiği için
     dogru: 0
     aciklama: "Model yalnızca komşu kelimeleri tahmin etti. Düzenli bir fark vektör uzayında sabit bir yön olarak kendiliğinden ortaya çıktı."
   - soru: "Düzlemdeki uzaklıklar neden yalnızca yaklaşıktır?"
     secenekler:
+      - PCA her çizimde uzaklıklara rastgele gürültü ekler
       - "16 boyutun yalnızca iki yönü gösterilir"
-      - "PCA uzaklıkları rastgele değiştirir"
-      - "Kosinüs düzlemde tanımlı değildir"
-    dogru: 0
+      - Kosinüs benzerliği iki boyutlu düzlemde tanımlı değildir
+    dogru: 1
     aciklama: "PCA varyansın en büyük olduğu iki yönü seçer; öteki yönlerdeki farklar düzlemde görünmez. Komşular bu yüzden 16 boyutta aranır."
 kaynaklar:
   - eser: "Mikolov ve diğerleri, NeurIPS, 2013"

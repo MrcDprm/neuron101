@@ -68,24 +68,24 @@ cozumluSoru:
 sorular:
   - soru: "Which loss does early stopping watch?"
     secenekler:
-      - "The training loss"
+      - The loss on the test data
+      - The loss on the training data
       - "The validation loss"
-      - "The test loss"
-    dogru: 1
+    dogru: 2
     aciklama: "The training loss almost always goes down; memorizing shows in the validation loss. The test data is looked at only at the very end."
   - soru: "What can happen if the patience is too short?"
     secenekler:
+      - The weights of the best epoch are lost before saving
       - "Training stops at a temporary rise of the validation loss"
-      - "The network memorizes more"
-      - "The best weights are lost"
-    dogru: 0
+      - The network trains for longer and memorizes more of the data
+    dogru: 1
     aciklama: "The validation loss goes up and down, especially in the first epochs. A short patience can mistake a small bump for the end of the dip."
   - soru: "When training stops, why are the weights of the best epoch used?"
     secenekler:
-      - "The last weights cannot be saved"
-      - "The validation loss did not improve in the last epochs"
+      - The last epochs did not improve the validation loss
       - "Adam resets the weights in the last epochs"
-    dogru: 1
+      - The weights of the last epoch cannot be saved to disk
+    dogru: 0
     aciklama: "The weights at the stopping point come a full patience after the best ones, and during that time the network kept memorizing."
 kaynaklar:
   - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"

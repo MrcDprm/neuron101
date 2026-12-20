@@ -107,31 +107,31 @@ cozumluSoru:
 sorular:
   - soru: "Three stacked 3 × 3 convolutions see the same area as a single convolution of which size?"
     secenekler:
-      - "7 × 7"
-      - "9 × 9"
       - "5 × 5"
-    dogru: 0
+      - "9 × 9"
+      - "7 × 7"
+    dogru: 2
     aciklama: "Each 3 × 3 convolution widens the area by two pixels: 3, 5, 7. The stack needs 3 × 9 = 27 times c × c weights, a single 7 × 7 needs 49 times."
   - soru: "What does the 1 × 1 convolution in the Inception module do?"
     secenekler:
+      - It blurs the map to reduce noise before the 3 × 3
       - "It mixes the channels at each pixel and reduces their number"
-      - "It halves the map"
-      - "It blurs the image"
-    dogru: 0
+      - It halves the width and height of the map to lighten the work
+    dogru: 1
     aciklama: "A 1 × 1 convolution does not look at neighbors; it takes a weighted sum of each pixel's channels. With few output channels, the input of the expensive 3 × 3 and 5 × 5 shrinks."
   - soru: "Where are most of VGG-16's parameters?"
     secenekler:
-      - "In the fc6 fully connected layer"
-      - "In the first convolution block"
+      - In the very first convolution block
       - "In the max pooling layers"
-    dogru: 0
+      - "In the fc6 fully connected layer"
+    dogru: 2
     aciklama: "fc6 alone carries more than 100 million parameters, about three quarters of the network. Pooling has no parameters."
   - soru: "How are the outputs of the four branches of an Inception module joined?"
     secenekler:
+      - Summed cell by cell into one map
+      - The largest value at each position is chosen
       - "Stacked along the channel axis"
-      - "Summed"
-      - "The largest one is chosen"
-    dogru: 0
+    dogru: 2
     aciklama: "The branches keep the map the same size and their channels are placed side by side: in 3a, 64 + 128 + 32 + 32 = 256 channels."
 kaynaklar:
   - eser: "Simonyan and Zisserman, Very Deep Convolutional Networks for Large-Scale Image Recognition, ICLR, 2015"

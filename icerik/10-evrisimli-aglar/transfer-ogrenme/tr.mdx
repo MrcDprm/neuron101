@@ -79,31 +79,31 @@ cozumluSoru:
 sorular:
   - soru: "Bir katmanı dondurmak ne demektir?"
     secenekler:
+      - Katmanın çıktısı sıfıra eşitlenir
       - "Ağırlıkları eğitimde değişmez"
-      - "Ağdan çıkarılır"
-      - "Çıktısı sıfırlanır"
-    dogru: 0
+      - Katman ağdan geçici olarak çıkarılır
+    dogru: 1
     aciklama: "Donmuş katman ileri yayılımda çalışmaya devam eder; yalnızca gradyan inişi onun ağırlıklarını değiştirmez."
   - soru: "Rakamlarda öğrenilen evrişim katmanları neden harflerde de işe yarar?"
     secenekler:
+      - "Evrişim katmanları görevden bağımsız rastgele ağırlıklardır"
       - "İkisi de çizgi, kenar ve köşelerden oluşur"
       - "Harfler rakamların döndürülmüş halidir"
-      - "Evrişim katmanları görevden bağımsız rastgele ağırlıklardır"
-    dogru: 0
+    dogru: 1
     aciklama: "İlk katmanlar genel desenleri bulur. Görevler birbirine ne kadar benzerse taşınan katmanlar o kadar işe yarar."
   - soru: "Elinde her sınıftan 10 etiketli fotoğraf var. Hangisi en makul başlangıçtır?"
     secenekler:
-      - "ImageNet'te eğitilmiş bir ağın son katmanını değiştirip yalnızca onu eğitmek"
-      - "Büyük bir ağı sıfırdan eğitmek"
-      - "Fotoğrafları piksel piksel karşılaştırmak"
-    dogru: 0
+      - Büyük bir ağı bu fotoğraflarla sıfırdan, bütün katmanlarıyla eğitmek
+      - ImageNet'te eğitilmiş ağın yalnızca yeni son katmanını eğitmek
+      - Yeni fotoğrafı piksel piksel her etiketli fotoğrafla karşılaştırmak
+    dogru: 1
     aciklama: "Bu kadar az veriyle sıfırdan eğitilen büyük ağ örnekleri ezberler. Hazır özelliklerin üstünde küçük bir sınıflandırıcı çok daha az veri ister."
   - soru: "İnce ayar nedir?"
     secenekler:
-      - "Donmuş katmanların bir kısmını küçük bir öğrenme oranıyla yeniden eğitmek"
-      - "Son katmanın bias'larını elle ayarlamak"
-      - "Ağı daha küçük görüntülerle denemek"
-    dogru: 0
+      - Ağı daha küçük görüntülerle yeniden deneyip en iyi boyu seçmek
+      - Son katmanın bias değerlerini deneme kümesine bakarak elle ayarlamak
+      - Bazı donmuş katmanları küçük öğrenme oranıyla yeniden eğitmek
+    dogru: 2
     aciklama: "Önce yeni son katman eğitilir, sonra son evrişim katmanları açılır. Küçük öğrenme oranı öğrenilmiş özelliklerin bozulmasını önler."
 kaynaklar:
   - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"

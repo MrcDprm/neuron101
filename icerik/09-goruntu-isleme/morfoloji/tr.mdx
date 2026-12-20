@@ -105,30 +105,30 @@ cozumluSoru:
 sorular:
   - soru: "Açma hangi gürültüyü temizler?"
     secenekler:
-      - "Elemandan küçük beyaz lekeleri"
-      - "Nesnenin içindeki küçük delikleri"
       - "Görüntüdeki bütün kenarları"
-    dogru: 0
+      - "Elemandan küçük beyaz lekeleri"
+      - Beyaz nesnenin içindeki küçük siyah delikleri
+    dogru: 1
     aciklama: "Aşındırma elemana sığmayan beyazı siler, ardından gelen genişletme silineni geri getirmez."
   - soru: "Aşındırmada elemanın altında tek bir 0 bile varsa ortadaki piksel ne olur?"
     secenekler:
+      - "Değişmez"
       - "0 olur"
       - "255 olur"
-      - "Değişmez"
-    dogru: 0
+    dogru: 1
     aciklama: "Aşındırma en küçük değeri alır; altındaki tek bir 0 sonucu 0 yapar."
   - soru: "Kapamada işlemlerin sırası nedir?"
     secenekler:
-      - "Önce genişletme, sonra aşındırma"
       - "Önce aşındırma, sonra genişletme"
       - "İkisi aynı anda"
-    dogru: 0
+      - "Önce genişletme, sonra aşındırma"
+    dogru: 2
     aciklama: "Genişletme delikleri doldurur, aşındırma siluetin büyüyen kenarını eski yerine çeker."
   - soru: "Açmada elemanı büyütmenin bedeli nedir?"
     secenekler:
       - "Siluetin köşeleri ve ince yerleri de silinir"
-      - "Lekeler daha çok kalır"
-      - "Delikler büyür ve kalıcı olur"
+      - Nesnedeki delikler büyür ve kalıcı hale gelir
+      - Küçük lekelerin daha çoğu görüntüde kalır
     dogru: 0
     aciklama: "Elemana sığmayan her şey silinir; buna gürültü kadar nesnenin ince parçaları da girer."
 kaynaklar:

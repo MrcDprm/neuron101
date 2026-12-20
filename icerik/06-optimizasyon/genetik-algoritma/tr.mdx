@@ -76,24 +76,24 @@ cozumluSoru:
 sorular:
   - soru: Genetik algoritmada mutasyonun görevi nedir?
     secenekler:
-      - En iyi bireyi korumak
       - Nüfusta olmayan yeni bitleri ortaya çıkarmak
-      - Ebeveyn seçmek
-    dogru: 1
+      - En iyi bireyi bir sonraki nesle olduğu gibi taşımak
+      - Uygunluğa göre çaprazlanacak ebeveynleri seçmek
+    dogru: 0
     aciklama: Çaprazlama yalnızca var olan bitleri karıştırır. Bir bit konumunda bütün bireyler aynıysa onu yalnızca mutasyon değiştirebilir.
   - soru: Her nesilde en iyi bireyin olduğu gibi kalmasına ne denir ve neden yapılır?
     secenekler:
       - Elitizm; bulunan en iyi çözüm kaybolmasın diye
-      - Mutasyon; çeşitlilik artsın diye
-      - Turnuva; ebeveyn seçilsin diye
+      - Mutasyon; nüfustaki çeşitlilik zamanla azalmasın diye
+      - Turnuva; en güçlü ebeveynler seçilebilsin diye
     dogru: 0
     aciklama: Seçim ve mutasyon rastgele olduğu için en iyi birey bir sonraki nesle geçmeyebilir. Elitizm bunu engeller.
   - soru: Genetik algoritmanın tepe tırmanmadan en önemli farkı nedir?
     secenekler:
-      - Tek bir nokta yerine bir nüfusla arar ve iyi çözümlerin parçalarını birleştirir
-      - Hiç rastgele sayı kullanmaz
-      - Yalnızca türevi alınabilen fonksiyonlarda çalışır
-    dogru: 0
+      - Komşuları rastgele değil, sabit bir sırayla tek tek dener
+      - Bir nüfusla arar ve iyi çözümlerin parçalarını birleştirir
+      - Yalnızca türevi alınabilen fonksiyonlarda çalışır, eğimi izler
+    dogru: 1
     aciklama: Nüfus arazinin birçok yerine aynı anda bakar; çaprazlama uzak noktaların parçalarından yeni adaylar üretir.
 kaynaklar:
   - eser: "Russell ve Norvig, Artificial Intelligence: A Modern Approach, 4. baskı, Pearson, 2020"

@@ -91,30 +91,30 @@ cozumluSoru:
 sorular:
   - soru: "İki kutu tamamen aynıysa IoU kaçtır?"
     secenekler:
+      - "0"
       - "1"
       - "0,5"
-      - "0"
-    dogru: 0
+    dogru: 1
     aciklama: "Kesişim de birleşim de kutunun alanıdır; oranları 1."
   - soru: "Birleşim neden iki alanın toplamından kesişim çıkarılarak bulunur?"
     secenekler:
       - "Kesişim iki alanda da sayıldığı için"
       - "Sonucu 1'den küçük tutmak için"
-      - "Kutuların merkezini hesaba katmak için"
+      - İki kutunun merkezini hesaba katmak için
     dogru: 0
     aciklama: "Ortak bölge hem birinci hem ikinci kutunun alanında var; toplamda iki kez sayılır, bir kez çıkarılır."
   - soru: "Aynı 2 piksellik kayma hangi kutuda IoU'yu daha çok düşürür?"
     secenekler:
-      - "4 × 4 kutuda"
       - "32 × 32 kutuda"
       - "İkisinde eşit"
-    dogru: 0
+      - "4 × 4 kutuda"
+    dogru: 2
     aciklama: "Kare kutuda IoU (k − d) / (k + d): 4 piksellik kutuda 0,33, 32 piksellik kutuda 0,88."
   - soru: "Merkez gösteriminde cx = 20, en = 8 ise x1 ve x2 nedir?"
     secenekler:
       - "16 ve 24"
-      - "12 ve 28"
       - "20 ve 28"
+      - "12 ve 28"
     dogru: 0
     aciklama: "x1 = cx − en / 2 = 16, x2 = cx + en / 2 = 24."
 kaynaklar:

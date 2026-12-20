@@ -73,24 +73,24 @@ cozumluSoru:
 sorular:
   - soru: "While a denoising autoencoder is trained, what is the loss measured against?"
     secenekler:
-      - "The output against the clean digit"
       - "The output against the noisy digit"
+      - "The output against the clean digit"
       - "The noise against zero"
-    dogru: 0
+    dogru: 1
     aciklama: "The input is noisy but the target is the clean digit; this is how the network learns to drop the noise."
   - soru: "Why is the plain autoencoder worse on noisy input?"
     secenekler:
-      - "It never saw noise in training, so it treats it as part of the digit"
-      - "Because its bottleneck is smaller"
-      - "Because it was trained with a different loss"
-    dogru: 0
+      - Because it was trained with a different loss that ignores the noise
+      - Because its bottleneck is smaller than that of the denoising model
+      - It never saw noise in training and treats it as part of the digit
+    dogru: 2
     aciklama: "Both models have the same structure and loss; the only difference is whether they saw noise in training."
   - soru: "Which technique does masking noise resemble?"
     secenekler:
+      - Batch normalization on the input
       - "Dropout on the input layer"
-      - "Batch normalization"
-      - "A learning rate schedule"
-    dogru: 0
+      - A step by step learning rate schedule
+    dogru: 1
     aciklama: "Like dropout, it zeroes units at random; here the zeroed units are input pixels, and the target is the complete digit."
 kaynaklar:
   - eser: "Vincent, Larochelle, Bengio and Manzagol, ICML, 2008"

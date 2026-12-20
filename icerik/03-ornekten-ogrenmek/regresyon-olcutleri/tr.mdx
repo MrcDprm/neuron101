@@ -59,24 +59,24 @@ cozumluSoru:
 sorular:
   - soru: "Hangi ölçütün birimi tahmin edilen şeyin biriminin karesidir?"
     secenekler:
-      - "MAE"
-      - "MSE"
       - "RMSE"
+      - "MSE"
+      - "MAE"
     dogru: 1
     aciklama: "MSE hataların karelerinin ortalamasıdır; karekökü alınınca RMSE yeniden aynı birime döner."
   - soru: "R² = 0 ne demektir?"
     secenekler:
+      - Model bütün noktaları hatasız ve kusursuz tahmin ediyor
       - "Model ortalamayı tahmin etmekten daha iyi değil"
-      - "Model kusursuz"
       - "Veri yok"
-    dogru: 0
+    dogru: 1
     aciklama: "Modelin kare hata toplamı, ortalamanın kare hata toplamına eşittir."
   - soru: "Verideki birkaç aykırı değerden en az etkilenen ölçüt hangisi?"
     secenekler:
+      - "MAE"
       - "MSE"
       - "RMSE"
-      - "MAE"
-    dogru: 2
+    dogru: 0
     aciklama: "MAE hataları karesini almadan ortalar; büyük bir hata onu yalnızca kendi boyu kadar etkiler."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

@@ -141,29 +141,29 @@ sorular:
   - soru: "How many bytes is the Turkish letter ç in UTF-8?"
     secenekler:
       - "2"
-      - "1"
       - "4"
+      - "1"
     dogru: 0
     aciklama: "Latin letters outside the English alphabet take two bytes in UTF-8: ç is written with the bytes C3 and A7."
   - soru: "Which pair does BPE training merge at each step?"
     secenekler:
-      - "The pair that stands side by side most often in the training text"
-      - "The pair that comes first in the alphabet"
-      - "The first two bytes of the sentence"
+      - The neighbouring pair that is most frequent in the training text
+      - The pair formed by the first two bytes of every sentence
+      - The pair made of the two letters that come first in the alphabet
     dogru: 0
     aciklama: "In every round all neighbouring pairs are counted and the most frequent one becomes a new token. The pairs are counted again in the next round."
   - soru: "What is the problem with word level tokenization in Turkish?"
     secenekler:
-      - "Every suffixed form is a separate word, the vocabulary grows and unseen forms are unknown"
-      - "Turkish letters are split in two"
-      - "Sentences become very long sequences"
+      - Each suffixed form is a new word, the vocabulary grows, new forms are unknown
+      - Turkish letters take two bytes, so every letter is split into two tokens
+      - Because suffixes are not split off, sentences turn into very long token sequences
     dogru: 0
     aciklama: "kedi, kediler and kediyi get three unrelated numbers. BPE solves this by making the shared stem and the shared suffix common tokens."
   - soru: "Why do real tokenizers split Turkish text into more tokens than English?"
     secenekler:
-      - "Most of their training text is English, so the merges go to English pieces"
-      - "Turkish has fewer letters"
-      - "Turkish sentences always have more words"
+      - Their training text is mostly English, so merges go to English pieces
+      - Turkish sentences need more words than English ones for the same meaning
+      - The Turkish alphabet has fewer letters, so words get split more
     dogru: 0
     aciklama: "Merges are chosen by frequency in the training text. Turkish suffixes and letters are rare there, so Turkish words stay in small pieces."
 kaynaklar:

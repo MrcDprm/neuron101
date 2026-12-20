@@ -71,23 +71,23 @@ cozumluSoru:
 sorular:
   - soru: "Why are the outputs of the remaining neurons multiplied by 1/(1 − p) in inverted dropout?"
     secenekler:
-      - "So that the layer's output stays, on average, the same as without dropout"
-      - "So that the gradient of switched-off neurons is not zero"
-      - "To lower the learning rate"
-    dogru: 0
+      - So that the gradient of switched-off neurons does not drop to zero
+      - To lower the learning rate by the share of neurons switched off
+      - So the layer output matches the no-dropout output on average
+    dogru: 2
     aciklama: "Each neuron survives with probability 1 − p; scaling the survivors by 1/(1 − p) leaves the expected value unchanged. That way no correction is needed at inference, when every neuron is on."
   - soru: "What happens to dropout when the network makes predictions?"
     secenekler:
-      - "Random neurons are switched off as in training"
       - "It is turned off; every neuron works"
+      - "Random neurons are switched off as in training"
       - "It stays only in the last layer"
-    dogru: 1
+    dogru: 0
     aciklama: "Dropout only works during training. In PyTorch model.eval() turns it off; thanks to inverted dropout the weights are used as they are."
   - soru: "How does dropout reduce overfitting?"
     secenekler:
-      - "By pushing the weights towards zero"
-      - "By adding more training data"
-      - "By making it hard for neurons to memorize by leaning on each other"
+      - By adding new labeled examples to the training data
+      - By shrinking the weights a little toward zero with a penalty at each step
+      - By making it hard for neurons to lean on each other and memorize
     dogru: 2
     aciklama: "A neuron cannot count on particular neighbors being there at every step. So groups of neurons that memorize together do not form; each neuron learns features that are useful on their own. The result resembles an average of many subnetworks that share weights."
 kaynaklar:

@@ -71,24 +71,24 @@ cozumluSoru:
 sorular:
   - soru: "What does kNN do during training?"
     secenekler:
-      - "It learns weights with gradient descent"
       - "It keeps the training examples"
       - "It builds a decision tree"
-    dogru: 1
+      - "It learns weights with gradient descent"
+    dogru: 0
     aciklama: "kNN is a lazy method: all computation happens at prediction time, with the stored examples."
   - soru: "What does the decision boundary usually look like with k = 1?"
     secenekler:
-      - "A straight line"
-      - "Jagged and sensitive to odd points"
+      - A straight line, unaffected by odd points
       - "There is no boundary"
-    dogru: 1
+      - "Jagged and sensitive to odd points"
+    dogru: 2
     aciklama: "Each point looks at a single neighbour; even one odd day paints its surroundings its own class."
   - soru: "What happens if one feature is in metres and the other in kilometres?"
     secenekler:
-      - "The feature in metres almost alone decides the distance"
-      - "Nothing changes"
       - "kNN stops working"
-    dogru: 0
+      - The feature in kilometres almost alone decides the distance
+      - "The feature in metres almost alone decides the distance"
+    dogru: 2
     aciklama: "The feature with larger numbers dominates the distance; that is why features are brought to the same scale."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

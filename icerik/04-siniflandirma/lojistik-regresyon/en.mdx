@@ -76,22 +76,22 @@ cozumluSoru:
 sorular:
   - soru: "What range does the sigmoid function give values in?"
     secenekler:
+      - "All numbers"
       - "Between 0 and 1"
       - "Between −1 and 1"
-      - "All numbers"
-    dogru: 0
+    dogru: 1
     aciklama: "σ(z) = 1 / (1 + e⁻ᶻ) is between 0 and 1 for every z, so it is read as a probability."
   - soru: "What is the probability when z = 0?"
     secenekler:
-      - "0"
       - "0.5"
-      - "1"
-    dogru: 1
+      - "0.25"
+      - "0.75"
+    dogru: 0
     aciklama: "σ(0) = 1 / (1 + 1) = 0.5. With a threshold of 0.5 the decision boundary is where z = 0."
   - soru: "What happens if the threshold is raised from 0.5 to 0.8?"
     secenekler:
-      - "The model says sold out on more days"
-      - "The model says sold out on fewer days"
+      - The model says sold out more often
+      - The model says sold out less often
       - "Nothing changes"
     dogru: 1
     aciklama: "Saying sold out needs a higher probability; the decision boundary moves to the right."

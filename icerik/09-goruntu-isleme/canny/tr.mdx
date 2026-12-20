@@ -83,31 +83,31 @@ cozumluSoru:
 sorular:
   - soru: "En büyük olmayanları bastırma ne işe yarar?"
     secenekler:
-      - "Kalın kenar çizgisini tek piksel inceliğine indirir"
-      - "Gürültüyü yumuşatır"
-      - "Kopuk kenarları birleştirir"
-    dogru: 0
+      - Kopuk kenar parçalarını birbirine bağlar
+      - Kenarlardan önce gürültüyü Gauss ile yumuşatır
+      - Kalın kenarı tek piksel inceliğine indirir
+    dogru: 2
     aciklama: "Piksel gradyan yönündeki iki komşusundan büyük değilse silinir. Kenarın dik kesitinde yalnızca tepe kalır."
   - soru: "Histerezisten sonra bir zayıf piksel hangi durumda kenar olarak kalır?"
     secenekler:
-      - "Bir güçlü piksele doğrudan ya da başka zayıf piksellerin üstünden bağlıysa"
-      - "Büyüklüğü alt eşiğin iki katından büyükse"
-      - "Görüntünün ortasına yakınsa"
-    dogru: 0
+      - Sekiz komşusundan en az ikisi de zayıf piksel olarak işaretliyse
+      - Büyüklüğü alt eşiğin iki katından büyük çıkıyorsa
+      - Güçlü bir piksele doğrudan ya da zayıflar üstünden bağlıysa
+    dogru: 2
     aciklama: "Histerezis güçlü piksellerden başlayıp sekiz komşulukla zayıf adaylara yayılır. Ulaşılamayan zayıf aday silinir."
   - soru: "σ büyütülürse ne olur?"
     secenekler:
-      - "Gürültü ve ince ayrıntılar azalır, daha az kenar çıkar"
-      - "Kenarlar kalınlaşır"
-      - "Eşikler kendiliğinden küçülür"
-    dogru: 0
+      - Kenarlar kalınlaşır, çizgiler birkaç piksel genişler
+      - Eşikler kendiliğinden küçülür, daha çok kenar çıkar
+      - Gürültü ve ayrıntılar azalır, daha az kenar çıkar
+    dogru: 2
     aciklama: "Daha geniş Gauss daha çok yumuşatır. Gradyan küçülür ve küçük ayrıntılar eşiğin altına düşer; bastırma sayesinde kenarlar yine incedir."
   - soru: "OpenCV'nin Canny'si gradyan büyüklüğünü varsayılan olarak nasıl hesaplar?"
     secenekler:
-      - "|gx| + |gy|"
-      - "√(gx² + gy²)"
       - "max(|gx|, |gy|)"
-    dogru: 0
+      - "√(gx² + gy²)"
+      - "|gx| + |gy|"
+    dogru: 2
     aciklama: "Varsayılan L1 büyüklüktür ve karekök gerektirmez. L2gradient=True verilirse √(gx² + gy²) kullanılır; aynı eşikler o zaman biraz farklı sonuç verir."
 kaynaklar:
   - eser: "Canny, A Computational Approach to Edge Detection, IEEE Transactions on Pattern Analysis and Machine Intelligence, 1986"

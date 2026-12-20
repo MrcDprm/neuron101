@@ -101,31 +101,31 @@ cozumluSoru:
 sorular:
   - soru: "LSTM'de hücre durumu bir adımdan ötekine nasıl geçer?"
     secenekler:
+      - Önce W_hh ile çarpılır, sonra girdiyle toplanıp tanh'tan geçirilir
+      - Her adımda sıfırlanır ve yalnızca yeni girdiyi tutar
       - "Unutma kapısıyla çarpılır, girdi kapısının süzdüğü aday eklenir"
-      - "W_hh ile çarpılıp tanh'tan geçer"
-      - "Her adımda sıfırlanır"
-    dogru: 0
+    dogru: 2
     aciklama: "c_t = f ⊙ c_t−1 + i ⊙ g. Arada matris çarpımı ve tanh yoktur; f 1'e yakınsa değer ve gradyan uzun süre korunur."
   - soru: "GRU'da güncelleme kapısı z bir birimde 1'e yakınsa ne olur?"
     secenekler:
+      - O birim her adımda sıfırlanır ve önceki değeri unutur
+      - O birim önceki değeri bırakıp yalnızca yeni girdiyi gösterir
       - "O birimin gizli durumu neredeyse aynen kopyalanır"
-      - "O birim her adımda sıfırlanır"
-      - "O birim yalnızca yeni girdiyi gösterir"
-    dogru: 0
+    dogru: 2
     aciklama: "h_t = (1 − z) ⊙ n + z ⊙ h_t−1; z = 1 iken yeni aday n'nin payı sıfırdır ve önceki değer olduğu gibi kalır."
   - soru: "Aynı gizli boyutta LSTM'in yinelemeli kısmı RNN'inkinin kaç katı parametre taşır?"
     secenekler:
-      - "4"
       - "3"
       - "2"
-    dogru: 0
+      - "4"
+    dogru: 2
     aciklama: "LSTM'de i, f, g ve o için dört ayrı ağırlık takımı vardır; GRU'da r, z ve n için üç."
   - soru: "Sahnedeki LSTM 32 adımda doğru, 32 adımla eğitilen LSTM şans düzeyinde. Neden?"
     secenekler:
+      - Gürültü 32 adımda birikip ilk sembolü tamamen sildiği için
       - "Saklayabilmek ile saklamayı öğrenmek ayrı şeylerdir"
-      - "Tablo yanlıştır"
-      - "Gürültü 32 adımda kaybolur"
-    dogru: 0
+      - 32 adımla eğitilen modelin ağırlıkları daha az olduğu için
+    dogru: 1
     aciklama: "16 adımla eğitilen model saklamayı daha kısa dizilerde öğrendi. 32 adımla baştan eğitimde ağ ilk sembol ile cevap arasındaki bağı bulamadı. GRU bu görevde 32 adımı da öğrendi."
 kaynaklar:
   - eser: "Hochreiter ve Schmidhuber, Neural Computation, 1997"

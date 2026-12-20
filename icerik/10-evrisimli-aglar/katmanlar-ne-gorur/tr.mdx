@@ -88,31 +88,31 @@ cozumluSoru:
 sorular:
   - soru: "Küçük ağımızda c2 haritasının bir hücresi girdide kaç × kaç bir kareye bakar?"
     secenekler:
-      - "8 × 8"
-      - "3 × 3"
       - "5 × 5"
-    dogru: 0
+      - "3 × 3"
+      - "8 × 8"
+    dogru: 2
     aciklama: "c1'de 3, pooling'den sonra 4; c2'nin 3 × 3 filtresi pooling haritasında iki adım, girdide dört piksel ekler: 8."
   - soru: "Bir filtrenin ne aradığını görmek için bu konuda ne yapıldı?"
     secenekler:
-      - "Veri kümesinde en çok tepki verdiği girdi parçaları yan yana kondu"
-      - "Filtrenin ağırlıkları rakam gibi çizildi"
-      - "Filtre silinip doğruluk ölçüldü"
+      - En çok tepki verdiği girdi parçaları yan yana kondu
+      - Filtre silinip doğruluğun ne kadar düştüğü ölçüldü
+      - Filtrenin ağırlıkları rakam gibi çizilip doğrudan okundu
     dogru: 0
     aciklama: "Haritanın en büyük hücresinin alıcı alanı girdiden kırpılır. Parçaların ortak biçimi filtrenin aradığı desendir. İkinci katmanın filtreleri sekiz kanala baktığı için ağırlıkları tek başına okunmaz."
   - soru: "Haritalar küçüldükçe ne olur?"
     secenekler:
       - "Her hücre girdide daha büyük bir alanı görür"
-      - "Ağ rakamın konumunu tamamen unutur"
-      - "Her hücre daha az piksele bakar"
+      - Ağ rakamın girdideki konumunu tamamen unutur
+      - Her hücre girdide daha az piksele bakar
     dogru: 0
     aciklama: "c2'nin haritası yalnızca 5 × 5 ama her hücresi girdide 8 × 8 bir kareyi özetler. Konum kabaca kalır."
   - soru: "İlk katmanın filtreleri genellikle ne arar?"
     secenekler:
+      - Rakamın rengini ve parlaklığını
+      - Rakamın tamamını, bütün şekliyle birlikte
       - "Kenar ve kısa çizgi gibi küçük desenler"
-      - "Bütün bir rakamı"
-      - "Rakamın rengini"
-    dogru: 0
+    dogru: 2
     aciklama: "İlk katman girdide yalnızca 3 × 3 bir kare görür; o alanda ancak kenar, köşe ya da çizgi parçası olabilir."
 kaynaklar:
   - eser: "Zeiler ve Fergus, Visualizing and Understanding Convolutional Networks, ECCV, 2014"

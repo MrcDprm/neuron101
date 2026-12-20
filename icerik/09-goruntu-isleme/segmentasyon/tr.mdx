@@ -70,24 +70,24 @@ cozumluSoru:
 sorular:
   - soru: "Bölge büyütme hangi arama yöntemine dayanır?"
     secenekler:
+      - Minimax, oyun ağacında arama
       - "Genişlik öncelikli arama, BFS"
-      - "Gradyan inişi"
-      - "Minimax"
-    dogru: 0
+      - Gradyan inişi, en dik yönde adımlar
+    dogru: 1
     aciklama: "Pikseller bir kuyruktan sırayla çıkar ve komşuları kuyruğun sonuna eklenir."
   - soru: "Değeri aralıkta olan bir piksel neden bölgeye girmeyebilir?"
     secenekler:
+      - Kuyruk dolduğu için yeni piksel eklenemiyorsa
       - "Bölgeye bitişik bir yoldan ulaşılamıyorsa"
-      - "Kuyruk dolduğu için"
       - "Değeri tohumla tam aynı olmadığı için"
-    dogru: 0
+    dogru: 1
     aciklama: "Bölge yalnızca komşuluk üzerinden büyür; aradaki yol aralık dışı piksellerle kesikse ulaşılmaz."
   - soru: "Tolerans çok büyük seçilirse ne olur?"
     secenekler:
-      - "Bölge komşu nesnelere taşar"
-      - "Bölge yalnızca tohumdan ibaret kalır"
       - "BFS sonsuza kadar sürer"
-    dogru: 0
+      - "Bölge yalnızca tohumdan ibaret kalır"
+      - "Bölge komşu nesnelere taşar"
+    dogru: 2
     aciklama: "Aralık genişleyince farklı nesnelerin değerleri de aralığa girer."
   - soru: "Her piksel kuyruğa kaç kez girebilir?"
     secenekler:

@@ -81,30 +81,30 @@ sorular:
   - soru: "In this topic, when does a task count as a success?"
     secenekler:
       - "When the final code passes all tests"
-      - "When the model says in its answer that it fixed the bug"
       - "When the model writes the file at least once"
+      - "When the model says in its answer that it fixed the bug"
     dogru: 0
     aciklama: "The model's sentence is a claim. The result is decided by running the final version of the code against the tests once more."
   - soru: "Why is the syntax tree checked before the model's code is run?"
     secenekler:
-      - "So code that reaches files, network or system never runs"
-      - "So that the checked code runs faster and with less memory use"
       - "To count the tests in advance"
-    dogru: 0
+      - "So that the checked code runs faster and with less memory use"
+      - "So code that reaches files, network or system never runs"
+    dogru: 2
     aciklama: "The check rejects code with import, double underscore names, attributes that lead to frames and built-ins such as open or eval. It is not a full sandbox; code that passes also runs in a separate process with a time limit."
   - soru: "Why does the system message forbid changing the test file?"
     secenekler:
-      - "Edited tests would stop catching the bug"
-      - "Because the test file is too long for the model to read"
       - "Because Python does not allow writing test files"
-    dogru: 0
+      - "Because the test file is too long for the model to read"
+      - "Edited tests would stop catching the bug"
+    dogru: 2
     aciklama: "Making tests pass by editing them is an easy shortcut. In this topic the write tool also accepts only the code file."
   - soru: "What do the results in this topic say about a coding assistant in a real project?"
     secenekler:
+      - "Nothing, because the code never really ran"
       - "They show the loop, but the tasks are smaller than real work"
       - "They give the exact success rate you can expect in real projects"
-      - "Nothing, because the code never really ran"
-    dogru: 0
+    dogru: 1
     aciklama: "Each task is one file and one bug, and the tests are ready and catch it. Benchmarks such as SWE-bench test on bugs taken from real projects."
 kaynaklar:
   - eser: "Jimenez et al., SWE-bench: Can Language Models Resolve Real-World GitHub Issues?, ICLR, 2024"

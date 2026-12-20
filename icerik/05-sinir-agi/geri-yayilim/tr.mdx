@@ -126,24 +126,24 @@ cozumluSoru:
 sorular:
   - soru: "Geri yayılım hesaba hangi uçtan başlar?"
     secenekler:
+      - Girdiden, yani ağın başından
       - "Kayıptan, yani ağın sonundan"
-      - "Girdiden"
-      - "Rastgele bir katmandan"
-    dogru: 0
+      - En büyük ağırlığı olan katmandan
+    dogru: 1
     aciklama: "Her katmanın hatası bir sonraki katmanın hatasından hesaplanır; bu yüzden sondan başa gidilir."
   - soru: "Bir ağırlığın gradyanı neye eşittir?"
     secenekler:
+      - Ağırlığın kendi değeri çarpı öğrenme oranı η
+      - Ağın kaybının karesi bölü katmandaki nöron sayısı
       - "Girdiği nöronun hatası çarpı taşıdığı değer"
-      - "Ağırlığın kendisi çarpı öğrenme oranı"
-      - "Kaybın karesi"
-    dogru: 0
+    dogru: 2
     aciklama: "Örneğin ∂L/∂w₁₁ = δ₁ · x₁: w₁₁, x₁'i h₁'e taşır."
   - soru: "Öğrenme oranı çok büyükse ne olabilir?"
     secenekler:
-      - "Kayıp azalmak yerine artabilir"
-      - "Gradyanlar sıfır olur"
       - "Geri yayılım yanlış türev bulur"
-    dogru: 0
+      - "Gradyanlar sıfır olur"
+      - "Kayıp azalmak yerine artabilir"
+    dogru: 2
     aciklama: "Gradyan doğru yönü gösterir ama adım fazla uzunsa çukurun öbür yanına geçilir."
 kaynaklar:
   - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"

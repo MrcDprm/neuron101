@@ -80,24 +80,24 @@ cozumluSoru:
 sorular:
   - soru: Kaşif arı ne zaman çıkar?
     secenekler:
-      - Her turda bir kez
       - Bir kaynağın deneme sayacı sınırı aşınca
-      - En iyi kaynak bulununca
-    dogru: 1
+      - Bütün kaynakların sayaçları sıfırlanınca
+      - Her turun sonunda en zayıf kaynaktan bir kez
+    dogru: 0
     aciklama: Bir kaynak sınırdan fazla denemede gelişmezse işçisi onu bırakır ve rastgele yeni bir kaynak arar.
   - soru: Gözcüler kaynakları neye göre seçer?
     secenekler:
-      - Kaynağın kovana uzaklığına göre
+      - Hepsini sırayla, eşit olasılıkla
+      - Kovana en yakın kaynaktan başlayarak
       - Yüksekliğiyle orantılı olasılıkla
-      - Hepsini sırayla
-    dogru: 1
+    dogru: 2
     aciklama: Seçim rulet çarkıyla yapılır. Yüksek kaynaklar daha sık seçilir ama alçak kaynakların da şansı vardır.
   - soru: Deneme sınırı çok küçük olursa ne olur?
     secenekler:
-      - Koloni iyi kaynakları da çabuk bırakır ve arama rastgele denemeye yaklaşır
-      - Hiç kaşif çıkmaz
-      - Kaynaklar hiç değişmez
-    dogru: 0
+      - Kaynaklar hiç değişmez, işçiler aynı noktaları tekrar tekrar dener
+      - Koloni iyi kaynakları da çabuk bırakır, arama rastgeleye yaklaşır
+      - Kaşif arılar hiç çıkmaz ve koloni ilk kaynaklarda kalır
+    dogru: 1
     aciklama: Küçük sınır keşfi artırır ama iyi bir kaynağın çevresini yeterince yoklamadan bırakır.
 kaynaklar:
   - eser: "Karaboğa, An idea based on honey bee swarm for numerical optimization, Erciyes Üniversitesi teknik rapor TR06, 2005"

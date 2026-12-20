@@ -101,31 +101,31 @@ cozumluSoru:
 sorular:
   - soru: "How does the cell state of an LSTM pass from one step to the next?"
     secenekler:
-      - "It is multiplied by the forget gate and the candidate filtered by the input gate is added"
-      - "It is multiplied by W_hh and passed through tanh"
-      - "It is reset at every step"
-    dogru: 0
+      - It is multiplied by W_hh, added to the input and passed through tanh
+      - It is reset at every step and only holds the new input
+      - It is multiplied by the forget gate and the gated candidate is added
+    dogru: 2
     aciklama: "c_t = f ⊙ c_t−1 + i ⊙ g. There is no matrix product and no tanh in between; if f is close to 1, the value and the gradient are kept for a long time."
   - soru: "What happens in a GRU unit whose update gate z is close to 1?"
     secenekler:
+      - It is reset at every step and forgets the old value
+      - It drops the old value and only shows the new input
       - "Its hidden state is copied almost unchanged"
-      - "It is reset at every step"
-      - "It only shows the new input"
-    dogru: 0
+    dogru: 2
     aciklama: "h_t = (1 − z) ⊙ n + z ⊙ h_t−1; with z = 1 the new candidate n gets no share and the previous value stays as it is."
   - soru: "With the same hidden size, how many times the parameters of the RNN's recurrent part does the LSTM's recurrent part have?"
     secenekler:
-      - "4"
       - "3"
       - "2"
-    dogru: 0
+      - "4"
+    dogru: 2
     aciklama: "An LSTM has four separate sets of weights for i, f, g and o; a GRU has three, for r, z and n."
   - soru: "The LSTM in the scene is right at 32 steps, one trained on 32 steps is at chance. Why?"
     secenekler:
+      - Because the noise piles up over 32 steps and erases the first symbol
       - "Being able to keep and learning to keep are different things"
-      - "The table is wrong"
-      - "The noise disappears at 32 steps"
-    dogru: 0
+      - Because the model trained on 32 steps has fewer weights to learn with
+    dogru: 1
     aciklama: "The model trained with 16 steps learned to keep the information on shorter sequences. Trained from scratch with 32 steps, the network did not find the link between the first symbol and the answer. The GRU learned 32 steps on this task as well."
 kaynaklar:
   - eser: "Hochreiter and Schmidhuber, Neural Computation, 1997"

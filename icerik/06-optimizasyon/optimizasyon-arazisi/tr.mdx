@@ -64,24 +64,24 @@ cozumluSoru:
 sorular:
   - soru: Yerel tepenin genel tepeden farkı nedir?
     secenekler:
-      - Yerel tepe her zaman daha alçaktır, ama yakın çevresindeki her noktadan yüksektir
-      - Yerel tepe arazinin kenarındadır
-      - Yerel tepenin uygunluğu sıfırdır
+      - Daha alçaktır, ama yakın çevresindeki her noktadan yüksektir
+      - Arazinin kenarında durur ve komşularından yalnızca biri vardır
+      - Uygunluğu sıfırdır, bu yüzden çevresinden daha alçaktır
     dogru: 0
     aciklama: Yerel tepede iki yana atılan her küçük adım yüksekliği düşürür, ama arazinin başka bir yerinde daha yüksek bir nokta vardır.
   - soru: Bir kayıp fonksiyonunu en küçük yapmak isteyen biri bu ünitedeki yöntemleri nasıl kullanır?
     secenekler:
-      - Kullanamaz, yöntemler yalnızca en büyüğü arar
-      - Uygunluk olarak kaybın eksisini verir
       - Kaybı ikiye böler
+      - Uygunluk olarak kaybın eksisini verir
+      - Kullanamaz, yöntemler yalnızca en büyüğü arar
     dogru: 1
     aciklama: Eksi kaybın en büyük olduğu nokta, kaybın en küçük olduğu noktadır.
   - soru: Kaba kuvvet taraması neden çok boyutlu problemlerde kullanılamaz?
     secenekler:
-      - Çünkü yerel tepelere takılır
       - Çünkü aday sayısı boyut sayısıyla katlanarak büyür
-      - Çünkü rastgele sayı kullanır
-    dogru: 1
+      - Çünkü tarama sırasında ilk bulduğu yerel tepede takılır
+      - Çünkü noktaları rastgele seçtiği için bazılarını atlar
+    dogru: 0
     aciklama: Her eksene k nokta konursa d boyutta k üzeri d aday olur. Tarama takılmaz, ama bitmesi çok uzun sürer.
 kaynaklar:
   - eser: "Russell ve Norvig, Artificial Intelligence: A Modern Approach, 4. baskı, Pearson, 2020"

@@ -99,30 +99,30 @@ cozumluSoru:
 sorular:
   - soru: "Which problem of gradient descent does momentum ease?"
     secenekler:
-      - "Oscillating in the steep direction while crawling in the flat one"
-      - "Gradients that cannot be computed"
-      - "Weights that start at zero"
-    dogru: 0
+      - Gradients that cannot be computed for some weights
+      - Weights that start at zero and stay symmetric with each other
+      - Swinging in the steep direction, crawling in the flat one
+    dogru: 2
     aciklama: "In an oscillating direction consecutive gradients have opposite signs and cancel in the velocity; in a consistent direction they add up. So the oscillation shrinks in the steep direction and the step grows in the flat one."
   - soru: "How does momentum behave when β = 0?"
     secenekler:
+      - It doubles the size of its step at every update
       - "It takes the same steps as gradient descent"
       - "It does not move at all"
-      - "It doubles its step every time"
-    dogru: 0
+    dogru: 1
     aciklama: "Then v = 0 · v + ∇L = ∇L; the old velocity is forgotten and the step is the same as in gradient descent."
   - soru: "If the gradient stays constant, what does the momentum step approach over time?"
     secenekler:
-      - "η · g"
+      - η · g − η · g · β
+      - η · g + η · g · β
       - "η · g / (1 − β)"
-      - "η · g · β"
-    dogru: 1
+    dogru: 2
     aciklama: "The velocity v = β v + g settles at a fixed value: v = g / (1 − β). With β = 0.9 the step is 10 times that of gradient descent."
   - soru: "What can happen if β is too large?"
     secenekler:
-      - "The ball overshoots the bottom and oscillates for a long time"
-      - "The loss never changes"
-      - "The gradient becomes zero"
+      - The ball passes the bottom and keeps swinging
+      - The gradient becomes zero and the ball stops at once
+      - The loss stays the same and the ball stands still
     dogru: 0
     aciklama: "The velocity dies down slowly; the ball keeps its speed when it reaches the bottom and crosses to the other side. In this scene it shows up with β = 0.9."
 kaynaklar:

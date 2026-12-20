@@ -60,23 +60,23 @@ sorular:
   - soru: "Why can the training error not show the model's real performance?"
     secenekler:
       - "Because the model has seen those examples"
-      - "Because training data is small"
       - "Because it is hard to compute"
+      - Because there is less training data than test data
     dogru: 0
     aciklama: "The model is tuned to the training examples, so its error there is small; on new examples it can be larger."
   - soru: "Which set is used to choose among several models?"
     secenekler:
-      - "Training"
-      - "Validation"
-      - "Test"
+      - Test set
+      - Validation set
+      - The whole training set
     dogru: 1
     aciklama: "The validation set exists for choosing; the test set is for the final measurement after the choice."
   - soru: "What does changing the model again and again after looking at the test result lead to?"
     secenekler:
-      - "A more reliable test result"
-      - "An optimistic test result, that is leakage"
+      - A more reliable test result, closer to reality
       - "Nothing"
-    dogru: 1
+      - "An optimistic test result, that is leakage"
+    dogru: 2
     aciklama: "As the test data takes part in the choice, the model fits it too; the test result no longer represents new data."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

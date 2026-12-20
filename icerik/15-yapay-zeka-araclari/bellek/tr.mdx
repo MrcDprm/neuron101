@@ -83,31 +83,31 @@ cozumluSoru:
 sorular:
   - soru: "Bellek özelliği açık bir asistan önceki sohbeti nasıl bilir?"
     secenekler:
+      - "Model sohbetleri ağırlıklarında saklar"
       - "Model her sohbetten sonra o sohbetle yeniden eğitilir"
       - "Önceki sohbetten çıkan not yeni prompta eklenir"
-      - "Model sohbetleri ağırlıklarında saklar"
-    dogru: 1
+    dogru: 2
     aciklama: "Model durumsuzdur ve ağırlıkları değişmez. Hatırlanan her şey yeni sohbetin isteğine yazılmış bir metindir."
   - soru: "Projeler, özel talimatlar ve bellek arasındaki ortak nokta nedir?"
     secenekler:
       - "Hepsi sohbete kalıcı bir metin ekler"
-      - "Hepsi modelin ağırlıklarını kullanıcıya göre değiştirir"
       - "Hepsi yalnızca ilk sohbette çalışır"
+      - "Hepsi modelin ağırlıklarını kullanıcıya göre değiştirir"
     dogru: 0
     aciklama: "Fark metnin kaynağındadır: projede yüklenen belge, talimatta kullanıcının yazdığı metin, bellekte önceki sohbetlerden çıkarılan not. Modele hepsi promptun bir parçası olarak gider."
   - soru: "Notsuz sohbette de kullanıcıya özgü bilgiyi kullanmış sayılan bir cevap neden çıkabilir?"
     secenekler:
-      - "Model kullanıcıyı başka sohbetlerden de hatırlar"
       - "Kalıplar genel bir cevapta da geçebilir"
+      - "Model kullanıcıyı başka sohbetlerden de hatırlar"
       - "Notsuz prompta da not eklenir"
-    dogru: 1
+    dogru: 0
     aciklama: "Ölçü kelime kalıplarına bakar. Genel bir gezi önerisi de karayolundan söz edebilir; notun katkısı bu yüzden notlu ve notsuz oranların farkıyla ölçülür."
   - soru: "Bellekteki not yanlışsa ne olur?"
     secenekler:
+      - "Not yalnızca bir sohbette etkili olur"
       - "Her yeni sohbette yanlış nota göre cevap verebilir"
       - "Model notu bir sonraki sohbette kendiliğinden düzeltir"
-      - "Not yalnızca bir sohbette etkili olur"
-    dogru: 0
+    dogru: 1
     aciklama: "Not her sohbetin promptuna girer ve model onu çoğu zaman olduğu gibi kullanır. Ürünler bu yüzden kullanıcının notları görmesini ve silmesini sağlar."
 kaynaklar:
   - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"

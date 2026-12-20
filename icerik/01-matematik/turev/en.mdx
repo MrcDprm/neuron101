@@ -60,23 +60,23 @@ cozumluSoru:
 sorular:
   - soru: If the derivative at a point is negative, what is the curve doing there?
     secenekler:
+      - Staying flat
       - Rising
       - Falling
-      - Staying flat
-    dogru: 1
+    dogru: 2
     aciklama: A negative slope means the function decreases as x grows; the curve falls there.
   - soru: Why is the slope of a secant not exactly the derivative?
     secenekler:
-      - Because it measures the average slope between two points, not the instantaneous slope at one point
-      - Because a secant is always horizontal
-    dogru: 0
+      - Because a secant stands perpendicular to the curve at one point
+      - Because it measures the average slope between two points
+    dogru: 1
     aciklama: The secant gives the average over the whole interval. As h approaches zero, this average approaches the instantaneous slope, the derivative.
   - soru: What does gradient descent use the derivative for?
     secenekler:
-      - To find the direction in which the loss decreases
-      - To sort the data
+      - To sort the training data from smallest to largest
       - To choose the number of layers
-    dogru: 0
+      - To find the direction in which the loss decreases
+    dogru: 2
     aciklama: The sign of the derivative tells which way the loss grows. Gradient descent steps the other way.
 kaynaklar:
   - eser: Deisenroth, Faisal and Ong, Mathematics for Machine Learning, Cambridge University Press, 2020

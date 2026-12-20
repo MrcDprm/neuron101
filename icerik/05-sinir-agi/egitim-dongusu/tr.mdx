@@ -69,24 +69,24 @@ cozumluSoru:
 sorular:
   - soru: "Bir epok nedir?"
     secenekler:
+      - Verinin ağın tek bir katmanından geçirilmesi
       - "Bütün eğitim verisinin bir kez ağdan geçirilmesi"
-      - "Tek bir ağırlığın güncellenmesi"
-      - "Ağın bir katmanı"
-    dogru: 0
+      - Tek bir örnekle ağırlıkların bir kez güncellenmesi
+    dogru: 1
     aciklama: "Veri parçalara bölünse bile bütün parçalar bir kez görülünce bir epok biter."
   - soru: "Aynı ağ ve aynı veriyle eğitim neden bazen takılır?"
     secenekler:
+      - Kayıp fonksiyonu her eğitimde yeniden rastgele seçilir
       - "Rastgele başlangıç ağı farklı bir yerel çukura götürebilir"
-      - "Geri yayılım bazen yanlış türev bulur"
-      - "Kayıp fonksiyonu her seferinde değişir"
-    dogru: 0
+      - Geri yayılım bazı adımlarda türevi yanlış işaretle hesaplar
+    dogru: 1
     aciklama: "Kayıp yüzeyi birçok çukur içerir; nereden başlandığı nereye varılacağını etkiler."
   - soru: "Eğitim döngüsünün dört adımının sırası nedir?"
     secenekler:
-      - "İleri, kayıp, geri, güncelle"
       - "Geri, ileri, güncelle, kayıp"
       - "Güncelle, kayıp, ileri, geri"
-    dogru: 0
+      - "İleri, kayıp, geri, güncelle"
+    dogru: 2
     aciklama: "Gradyan için önce kayıp, kayıp için önce tahmin gerekir; güncelleme gradyanı kullanır."
 kaynaklar:
   - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"

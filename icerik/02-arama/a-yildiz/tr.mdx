@@ -45,23 +45,23 @@ cozumluSoru:
 sorular:
   - soru: "A* hangi değere göre seçim yapar?"
     secenekler:
-      - "g"
-      - "h"
       - "g + h"
-    dogru: 2
+      - Yalnızca h
+      - Yalnızca g
+    dogru: 0
     aciklama: "Hem buraya gelmenin maliyetini hem de hedefe kalan tahmini birlikte tartar."
   - soru: "h her yerde 0 olursa A* neye dönüşür?"
     secenekler:
       - "Uniform cost search"
-      - "DFS"
-      - "Açgözlü arama"
+      - Açgözlü en iyi öncelikli arama
+      - Derinlik öncelikli arama
     dogru: 0
     aciklama: "f = g olur; A* uniform cost gibi davranır."
   - soru: "A* en ucuz yolu ne zaman garanti eder?"
     secenekler:
       - "Sezgisel gerçek maliyeti hiç aşmadığında"
-      - "Her zaman"
-      - "Hiçbir zaman"
+      - Sezgisel düğümleri rastgele sıraladığında
+      - Sezgisel gerçek maliyetten büyük olduğunda
     dogru: 0
     aciklama: "İyimser bir tahmin, en ucuz yolun hiçbir zaman gereksiz yere geride bırakılmamasını sağlar."
 kaynaklar:

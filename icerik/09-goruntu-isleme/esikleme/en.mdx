@@ -79,30 +79,30 @@ sorular:
   - soru: "Which threshold does Otsu pick?"
     secenekler:
       - "The one with the largest between-class variance"
-      - "The level at the highest peak of the histogram"
-      - "The mean of all pixels"
+      - The level at the tallest peak of the histogram bars
+      - The mean brightness of all the pixels
     dogru: 0
     aciklama: "Otsu looks for the threshold that best separates the means of the two classes; q₁ q₂ (μ₁ − μ₂)² measures this."
   - soru: "At threshold 150, what happens to a pixel whose value is exactly 150?"
     secenekler:
       - "It becomes 0, because it is not above the threshold"
-      - "It becomes 255"
-      - "It stays 150"
+      - It becomes 255, because it has reached the threshold
+      - It stays 150, because values at the threshold are kept
     dogru: 0
     aciklama: "The rule is 255 if pixel > threshold; a pixel equal to the threshold becomes 0."
   - soru: "Why is a single threshold not enough if the lighting changes from one side of the image to the other?"
     secenekler:
-      - "The same object looks light in one place and dark in another; one number cannot separate both"
-      - "The threshold cannot go above 255"
-      - "Otsu only works on square images"
-    dogru: 0
+      - The threshold cannot go above 255, so the light side stays white
+      - Otsu only works on square images with gray tones
+      - The same object looks light in one place and dark in another
+    dogru: 2
     aciklama: "In that case adaptive thresholding, which computes a separate threshold for each region, is used."
   - soru: "If a threshold puts all pixels into one class, what is the between-class variance?"
     secenekler:
+      - 255, as much as the top gray level
+      - The largest value, all pixels share one class
       - "0, this threshold separates nothing"
-      - "The largest value"
-      - "255"
-    dogru: 0
+    dogru: 2
     aciklama: "The share of the empty class is q = 0; the product is zero."
 kaynaklar:
   - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"

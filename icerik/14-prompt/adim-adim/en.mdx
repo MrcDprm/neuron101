@@ -90,29 +90,29 @@ sorular:
   - soru: "Where is the difference between the low and high reasoning types?"
     secenekler:
       - "In the reasoning_effort field of the request; the prompt is the same"
-      - "In the instruction of the prompt"
-      - "In the model used"
+      - In the size of the model used for each of the two types
+      - In the think step by step instruction added to the start of the prompt
     dogru: 0
     aciklama: "The two types have word for word the same prompt. The reasoning level goes in a separate field of the request."
   - soru: "Why can there be hundreds of output tokens when the answer is just a number?"
     secenekler:
-      - "Output tokens also count the model's reasoning text"
-      - "Numbers take many tokens"
-      - "The prompt is counted in the output tokens too"
+      - Output tokens also count the reasoning text of the model
+      - Numbers take a separate token for every digit
+      - The tokens of the prompt are counted as output tokens too
     dogru: 0
     aciklama: "The model writes a reasoning text before the answer. This text is not in the visible answer, but it is generated as tokens and billed."
   - soru: "Which part of the answer does the scoring look at?"
     secenekler:
+      - The first number that appears on the first line of the answer
+      - The whole reasoning text, including the intermediate steps
       - "The last number on the last line that contains a number"
-      - "The whole reasoning text"
-      - "The first number in the answer"
-    dogru: 0
+    dogru: 2
     aciklama: "The prompt asks for the number on the last line, and the code reads that number. Intermediate steps are not scored."
   - soru: "What does the classic think step by step instruction do?"
     secenekler:
       - "It makes the model write intermediate steps before the answer"
-      - "It lowers the model's temperature"
-      - "It shortens the answer"
+      - It makes the model skip intermediate steps and shortens the answer
+      - It lowers the temperature of the model and makes answers stable
     dogru: 0
     aciklama: "Once the intermediate steps are written into the text, the model can read each intermediate result at the next step. Reasoning models do this without an instruction, in a separate field."
 kaynaklar:

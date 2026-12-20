@@ -89,23 +89,23 @@ sorular:
     aciklama: "The output is pushed to look like the input; that is why no labels are needed."
   - soru: "Why is the bottleneck chosen smaller than the input?"
     secenekler:
-      - "So the network cannot copy the input and has to learn its structure"
-      - "So training finishes faster"
-      - "So the output comes out brighter"
+      - So the network cannot copy the input and must learn its structure
+      - So there are fewer parameters and training finishes faster with less memory
+      - So the output of the decoder comes out sharper and brighter
     dogru: 0
     aciklama: "If the code were as large as the input, the network could carry every pixel through, copy it and learn nothing."
   - soru: "Why can an autoencoder make less error than PCA of the same size?"
     secenekler:
+      - Because it uses more components than PCA does
+      - Because it also sees the labels of the digits in training
       - "Because its encoder and decoder are not linear"
-      - "Because it uses more components"
-      - "Because it sees the labels"
-    dogru: 0
+    dogru: 2
     aciklama: "PCA builds the digit as a linear sum of components. An autoencoder with linear activations finds the subspace PCA finds; the ReLUs give it a more flexible surface."
   - soru: "What happens when a distant point of the latent space where no code falls is decoded?"
     secenekler:
       - "Often a shape that looks like no digit comes out"
-      - "The average of two digits always comes out"
-      - "The decoder gives an error"
+      - A pixel average of the two nearest digits comes out
+      - The decoder does not know the point and stops with an error
     dogru: 0
     aciklama: "No code fell into that region during training, so the decoder never learned what to produce there. This is why a VAE pulls the codes toward a standard normal."
 kaynaklar:

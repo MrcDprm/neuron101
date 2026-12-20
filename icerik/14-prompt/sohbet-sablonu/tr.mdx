@@ -70,30 +70,30 @@ cozumluSoru:
 sorular:
   - soru: "API'de system rolüyle gönderilen metin gpt-oss şablonunda nereye yazılır?"
     secenekler:
-      - "developer mesajına"
       - "Sağlayıcının sistem mesajının yerine"
+      - "developer mesajına"
       - "İlk kullanıcı mesajının başına"
-    dogru: 0
+    dogru: 1
     aciklama: "Sağlayıcının sistem mesajı her zaman başta kalır. Senin talimatın # Instructions başlığıyla developer mesajına yazılır."
   - soru: "Şablon neden <|start|>assistant ile biter?"
     secenekler:
+      - Konuşmanın bittiğini ve modelin durması gerektiğini göstermek için
+      - Asistanın önceki cevabını silip yerine yenisini yazmak için
       - "Model sıradaki tokenları asistanın cevabı olarak üretsin diye"
-      - "Konuşmanın bittiğini göstermek için"
-      - "Asistanın önceki cevabını silmek için"
-    dogru: 0
+    dogru: 2
     aciklama: "Dil modeli bir diziyi sürdürür. Dizi asistan mesajının başında bittiği için sürdürdüğü şey asistanın cevabı olur."
   - soru: "Doğru kurulmuş bir şablonda kullanıcı mesajına <|end|> yazılırsa ne olur?"
     secenekler:
+      - Mesaj orada biter, sonraki metin şablonun dışında kalır
+      - İstek özel token içerdiği için sunucu tarafından reddedilir
       - "Sıradan karakterler olarak tokenlanır, özel token olmaz"
-      - "Mesaj orada biter"
-      - "İstek reddedilir"
-    dogru: 0
+    dogru: 2
     aciklama: "Özel tokenlar yalnızca şablonun kendisi tarafından konur. Sıradan metindeki aynı karakterler başka tokenlara bölünür."
   - soru: "Aynı soru Türkçede neden daha çok token tutar?"
     secenekler:
       - "Tokenlayıcının sözlüğü çoğunlukla İngilizce metinden öğrenildi"
-      - "Türkçe cümleler her zaman daha uzundur"
-      - "Şablon Türkçe için ek işaret koyar"
+      - Şablon Türkçe mesajların başına ve sonuna ek işaret tokenları koyar
+      - Türkçe cümleler aynı anlam için daha çok kelimeyle yazılır
     dogru: 0
     aciklama: "Sık görülen İngilizce kelimeler tek tokendır. Türkçe kelimeler ve ekler sözlükte daha az olduğu için daha çok parçaya bölünür."
 kaynaklar:

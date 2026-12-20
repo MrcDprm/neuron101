@@ -65,24 +65,24 @@ cozumluSoru:
 sorular:
   - soru: "Perceptron bir noktayı doğru sınıflarsa ağırlıklara ne olur?"
     secenekler:
-      - "Değişmez"
       - "Hepsi sıfırlanır"
+      - "Değişmez"
       - "Rastgele değişir"
-    dogru: 0
+    dogru: 1
     aciklama: "Fark y − ŷ = 0 olduğu için güncelleme de sıfırdır."
   - soru: "Perceptron hangi durumda her zaman öğrenir?"
     secenekler:
       - "Sınıflar tek bir doğruyla ayrılabiliyorsa"
-      - "Öğrenme oranı 1 ise"
-      - "Nokta sayısı çiftse"
+      - Öğrenme oranı tam olarak 1'e eşit seçildiyse
+      - Her sınıfta aynı sayıda nokta bulunduğunda
     dogru: 0
     aciklama: "Perceptron yakınsama teoremi: doğrusal ayrılabilir veride sonlu sayıda güncellemeyle bir ayıran doğru bulunur."
   - soru: "Öğrenme oranı η neyi belirler?"
     secenekler:
+      - Nöronda hangi aktivasyon fonksiyonunun kullanılacağını
+      - Her güncellemede kaç noktanın birlikte kullanılacağını
       - "Her güncellemede ağırlıkların ne kadar değişeceğini"
-      - "Nokta sayısını"
-      - "Aktivasyon fonksiyonunu"
-    dogru: 0
+    dogru: 2
     aciklama: "Güncelleme η ile çarpılır; büyük η büyük adım demektir."
 kaynaklar:
   - eser: "Russell ve Norvig, Artificial Intelligence: A Modern Approach, 4. baskı, Pearson, 2020"

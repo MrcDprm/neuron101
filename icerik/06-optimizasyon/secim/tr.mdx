@@ -73,24 +73,24 @@ cozumluSoru:
 sorular:
   - soru: Rulet çarkı hangi durumda sorun çıkarır?
     secenekler:
-      - Bir birey diğerlerinden çok daha iyi olduğunda, çünkü neredeyse her seçimi o kazanır
-      - Nüfusta altıdan fazla birey olduğunda
-      - Uygunluklar birbirine yakın olduğunda
-    dogru: 0
+      - Nüfusta altıdan fazla birey olduğunda, çark dilimleri çok incelir
+      - Bir birey ötekilerden çok iyiyse, seçimlerin çoğunu o kazanır
+      - Bütün bireylerin uygunluğu artı ve tam sayı olduğunda
+    dogru: 1
     aciklama: Olasılık uygunlukla orantılı olduğu için tek bir güçlü birey ebeveynlerin çoğunu verir ve nüfus çabuk tek tipleşir.
   - soru: Turnuva boyu k artınca ne olur?
     secenekler:
-      - Zayıf bireylerin şansı artar
-      - En iyi bireylerin kazanma olasılığı artar, seçim baskısı yükselir
-      - Hiçbir şey değişmez
-    dogru: 1
+      - Seçim değişmez, yalnızca turnuva daha uzun sürer
+      - Zayıf bireylerin kazanma olasılığı artar, seçim baskısı azalır
+      - En iyilerin kazanma olasılığı artar, seçim baskısı yükselir
+    dogru: 2
     aciklama: Çekilen birey sayısı arttıkça en iyilerden birinin turnuvada olma olasılığı artar.
   - soru: Uygunluk değerleri eksi olabiliyorsa hangi yöntem olduğu gibi kullanılamaz?
     secenekler:
-      - Turnuva
-      - Sıralama
+      - Turnuva seçimi
       - Rulet çarkı
-    dogru: 2
+      - Sıralama seçimi
+    dogru: 1
     aciklama: Rulet uygunluğu olasılığa çevirir, eksi bir olasılık olmaz. Turnuva ve sıralama yalnızca karşılaştırma yapar.
 kaynaklar:
   - eser: "Russell ve Norvig, Artificial Intelligence: A Modern Approach, 4. baskı, Pearson, 2020"

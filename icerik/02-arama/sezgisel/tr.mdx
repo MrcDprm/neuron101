@@ -47,22 +47,22 @@ sorular:
     secenekler:
       - "Yalnızca hedefe kalan tahmine, h"
       - "Yalnızca geçmiş maliyete, g"
-      - "İkisinin toplamına"
+      - Geçmiş maliyetle tahminin toplamına, g + h
     dogru: 0
     aciklama: "Geçmişi unutur; bu yüzden hızlıdır ama pahalı yollar seçebilir."
   - soru: "İyi bir sezgisel hangi özelliği taşımalıdır?"
     secenekler:
-      - "Gerçek maliyeti hiç aşmamalı"
-      - "Her zaman sıfır olmalı"
       - "Rastgele olmalı"
-    dogru: 0
+      - "Gerçek maliyeti hiç aşmamalı"
+      - Gerçek maliyetten hep büyük olmalı
+    dogru: 1
     aciklama: "Gerçek maliyeti aşmayan, yani iyimser bir tahmin, A*'ın en ucuz yolu bulmasını garanti eder."
   - soru: "Sezgisel her yerde 0 olursa açgözlü arama neye benzer?"
     secenekler:
-      - "Bütün seçimleri eşit olur, eklenme sırasına göre ilerler"
-      - "A*'a dönüşür"
-      - "Hiç ilerlemez"
-    dogru: 0
+      - Başlangıç düğümünde takılır ve hiç ilerleyemez
+      - A*'a dönüşür ve en ucuz yolu garanti eder
+      - Seçimler eşitlenir, eklenme sırasıyla ilerler
+    dogru: 2
     aciklama: "Tahmin hiçbir şey söylemezse seçim yalnızca sıraya kalır."
 kaynaklar:
   - eser: "Russell ve Norvig, Artificial Intelligence: A Modern Approach, 4. baskı, Pearson, 2020"

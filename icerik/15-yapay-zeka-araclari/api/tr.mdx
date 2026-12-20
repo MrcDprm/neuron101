@@ -62,30 +62,30 @@ sorular:
   - soru: "API maliyeti nasıl hesaplanır?"
     secenekler:
       - "Giriş ve çıkış tokenları kendi fiyatıyla çarpılır"
-      - "İstek sayısı her model için sabit bir ücretle çarpılır"
       - "Yalnızca çıkış tokenları ödenir, giriş ücretsizdir"
+      - "İstek sayısı her model için sabit bir ücretle çarpılır"
     dogru: 0
     aciklama: "Fiyat milyon token başına verilir ve giriş ile çıkış için ayrıdır. Uzun bir belge giriş tokenını, uzun bir cevap çıkış tokenını artırır."
   - soru: "Sunucu 429 durum koduyla dönerse ne yapılır?"
     secenekler:
+      - "Anahtar değiştirilip istek başka hesaptan gönderilir"
       - "İstek hemen ve aralıksız yeniden gönderilir"
       - "Belirtilen süre beklenip yeniden denenir"
-      - "Anahtar değiştirilip istek başka hesaptan gönderilir"
-    dogru: 1
+    dogru: 2
     aciklama: "429 hız sınırının aşıldığını söyler. Aralıksız yeniden denemek sınırı daha da zorlar; retry-after başlığındaki süre kadar ya da her denemede iki katına çıkan bir süre beklenir. Günlük sınırda beklemek yetmez, ertesi gün sürdürülür."
   - soru: "API anahtarı nerede durmalı?"
     secenekler:
       - "Tarayıcıda çalışan JavaScript kodunda"
-      - "Sunucuda, bir ortam değişkeninde"
       - "Sayfanın HTML'inde gizli bir alanda"
-    dogru: 1
+      - "Sunucuda, bir ortam değişkeninde"
+    dogru: 2
     aciklama: "Tarayıcıya giden her şeyi sayfayı açan kişi görebilir. Anahtar sunucuda kalır, tarayıcı yalnızca senin sunucuna istek atar."
   - soru: "Bu konudaki Claude maliyetleri neden yaklaşıktır?"
     secenekler:
-      - "Claude'un tokenlayıcısı ve cevap uzunluğu farklıdır"
-      - "Claude token saymaz, fiyatını karakter sayısına göre verir"
       - "Claude fiyatları istek başına ve sabittir"
-    dogru: 0
+      - "Claude token saymaz, fiyatını karakter sayısına göre verir"
+      - "Claude'un tokenlayıcısı ve cevap uzunluğu farklıdır"
+    dogru: 2
     aciklama: "Token sayıları gpt-oss'un tokenlayıcısıyla ve onun cevaplarıyla sayıldı. Aynı iş Claude'da başka bir giriş ve çıkış tokenı sayısı tutar; hesap bir büyüklük fikri verir."
 kaynaklar:
   - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"

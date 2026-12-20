@@ -58,23 +58,23 @@ sorular:
   - soru: "What does a state hold in the maze?"
     secenekler:
       - "The cell the agent is in"
-      - "The whole path"
-      - "The number of walls"
+      - The number of walls on the map
+      - The whole path walked since the start
     dogru: 0
     aciklama: "A state is the information needed to describe the problem at that moment; here a row and a column."
   - soru: "What does the transition model do?"
     secenekler:
       - "It gives the new state from a state and an action"
-      - "It says where the goal is"
-      - "It adds up the path cost"
+      - It tells which state is the goal and how far away it is
+      - It adds up the cost of the path from the start
     dogru: 0
     aciklama: "A search algorithm produces neighbours with the transition model."
   - soru: "What does the state space look like?"
     secenekler:
-      - "A graph whose nodes are states and edges are actions"
-      - "A single number"
-      - "A sorted list"
-    dogru: 0
+      - A single number that adds up the scores of all states
+      - A graph with states as nodes and actions as edges
+      - A list of states sorted from the start to the goal
+    dogru: 1
     aciklama: "Searching is looking for a path from the start to the goal in this graph."
 kaynaklar:
   - eser: "Russell and Norvig, Artificial Intelligence: A Modern Approach, 4th edition, Pearson, 2020"

@@ -77,24 +77,24 @@ cozumluSoru:
 sorular:
   - soru: "In OpenCV's 8-bit HSV, what range is the hue in?"
     secenekler:
-      - "Between 0 and 180"
       - "Between 0 and 360"
       - "Between 0 and 255"
-    dogru: 0
+      - "Between 0 and 180"
+    dogru: 2
     aciklama: "360 does not fit in a byte; OpenCV writes half the degrees."
   - soru: "Which channel has the largest weight in grayscale conversion?"
     secenekler:
       - "Green"
+      - All three are equal
       - "Red"
-      - "Blue"
     dogru: 0
     aciklama: "Green, with 0.587; the eye is most sensitive to green."
   - soru: "When the hue is shifted, which HSV channel does not change?"
     secenekler:
+      - None, the shift changes all three
       - "The value, the largest channel"
-      - "The hue"
-      - "None, all three change"
-    dogru: 0
+      - The hue, the angle on the color circle
+    dogru: 1
     aciklama: "The shift touches only the hue; saturation and value stay as they are."
   - soru: "Which space is better for finding a ball of a given color under different lights?"
     secenekler:

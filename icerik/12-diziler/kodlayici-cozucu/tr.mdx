@@ -94,30 +94,30 @@ sorular:
   - soru: "Dikkatsiz kodlayıcı ve çözücüde çözücü kodlayıcıdan ne alır?"
     secenekler:
       - "Kodlayıcının son gizli durumunu"
-      - "Kodlayıcının bütün gizli durumlarını"
+      - Kodlayıcının kelime kelime bütün gizli durumlarını
       - "Türkçe kelimelerin kendisini"
     dogru: 0
     aciklama: "Kodlayıcının son gizli durumu bağlam vektörüdür ve çözücünün başlangıç durumu olur. Bütün durumlara bakmak dikkat mekanizmasının işidir."
   - soru: "Açgözlü çözmede çözücünün bir adımdaki girdisi nedir?"
     secenekler:
+      - Türkçe cümlenin aynı sıradaki kelimesinin gömmesi
+      - Her adımda kodlayıcının son gördüğü nokta
       - "Bir önceki adımda en olası bulunan kelime"
-      - "Türkçe cümlenin aynı sıradaki kelimesi"
-      - "Her adımda nokta"
-    dogru: 0
+    dogru: 2
     aciklama: "Her adımda en olası kelime seçilir ve sonraki adımın girdisi olur; ilk adımın girdisi noktadır."
   - soru: "Öğretmen zorlaması nedir?"
     secenekler:
-      - "Eğitimde çözücüye kendi tahmini yerine doğru önceki kelimenin verilmesi"
-      - "Kayba bir ceza teriminin eklenmesi"
-      - "Kodlayıcının cümleyi iki kez okuması"
-    dogru: 0
+      - Kodlayıcının cümleyi biri ters olmak üzere iki kez okuması
+      - Çözücü yanlış kelime seçince kayba ek bir ceza teriminin eklenmesi
+      - Eğitimde çözücüye kendi tahmini yerine doğru kelimenin verilmesi
+    dogru: 2
     aciklama: "Doğru kelimeyle beslenen çözücünün hatası sonraki adımlara taşınmaz ve eğitim hızlanır. Kullanımda ise doğru kelime bilinmez."
   - soru: "Bu modelde 9 token ve üstündeki cümlelerin neden hiçbiri tam doğru çevrilemiyor?"
     secenekler:
+      - Uzun cümlelerdeki seyrek kelimeler eğitim sözlüğünde olmadığı için
       - "Bütün cümle 32 sayılık tek bir vektöre sığmak zorunda olduğu için"
-      - "Sözlükte uzun cümlelerin kelimeleri olmadığı için"
-      - "Çözücü en çok 8 kelime yazabildiği için"
-    dogru: 0
+      - Çözücü en çok 8 adım yazabildiği için cümlenin sonu kesilir
+    dogru: 1
     aciklama: "Kelimeler sözlükte var ve çözücü 30 adıma kadar yazabilir. Darboğaz bağlam vektörüdür: uzun cümlenin bilgisi ona sığmaz."
 kaynaklar:
   - eser: "Sutskever, Vinyals ve Le, Sequence to Sequence Learning with Neural Networks, NeurIPS, 2014"

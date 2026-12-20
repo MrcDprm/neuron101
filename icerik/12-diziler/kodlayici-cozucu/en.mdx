@@ -94,30 +94,30 @@ sorular:
   - soru: "In an encoder-decoder without attention, what does the decoder get from the encoder?"
     secenekler:
       - "The last hidden state of the encoder"
-      - "All hidden states of the encoder"
+      - All the hidden states of the encoder, one per word
       - "The Turkish words themselves"
     dogru: 0
     aciklama: "The last hidden state of the encoder is the context vector and becomes the initial state of the decoder. Looking at all states is what the attention mechanism does."
   - soru: "In greedy decoding, what is the decoder's input at a step?"
     secenekler:
+      - The embedding of the Turkish word at the same position
+      - The full stop the encoder saw last, at every step
       - "The most likely word of the previous step"
-      - "The Turkish word at the same position"
-      - "The full stop at every step"
-    dogru: 0
+    dogru: 2
     aciklama: "At each step the most likely word is chosen and becomes the input of the next step; the input of the first step is the full stop."
   - soru: "What is teacher forcing?"
     secenekler:
-      - "Giving the decoder the correct previous word instead of its own prediction during training"
-      - "Adding a penalty term to the loss"
-      - "Letting the encoder read the sentence twice"
-    dogru: 0
+      - Letting the encoder read the sentence twice, once forwards and once backwards
+      - Adding a penalty term to the loss every time the decoder picks a wrong word
+      - Feeding the decoder the correct previous word, not its own guess, in training
+    dogru: 2
     aciklama: "A decoder fed with the correct word does not carry its mistakes to the next steps and training is faster. In use the correct word is unknown."
   - soru: "Why is none of the sentences with 9 tokens or more translated exactly by this model?"
     secenekler:
+      - Because the rare words of long sentences are missing from the vocabulary
       - "Because the whole sentence has to fit into a single vector of 32 numbers"
-      - "Because the words of long sentences are not in the vocabulary"
-      - "Because the decoder can write at most 8 words"
-    dogru: 0
+      - Because the decoder can write at most 8 steps, so the end is cut off
+    dogru: 1
     aciklama: "The words are in the vocabulary and the decoder can write up to 30 steps. The bottleneck is the context vector: the information of a long sentence does not fit into it."
 kaynaklar:
   - eser: "Sutskever, Vinyals and Le, Sequence to Sequence Learning with Neural Networks, NeurIPS, 2014"

@@ -70,24 +70,24 @@ cozumluSoru:
 sorular:
   - soru: "How are the layers of a DBN trained?"
     secenekler:
-      - "From the bottom up, each RBM separately, with the hidden units of the one below as data"
-      - "The whole network together, with backpropagation"
-      - "From the top down, with labels"
-    dogru: 0
+      - All layers together in a single pass, with backpropagation from the labels
+      - Bottom up, each RBM alone, with the hidden units of the one below as data
+      - Top down, each RBM using the labels produced by the one above it
+    dogru: 1
     aciklama: "In greedy layer-by-layer training, each RBM is frozen once trained and produces the data for the one above."
   - soru: "What happens to the label units during generation?"
     secenekler:
       - "They are clamped to the requested digit at every step"
-      - "They change freely with the chain"
-      - "They are given only at the first step"
+      - They change freely along with the rest of the Gibbs chain
+      - They are given only at the first step and then set free
     dogru: 0
     aciklama: "Keeping the label fixed pulls the chain toward codes that agree with that digit."
   - soru: "How is the generated image obtained?"
     secenekler:
-      - "The last codes of the top RBM go down once through the weights of the bottom RBM"
-      - "A long Gibbs chain is also run in the bottom RBM"
-      - "The label units are turned directly into pixels"
-    dogru: 0
+      - The label units are turned directly into pixels by the bottom RBM weights
+      - The last codes of the top RBM go down once through the bottom RBM weights
+      - A long Gibbs chain is also run in the bottom RBM and its last state is kept
+    dogru: 1
     aciklama: "The bottom RBM only turns the code into an image: p(v | h) = sigmoid(b + Wᵀ h)."
 kaynaklar:
   - eser: "Hinton, Osindero and Teh, Neural Computation, 2006"

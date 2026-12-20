@@ -78,24 +78,24 @@ cozumluSoru:
 sorular:
   - soru: "Gerçekte pozitif olan bir örneğe negatif demek hangi hücreye girer?"
     secenekler:
+      - "Doğru negatif"
       - "Yanlış pozitif"
       - "Yanlış negatif"
-      - "Doğru negatif"
-    dogru: 1
+    dogru: 2
     aciklama: "Tahmin negatif ve yanlış: yanlış negatif."
   - soru: "Eşik düşürülünce genelde ne olur?"
     secenekler:
-      - "Duyarlılık artar, kesinlik düşer"
-      - "İkisi de artar"
       - "Kesinlik artar, duyarlılık düşer"
-    dogru: 0
+      - "İkisi de artar"
+      - "Duyarlılık artar, kesinlik düşer"
+    dogru: 2
     aciklama: "Daha çok örneğe pozitif denir: daha çok gerçek pozitif yakalanır ama yanlış alarmlar da artar."
   - soru: "Sınıflar çok dengesizken doğruluk neden yanıltır?"
     secenekler:
-      - "Hep çoğunluk sınıfını söyleyen model bile yüksek doğruluk alır"
-      - "Hesaplanamaz"
-      - "Her zaman 0,5 çıkar"
-    dogru: 0
+      - Sınıf oranı ne olursa olsun doğruluk hep 0,5 çıkar
+      - Hep çoğunluk sınıfını seçen model bile yüksek doğruluk alır
+      - Azınlık sınıfı çok az olunca doğruluk hesaplanamaz hale gelir
+    dogru: 1
     aciklama: "Azınlık sınıfı hiç yakalanmasa da doğruluk yüksek görünür; duyarlılık ve F1 bunu ortaya çıkarır."
 kaynaklar:
   - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"

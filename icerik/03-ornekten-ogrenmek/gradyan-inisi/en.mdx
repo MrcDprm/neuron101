@@ -68,22 +68,22 @@ sorular:
   - soru: If the slope is positive, how does gradient descent change w?
     secenekler:
       - It increases w
-      - It decreases w
       - It leaves w unchanged
-    dogru: 1
+      - It decreases w
+    dogru: 2
     aciklama: The step goes against the slope, new w = w − lr · slope. A positive slope makes w smaller.
   - soru: What can happen if the learning rate is too large?
     secenekler:
-      - The ball reaches the bottom more slowly
-      - The ball overshoots the bottom and bounces between the sides or moves away
-      - The loss function changes
-    dogru: 1
+      - The shape of the loss function changes
+      - The ball reaches the bottom more slowly, in small steps
+      - The ball overshoots and bounces between the sides
+    dogru: 2
     aciklama: Large steps overshoot the bottom. For this function, once lr passes 1 every step lands further from the bottom and the loss grows.
   - soru: The learning rate is fixed, so why do the steps get shorter near the bottom?
     secenekler:
-      - The learning rate is reduced at every step
-      - The step size is proportional to the slope, and the slope approaches zero at the bottom
-      - The loss becomes negative
+      - Near the bottom the loss drops to negative values
+      - Steps scale with the slope, which nears zero at the bottom
+      - The learning rate halves itself automatically at every step
     dogru: 1
     aciklama: The step size is lr times the slope. Near the bottom the slope shrinks, and the step shrinks with it.
 kaynaklar:

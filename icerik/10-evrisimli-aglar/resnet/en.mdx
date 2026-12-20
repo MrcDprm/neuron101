@@ -89,16 +89,16 @@ sorular:
   - soru: "How is the output of a residual block computed?"
     secenekler:
       - "relu(x + F(x)): computation plus input"
-      - "relu(F(x)): only the computation"
+      - "relu(F(x)): only the computation, no input"
       - "x × F(x): input times computation"
     dogru: 0
     aciklama: "The shortcut carries the input to the addition without passing it through any layer. The block only learns the correction to add to the input."
   - soru: "Why did the loss of the 40-layer plain network stay around 2.30 in the experiment?"
     secenekler:
-      - "The network learned nothing; ln 10 is the loss of equal probability over ten classes"
-      - "The network memorized the training digits"
-      - "The learning rate was zero"
-    dogru: 0
+      - The network memorized the training digits and then failed on new ones
+      - The learning rate had been set to zero by mistake
+      - It learned nothing; ln 10 is the loss of equal odds over ten classes
+    dogru: 2
     aciklama: "The signal faded through 40 layers and the gradients stayed tiny. The residual network of the same depth went down to about 0.1."
   - soru: "If the input and output have the same shape, how many parameters does the shortcut add?"
     secenekler:
@@ -109,9 +109,9 @@ sorular:
     aciklama: "The input is added as it is. If the channel count or size changes, the shortcut is matched to the shape with a 1 × 1 convolution, and then it has parameters."
   - soru: "What does it show if a deep plain network has a higher training loss than a shallow one?"
     secenekler:
-      - "The problem is not memorizing but training the deep network itself"
-      - "The deep network is memorizing"
-      - "The dataset is too large"
+      - The problem is not memorizing but optimizing the deep network
+      - The dataset is too large for the deep network to learn
+      - The deep network memorizes the training data and fails to generalize
     dogru: 0
     aciklama: "Memorizing lowers the training loss and raises the test loss. Here the training loss itself is high: optimization has become harder."
 kaynaklar:

@@ -83,30 +83,30 @@ sorular:
   - soru: "Ters eşleme neden ileri eşlemeye tercih edilir?"
     secenekler:
       - "Her çıktı pikseli bir değer alır, delik kalmaz"
-      - "Daha az bellek kullanır"
-      - "Görüntüyü keskinleştirir"
+      - Görüntüyü keskinleştirir, kenarlar netleşir
+      - Daha az bellek kullanır, ara bir tablo tutması gerekmez
     dogru: 0
     aciklama: "İleri eşlemede taşınan noktalar ızgaraya oturmaz; bazı çıktı pikselleri boş kalır."
   - soru: "En yakın komşu ara değerinin özelliği nedir?"
     secenekler:
+      - Dört komşunun uzaklığa göre ağırlıklı ortalamasını alır
+      - Kenarları yumuşatır, basamaklanmayı azaltır
       - "Yeni değer üretmez, girdideki değerleri kopyalar"
-      - "Dört komşunun ağırlıklı ortalamasını alır"
-      - "Kenarları yumuşatır"
-    dogru: 0
+    dogru: 2
     aciklama: "Bakılan noktaya en yakın pikselin değeri olduğu gibi alınır."
   - soru: "Matrisin üçüncü satırının 0, 0, 1 olması ne sağlar?"
     secenekler:
+      - Döndürmede ölçeğin 1 olarak kalmasını
       - "Kaydırmanın da matris çarpımıyla yazılmasını"
-      - "Görüntünün renkli kalmasını"
-      - "Ölçeğin 1 kalmasını"
-    dogru: 0
+      - Dönüşümden sonra üç renk kanalının da korunmasını
+    dogru: 1
     aciklama: "[x, y, 1] vektörüyle çarpınca üçüncü sütun kaydırma olarak eklenir."
   - soru: "Bir segmentasyon maskesini döndürürken hangi yöntem seçilir?"
     secenekler:
+      - Çift doğrusal ara değer
       - "En yakın komşu"
-      - "Çift doğrusal"
       - "Fark etmez"
-    dogru: 0
+    dogru: 1
     aciklama: "Çift doğrusal iki etiketin arasında anlamsız ara değerler üretir."
 kaynaklar:
   - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"

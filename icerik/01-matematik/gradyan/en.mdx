@@ -65,24 +65,24 @@ cozumluSoru:
 sorular:
   - soru: What happens to the other variables when taking a partial derivative?
     secenekler:
-      - They are held constant
       - They are set to zero
+      - They are held constant
       - Their derivatives are taken too
-    dogru: 0
+    dogru: 1
     aciklama: When finding ∂f/∂w₁, w₂ behaves like a constant; only w₁ changes.
   - soru: Which direction does the gradient point?
     secenekler:
-      - Where the function rises fastest
       - Where the function falls fastest
       - Along the contour line
-    dogru: 0
+      - Where the function rises fastest
+    dogru: 2
     aciklama: The gradient is the steepest uphill direction. That is why gradient descent walks the other way.
   - soru: How many components does the gradient of a neural network have?
     secenekler:
-      - Always two
-      - As many as there are weights in the network
-      - As many as there are layers
-    dogru: 1
+      - One per weight in the network
+      - One per output neuron of the network
+      - One per layer in the network
+    dogru: 0
     aciklama: The loss has a partial derivative with respect to every weight; the gradient can have millions of components.
 kaynaklar:
   - eser: Deisenroth, Faisal and Ong, Mathematics for Machine Learning, Cambridge University Press, 2020

@@ -87,30 +87,30 @@ sorular:
   - soru: "AlexNet'in parametrelerinin çoğu nerededir?"
     secenekler:
       - "Son üç tam bağlı katmanda"
-      - "İlk evrişim katmanında"
-      - "Pooling katmanlarında"
+      - İlk evrişim katmanının filtrelerinde
+      - Evrişimler arasındaki pooling katmanlarında
     dogru: 0
     aciklama: "Tam bağlı katmanlar yüzde 96 kadarını taşır. Pooling'in hiç parametresi yoktur; evrişimler ağırlıklarını paylaştığı için az parametreyle çalışır."
   - soru: "Kaymış rakamlarda evrişimli ağ neden daha iyi?"
     secenekler:
+      - Parametre sayısı tam bağlı ağdan daha çoktur
       - "Aynı filtre her konumda kullanılır"
-      - "Parametresi daha çoktur"
-      - "Daha uzun eğitildi"
-    dogru: 0
+      - Daha uzun süre ve daha çok veriyle eğitildi
+    dogru: 1
     aciklama: "İki ağ aynı veriyle eğitildi ve evrişimli ağın parametresi daha az. Ağırlık paylaşımı, kaymış bir kenarı ayrı ayrı öğrenme zorunluluğunu kaldırır."
   - soru: "AlexNet'te hangisi yoktu?"
     secenekler:
       - "Artık bağlantılar"
-      - "ReLU"
-      - "Dropout"
+      - ReLU etkinleştirme fonksiyonu
+      - Dropout katmanları
     dogru: 0
     aciklama: "Artık bağlantılar 2015'te ResNet'le geldi. AlexNet ReLU, fc6 ve fc7'de dropout ve rastgele kırpma ile çevirmeden oluşan veri artırma kullandı."
   - soru: "LeNet-5'in girdisi nedir?"
     secenekler:
-      - "32 × 32 gri bir rakam"
       - "224 × 224 renkli bir fotoğraf"
+      - "32 × 32 gri bir rakam"
       - "16 × 16 ikili bir ızgara"
-    dogru: 0
+    dogru: 1
     aciklama: "LeNet-5 el yazısı rakamlar için kuruldu. 224 × 224 renkli girdi AlexNet'in girdisidir."
 kaynaklar:
   - eser: "LeCun, Bottou, Bengio ve Haffner, Gradient-Based Learning Applied to Document Recognition, Proceedings of the IEEE, 1998"

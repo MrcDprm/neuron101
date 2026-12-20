@@ -88,31 +88,31 @@ cozumluSoru:
 sorular:
   - soru: "Örneksiz prompt şehir alanı için neyi söylemiyordu?"
     secenekler:
+      - Alanın JSON'da hangi adla yazılacağını
       - "İlin mi ilçenin mi yazılacağını"
-      - "Alanın adını"
-      - "Alanın bir yazı olacağını"
-    dogru: 0
+      - Alanın sayı değil bir yazı olacağını
+    dogru: 1
     aciklama: "Talimat yalnızca alanın adını verir. Mesajda ilçe geçince model hangisini yazacağına kendisi karar verir; örnekler bu kararı gösterir."
   - soru: "Az örnekli promptta örnekler modele nasıl gider?"
     secenekler:
-      - "Her biri bir kullanıcı mesajı ve onun model cevabı olarak, sorudan önce"
-      - "Modelin ağırlıklarını değiştiren kısa bir eğitim olarak"
+      - Modelin ağırlıklarını o istek için değiştiren kısa bir eğitim olarak
+      - Kullanıcı mesajı ve model cevabı çiftleri olarak, sorudan önce
       - "Modelin bir sonraki isteğe kadar hatırladığı bir liste olarak"
-    dogru: 0
+    dogru: 1
     aciklama: "Örnekler konuşmanın bir parçasıdır, modelin ağırlıkları değişmez. Model örnekleri kendi önceki cevapları gibi okur ve aynı biçimi sürdürür."
   - soru: "Ana ölçü neden alan ortalaması değil de dört alanın birden doğru olması?"
     secenekler:
+      - Alan ortalaması kodla değil ancak elle hesaplanabilir
       - "Tek yanlış alan siparişi bozar ve ortalama bunu gizler"
-      - "Alan ortalaması kodla hesaplanamaz"
-      - "Şehir alanı ölçüme girmez"
-    dogru: 0
+      - Şehir alanı ölçüme girmediği için ortalama eksik kalır
+    dogru: 1
     aciklama: "Üç alanı doğru bir cevap ortalamada yüzde 75 alır, ama kargo yanlış ile gidebilir. Programın işine yarayan cevap dört alanı da doğru olandır."
   - soru: "Örneklerin bedeli nedir?"
     secenekler:
+      - Örnekler cevapta da yeniden yazılır, çıkış tokenı sayısı artar
+      - Bir kez gönderilir, sonraki isteklerde model onları hatırlar
       - "Her istekte yeniden gönderilir ve giriş tokenı harcar"
-      - "Bir kez gönderilir, sonra model onları hatırlar"
-      - "Cevabın biçimini bozar"
-    dogru: 0
+    dogru: 2
     aciklama: "Model istekler arasında bir şey hatırlamaz. Örnekler her istekte promptun içindedir; örnek sayısı arttıkça prompt uzar."
 kaynaklar:
   - eser: "Brown ve diğerleri, Language Models are Few-Shot Learners, NeurIPS, 2020"

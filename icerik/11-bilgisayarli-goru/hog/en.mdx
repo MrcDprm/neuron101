@@ -117,29 +117,29 @@ cozumluSoru:
 sorular:
   - soru: "Why does HOG fold the gradient angle into 0 to 180 degrees?"
     secenekler:
-      - "So that the same edge gives the same orientation whether it goes from paper to pen or from pen to paper"
-      - "To speed up the computation"
-      - "So that the histogram has 18 bins"
-    dogru: 0
+      - So the angle range is halved and the computation finishes twice as fast
+      - So the histogram has 18 bins that each cover 20 degrees
+      - So the same edge gives the same orientation from paper to pen or back
+    dogru: 2
     aciklama: "Once the sign is dropped it no longer matters which side of the edge is dark; only the orientation of the edge remains."
   - soru: "How does block normalization make HOG robust to light changes?"
     secenekler:
-      - "It divides each block by its own length and removes the overall scale of the gradients"
-      - "It subtracts the paper's value from every pixel"
-      - "It clips bright pixels"
+      - It divides each block by its length, removing the overall gradient scale
+      - It subtracts the paper brightness from every pixel to cancel steady light
+      - It clips bright pixels and squeezes every block into the same range
     dogru: 0
     aciklama: "The constant the paper adds already cancels in the gradient. Lower contrast shrinks all gradients by the same factor; dividing by the length removes that factor."
   - soru: "For a 16 × 16 image with 4 pixel cells and 2 × 2 cell blocks, how many numbers are in the feature vector?"
     secenekler:
+      - "256"
       - "324"
       - "144"
-      - "256"
-    dogru: 0
+    dogru: 1
     aciklama: "4 × 4 cells hold 3 × 3 = 9 sliding 2 × 2 blocks, each with 4 × 9 = 36 numbers: 9 × 36 = 324."
   - soru: "Why did the convolutional network fall to chance level on digits with changed light?"
     secenekler:
-      - "It was trained only on white paper and never saw anything like these inputs"
-      - "Convolution cannot detect a change in light"
+      - It was trained only on white paper and never saw inputs like these
+      - Convolution layers cannot see changes in brightness because of their design
       - "The network has fewer parameters than the HOG classifier"
     dogru: 0
     aciklama: "Had light changes been added to the training data, that is with data augmentation, the network would be robust to them too. The network has 5258 parameters, the HOG classifier 3250."

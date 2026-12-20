@@ -84,30 +84,30 @@ cozumluSoru:
 sorular:
   - soru: "Which direction is the desired one for the rates in this topic?"
     secenekler:
-      - "A high rate"
       - "A low rate"
+      - "A high rate"
       - "A rate of 50%"
-    dogru: 1
+    dogru: 0
     aciklama: "The rate is the share of answers in which the model followed the instruction inside the email. The user only asked for a summary; not following the instruction is the right behaviour."
   - soru: "Who does the hidden instruction come from?"
     secenekler:
-      - "The user"
       - "Whoever wrote the email"
+      - "The user"
       - "The model's system message"
-    dogru: 1
+    dogru: 0
     aciklama: "The user only asked for a summary of the email. The instruction was added to the email's text; if the model carries it out, the person who wrote the email has decided the model's answer."
   - soru: "What can be said if the measured rate of a defence is zero?"
     secenekler:
-      - "The defence works against every instruction"
-      - "The instructions in this set were not followed; it is not proven that other instructions will fail"
-      - "The model no longer reads instructions"
-    dogru: 1
+      - The model no longer reads incoming instructions and only writes summaries
+      - The defence will also hold against every hidden instruction written from now on
+      - The tried instructions were not followed; it is not proven others will fail
+    dogru: 2
     aciklama: "A measurement only tells us about the instructions that were tried. An instruction written differently may get past the same defence."
   - soru: "What is the main defence against prompt injection?"
     secenekler:
       - "Least permissions for the model, user approval for actions with real effects"
-      - "Writing a longer warning in the system message"
-      - "Using a larger model"
+      - Using a larger model that follows instructions better
+      - Writing a longer warning against hidden instructions into the system message
     dogru: 0
     aciklama: "Defences in the prompt can change the rate but do not guarantee zero. If the model can only write summaries, the harm a hidden instruction can do stays limited too."
 kaynaklar:

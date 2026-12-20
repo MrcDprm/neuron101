@@ -79,24 +79,24 @@ cozumluSoru:
 sorular:
   - soru: "How many times can a day appear in a bootstrap sample?"
     secenekler:
-      - "Only once"
-      - "Never or several times"
       - "Always twice"
-    dogru: 1
+      - Exactly once, no repeats
+      - "Never or several times"
+    dogru: 2
     aciklama: "The draws are made with replacement; some days come several times, some never."
   - soru: "Why are ensemble methods more stable than a single tree?"
     secenekler:
-      - "Each tree is deeper"
+      - Each tree in the ensemble is deeper than a single tree
+      - The amount of data grows as each tree collects its own
       - "The trees' different errors cancel out in the vote"
-      - "The data grows"
-    dogru: 1
+    dogru: 2
     aciklama: "As long as the errors are independent, a majority vote is wrong less often than a single model."
   - soru: "What sets gradient boosting apart from bagging?"
     secenekler:
-      - "The trees are built in sequence, each focusing on the errors of the ones before"
-      - "It uses a single tree"
-      - "It draws no samples but builds trees in parallel"
-    dogru: 0
+      - It draws no samples and builds all trees in parallel, unaware of each other
+      - It uses a single deep tree instead of an ensemble
+      - Trees are built in sequence, each fixing the errors of earlier ones
+    dogru: 2
     aciklama: "In bagging the trees are built unaware of each other; in boosting each tree corrects the previous one."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

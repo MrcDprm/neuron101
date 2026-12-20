@@ -67,16 +67,16 @@ sorular:
     aciklama: Bileşenler sayı olarak toplanır ve sayılarda sıra fark etmez. Uç uca dizilen iki yol da aynı noktaya varır.
   - soru: a vektörü −1 ile çarpılırsa ne olur?
     secenekler:
-      - Boyu sıfır olur
+      - Boyu sıfıra iner ve ok tek bir noktaya dönüşür
+      - Yönü aynı kalır ama boyu iki katına çıkar
       - Aynı boyda ama ters yöne bakan bir ok olur
-      - Boyu iki katına çıkar
-    dogru: 1
+    dogru: 2
     aciklama: Her bileşenin işareti değişir. Ok aynı doğru üzerinde kalır ama ters yöne döner.
   - soru: Bir sinir ağında bu iki işlem nerede kullanılır?
     secenekler:
-      - Yalnızca çıktıyı ekrana yazarken
+      - Çıktı sayıları ekrana yazdırılıp gösterilirken
       - Girdiler ağırlıklarla çarpılıp toplanırken
-      - Hiç kullanılmaz
+      - Verinin sırası her epokta karıştırılırken
     dogru: 1
     aciklama: Bir nöron girdilerini ağırlıklarla ölçekler ve toplar. Vektör toplama ve ölçekleme bunun ta kendisidir.
 kaynaklar:

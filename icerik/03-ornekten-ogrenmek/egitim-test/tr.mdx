@@ -60,23 +60,23 @@ sorular:
   - soru: "Eğitim hatası neden modelin gerçek başarısını gösteremez?"
     secenekler:
       - "Çünkü model o örnekleri görmüştür"
-      - "Çünkü eğitim verisi azdır"
       - "Çünkü hesaplanması zordur"
+      - Çünkü eğitim verisi testten daha azdır
     dogru: 0
     aciklama: "Model eğitim örneklerine göre ayarlandığı için orada hatası küçük çıkar; yeni örneklerde daha büyük olabilir."
   - soru: "Birkaç model arasından seçim hangi kümeye bakılarak yapılır?"
     secenekler:
-      - "Eğitim"
-      - "Doğrulama"
-      - "Test"
+      - Test kümesi
+      - Doğrulama kümesi
+      - Eğitim kümesinin tamamı
     dogru: 1
     aciklama: "Doğrulama kümesi seçim için vardır; test kümesi seçim bittikten sonra son ölçüm içindir."
   - soru: "Test sonucuna bakıp modeli tekrar tekrar değiştirmek neye yol açar?"
     secenekler:
-      - "Daha güvenilir bir test sonucuna"
-      - "İyimser bir test sonucuna, yani sızıntıya"
+      - Daha güvenilir ve gerçeğe yakın bir test sonucuna
       - "Hiçbir şeye"
-    dogru: 1
+      - "İyimser bir test sonucuna, yani sızıntıya"
+    dogru: 2
     aciklama: "Test verisi seçime karıştıkça model ona da uyar; test sonucu artık yeni veriyi temsil etmez."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

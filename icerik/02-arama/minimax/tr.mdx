@@ -74,23 +74,23 @@ cozumluSoru:
 sorular:
   - soru: "MIN düğümü yaprakları arasından hangisini seçer?"
     secenekler:
+      - "Ortalamayı"
       - "En büyüğü"
       - "En küçüğü"
-      - "Ortalamayı"
-    dogru: 1
+    dogru: 2
     aciklama: "MIN rakiptir; bizim puanımızı en küçük yapmaya çalışır."
   - soru: "Minimax rakibin nasıl oynadığını varsayar?"
     secenekler:
-      - "Rastgele oynadığını"
       - "Her zaman en iyi hamleyi yaptığını"
-    dogru: 1
+      - Hamlelerini rastgele ve eşit olasılıkla seçtiğini
+    dogru: 0
     aciklama: "Rakip hata yaparsa sonuç ancak daha iyi olur; minimax değeri bu yüzden bir garantidir."
   - soru: "Ağaç çok büyükse ne yapılır?"
     secenekler:
-      - "Belli bir derinlikte durulur, pozisyon bir fonksiyonla puanlanır"
-      - "Oyun oynanamaz"
-      - "Yalnızca ilk yaprağa bakılır"
-    dogru: 0
+      - Bütün ağaç açılana kadar beklenip sonra oynanır
+      - Yalnızca en soldaki ilk yaprağa bakılıp o seçilir
+      - Belli bir derinlikte durulup pozisyon puanlanır
+    dogru: 2
     aciklama: "Satranç programları da böyle çalışır: birkaç hamle ileriye bakar, oradaki pozisyonu puanlar."
 kaynaklar:
   - eser: "Russell ve Norvig, Artificial Intelligence: A Modern Approach, 4. baskı, Pearson, 2020"

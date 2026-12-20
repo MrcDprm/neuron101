@@ -65,17 +65,17 @@ cozumluSoru:
 sorular:
   - soru: "Why is the drawing centered before it goes into the network?"
     secenekler:
-      - "The training drawings were centered too; the network expects a digit in the same place and size"
-      - "So that the network runs faster"
-      - "So that the pixels are darker"
-    dogru: 0
+      - Centering darkens every pixel, so the ink stands out more clearly to the network
+      - The training digits were centered, so the network expects that position
+      - A centered drawing has fewer pixels, so the network runs faster
+    dogru: 1
     aciklama: "If the input is not prepared like the training data, the network faces something it has never seen."
   - soru: "What happens if you draw a letter?"
     secenekler:
+      - It recognizes and names the letter
       - "It names one of the ten digits"
-      - "It recognizes the letter"
-      - "It makes no prediction"
-    dogru: 0
+      - It returns empty without guessing
+    dogru: 1
     aciklama: "The network has only ten outputs, and softmax always spreads the probability over them."
   - soru: "What should you expect when the training data and the real inputs differ?"
     secenekler:

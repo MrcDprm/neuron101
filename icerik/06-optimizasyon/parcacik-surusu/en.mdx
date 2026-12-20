@@ -74,24 +74,24 @@ cozumluSoru:
 sorular:
   - soru: What happens as the inertia weight w grows?
     secenekler:
-      - The particles gather faster
-      - The particles keep their old direction longer and probe a wider area
-      - The swarm best does not change
+      - The particles cling more tightly to their own bests and barely move
+      - The particles keep their old heading longer and probe a wider area
+      - The particles gather faster around the swarm best
     dogru: 1
     aciklama: w is the share of the old velocity that is kept. A large w widens the search, a small w gathers the particles quickly.
   - soru: How does the swarm behave if the social coefficient c₂ is zero?
     secenekler:
-      - Each particle searches alone and does not know the point the swarm found
-      - All particles rush to the same point
-      - The particles stop
-    dogru: 0
+      - The particles lose their speed and stop where they are
+      - All particles rush to the swarm best point at the same time
+      - Each particle searches alone, unaware of the swarm best
+    dogru: 2
     aciklama: c₂ is the pull toward the swarm best. When it is zero the particles only return to their own bests.
   - soru: How does particle swarm differ from gradient descent?
     secenekler:
+      - It is guaranteed to find the highest point on every run
       - It uses no derivative, only the values at points
-      - It always finds the highest point
-      - It works with a single point
-    dogru: 0
+      - It works with a single point and measures its slope
+    dogru: 1
     aciklama: The particles only measure heights. That is why it also works on functions that cannot be differentiated, but there is no guarantee of finding the best.
 kaynaklar:
   - eser: "Kennedy and Eberhart, Particle swarm optimization, IEEE International Conference on Neural Networks, 1995"

@@ -86,32 +86,32 @@ cozumluSoru:
 sorular:
   - soru: "DBSCAN'de bir noktayı çekirdek yapan nedir?"
     secenekler:
-      - "ε komşuluğunda en az minPts nokta olması"
       - "Kümenin ortasında durması"
       - "En yakın merkeze uzaklığının ε'dan küçük olması"
-    dogru: 0
+      - "ε komşuluğunda en az minPts nokta olması"
+    dogru: 2
     aciklama: "Çekirdek, kalabalık bir yerdeki noktadır. Kümeler çekirdeklerden büyür."
   - soru: "DBSCAN'in k-means'e göre bir üstünlüğü nedir?"
     secenekler:
-      - "Küme sayısını önceden istemez ve kıvrılan kümeleri ayırabilir"
-      - "Her zaman daha hızlı çalışır"
-      - "Hiç parametresi yoktur"
+      - Küme sayısını önceden istemez, kıvrılan kümeleri ayırabilir
+      - Hiç parametre istemez, ε ya da minPts gibi bir ayar da gerekmez
+      - Her kümeyi yuvarlak ve benzer büyüklükte tutar, gruplar düzenli kalır
     dogru: 0
     aciklama: "DBSCAN küme sayısını ε ve minPts'ten çıkarır. Yine de bu iki parametre veriye göre seçilmelidir."
   - soru: "ε çok büyük seçilirse ne olur?"
     secenekler:
-      - "Kümeler birleşir, sonunda bütün noktalar tek bir kümede toplanır"
-      - "Bütün noktalar gürültü olur"
-      - "Sonuç değişmez"
+      - Kümeler birleşir, sonunda bütün noktalar tek kümede toplanır
+      - Sonuç değişmez, çünkü kümelerin sayısını yalnızca minPts belirler
+      - Bütün noktalar gürültü sayılır, ekranda hiçbir küme kalmaz
     dogru: 0
     aciklama: "Büyük ε, uzak noktaları da komşu yapar. Ayrı kümeler arasındaki boşluk komşulukla kapanır."
   - soru: "Gürültü noktası hangisidir?"
     secenekler:
+      - En kalabalık bölgede, en çok komşusu olan nokta
       - "Ne çekirdek ne de bir çekirdeğin komşusu olan nokta"
       - "Çekirdeğin komşusu olan ama kendisi çekirdek olmayan nokta"
-      - "En kalabalık bölgedeki nokta"
-    dogru: 0
-    aciklama: "İkinci seçenek sınır noktasıdır; o bir kümeye girer. Gürültü hiçbir kümeye girmez."
+    dogru: 1
+    aciklama: "Çekirdeğin komşusu olup kendisi çekirdek olmayan nokta sınır noktasıdır; o bir kümeye girer. Gürültü hiçbir kümeye girmez."
 kaynaklar:
   - eser: "Ester, Kriegel, Sander ve Xu, A density-based algorithm for discovering clusters in large spatial databases with noise, KDD, 1996"
     baslik: "DBSCAN"

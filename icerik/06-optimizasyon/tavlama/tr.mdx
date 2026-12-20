@@ -77,10 +77,10 @@ cozumluSoru:
 sorular:
   - soru: Sıcaklık sıfıra çok yaklaştığında tavlama benzetimi neye benzer?
     secenekler:
-      - Rastgele aramaya
-      - Tepe tırmanmaya, çünkü kötü adımlar artık neredeyse hiç kabul edilmez
-      - Kaba kuvvet taramasına
-    dogru: 1
+      - Tepe tırmanmaya, kötü adımlar neredeyse hiç kabul edilmez
+      - Kaba kuvvet taramasına, bütün noktalar sırayla tek tek denenir
+      - Rastgele aramaya, her öneri olduğu gibi kabul edilir
+    dogru: 0
     aciklama: e^(fark / T) negatif farkta T küçüldükçe sıfıra yaklaşır. Yalnızca daha iyi öneriler kabul edilir.
   - soru: Aynı sıcaklıkta hangi kötü öneri daha kolay kabul edilir?
     secenekler:
@@ -91,9 +91,9 @@ sorular:
     aciklama: Fark küçükse e^(fark / T) 1'e yakındır. Az kötü adım sık, çok kötü adım seyrek kabul edilir.
   - soru: Tavlama neden en son noktayı değil, bulunan en iyi noktayı sonuç olarak verir?
     secenekler:
-      - Çünkü son nokta her zaman en kötüsüdür
-      - Çünkü kabul edilen kötü adımlar topu en iyi noktadan uzaklaştırmış olabilir
-      - Çünkü son nokta hesaplanmaz
+      - Çünkü sıcaklık düştükçe top her adımda bir öncekinden daha alçağa iner
+      - Çünkü kabul edilen kötü adımlar topu en iyiden uzaklaştırmış olabilir
+      - Çünkü soğuma bitince son noktanın yüksekliği hesaplanmadan kalır
     dogru: 1
     aciklama: Arama kötü adımları da kabul ettiği için gezdiği en yüksek noktayı ayrıca saklar.
 kaynaklar:

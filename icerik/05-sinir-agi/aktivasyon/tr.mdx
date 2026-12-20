@@ -63,23 +63,23 @@ sorular:
   - soru: "Basamak fonksiyonu neden gradyanla öğrenmeye uygun değildir?"
     secenekler:
       - "Türevi her yerde sıfırdır"
-      - "Çok yavaş hesaplanır"
-      - "Negatif değer verir"
+      - Hesaplanması çok fazla zaman alır
+      - Çıktısı negatif değerlere de iner
     dogru: 0
     aciklama: "Türev sıfırsa ağırlıkları hangi yöne değiştireceğimiz bilgisi yoktur."
   - soru: "ReLU'nun gizli katmanlarda sevilmesinin nedeni nedir?"
     secenekler:
       - "Artı z için türevi 1'dir, gradyan kaybolmaz"
-      - "Çıktısı hep 0 ile 1 arasındadır"
-      - "Hiç sıfır vermez"
+      - Çıktısı hep 0 ile 1 arasındadır, olasılık gibi okunur
+      - Hiç sıfır vermez, her nöron her girdide çalışır
     dogru: 0
     aciklama: "Sigmoidin türevi küçük olduğu için katmanlar boyunca çarpılınca gradyan söner; ReLU'da sönmez."
   - soru: "tanh'in sigmoidden farkı nedir?"
     secenekler:
+      - Türevi her noktada 1'dir, gradyan boyunu korur
+      - Basamak biçimindedir ve yalnızca −1 ya da 1 verir
       - "Çıktısı −1 ile 1 arasında ve sıfır merkezlidir"
-      - "Türevi hep 1'dir"
-      - "Basamak biçimindedir"
-    dogru: 0
+    dogru: 2
     aciklama: "tanh(z) = 2σ(2z) − 1; aynı biçim, sıfırın çevresine kaydırılmış ve genişletilmiş."
 kaynaklar:
   - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"

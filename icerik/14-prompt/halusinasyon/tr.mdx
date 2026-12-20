@@ -83,31 +83,31 @@ cozumluSoru:
 sorular:
   - soru: "Dil modeli bilmediği bir soruda neden bir cevap uydurabilir?"
     secenekler:
-      - "Model bir sonraki tokenı tahmin eder ve makul görünen bir devam her zaman vardır"
-      - "Model yalan söylemeye eğitilmiştir"
-      - "Sıcaklık 0 olduğu için"
+      - Model sonraki tokenı tahmin eder, makul bir devam her zaman vardır
+      - Model kullanıcıyı memnun etsin diye bilerek yalan söylemeye eğitilmiştir
+      - Sıcaklık 0 olduğu için model en olası yanlışa kilitlenir
     dogru: 0
     aciklama: "Model bir bilgiyi bildiği için değil, metnin olası devamı olduğu için yazar. Eğitim de çoğu zaman tahmin yürütmeyi bilmiyorum demekten çok ödüllendirir."
   - soru: "Bu konuda uydurma nasıl ölçüldü?"
     secenekler:
-      - "Cevabı belgede olmayan soruda, cevapta belgede geçmeyen bir sayı varsa"
-      - "Başka bir model cevabı okuyup karar verdi"
-      - "Cevap iki cümleden uzunsa"
+      - Cevabı belgede olmayan soruda, belgede geçmeyen bir sayı yazılmışsa
+      - Başka bir dil modeli her cevabı belgeyle tek tek karşılaştırıp karar verdi
+      - Cevap iki cümleden uzunsa ya da belgeden kelime almıyorsa
     dogru: 0
     aciklama: "Ölçü kodla yapılır ve tekrarlanabilir. Sınırı da var: belgedeki bir sayıyı yanlış yerde kullanan cevabı yakalamaz."
   - soru: "Bilmiyorum deme izninin bedeli ne olabilir?"
     secenekler:
+      - Cevaplar promptun değil belgenin dilinde yazılır
       - "Model cevabı belgede olan sorulara da belgede yok diyebilir"
-      - "Model belgeyi okumayı bırakır"
-      - "Cevaplar başka bir dilde yazılır"
-    dogru: 0
+      - Model belgeyi okumayı bırakır ve her soruya aynı kısa cevabı verir
+    dogru: 1
     aciklama: "Bu yüzden iki ölçü birlikte izlenir: cevabı olmayan sorularda uydurma, cevabı olan sorularda doğruluk."
   - soru: "Önce alıntı talimatının bir yararı nedir?"
     secenekler:
-      - "Aktarılan cümle belgede aranabilir ve cevabın dayanağı denetlenir"
-      - "Cevaplar kısalır"
-      - "Model belgeyi ezberler"
-    dogru: 0
+      - Model belgeyi ezberler ve sonraki sorularda da hatırlar
+      - Cevaplar kısalır, gereksiz açıklamalar ve süslemeler ortadan kalkar
+      - Aktarılan cümle belgede aranabilir, cevabın dayanağı denetlenir
+    dogru: 2
     aciklama: "Model alıntıyı da uydurabilir. Ama alıntı belgede aynen geçmek zorunda olduğu için bu kodla kolayca denetlenir."
 kaynaklar:
   - eser: "Ji ve diğerleri, Survey of Hallucination in Natural Language Generation, ACM Computing Surveys, 2023"

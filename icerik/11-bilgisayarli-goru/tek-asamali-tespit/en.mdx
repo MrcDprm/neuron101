@@ -122,38 +122,38 @@ cozumluSoru:
 sorular:
   - soru: "How many numbers does this network output for each cell?"
     secenekler:
-      - "15"
       - "10"
+      - "15"
       - "4"
-    dogru: 0
+    dogru: 1
     aciklama: "The object probability, the four numbers of the box and 10 class probabilities: 1 + 4 + 10 = 15."
   - soru: "Which cell is responsible for a digit?"
     secenekler:
-      - "The cell containing the center of the digit's box"
       - "The cell containing most of the digit's pixels"
+      - "The cell containing the center of the digit's box"
       - "The cell containing the top-left corner of the box"
-    dogru: 0
+    dogru: 1
     aciklama: "In training the box and class were taught only to the cell containing the center."
   - soru: "How is the confidence of a cell computed?"
     secenekler:
-      - "Object probability × largest class probability"
       - "Object probability + largest class probability"
       - "Only the object probability"
-    dogru: 0
+      - "Object probability × largest class probability"
+    dogru: 2
     aciklama: "There must be an object in the cell and it must be of this class; the two probabilities are multiplied."
   - soru: "What is the main difference between the one-stage and the two-stage approach?"
     secenekler:
-      - "There is no proposal stage, the network looks at the image once"
-      - "It does not use NMS"
-      - "It does not classify"
+      - "It has no proposal stage and looks once"
+      - It does not classify, it only finds boxes
+      - It skips NMS and gives boxes unfiltered
     dogru: 0
     aciklama: "One-stage detectors also use NMS and give classes. The difference is that proposals are not classified one by one."
   - soru: "If the centers of two digits fall in the same cell, what can this network do?"
     secenekler:
-      - "It can give only one of them"
-      - "It gives both"
+      - It gives both in separate boxes
       - "It surely misses both"
-    dogru: 0
+      - "It can give only one of them"
+    dogru: 2
     aciklama: "Every cell gives one box. Later versions of YOLO reduced this problem with several boxes per cell and anchors."
 kaynaklar:
   - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"

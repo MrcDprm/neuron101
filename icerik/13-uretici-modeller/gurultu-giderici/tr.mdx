@@ -73,24 +73,24 @@ cozumluSoru:
 sorular:
   - soru: "Gürültü giderici autoencoder eğitilirken kayıp neyle ölçülür?"
     secenekler:
-      - "Çıktı ile temiz rakam arasında"
       - "Çıktı ile gürültülü rakam arasında"
+      - "Çıktı ile temiz rakam arasında"
       - "Gürültü ile sıfır arasında"
-    dogru: 0
+    dogru: 1
     aciklama: "Girdi gürültülüdür ama hedef temiz rakamdır; ağ gürültüyü atmayı böyle öğrenir."
   - soru: "Düz autoencoder gürültülü girdide neden daha kötüdür?"
     secenekler:
+      - Gürültüyü cezalandırmayan farklı bir kayıpla eğitildiği için
+      - Darboğazı gürültü giderici modelinkinden küçük olduğu için
       - "Eğitimde gürültü görmediği için onu da rakamın parçası sanar"
-      - "Darboğazı daha küçük olduğu için"
-      - "Farklı bir kayıpla eğitildiği için"
-    dogru: 0
+    dogru: 2
     aciklama: "İki modelin yapısı ve kaybı aynıdır; tek fark eğitimde gürültü görüp görmemeleridir."
   - soru: "Maske gürültüsü hangi tekniğe benzer?"
     secenekler:
+      - Girdideki batch normalization'a
       - "Girdi katmanındaki dropout'a"
-      - "Batch normalization'a"
-      - "Öğrenme oranı planına"
-    dogru: 0
+      - Adım adım düşen öğrenme oranı planına
+    dogru: 1
     aciklama: "Dropout gibi birimleri rastgele sıfırlar; burada sıfırlanan girdi pikselleridir ve hedef eksiksiz rakamdır."
 kaynaklar:
   - eser: "Vincent, Larochelle, Bengio ve Manzagol, ICML, 2008"

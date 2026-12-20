@@ -72,24 +72,24 @@ cozumluSoru:
 sorular:
   - soru: "w iki katına çıkarsa doğru nasıl değişir?"
     secenekler:
-      - "Yukarı kayar ama eğimi aynı kalır"
       - "Dikleşir"
       - "Değişmez"
-    dogru: 1
+      - "Yukarı kayar ama eğimi aynı kalır"
+    dogru: 0
     aciklama: "w eğimdir. Eğim büyüyünce sıcaklıktaki her artış tahmini daha çok artırır, doğru dikleşir."
   - soru: "b neyi gösterir?"
     secenekler:
       - "x sıfırken tahmini"
-      - "Doğrunun eğimini"
       - "Örnek sayısını"
+      - Doğrunun eğimini, yani dikliğini
     dogru: 0
     aciklama: "x = 0 iken tahmin w · 0 + b = b olur. Doğrunun dikey ekseni kestiği yerdir."
   - soru: "Doğrusal regresyonda öğrenilen şey nedir?"
     secenekler:
+      - "Satış sayıları"
       - "Günlerin sıcaklıkları"
       - "w ve b"
-      - "Satış sayıları"
-    dogru: 1
+    dogru: 2
     aciklama: "Veri verilir; model veriye en uygun doğruyu, yani w ve b'yi bulur."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

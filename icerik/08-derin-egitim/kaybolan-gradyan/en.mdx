@@ -93,30 +93,30 @@ cozumluSoru:
 sorular:
   - soru: "Why do the first layers of a deep sigmoid network learn slowly?"
     secenekler:
-      - "The sigmoid's slope is at most 0.25, so the error shrinks at every layer"
-      - "The sigmoid cannot output negative values"
-      - "The first layers have fewer neurons"
+      - The sigmoid slope is at most 0.25, so the error shrinks at every layer
+      - The first layers have fewer neurons, so their updates stay small
+      - The sigmoid has no negative outputs, so the error resets at each layer
     dogru: 0
     aciklama: "In backpropagation the error is multiplied by w · σ′(z) at every layer. Since σ′ is at most 0.25, the factor stays below 1 unless the weights are large; a product of as many factors as there are layers pushes the gradient of the first layers towards zero."
   - soru: "In a chain with one ReLU neuron per layer, every weight is 2 and the neurons are in the positive region. By how much does the error grow after going back 5 layers?"
     secenekler:
+      - "It does not change"
       - "10"
       - "32"
-      - "It does not change"
-    dogru: 1
+    dogru: 2
     aciklama: "ReLU's slope is 1 on the positive side, so each layer's factor is just w = 2. Over five layers that is 2⁵ = 32 times: the gradient explodes."
   - soru: "Does making the weights larger fix the vanishing gradient in a sigmoid chain?"
     secenekler:
-      - "Yes, the factor always grows with w"
-      - "No, as z grows the sigmoid saturates and its slope shrinks"
-      - "Yes, but only in the last layer"
-    dogru: 1
+      - No, as z grows the sigmoid saturates and its slope falls
+      - Yes, but it only fixes the gradient of the very last layer
+      - Yes, as w grows the factor w · σ′ grows and passes 1
+    dogru: 0
     aciklama: "In the factor w · σ′(w · a), σ′ falls quickly as w grows, because the neuron saturates. Even at its best the factor stays well below 1."
   - soru: "Which sign during training points to an exploding gradient?"
     secenekler:
-      - "The loss decreases slowly and steadily"
-      - "The loss jumps around or becomes infinite, and the weights grow very large"
-      - "The weights of the first layers never change"
+      - The loss falls slowly and steadily along a smooth curve
+      - The loss jumps or goes infinite, and the weights grow very large
+      - The weights of the first layers stay the same all through training
     dogru: 1
     aciklama: "When the gradient is very large, a single step moves the weights far away; the loss jumps instead of falling and the numbers can overflow into NaN. First layers that never change are the sign of a vanishing gradient instead."
 kaynaklar:

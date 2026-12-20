@@ -86,32 +86,32 @@ cozumluSoru:
 sorular:
   - soru: "What makes a point a core point in DBSCAN?"
     secenekler:
-      - "Having at least minPts points within ε"
       - "Sitting in the middle of the cluster"
       - "Being closer than ε to the nearest centre"
-    dogru: 0
+      - "Having at least minPts points within ε"
+    dogru: 2
     aciklama: "A core point is a point in a crowded place. Clusters grow from core points."
   - soru: "What is one advantage of DBSCAN over k-means?"
     secenekler:
-      - "It does not ask for the number of clusters and can separate curving clusters"
-      - "It always runs faster"
-      - "It has no parameters"
+      - It needs no cluster count up front and can split curving clusters
+      - It takes no parameters, and needs no setting such as ε or minPts
+      - It keeps every cluster round and close in size, so groups stay tidy
     dogru: 0
     aciklama: "DBSCAN gets the number of clusters from ε and minPts. These two parameters still have to suit the data."
   - soru: "What happens if ε is chosen too large?"
     secenekler:
-      - "Clusters merge, and in the end all points gather into one cluster"
-      - "All points become noise"
-      - "The result does not change"
+      - Clusters merge until all points gather into a single cluster
+      - Nothing changes, because only minPts sets the number of clusters
+      - All points are counted as noise and no cluster is left
     dogru: 0
     aciklama: "A large ε makes distant points neighbours too. The gap between separate clusters is bridged."
   - soru: "Which point is a noise point?"
     secenekler:
+      - A point in the most crowded region, with the most neighbours
       - "A point that is neither a core point nor a neighbour of one"
       - "A point that neighbours a core point but is not one itself"
-      - "A point in the most crowded region"
-    dogru: 0
-    aciklama: "The second option is a border point; it joins a cluster. Noise joins no cluster."
+    dogru: 1
+    aciklama: "A point that neighbours a core point without being one is a border point; it joins a cluster. Noise joins no cluster."
 kaynaklar:
   - eser: "Ester, Kriegel, Sander and Xu, A density-based algorithm for discovering clusters in large spatial databases with noise, KDD, 1996"
     baslik: "DBSCAN"

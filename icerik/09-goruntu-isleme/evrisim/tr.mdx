@@ -105,31 +105,31 @@ cozumluSoru:
 sorular:
   - soru: "Kutu çekirdeğinin çıktısı neden 0-255 dışına çıkamaz?"
     secenekler:
+      - Çekirdek 3 × 3 olduğu için sonuç dokuz pikselle sınırlı kalır
       - "Ağırlıklar artı ve toplamları 1; sonuç komşuların ortalamasıdır"
-      - "Çekirdek 3 × 3 olduğu için"
-      - "Kutu çekirdeği yalnızca gri görüntüde çalıştığı için"
-    dogru: 0
+      - Kutu çekirdeği yalnızca 0-255 aralığındaki gri görüntüde çalışır
+    dogru: 1
     aciklama: "Artı ağırlıklı ve toplamı 1 olan bir ortalama, ortalanan sayıların en küçüğüyle en büyüğü arasında kalır."
   - soru: "BORDER_REFLECT_101 kuralında 0. satırın üstüne gelen satır hangisidir?"
     secenekler:
-      - "1. satır"
       - "0. satırın kopyası"
       - "Sıfırlarla dolu bir satır"
-    dogru: 0
+      - "1. satır"
+    dogru: 2
     aciklama: "Kenar pikseli tekrarlanmaz: ... c b | a b c. Kenarı tekrarlayan kural BORDER_REPLICATE, sıfırla dolduran BORDER_CONSTANT'tır."
   - soru: "Ağırlıklarının toplamı 1 olan bir çekirdek düz, tek renkli bir bölgeye ne yapar?"
     secenekler:
+      - Biraz karartır
+      - Biraz açar
       - "Değiştirmez"
-      - "Karartır"
-      - "Açar"
-    dogru: 0
+    dogru: 2
     aciklama: "Bütün komşular aynı değerdeyse toplam, o değer çarpı ağırlıkların toplamıdır, yani değerin kendisidir."
   - soru: "OpenCV'nin filter2D'si ile matematikteki evrişimin farkı nedir?"
     secenekler:
+      - filter2D yalnızca 3 × 3 boyutlu ve simetrik çekirdek kabul eder
       - "Evrişim çekirdeği 180 derece çevirir, filter2D çevirmez"
-      - "filter2D yalnızca 3 × 3 çekirdek kabul eder"
-      - "Hiçbir fark yoktur"
-    dogru: 0
+      - Fark yoktur, ikisi de çekirdeği 180 derece çevirir
+    dogru: 1
     aciklama: "filter2D aslında çapraz ilişki hesaplar. Simetrik çekirdeklerde iki sonuç aynıdır."
 kaynaklar:
   - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"

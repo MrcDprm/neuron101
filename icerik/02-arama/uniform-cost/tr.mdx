@@ -45,24 +45,24 @@ cozumluSoru:
 sorular:
   - soru: "Uniform cost search hangi değere göre seçim yapar?"
     secenekler:
+      - "Rastgele"
       - "Başlangıçtan bugüne maliyet, g"
       - "Hedefe kalan tahmini uzaklık, h"
-      - "Rastgele"
-    dogru: 0
+    dogru: 1
     aciklama: "Yalnızca geçmişe bakar: buraya gelmek kaça mal oldu."
   - soru: "Bütün adımların maliyeti 1 ise uniform cost neye dönüşür?"
     secenekler:
-      - "DFS"
-      - "BFS"
       - "Açgözlü arama"
+      - "BFS"
+      - "DFS"
     dogru: 1
     aciklama: "g adım sayısına eşit olur; en az adımlı hücreler önce açılır."
   - soru: "Uniform cost search'ün zayıf yanı nedir?"
     secenekler:
-      - "Hedefin nerede olduğunu bilmez, her yöne eşit yayılır"
-      - "Yanlış yol bulur"
-      - "Çamuru görmez"
-    dogru: 0
+      - En ucuz yerine en kısa adımlı yolu bulur
+      - Çamurlu hücrelerin ek maliyetini hesaba katmaz
+      - Hedefin yerini bilmez, her yöne eşit yayılır
+    dogru: 2
     aciklama: "Hedeften uzaklaşan ama ucuz yolları da açar. A* buna bir yön duygusu ekler."
 kaynaklar:
   - eser: "Russell ve Norvig, Artificial Intelligence: A Modern Approach, 4. baskı, Pearson, 2020"

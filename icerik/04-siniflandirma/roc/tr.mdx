@@ -59,23 +59,23 @@ cozumluSoru:
 sorular:
   - soru: "AUC = 0,5 ne demektir?"
     secenekler:
-      - "Model yazı tura atmaktan iyi değil"
       - "Model kusursuz"
-      - "Model her zaman yanlış"
-    dogru: 0
+      - "Model yazı tura atmaktan iyi değil"
+      - Model her örneği her zaman yanlış sınıflar
+    dogru: 1
     aciklama: "Köşegenin altındaki alan 0,5'tir; rastgele sıralamanın değeridir."
   - soru: "Eşik düşürülünce ROC noktası nereye kayar?"
     secenekler:
       - "Sağa ve yukarı"
-      - "Sola ve aşağı"
       - "Hep aynı yerde kalır"
+      - "Sola ve aşağı"
     dogru: 0
     aciklama: "Daha çok örneğe pozitif denir: iki oran da artar ya da aynı kalır."
   - soru: "AUC'nin doğruluğa göre bir üstünlüğü nedir?"
     secenekler:
       - "Tek bir eşiğe bağlı değildir"
-      - "Her zaman daha büyüktür"
       - "Hesaplaması daha kolaydır"
+      - Değeri doğruluktan her zaman daha büyüktür
     dogru: 0
     aciklama: "AUC bütün eşikleri özetler; doğruluk tek bir eşikte ölçülür."
 kaynaklar:

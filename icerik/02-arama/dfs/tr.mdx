@@ -46,22 +46,22 @@ sorular:
   - soru: "DFS bekleyen hücreleri hangi yapıda tutar?"
     secenekler:
       - "Kuyruk"
-      - "Yığın"
       - "Sıralı liste"
-    dogru: 1
+      - "Yığın"
+    dogru: 2
     aciklama: "Son eklenen ilk çıkar; arama bir dalda en derine iner."
   - soru: "DFS en kısa yolu garanti eder mi?"
     secenekler:
-      - "Evet"
       - "Hayır"
-    dogru: 1
+      - Evet, her zaman
+    dogru: 0
     aciklama: "Bulduğu ilk yolda durur. Açık haritada dolambaçlı bir yol bulabilir."
   - soru: "DFS'nin BFS'ye göre üstünlüğü nedir?"
     secenekler:
-      - "Her zaman daha hızlıdır"
-      - "Genellikle çok daha az bellek kullanır"
+      - Çamurlu haritalarda en ucuz yolu bulur
       - "Her zaman en kısa yolu bulur"
-    dogru: 1
+      - "Genellikle çok daha az bellek kullanır"
+    dogru: 2
     aciklama: "Yalnızca o anki dalı ve kardeşlerini tutar; BFS ise bütün bir katmanı tutar."
 kaynaklar:
   - eser: "Russell ve Norvig, Artificial Intelligence: A Modern Approach, 4. baskı, Pearson, 2020"

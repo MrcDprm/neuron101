@@ -87,30 +87,30 @@ sorular:
   - soru: "Where are most of AlexNet's parameters?"
     secenekler:
       - "In the last three fully connected layers"
-      - "In the first convolution layer"
-      - "In the pooling layers"
+      - In the filters of the first convolution layer
+      - In the pooling layers between convolutions
     dogru: 0
     aciklama: "The fully connected layers carry about 96 percent. Pooling has no parameters at all; convolutions share their weights, so they work with few parameters."
   - soru: "Why is the convolutional network better on shifted digits?"
     secenekler:
+      - It has more parameters than the fully connected one
       - "The same filter is used at every position"
-      - "It has more parameters"
-      - "It was trained longer"
-    dogru: 0
+      - It was trained longer and on more data
+    dogru: 1
     aciklama: "Both networks were trained on the same data, and the convolutional one has fewer parameters. Weight sharing removes the need to learn a shifted edge separately at every position."
   - soru: "Which of these did AlexNet not have?"
     secenekler:
       - "Residual connections"
-      - "ReLU"
-      - "Dropout"
+      - ReLU activation functions
+      - Dropout layers
     dogru: 0
     aciklama: "Residual connections came with ResNet in 2015. AlexNet used ReLU, dropout in fc6 and fc7, and data augmentation made of random crops and flips."
   - soru: "What is LeNet-5's input?"
     secenekler:
-      - "A 32 × 32 gray digit"
       - "A 224 × 224 color photo"
+      - "A 32 × 32 gray digit"
       - "A 16 × 16 binary grid"
-    dogru: 0
+    dogru: 1
     aciklama: "LeNet-5 was built for handwritten digits. The 224 × 224 color input is AlexNet's."
 kaynaklar:
   - eser: "LeCun, Bottou, Bengio and Haffner, Gradient-Based Learning Applied to Document Recognition, Proceedings of the IEEE, 1998"

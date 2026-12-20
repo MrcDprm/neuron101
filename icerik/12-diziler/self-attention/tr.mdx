@@ -77,31 +77,31 @@ cozumluSoru:
 sorular:
   - soru: "Skorlar neden karekök d'ye bölünür?"
     secenekler:
-      - "Boyut büyüdükçe nokta çarpımı büyür ve softmax tek hücreye yapışır; bölmek bunu önler"
-      - "Ağırlıkların toplamı bir olsun diye"
-      - "Maskeli hücreler sıfır olsun diye"
-    dogru: 0
+      - Maskeli hücrelerin skoru tam olarak sıfıra insin diye
+      - Softmax sonrası her satırdaki ağırlıkların toplamı tam bir olsun diye
+      - Boyut büyüdükçe nokta çarpımı büyür ve softmax tek hücreye yapışır
+    dogru: 2
     aciklama: "Rastgele vektörlerde nokta çarpımın sapması boyutun karekökü kadar büyür. Bölünmeyen büyük skorlarda softmax'ın gradyanı neredeyse sıfır olur."
   - soru: "Nedensel maske ne yapar?"
     secenekler:
+      - Cümlenin sonundaki tokenları keserek diziyi kısaltır
       - "Her tokenın yalnızca kendisine ve önceki tokenlara bakmasını sağlar"
-      - "Rastgele bazı tokenları siler"
-      - "Cümlenin sonunu keser"
-    dogru: 0
+      - Eğitimde rastgele bazı tokenları siler ve modelin tahmin etmesini ister
+    dogru: 1
     aciklama: "Köşegenin üstündeki skorlar eksi sonsuz yapılır ve ağırlıkları sıfır olur. Dil modeli böylece sonraki tokenı girdiden kopyalayamaz."
   - soru: "Sorgu, anahtar ve değerden hangisi tokenın çıktıya taşıdığı bilgidir?"
     secenekler:
-      - "Değer"
-      - "Sorgu"
       - "Anahtar"
-    dogru: 0
+      - "Sorgu"
+      - "Değer"
+    dogru: 2
     aciklama: "Sorgu ile anahtar yalnızca ağırlıkları belirler; çıktı değerlerin ağırlıklı ortalamasıdır."
   - soru: "Önceki konudaki dikkatten farkı nedir?"
     secenekler:
+      - Softmax kullanılmaz, ağırlık olarak doğrudan ham skorlar alınır
       - "Sorgu, anahtar ve değer aynı dizinin tokenlarından gelir"
-      - "Softmax kullanılmaz"
-      - "Yalnızca bir token hesaplanır"
-    dogru: 0
+      - Her adımda yalnızca bir tokenın çıktısı hesaplanır
+    dogru: 1
     aciklama: "Çeviri modelinde çözücü kodlayıcının durumlarına bakıyordu. Self-attention'da cümle kendine bakar."
 kaynaklar:
   - eser: "Vaswani ve diğerleri, Attention Is All You Need, NeurIPS, 2017"

@@ -84,23 +84,23 @@ cozumluSoru:
 sorular:
   - soru: "Which question can embedding search find that keyword search misses?"
     secenekler:
-      - "One that says secret word instead of password"
       - "One that asks about an error code like P-417"
+      - "One that says secret word instead of password"
       - "One that repeats the article's title word for word"
-    dogru: 0
+    dogru: 1
     aciklama: "BM25 looks only at shared words. Embedding vectors place texts with similar meaning close together, so a question in other words can still land near the right article."
   - soru: "What happens if the right article is not in the top three?"
     secenekler:
-      - "The model finds the right article from its own memory"
       - "The model never sees it and should say so"
       - "The search runs again by itself"
-    dogru: 1
+      - "The model finds the right article from its own memory"
+    dogru: 0
     aciklama: "The model sees only what is in the prompt. Pafta was made up for this unit, so the model cannot know the article from training either."
   - soru: "Why does BM25 give a rare word more weight?"
     secenekler:
       - "A rare word tells articles apart better"
-      - "Because rare words are usually longer than others"
       - "The model understands rare words better"
+      - "Because rare words are usually longer than others"
     dogru: 0
     aciklama: "A word that appears in every article does not say which one is right. A phrase that appears in only one article, such as P-417, points straight to it; BM25's idf factor turns this into a number."
   - soru: "Why can a visitor not try their own question with embedding search here?"

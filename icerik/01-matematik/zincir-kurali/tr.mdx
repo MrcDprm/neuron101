@@ -61,22 +61,22 @@ sorular:
   - soru: du/dx = 2 ve dy/du = 5 ise dy/dx kaçtır?
     secenekler:
       - "7"
-      - "10"
       - "2,5"
-    dogru: 1
+      - "10"
+    dogru: 2
     aciklama: Zincir kuralında oranlar toplanmaz, çarpılır, 5 · 2 = 10.
   - soru: Geri yayılım zincir kuralını nasıl kullanır?
     secenekler:
-      - Kaybın türevini katmanlar boyunca sondan başa çarparak taşır
-      - Her ağırlığı rastgele değiştirir
-      - Yalnızca son katmanı günceller
+      - Kaybın türevini katmanlar boyunca geriye çarparak taşır
+      - Yalnızca son katmanın türevini alır, öncekilere dokunmaz
+      - Her ağırlığı rastgele değiştirip kayıp düşerse değişikliği tutar
     dogru: 0
     aciklama: Her katmanın yerel türevi bir sonrakiyle çarpılır; böylece kaybın ilk katmandaki ağırlıklara göre türevi de bulunur.
   - soru: Ortadaki çarkın oranı 0 olursa ne olur?
     secenekler:
-      - y yine döner
       - y hiç dönmez, dy/dx = 0
-    dogru: 1
+      - y yine x kadar hızlı döner, dy/dx = 1
+    dogru: 0
     aciklama: Çarpımdaki herhangi bir oran sıfırsa sonuç da sıfırdır. Sinir ağlarında kaybolan gradyan sorunu buna benzer.
 kaynaklar:
   - eser: Deisenroth, Faisal ve Ong, Mathematics for Machine Learning, Cambridge University Press, 2020

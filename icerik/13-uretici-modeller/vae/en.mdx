@@ -81,31 +81,31 @@ cozumluSoru:
 sorular:
   - soru: "What does the encoder of a VAE give?"
     secenekler:
+      - A single fixed code vector for each input image
       - "The mean and log variance of a normal distribution"
-      - "A single code"
-      - "The label of the digit"
-    dogru: 0
+      - The label of the digit and the confidence in that label
+    dogru: 1
     aciklama: "The code is sampled from that distribution; the same digit goes to a slightly different code every time."
   - soru: "Why is reparameterization needed?"
     secenekler:
       - "So backpropagation can pass through the sampling step"
-      - "So the code gets smaller"
-      - "So there is more training data"
+      - So the training data is grown with new random examples
+      - So the code has fewer dimensions and gets smaller
     dogru: 0
     aciklama: "Writing z = μ + σ · ε keeps the randomness in ε; z becomes differentiable with respect to μ and σ."
   - soru: "What would happen without the KL term?"
     secenekler:
-      - "The model would act like a plain autoencoder and gaps would remain in the latent space"
-      - "The model could not learn at all"
-      - "The outputs would be blurrier"
-    dogru: 0
+      - Reconstruction loss alone is not enough, so the model could not learn anything
+      - The model would act like a plain autoencoder, leaving gaps in the latent space
+      - The outputs would be blurrier and the edges of the digits would be lost
+    dogru: 1
     aciklama: "With reconstruction alone, σ would shrink and the codes would drift apart; KL gathers them into the standard normal."
   - soru: "How is a new digit produced with a VAE?"
     secenekler:
+      - Random noise is given to the encoder and its output is taken
+      - The pixels of two training digits are averaged together
       - "A z is drawn from a standard normal and given to the decoder"
-      - "Random noise is given to the encoder"
-      - "The pixels of two digits are averaged"
-    dogru: 0
+    dogru: 2
     aciklama: "Training pulls the codes toward a standard normal, so a point drawn from it lands somewhere meaningful."
 kaynaklar:
   - eser: "Kingma and Welling, ICLR, 2014"

@@ -59,24 +59,24 @@ cozumluSoru:
 sorular:
   - soru: What can be said if the dot product of two vectors is 0?
     secenekler:
-      - They point the same way
-      - They are perpendicular
       - Both have length zero
+      - They are perpendicular
+      - They point the same way
     dogru: 1
     aciklama: Since cos 90° = 0, two perpendicular vectors have a dot product of zero. A zero-length vector also gives 0, but that is not the only explanation.
   - soru: What is a · b when the angle is 0 degrees?
     secenekler:
-      - "|a| · |b|"
       - "0"
+      - "|a| · |b|"
       - −|a| · |b|
-    dogru: 0
+    dogru: 1
     aciklama: cos 0° = 1. When the two vectors point the same way, the shadow is all of b and the product is the product of their lengths.
   - soru: How does a neuron combine its inputs with its weights?
     secenekler:
-      - It takes the dot product of the input vector and the weight vector
-      - It sorts the inputs
-      - It picks the largest input
-    dogru: 0
+      - It joins the input and weight vectors end to end
+      - It picks the input with the largest weight and passes it on
+      - It takes the dot product of the input and weight vectors
+    dogru: 2
     aciklama: The sum inside a neuron is the dot product of the input vector and the weight vector. The weights decide how much each input counts.
 kaynaklar:
   - eser: Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016

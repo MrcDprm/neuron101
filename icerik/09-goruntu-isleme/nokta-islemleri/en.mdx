@@ -69,29 +69,29 @@ cozumluSoru:
 sorular:
   - soru: "What sets a point operation apart from convolution?"
     secenekler:
+      - It works only on color images, on each channel separately
       - "The output pixel depends only on the input pixel at the same place"
-      - "It uses more memory"
-      - "It works only on color images"
-    dogru: 0
+      - It uses more memory, since the output is kept in a separate lookup table
+    dogru: 1
     aciklama: "Convolution also uses the neighbors; a point operation only the pixel's own value."
   - soru: "How does gamma correction with γ = 2 change the image?"
     secenekler:
       - "It darkens it"
-      - "It brightens it"
       - "It does not change it"
+      - "It brightens it"
     dogru: 0
     aciklama: "The square of a number between 0 and 1 is smaller than the number; the curve stays below the diagonal."
   - soru: "What does a pixel with value 40 become under the negative?"
     secenekler:
+      - "255"
+      - "216"
       - "215"
-      - "40"
-      - "0"
-    dogru: 0
+    dogru: 2
     aciklama: "255 − 40 = 215."
   - soru: "In which image is contrast stretching most useful?"
     secenekler:
       - "An image whose values are gathered in a narrow range"
-      - "An image whose values already spread from 0 to 255"
+      - An image whose values are already spread from 0 to 255
       - "A binary image with only 0 and 255"
     dogru: 0
     aciklama: "Stretching spreads a narrow range over 0-255; if the range is already full, nothing changes."

@@ -91,30 +91,30 @@ cozumluSoru:
 sorular:
   - soru: "What is IoU when two boxes are identical?"
     secenekler:
+      - "0"
       - "1"
       - "0.5"
-      - "0"
-    dogru: 0
+    dogru: 1
     aciklama: "Both the intersection and the union are the area of the box; their ratio is 1."
   - soru: "Why is the union found by subtracting the intersection from the sum of the two areas?"
     secenekler:
       - "Because the intersection is counted in both areas"
       - "To keep the result below 1"
-      - "To take the centers of the boxes into account"
+      - To take the centers of the two boxes into account
     dogru: 0
     aciklama: "The common region is in the area of both the first and the second box; it is counted twice in the sum and subtracted once."
   - soru: "In which box does the same 2 pixel shift lower IoU more?"
     secenekler:
-      - "In a 4 × 4 box"
       - "In a 32 × 32 box"
       - "Equally in both"
-    dogru: 0
+      - "In a 4 × 4 box"
+    dogru: 2
     aciklama: "For a square box IoU is (k − d) / (k + d): 0.33 for the 4 pixel box, 0.88 for the 32 pixel box."
   - soru: "In center form cx = 20 and width = 8. What are x1 and x2?"
     secenekler:
       - "16 and 24"
-      - "12 and 28"
       - "20 and 28"
+      - "12 and 28"
     dogru: 0
     aciklama: "x1 = cx − width / 2 = 16, x2 = cx + width / 2 = 24."
 kaynaklar:

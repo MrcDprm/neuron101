@@ -78,24 +78,24 @@ cozumluSoru:
 sorular:
   - soru: "Which penalty sets some coefficients exactly to zero?"
     secenekler:
-      - "L1"
       - "L2"
+      - "L1"
       - "Both"
-    dogru: 0
+    dogru: 1
     aciklama: "The slope of the L1 penalty is λ even near zero; small coefficients drop to zero and stay there. The slope of L2 shrinks with the coefficient, so the coefficient only approaches zero."
   - soru: "What happens if λ is chosen too large?"
     secenekler:
       - "The model underfits and the curve is almost flat"
-      - "Overfitting increases"
-      - "The training error drops to zero"
+      - The training error drops to zero while the test error rises
+      - Overfitting grows and the curve passes through every point
     dogru: 0
     aciklama: "The penalty outweighs the error; the cheapest model has all coefficients near zero, which predicts the average sales for every day."
   - soru: "Why is the intercept c₀ not penalized?"
     secenekler:
-      - "The intercept has no gradient"
-      - "Shifting the curve does not make the model more complex"
-      - "The intercept is always zero"
-    dogru: 1
+      - Shifting the curve adds no complexity to the model
+      - The intercept has no gradient and is left out of updates
+      - The intercept is fixed at zero in every model
+    dogru: 0
     aciklama: "The penalty is there to limit the flexibility of the model; penalizing the intercept would pull the predictions toward zero. The intercept adds no flexibility, it only sets the average of the predictions; scikit-learn and the computation in this topic leave it out of the penalty."
 kaynaklar:
   - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"

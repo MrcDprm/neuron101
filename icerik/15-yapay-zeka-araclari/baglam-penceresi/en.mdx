@@ -80,31 +80,31 @@ cozumluSoru:
 sorular:
   - soru: "Which of these does not take up room in the context window?"
     secenekler:
-      - "The system prompt"
-      - "The answer the model will write"
       - "The model's weights"
-    dogru: 2
+      - "The answer the model will write"
+      - "The system prompt"
+    dogru: 0
     aciklama: "The window is the token limit of a single request: system prompt, history, documents and the answer to be generated. The weights are the model itself, not tokens."
   - soru: "What effect did Liu et al. find?"
     secenekler:
+      - "In a long document every fact is found equally often"
       - "A fact in the middle is used less than at the ends"
       - "The model reads only the first paragraph of a document"
-      - "In a long document every fact is found equally often"
-    dogru: 0
+    dogru: 1
     aciklama: "By moving the document that holds the answer, the paper showed that accuracy is high at the start and the end and lower in the middle. The model does read the middle, but uses it less."
   - soru: "What does the application do when a chat is longer than the window?"
     secenekler:
-      - "It enlarges the model's window to fit the chat"
       - "It drops or summarises old messages"
+      - "It enlarges the model's window to fit the chat"
       - "It writes the chat into the model's weights"
-    dogru: 1
+    dogru: 0
     aciklama: "The window is a property of the model, and the application cannot change it. Messages that do not fit are either removed or replaced by a short summary; some products ask you to start a new chat instead."
   - soru: "Why was the handbook kept at about four thousand tokens in this experiment?"
     secenekler:
+      - "A fact can never be found in a longer document"
       - "Because gpt-oss's window cannot take more than four thousand tokens"
       - "Because of the per-minute limit on Groq's free tier"
-      - "A fact can never be found in a longer document"
-    dogru: 1
+    dogru: 2
     aciklama: "gpt-oss's window is over a hundred thousand tokens. The free tier allows 8 thousand tokens a minute, so the document stayed at this size; the experiment therefore measures a small part of the window."
 kaynaklar:
   - eser: "Liu et al., Lost in the Middle: How Language Models Use Long Contexts, TACL, 2024"

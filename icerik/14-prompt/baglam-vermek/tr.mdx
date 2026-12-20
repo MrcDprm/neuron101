@@ -79,31 +79,31 @@ cozumluSoru:
 sorular:
   - soru: "Belgesiz promptta model neden yanlış sayılar söyleyebilir?"
     secenekler:
-      - "Dükkanın kuralları eğitim verisinde yoktu, model benzer dükkanlardan tahmin etti"
-      - "Model soruyu anlamadı"
-      - "Cevaplar yarıda kesildi"
-    dogru: 0
+      - Model soruyu yanlış anladı ve başka bir dükkanın kurallarını cevapladı
+      - Cevaplar token sınırına takılıp sayıdan önce kesildi
+      - Kurallar eğitim verisinde yoktu, model benzer dükkanlardan tahmin etti
+    dogru: 2
     aciklama: "Levha Kırtasiye bu ünite için uyduruldu. Model ondan söz eden bir metin görmedi; bildiği kalıplardan makul görünen bir sayı üretti."
   - soru: "Kod bir cevabı ne zaman doğru sayar?"
     secenekler:
-      - "Belgedeki beklenen sayı cevapta geçiyorsa"
-      - "Cevap tek cümleyse"
       - "Cevap belgedeki bir cümleyi aynen içeriyorsa"
-    dogru: 0
+      - "Cevap tek cümleyse"
+      - "Belgedeki beklenen sayı cevapta geçiyorsa"
+    dogru: 2
     aciklama: "Ölçü yalnızca sayıya bakar. Bu yüzden hızlı ve tekrarlanabilir, ama cümlenin geri kalanındaki bir yanlışı görmez."
   - soru: "Cevabı belgede olmayan bir soruda hangisi uydurma sayılır?"
     secenekler:
-      - "Belgede geçmeyen bir telefon numarası söylemek"
-      - "Bu bilgi belgede yok demek"
       - "Belgedeki çalışma saatlerini anıp bilmediğini söylemek"
-    dogru: 0
+      - "Bu bilgi belgede yok demek"
+      - "Belgede geçmeyen bir telefon numarası söylemek"
+    dogru: 2
     aciklama: "Belgede olmayan bir sayıyı model bir yerden okumadı, kendisi üretti. Belgede yok demek doğru davranıştır; belgedeki bir sayıyı anmak da uydurma sayılmaz."
   - soru: "Belgeyi prompta koymanın bedeli nedir?"
     secenekler:
-      - "Her istekte belgenin tokenları da modele gönderilir"
-      - "Modelin ağırlıkları değişir"
       - "Model belgeyi bir sonraki sohbette de hatırlar"
-    dogru: 0
+      - Belge okununca modelin ağırlıkları kalıcı olarak değişir
+      - "Her istekte belgenin tokenları da modele gönderilir"
+    dogru: 2
     aciklama: "Belge modelin ağırlıklarına girmez, her istekte yeniden okunur. Uzun belgeler giriş tokenı olarak ödenir; gerçek uygulamalar bu yüzden yalnızca ilgili parçaları ekler."
 kaynaklar:
   - eser: "Lewis ve diğerleri, Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS, 2020"

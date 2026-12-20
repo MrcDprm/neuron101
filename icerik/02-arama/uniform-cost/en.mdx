@@ -45,24 +45,24 @@ cozumluSoru:
 sorular:
   - soru: "Which value does uniform cost search choose by?"
     secenekler:
+      - "At random"
       - "The cost so far from the start, g"
       - "The estimated distance left to the goal, h"
-      - "At random"
-    dogru: 0
+    dogru: 1
     aciklama: "It only looks back: how much it cost to get here."
   - soru: "If every step costs 1, what does uniform cost become?"
     secenekler:
-      - "DFS"
-      - "BFS"
       - "Greedy search"
+      - "BFS"
+      - "DFS"
     dogru: 1
     aciklama: "g equals the number of steps; the cells with the fewest steps are opened first."
   - soru: "What is the weak side of uniform cost search?"
     secenekler:
-      - "It does not know where the goal is and spreads evenly in every direction"
-      - "It finds a wrong path"
-      - "It does not see the mud"
-    dogru: 0
+      - It finds the path with the fewest steps, not the cheapest
+      - It ignores the extra cost of muddy cells
+      - It does not know where the goal is and spreads evenly
+    dogru: 2
     aciklama: "It also opens cheap paths that lead away from the goal. A* adds a sense of direction."
 kaynaklar:
   - eser: "Russell and Norvig, Artificial Intelligence: A Modern Approach, 4th edition, Pearson, 2020"

@@ -86,24 +86,24 @@ cozumluSoru:
 sorular:
   - soru: "What does quantization reduce?"
     secenekler:
+      - The width and height of the image
+      - The number of pixel rows and columns in the image
       - "The number of values a pixel can take"
-      - "The number of pixels"
-      - "The width of the image"
-    dogru: 0
+    dogru: 2
     aciklama: "Quantization reduces the brightness levels; sampling sets the number of pixels."
   - soru: "Where do false contours show up most?"
     secenekler:
+      - At sharp edges, along object borders and in text
       - "In smooth gradients, in shadows and in the sky"
-      - "At sharp edges"
-      - "In the corners of the image"
-    dogru: 0
+      - In the corners and border strips of the image
+    dogru: 1
     aciklama: "Slowly changing values fall into the same slice and jump at the slice border; that jump looks like a line."
   - soru: "At most how many distinct levels can a 3-bit image have?"
     secenekler:
-      - "8"
       - "3"
+      - "8"
       - "24"
-    dogru: 0
+    dogru: 1
     aciklama: "2³ = 8 levels."
   - soru: "With a sampling step of 4, how many pixels does a 64 × 64 image shrink to?"
     secenekler:

@@ -88,31 +88,31 @@ cozumluSoru:
 sorular:
   - soru: "In our small network, how large a square of the input does one cell of a c2 map look at?"
     secenekler:
-      - "8 × 8"
-      - "3 × 3"
       - "5 × 5"
-    dogru: 0
+      - "3 × 3"
+      - "8 × 8"
+    dogru: 2
     aciklama: "3 in c1, 4 after pooling; c2's 3 × 3 filter adds two steps on the pooled map, four pixels in the input: 8."
   - soru: "What did this topic do to see what a filter looks for?"
     secenekler:
-      - "Put side by side the input patches that excite it most in the dataset"
-      - "Drew the filter's weights like a digit"
-      - "Deleted the filter and measured the accuracy"
+      - Put the input patches that excite it most side by side
+      - Deleted the filter and measured how much accuracy dropped
+      - Drew its weights like a digit and read them directly
     dogru: 0
     aciklama: "The receptive field of the map's largest cell is cropped from the input. The shape the patches share is the pattern the filter looks for. The second layer's filters look at eight channels, so their weights cannot be read on their own."
   - soru: "What happens as the maps get smaller?"
     secenekler:
       - "Each cell sees a larger area of the input"
       - "The network forgets where the digit is entirely"
-      - "Each cell looks at fewer pixels"
+      - Each cell looks at fewer pixels of the input
     dogru: 0
     aciklama: "The c2 map is only 5 × 5, but each of its cells summarizes an 8 × 8 square of the input. Position is kept roughly."
   - soru: "What do first-layer filters usually look for?"
     secenekler:
+      - The color and brightness of the digit
+      - A whole digit together with its complete shape
       - "Small patterns such as edges and short strokes"
-      - "A whole digit"
-      - "The color of the digit"
-    dogru: 0
+    dogru: 2
     aciklama: "The first layer sees only a 3 × 3 square of the input; that area can hold only an edge, a corner or a piece of a stroke."
 kaynaklar:
   - eser: "Zeiler and Fergus, Visualizing and Understanding Convolutional Networks, ECCV, 2014"

@@ -64,24 +64,24 @@ cozumluSoru:
 sorular:
   - soru: "Naive Bayes'teki saf varsayım nedir?"
     secenekler:
-      - "Sınıf bilindiğinde özellikler birbirinden bağımsızdır"
-      - "Bütün sınıflar eşit olasılıklıdır"
+      - Bütün sınıfların önsel olasılıkları birbirine eşittir
       - "Veri normal dağılır"
-    dogru: 0
+      - "Sınıf bilindiğinde özellikler birbirinden bağımsızdır"
+    dogru: 2
     aciklama: "Bağımsızlık varsayımı, ortak olasılığı özelliklerin olasılıklarının çarpımı olarak yazmayı sağlar."
   - soru: "Bir sınıfın günleri çok daha fazlaysa ne değişir?"
     secenekler:
       - "O sınıfın önsel olasılığı artar"
-      - "Hiçbir şey"
       - "Elipsler küçülür"
+      - Sınıfların önsel olasılıkları aynı kalır
     dogru: 0
     aciklama: "Önsel, sınıftaki örnek sayısının toplam örnek sayısına oranıdır."
   - soru: "Gauss Naive Bayes'te elipsler neden eksenlere paraleldir?"
     secenekler:
-      - "Çünkü özellikler bağımsız sayılır"
-      - "Çünkü veri az"
       - "Çünkü sıcaklık hep büyüktür"
-    dogru: 0
+      - "Çünkü özellikler bağımsız sayılır"
+      - Çünkü eğitim verisi yalnızca birkaç günü kapsar
+    dogru: 1
     aciklama: "Bağımsız özelliklerin ortak dağılımında eğiklik, yani kovaryans, yoktur."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"
