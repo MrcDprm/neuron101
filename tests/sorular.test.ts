@@ -4,7 +4,7 @@ import { parse } from 'yaml';
 import { YAZILMIS } from '@/lib/katalog';
 import { konuMetniSemasi } from '@/lib/metin-semasi';
 
-// Kendini sına soruları cevabı ele vermemeli: doğru şık en uzun şık olmaz ve hep aynı yerde durmaz. Şıkların sırası
+// Kendini sına soruları cevabı ele vermemeli: doğru şık en uzun yanlış şıktan uzun olmaz ve hep aynı yerde durmaz. Şıkların sırası
 // iki dilde aynıdır, böylece iki dilin doğru cevabı da aynı yerdedir.
 const sorularOf = (klasor: string, dil: 'tr' | 'en') => {
   const ham = readFileSync(new URL(`../icerik/${klasor}/${dil}.mdx`, import.meta.url), 'utf8');
@@ -41,9 +41,11 @@ describe('kendini sına soruları', () => {
     for (const [unite, liste] of uniteler) {
       const sorular = liste.flatMap((k) => k.tr);
       const sayilar = [0, 1, 2].map((yer) => sorular.filter((s) => s.dogru === yer).length);
-      // Üç şıklı sorularda her yer payının yaklaşık üçte birini alır; hiçbir yer yarıdan fazlasını almaz.
-      expect(Math.max(...sayilar), `${unite}: ${sayilar.join(', ')}`).toBeLessThanOrEqual(sorular.length / 2);
-      expect(sayilar[2], `${unite}: ${sayilar.join(', ')}`).toBeGreaterThan(0);
+      // Her yer yaklaşık üçte bir pay alır. İki şıklı sorularda üçüncü yer olmadığı için alt sınır beşte birdir;
+      // hiçbir yer de yarıdan fazlasını almaz.
+      const ozet = `${unite}: ${sayilar.join(', ')}`;
+      expect(Math.min(...sayilar), ozet).toBeGreaterThanOrEqual(sorular.length / 5);
+      expect(Math.max(...sayilar), ozet).toBeLessThanOrEqual(sorular.length / 2);
     }
   });
 });
