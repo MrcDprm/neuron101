@@ -80,31 +80,31 @@ cozumluSoru:
 sorular:
   - soru: "Batch normalization ortalamayı ve sapmayı neyin üzerinden hesaplar?"
     secenekler:
+      - Her örnek için o örneğin bütün özellikleri üzerinden
       - "Her özellik için batch'teki örnekler üzerinden"
-      - "Her örnek için o örneğin özellikleri üzerinden"
       - "Her adımda bütün eğitim verisi üzerinden"
-    dogru: 0
+    dogru: 1
     aciklama: "Her sütun, yani her özellik, batch'teki örneklerin değerleriyle normalleştirilir. Bir örneği kendi özellikleri üzerinden normalleştirmek layer normalization'dır."
   - soru: "γ ve β ne işe yarar?"
     secenekler:
-      - "Sıfıra bölmeyi önler"
-      - "Ağın normalleştirilmiş değerleri ihtiyacına göre yeniden ölçeklemesini ve kaydırmasını sağlar"
-      - "Batch'in ortalamasını saklar"
-    dogru: 1
+      - Varyans sıfıra yakın olduğunda sıfıra bölmeyi önler
+      - Batch'in ortalamasını ve varyansını tahmin anında kullanmak için saklar
+      - Normalleştirilen değerleri yeniden ölçekleyip kaydırmayı sağlar
+    dogru: 2
     aciklama: "γ ve β öğrenilen parametrelerdir. γ = σ ve β = μ olursa ağ normalleştirmeyi tamamen geri alabilir; normalleştirme ağın öğrenebileceklerini kısıtlamaz. Sıfıra bölmeyi önleyen ε'dur."
   - soru: "Tahmin yaparken batch normalization hangi istatistiği kullanır?"
     secenekler:
-      - "Gelen batch'in ortalamasını ve varyansını"
-      - "Eğitim boyunca biriken ortalamayı ve varyansı"
       - "Hiçbirini, tahminde kapatılır"
+      - "Eğitim boyunca biriken ortalamayı ve varyansı"
+      - O anda gelen batch'in kendi ortalamasını ve varyansını
     dogru: 1
     aciklama: "Tahminde tek bir örnek gelebilir ve çıktı yanındaki örneklere bağlı olmamalıdır. Bu yüzden eğitimde biriken istatistik kullanılır; PyTorch'ta model.eval() buna geçirir."
   - soru: "Batch normalization çok küçük batch'lerle neden iyi çalışmaz?"
     secenekler:
-      - "Ortalama ve varyans birkaç örnekten hesaplandığı için gürültülü olur"
-      - "γ ve β öğrenilemez"
-      - "Gradyan hesaplanamaz"
-    dogru: 0
+      - Normalleştirme türevlenemez hale gelir ve gradyan hesaplanamaz
+      - Birkaç örnekten hesaplanan ortalama ve varyans gürültülü olur
+      - Küçük batch'te γ ve β için yeterli gradyan birikmez, öğrenilemez
+    dogru: 1
     aciklama: "İki ya da dört örneğin ortalaması verinin gerçek ortalamasından çok sapabilir; normalleştirme her adımda başka bir yöne kayar. Bu durumda layer normalization gibi batch'e bağlı olmayan yöntemler kullanılır."
 kaynaklar:
   - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"

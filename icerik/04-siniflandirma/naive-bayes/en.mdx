@@ -64,24 +64,24 @@ cozumluSoru:
 sorular:
   - soru: "What is the naive assumption in naive Bayes?"
     secenekler:
-      - "Once the class is known, the features are independent"
-      - "All classes are equally likely"
+      - The prior probabilities of all classes are equal to each other
       - "The data is normally distributed"
-    dogru: 0
+      - "Once the class is known, the features are independent"
+    dogru: 2
     aciklama: "The independence assumption lets the joint probability be written as the product of the features' probabilities."
   - soru: "What changes if one class has many more days?"
     secenekler:
-      - "That class's prior probability rises"
-      - "Nothing"
+      - The prior of that class rises
       - "The ellipses shrink"
+      - The priors of the classes stay the same
     dogru: 0
     aciklama: "The prior is the number of examples in the class divided by the total number of examples."
   - soru: "Why are the ellipses parallel to the axes in Gaussian naive Bayes?"
     secenekler:
-      - "Because the features are treated as independent"
-      - "Because the data is small"
       - "Because temperature is always large"
-    dogru: 0
+      - "Because the features are treated as independent"
+      - Because the training data covers only very few days
+    dogru: 1
     aciklama: "The joint distribution of independent features has no tilt, that is no covariance."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

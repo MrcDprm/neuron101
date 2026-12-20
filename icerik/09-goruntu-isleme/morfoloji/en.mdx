@@ -105,30 +105,30 @@ cozumluSoru:
 sorular:
   - soru: "Which noise does opening clean up?"
     secenekler:
-      - "White specks smaller than the element"
-      - "Small holes inside the object"
       - "All edges in the image"
-    dogru: 0
+      - "White specks smaller than the element"
+      - Small black holes inside the white object
+    dogru: 1
     aciklama: "Erosion removes white that does not fit the element, and the dilation that follows does not bring it back."
   - soru: "In erosion, if there is even a single 0 under the element, what happens to the center pixel?"
     secenekler:
+      - "It does not change"
       - "It becomes 0"
       - "It becomes 255"
-      - "It does not change"
-    dogru: 0
+    dogru: 1
     aciklama: "Erosion takes the smallest value; a single 0 under it makes the result 0."
   - soru: "What is the order of operations in closing?"
     secenekler:
-      - "Dilation first, then erosion"
       - "Erosion first, then dilation"
       - "Both at the same time"
-    dogru: 0
+      - "Dilation first, then erosion"
+    dogru: 2
     aciklama: "Dilation fills the holes, erosion pulls the grown border of the silhouette back to its place."
   - soru: "What is the cost of a larger element in opening?"
     secenekler:
-      - "The corners and thin parts of the silhouette are removed too"
-      - "More specks remain"
-      - "The holes grow and stay"
+      - The silhouette loses its corners and thin parts too
+      - The holes inside the object grow and become permanent
+      - More of the small specks remain in the image
     dogru: 0
     aciklama: "Everything that does not fit the element is removed; that includes thin parts of the object as well as noise."
 kaynaklar:

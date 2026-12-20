@@ -103,31 +103,31 @@ cozumluSoru:
 sorular:
   - soru: "Which filter gives the best result on salt and pepper noise?"
     secenekler:
-      - "Median"
+      - Wide Gaussian
       - "Box"
-      - "Gaussian"
-    dogru: 0
+      - "Median"
+    dogru: 2
     aciklama: "Rare but large errors end up at the ends of the sorted list; the median drops them, while averaging filters spread them around."
   - soru: "How does the Gaussian filter differ from the box filter?"
     secenekler:
-      - "It gives more weight to close neighbors"
-      - "It takes the median instead of the average"
+      - It takes the median of the window instead of the average
       - "It is applied only to border pixels"
-    dogru: 0
+      - "It gives more weight to close neighbors"
+    dogru: 2
     aciklama: "Gaussian weights drop with distance from the center; in the box filter all weights are equal."
   - soru: "What happens as the window grows?"
     secenekler:
+      - The result stays the same; only the computation slows down
       - "Noise is suppressed more, and detail is lost too"
-      - "The image gets sharper"
-      - "Nothing changes"
-    dogru: 0
+      - The image gets sharper and the edges stand out more
+    dogru: 1
     aciklama: "Averaging over a wider area reduces noise, but it also spreads fine detail and edges."
   - soru: "Which is true about the output of the median filter?"
     secenekler:
+      - It depends on the sum of the kernel weights
       - "It is always one of the values in the window"
-      - "It is always a decimal number"
-      - "It depends on the sum of the weights"
-    dogru: 0
+      - It is always the decimal mean of the neighbors
+    dogru: 1
     aciklama: "The median picks the middle of the sorted values; it does not compute a new value."
 kaynaklar:
   - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"

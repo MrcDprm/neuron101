@@ -68,21 +68,21 @@ sorular:
     secenekler:
       - Kanıttan önceki inancı
       - Kanıttan sonraki inancı
-      - Kanıtın kendisini
+      - Kanıtın görülme olasılığını
     dogru: 0
     aciklama: P(A) önceki olasılıktır. Kanıt B gelince P(A | B) olarak güncellenir.
   - soru: Hastalık nadirleşirse pozitif bir testin anlamı ne olur?
     secenekler:
-      - Hasta olma olasılığı artar
+      - Hasta olma olasılığı aynı kalır
       - Hasta olma olasılığı azalır
-      - Değişmez
+      - Hasta olma olasılığı artar
     dogru: 1
     aciklama: Kırmızı alan küçülür, mavi alan neredeyse aynı kalır; oran küçülür.
   - soru: P(pozitif | hasta) ile P(hasta | pozitif) aynı mıdır?
     secenekler:
-      - Evet
       - Hayır, koşulun yönü değişince sonuç değişir
-    dogru: 1
+      - Evet, ikisi de aynı iki olayı bağlayan olasılıktır
+    dogru: 0
     aciklama: Birincisi testin duyarlılığı, ikincisi pozitif çıkan birinin hasta olma olasılığı. Bayes teoremi birinden ötekine geçirir.
 kaynaklar:
   - eser: Deisenroth, Faisal ve Ong, Mathematics for Machine Learning, Cambridge University Press, 2020

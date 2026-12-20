@@ -70,29 +70,29 @@ sorular:
   - soru: "Dikkatli çözücü her adımda kodlayıcıdan ne alır?"
     secenekler:
       - "Bütün gizli durumların ağırlıklı ortalamasını"
-      - "Yalnızca son gizli durumu"
-      - "Türkçe cümlenin bir sonraki kelimesini"
+      - Türkçe cümlenin bir sonraki kelimesinin gömmesini
+      - Her adımda kodlayıcının yalnızca son gizli durumunu
     dogru: 0
     aciklama: "Ağırlıklar her adımda yeniden hesaplanır; bağlam vektörü bütün kodlayıcı durumlarının bu ağırlıklarla ortalamasıdır."
   - soru: "Isı haritasının bir satırındaki değerlerin toplamı nedir?"
     secenekler:
-      - "100, çünkü ağırlıklar softmax'tan çıkar ve 100 ile çarpılır"
-      - "Satırdaki Türkçe token sayısı"
-      - "Her satırda farklı"
+      - 100, softmax çıktısı 100 ile çarpılıp yazıldığı için
+      - Satırdaki Türkçe token sayısı kadar, her token bir puan aldığı için
+      - Her satırda farklı, çünkü skorlar normalleştirilmez
     dogru: 0
     aciklama: "Softmax'ın çıktısının toplamı 1'dir; hücrelerde 100 ile çarpılmış hali yazar. Yuvarlama yüzünden yazılan sayıların toplamı 99 ya da 101 görünebilir."
   - soru: "Fiil satırında ağırlık neden sık sık Türkçe fiilin hemen sağındaki tokena düşer?"
     secenekler:
       - "Kodlayıcı tek yönlü olduğu için o tokenın durumu fiili de içerir"
-      - "Softmax en sağdaki tokena fazladan ağırlık verdiği için"
-      - "Her cümlenin sonunda nokta olduğu için"
+      - Çözücü fiili yazarken bir önceki adımda baktığı tokenın sağına kaydığı için
+      - Softmax sağdaki tokenlara konumları yüzünden fazladan ağırlık verdiği için
     dogru: 0
     aciklama: "Kodlayıcının bir tokendaki durumu o tokena kadar okunan bütün kelimeleri özetler. Fiilden sonraki ve bağlacının ya da noktanın durumu fiili de taşır."
   - soru: "Bahdanau dikkatine neden toplamalı dikkat denir?"
     secenekler:
       - "Skor, iki durumun dönüşümlerinin toplamıyla bulunduğu için"
-      - "Ağırlıkların toplamı 1 olduğu için"
-      - "Çözücü her adımda bir kelime eklediği için"
+      - Çözücü her adımda çevirinin sonuna bir kelime eklediği için
+      - Dikkat ağırlıklarının toplamı her satırda 1 olduğu için
     dogru: 0
     aciklama: "Skor v · tanh(W s + U h + b) ile hesaplanır. Transformer'daki dikkat ise iki vektörün iç çarpımını kullanır."
 kaynaklar:

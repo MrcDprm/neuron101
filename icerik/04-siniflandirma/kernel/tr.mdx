@@ -67,24 +67,24 @@ cozumluSoru:
 sorular:
   - soru: "Kernel hilesinin kazancı nedir?"
     secenekler:
-      - "Yeni özellikleri hiç hesaplamadan onların uzayında çalışmak"
-      - "Veriyi küçültmek"
-      - "Eğitimi atlamak"
-    dogru: 0
+      - Modeli eğitmeden doğrudan tahmin yapabilmek
+      - Yeni özellikleri hesaplamadan onların uzayında çalışmak
+      - Özellik sayısını azaltıp veriyi daha küçük bir uzaya indirmek
+    dogru: 1
     aciklama: "Kernel, yeni uzaydaki iç çarpımı doğrudan verir; koordinatlara gerek kalmaz."
   - soru: "Yeni uzaydaki doğrusal bir sınır eski uzayda nasıl görünür?"
     secenekler:
-      - "Her zaman düz"
       - "Eğri olabilir"
+      - Yine düz bir çizgi
       - "Hiç görünmez"
-    dogru: 1
+    dogru: 0
     aciklama: "Buradaki yatay çizgi, sıcaklık ekseninde iki eşik, yani bir aralık oldu."
   - soru: "RBF kernelinin karşılık geldiği uzay kaç boyutludur?"
     secenekler:
+      - "Sonsuz"
       - "2"
       - "Özellik sayısı kadar"
-      - "Sonsuz"
-    dogru: 2
+    dogru: 0
     aciklama: "e^(−γ(a − b)²) açıldığında sonsuz sayıda terim çıkar; buna rağmen hesabı tek bir üstel fonksiyondur."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

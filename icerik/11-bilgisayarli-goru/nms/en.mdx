@@ -95,23 +95,23 @@ sorular:
   - soru: "Which box is certainly kept in a round of NMS?"
     secenekler:
       - "The one with the highest confidence in the list"
-      - "The largest box"
-      - "The one closest to the true box"
+      - The box with the largest area in the list
+      - The one with the highest IoU against the true box
     dogru: 0
     aciklama: "The true box is not known at run time. NMS only looks at confidence and at the IoU of the boxes with each other."
   - soru: "What happens if the IoU threshold is too large?"
     secenekler:
+      - "No box is left"
       - "Several boxes stay on the same object"
       - "One of two neighboring objects is deleted"
-      - "No box is left"
-    dogru: 0
+    dogru: 1
     aciklama: "The boxes of neighboring cells do not overlap fully; their IoU does not pass the threshold, so they are not removed."
   - soru: "Which error grows if the IoU threshold is too small?"
     secenekler:
-      - "One of two separate objects close to each other is deleted"
-      - "Two boxes stay on the same object"
-      - "Boxes with low confidence are kept"
-    dogru: 0
+      - Boxes with low confidence also stay in the result unfiltered
+      - One of two separate objects close together is deleted
+      - Several boxes stay on top of the same object
+    dogru: 1
     aciklama: "Even boxes that overlap a little count as the same object; in a crowd the box of a neighboring object is removed too."
   - soru: "Can NMS find an object that the detector missed?"
     secenekler:

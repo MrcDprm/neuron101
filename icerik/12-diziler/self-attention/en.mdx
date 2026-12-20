@@ -77,31 +77,31 @@ cozumluSoru:
 sorular:
   - soru: "Why are the scores divided by the square root of d?"
     secenekler:
-      - "Dot products grow with the dimension and softmax sticks to one cell; dividing prevents this"
-      - "So that the weights add up to one"
-      - "So that the masked cells become zero"
-    dogru: 0
+      - So that the scores of the masked cells become exactly zero
+      - So that the weights in every row add up to exactly one after softmax
+      - Dot products grow with the dimension and softmax sticks to one cell
+    dogru: 2
     aciklama: "For random vectors the spread of the dot product grows with the square root of the dimension. With large undivided scores the gradient of softmax is almost zero."
   - soru: "What does the causal mask do?"
     secenekler:
+      - It cuts the tokens at the end of the sentence to shorten it
       - "It lets every token look only at itself and the tokens before it"
-      - "It deletes some tokens at random"
-      - "It cuts the end of the sentence"
-    dogru: 0
+      - It deletes some tokens at random and asks the model to guess them
+    dogru: 1
     aciklama: "The scores above the diagonal are set to minus infinity and their weights become zero. This way the language model cannot copy the next token from its input."
   - soru: "Which of query, key and value is the information a token carries into the output?"
     secenekler:
-      - "Value"
-      - "Query"
       - "Key"
-    dogru: 0
+      - "Query"
+      - "Value"
+    dogru: 2
     aciklama: "The query and the key only decide the weights; the output is a weighted average of the values."
   - soru: "How is it different from the attention of the previous topic?"
     secenekler:
-      - "The query, the key and the value come from the tokens of the same sequence"
-      - "Softmax is not used"
-      - "Only one token is computed"
-    dogru: 0
+      - Softmax is not used and the raw scores are taken directly as the weights
+      - Query, key and value all come from the tokens of the same sequence
+      - Only the output of a single token is computed at each step
+    dogru: 1
     aciklama: "In the translation model the decoder looked at the states of the encoder. In self-attention the sentence looks at itself."
 kaynaklar:
   - eser: "Vaswani and others, Attention Is All You Need, NeurIPS, 2017"

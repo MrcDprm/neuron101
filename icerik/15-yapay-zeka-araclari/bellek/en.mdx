@@ -83,31 +83,31 @@ cozumluSoru:
 sorular:
   - soru: "How does an assistant with memory turned on know about an earlier chat?"
     secenekler:
+      - "The model stores chats in its weights"
       - "The model is retrained on each chat after it ends"
       - "A note from it is added to the new prompt"
-      - "The model stores chats in its weights"
-    dogru: 1
+    dogru: 2
     aciklama: "The model is stateless and its weights do not change. Everything it remembers is text written into the new chat's request."
   - soru: "What do projects, custom instructions and memory have in common?"
     secenekler:
       - "All add a lasting text to the chat"
-      - "All change the model's weights for the user"
       - "All work only in the first chat"
+      - "All change the model's weights for the user"
     dogru: 0
     aciklama: "The difference is where the text comes from: a document uploaded to a project, text the user writes as instructions, a note taken from earlier chats. All of them reach the model as part of the prompt."
   - soru: "Why can an answer without the note still count as using facts specific to the user?"
     secenekler:
-      - "The model still remembers the user from other chats"
       - "The patterns can appear in a generic answer too"
+      - "The model still remembers the user from other chats"
       - "A note is added to the prompt without the note as well"
-    dogru: 1
+    dogru: 0
     aciklama: "The check looks at word patterns. A generic travel suggestion can also mention travelling by road; that is why the note's effect is measured as the difference between the rates with and without it."
   - soru: "What happens if the note in memory is wrong?"
     secenekler:
+      - "The note only affects one chat"
       - "It may answer by the wrong note in every new chat"
       - "The model corrects the note by itself in the next chat"
-      - "The note only affects one chat"
-    dogru: 0
+    dogru: 1
     aciklama: "The note goes into the prompt of every chat, and the model usually uses it as it is. That is why products let the user see and delete notes."
 kaynaklar:
   - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"

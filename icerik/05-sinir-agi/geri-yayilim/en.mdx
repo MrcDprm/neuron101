@@ -126,24 +126,24 @@ cozumluSoru:
 sorular:
   - soru: "From which end does backpropagation start?"
     secenekler:
+      - From the input, the start of the network
       - "From the loss, the end of the network"
-      - "From the input"
-      - "From a random layer"
-    dogru: 0
+      - From the layer with the largest weights
+    dogru: 1
     aciklama: "Each layer's error is computed from the next layer's error, so the pass runs from the end to the start."
   - soru: "What is the gradient of a weight equal to?"
     secenekler:
+      - The value of the weight itself times the learning rate η
+      - The square of the loss divided by the number of neurons in the layer
       - "The error of the neuron it feeds times the value it carries"
-      - "The weight itself times the learning rate"
-      - "The square of the loss"
-    dogru: 0
+    dogru: 2
     aciklama: "For example ∂L/∂w₁₁ = δ₁ · x₁: w₁₁ carries x₁ into h₁."
   - soru: "What can happen when the learning rate is too large?"
     secenekler:
-      - "The loss can go up instead of down"
-      - "The gradients become zero"
       - "Backpropagation finds the wrong derivative"
-    dogru: 0
+      - "The gradients become zero"
+      - "The loss can go up instead of down"
+    dogru: 2
     aciklama: "The gradient points the right way, but a step that is too long crosses to the other side of the valley."
 kaynaklar:
   - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"

@@ -73,24 +73,24 @@ cozumluSoru:
 sorular:
   - soru: When does the roulette wheel cause trouble?
     secenekler:
-      - When one individual is much better than the others, because it wins almost every draw
-      - When there are more than six individuals
-      - When the fitness values are close to each other
-    dogru: 0
+      - When there are more than six individuals and the slices get too thin
+      - When one individual is far better and wins most of the draws
+      - When every fitness value is a positive whole number
+    dogru: 1
     aciklama: The probability is proportional to fitness, so a single strong individual supplies most of the parents and the population quickly turns uniform.
   - soru: What happens when the tournament size k grows?
     secenekler:
-      - The weak individuals get a better chance
-      - The best individuals are more likely to win, the selection pressure rises
-      - Nothing changes
-    dogru: 1
+      - Selection stays the same, the tournament only takes longer
+      - The weak are more likely to win and selection pressure falls
+      - The best are more likely to win and selection pressure rises
+    dogru: 2
     aciklama: The more individuals are drawn, the more likely it is that one of the best is in the tournament.
   - soru: If fitness values can be negative, which method cannot be used as it is?
     secenekler:
-      - Tournament
-      - Ranking
+      - Tournament selection
       - Roulette wheel
-    dogru: 2
+      - Rank selection
+    dogru: 1
     aciklama: The roulette wheel turns fitness into probability, and there is no negative probability. Tournament and ranking only compare.
 kaynaklar:
   - eser: "Russell and Norvig, Artificial Intelligence: A Modern Approach, 4th edition, Pearson, 2020"

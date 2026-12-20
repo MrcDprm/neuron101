@@ -85,16 +85,16 @@ cozumluSoru:
 sorular:
   - soru: "How does agglomerative hierarchical clustering start?"
     secenekler:
-      - "With every point as a separate cluster"
-      - "By choosing k random centers"
       - "With all points in a single cluster"
-    dogru: 0
+      - "With every point as a separate cluster"
+      - By picking k random centres and assigning points
+    dogru: 1
     aciklama: "Every point starts as its own cluster, and the two closest clusters merge until one cluster is left. The method that starts with all points in one cluster and splits it is called divisive hierarchical clustering."
   - soru: "What does the height of a branch in a dendrogram show?"
     secenekler:
       - "The distance between the two merged clusters"
-      - "The number of points in the cluster"
       - "At which step the merge happened"
+      - The number of points inside the merged cluster
     dogru: 0
     aciklama: "A branch is drawn at the distance at which the two clusters merged. High branches join groups that are far apart."
   - soru: "How is the distance between two clusters measured in complete linkage?"
@@ -106,10 +106,10 @@ sorular:
     aciklama: "Complete linkage looks at the two farthest members. Single linkage looks at the two closest, average linkage at the mean over all pairs."
   - soru: "What does it take to change the number of clusters in hierarchical clustering?"
     secenekler:
-      - "Running the algorithm again from the start"
-      - "Choosing another seed"
       - "Cutting the tree at another height"
-    dogru: 2
+      - Rebuilding it with another random seed
+      - Reassigning the points to k new centres
+    dogru: 0
     aciklama: "The tree is built once and has no randomness. Each k is the same tree cut at another height."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

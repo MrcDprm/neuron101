@@ -84,31 +84,31 @@ cozumluSoru:
 sorular:
   - soru: "Why are the features standardized before PCA?"
     secenekler:
+      - So there are fewer days and the covariance matrix is quicker to get
+      - So that the labels can also enter the component computation
       - "So the feature with larger numbers does not set the spread alone"
-      - "So that the number of days goes down"
-      - "So that the labels are taken into account"
-    dogru: 0
+    dogru: 2
     aciklama: "Variance depends on the unit. With sales counted in units and temperature in degrees, the feature with larger numbers also has the larger variance and PC1 turns toward it. Standardizing gives both features variance 1."
   - soru: "Which direction is the first principal component?"
     secenekler:
-      - "The direction in which the variance of the projections is largest"
+      - The direction where the variance of the projections is largest
       - "The regression line that predicts sales from temperature"
       - "The direction of the first feature, that is the horizontal axis"
     dogru: 0
     aciklama: "PC1 is the direction that makes the variance of the projections largest. The same direction makes the sum of squared perpendicular distances of the points to the line smallest. A regression line instead shrinks the vertical errors and predicts one feature from the other; the two lines usually differ."
   - soru: "What do the eigenvalues of the covariance matrix show?"
     secenekler:
-      - "The means of the features"
-      - "The variance along each principal component"
+      - The means of the features, one for each axis
       - "Exactly how many components should be kept"
-    dogru: 1
+      - "The variance along each principal component"
+    dogru: 2
     aciklama: "The variance of the projections along an eigenvector is that eigenvector's eigenvalue. The eigenvalues add up to the sum of the variances of the features; each eigenvalue's share of this sum is the proportion its component explains."
   - soru: "If PC1 explains 99 percent of the variance, what is lost by keeping only PC1?"
     secenekler:
-      - "Half of the days"
-      - "The small deviations along PC2"
       - "The temperature feature entirely"
-    dogru: 1
+      - Half of the days, the ones that do not fit PC1
+      - "The small deviations along PC2"
+    dogru: 2
     aciklama: "Each day is described by its position on PC1 and its deviation along PC2 is dropped. These deviations carry only 1 percent of the variance, so little is lost. Both features still take part in PC1."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

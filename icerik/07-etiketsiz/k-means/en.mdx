@@ -70,31 +70,31 @@ cozumluSoru:
 sorular:
   - soru: "Which two steps does k-means repeat in each round?"
     secenekler:
+      - Makes every point a separate cluster, then merges the two closest ones
       - "Assigns points to the nearest centre, moves the centres to the mean"
       - "Deletes points and adds new ones in their place"
-      - "Makes each point its own cluster, then merges the closest two"
-    dogru: 0
-    aciklama: "Assignment and update repeat in turn. The last option is what hierarchical clustering does."
+    dogru: 1
+    aciklama: "Assignment and update repeat in turn. Making each point its own cluster and merging the closest two is what hierarchical clustering does."
   - soru: "Why can k-means give different results from different starts?"
     secenekler:
-      - "Each step lowers the sum, but the algorithm can stop at a local solution"
-      - "Random numbers change the distance computation"
-      - "The data changes in every run"
-    dogru: 0
+      - Random numbers slightly change how distances are computed in every run
+      - Each step lowers the sum, but it can stop at a local solution
+      - The data is shuffled and changed in every run
+    dogru: 1
     aciklama: "The algorithm stops at the first place where the sum no longer goes down; that may not be the best solution."
   - soru: "How does k-means++ pick the first centres?"
     secenekler:
-      - "All at random with equal probability"
-      - "The first at random, the next ones favouring points far from the centres already picked"
-      - "Starting from the mean of the data"
-    dogru: 1
+      - Starting from the data mean and spreading them at equal steps
+      - All at random from the data points, each one with equal probability
+      - The first at random, the rest favouring points far from chosen ones
+    dogru: 2
     aciklama: "The probability is proportional to the squared distance from the nearest centre; the centres start far apart."
   - soru: "What kind of clusters does k-means find well?"
     secenekler:
-      - "Round clusters of similar size"
-      - "Long, curving clusters"
-      - "Rings nested inside each other"
-    dogru: 0
+      - Long, curving clusters that wrap around each other
+      - Round clusters of roughly similar size
+      - Clusters shaped like rings nested inside each other
+    dogru: 1
     aciklama: "Each point goes to the nearest centre, so cluster borders are straight lines. It fails on curving clusters; we will see this in the DBSCAN topic."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

@@ -66,24 +66,24 @@ cozumluSoru:
 sorular:
   - soru: "Dondurmacının tablosunda etiket hangisi?"
     secenekler:
+      - Günün sıra numarası
       - "Sıcaklık"
       - "Satılan dondurma"
-      - "Günün sırası"
-    dogru: 1
+    dogru: 2
     aciklama: "Etiket tahmin etmek istediğimiz değerdir. Yarın için bilinmeyen satış sayısıdır."
   - soru: "Bir e-postanın spam olup olmadığını tahmin etmek hangi iştir?"
     secenekler:
-      - "Regresyon"
       - "Sınıflandırma"
       - "Etiketsiz öğrenme"
-    dogru: 1
+      - "Regresyon"
+    dogru: 0
     aciklama: "Etiket iki sınıftan biri, spam ya da değil. Etiket sınıf olunca iş sınıflandırmadır."
   - soru: "Gözetimli öğrenmede her eğitim örneğinde ne bulunur?"
     secenekler:
-      - "Yalnızca özellikler"
-      - "Özellikler ve doğru etiket"
+      - Yalnızca özellikler, etiket olmadan
       - "Yalnızca etiket"
-    dogru: 1
+      - "Özellikler ve doğru etiket"
+    dogru: 2
     aciklama: "Model özellikten etikete giden yolu öğrenir; bunun için iki tarafı da görmesi gerekir."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

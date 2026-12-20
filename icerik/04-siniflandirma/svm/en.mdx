@@ -71,23 +71,23 @@ cozumluSoru:
 sorular:
   - soru: "Which examples decide an SVM's boundary?"
     secenekler:
-      - "All examples equally"
       - "Only the support vectors"
+      - "All examples equally"
       - "The examples farthest from the boundary"
-    dogru: 1
+    dogru: 0
     aciklama: "Removing every example other than those on or inside the margin would not change the boundary."
   - soru: "What happens to the margin when C grows?"
     secenekler:
-      - "It widens"
-      - "It narrows"
       - "It does not change"
+      - "It narrows"
+      - "It widens"
     dogru: 1
     aciklama: "With a higher penalty, the model narrows the margin to get more examples on the right side."
   - soru: "How does an SVM differ from logistic regression?"
     secenekler:
-      - "It looks for the boundary with the widest margin, not for probabilities"
-      - "It draws no line at all"
+      - It seeks the widest margin boundary, not probabilities
       - "It only works with one feature"
+      - It draws no boundary and just copies the nearest example
     dogru: 0
     aciklama: "Logistic regression takes every example's probability into account; an SVM focuses on the examples near the boundary."
 kaynaklar:

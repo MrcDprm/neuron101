@@ -107,31 +107,31 @@ cozumluSoru:
 sorular:
   - soru: "Üst üste üç 3 × 3 evrişim hangi boydaki tek evrişimle aynı alanı görür?"
     secenekler:
-      - "7 × 7"
-      - "9 × 9"
       - "5 × 5"
-    dogru: 0
+      - "9 × 9"
+      - "7 × 7"
+    dogru: 2
     aciklama: "Her 3 × 3 evrişim alanı iki piksel genişletir: 3, 5, 7. Yığın c × c'nin 3 × 9 = 27 katı ağırlık ister, tek 7 × 7 ise 49 katı."
   - soru: "Inception modülündeki 1 × 1 evrişim ne işe yarar?"
     secenekler:
+      - 3 × 3 öncesinde haritayı bulanıklaştırıp gürültüyü azaltır
       - "Her pikselde kanalları karıştırıp kanal sayısını düşürür"
-      - "Haritayı yarı boyuna indirir"
-      - "Görüntüyü bulanıklaştırır"
-    dogru: 0
+      - Haritanın enini ve boyunu yarıya indirip hesabı hafifletir
+    dogru: 1
     aciklama: "1 × 1 evrişim komşuya bakmaz; her pikselin kanallarını ağırlıklı toplar. Çıkış kanalı az seçilince pahalı 3 × 3 ve 5 × 5'in girdisi küçülür."
   - soru: "VGG-16'nın parametrelerinin çoğu nerededir?"
     secenekler:
-      - "fc6 tam bağlı katmanında"
-      - "İlk evrişim bloğunda"
+      - En baştaki evrişim bloğunda
       - "Max pooling katmanlarında"
-    dogru: 0
+      - "fc6 tam bağlı katmanında"
+    dogru: 2
     aciklama: "fc6 tek başına 100 milyondan fazla parametre taşır, ağın yaklaşık dörtte üçü. Pooling'in parametresi yoktur."
   - soru: "Inception modülünde dört kolun çıktısı nasıl birleşir?"
     secenekler:
+      - Hücre hücre toplanıp tek haritaya iner
+      - Her konumda en büyük değer seçilir
       - "Kanal ekseninde art arda eklenir"
-      - "Toplanır"
-      - "En büyüğü seçilir"
-    dogru: 0
+    dogru: 2
     aciklama: "Kollar haritayı aynı boyda tutar ve kanalları yan yana eklenir: 3a'da 64 + 128 + 32 + 32 = 256 kanal."
 kaynaklar:
   - eser: "Simonyan ve Zisserman, Very Deep Convolutional Networks for Large-Scale Image Recognition, ICLR, 2015"

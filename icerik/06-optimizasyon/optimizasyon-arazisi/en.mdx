@@ -64,24 +64,24 @@ cozumluSoru:
 sorular:
   - soru: How does a local peak differ from the global peak?
     secenekler:
-      - A local peak is always lower, but it is higher than every point close to it
-      - A local peak is at the edge of the landscape
-      - The fitness of a local peak is zero
+      - It is lower, but higher than every point close to it
+      - It sits on the edge of the landscape and has only one neighbour
+      - Its fitness is zero, so it is lower than its surroundings
     dogru: 0
     aciklama: Every small step away from a local peak lowers the height, but somewhere else on the landscape there is a higher point.
   - soru: How can someone who wants to minimize a loss function use the methods of this unit?
     secenekler:
-      - They cannot, the methods only look for the largest value
-      - They use the negative of the loss as the fitness
       - They divide the loss by two
+      - They use the negative of the loss as the fitness
+      - They cannot, the methods only look for the largest value
     dogru: 1
     aciklama: The point where the negative loss is largest is the point where the loss is smallest.
   - soru: Why can a brute-force grid search not be used for problems with many dimensions?
     secenekler:
-      - Because it gets stuck on local peaks
-      - Because the number of candidates grows exponentially with the number of dimensions
-      - Because it uses random numbers
-    dogru: 1
+      - Because the number of candidates grows exponentially with dimension
+      - Because it gets stuck on the first local peak it finds
+      - Because it picks its points at random and so skips parts of the space
+    dogru: 0
     aciklama: With k points per axis, d dimensions give k to the power d candidates. The grid does not get stuck, but it takes far too long to finish.
 kaynaklar:
   - eser: "Russell and Norvig, Artificial Intelligence: A Modern Approach, 4th edition, Pearson, 2020"

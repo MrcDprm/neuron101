@@ -75,31 +75,31 @@ cozumluSoru:
 sorular:
   - soru: "Düzenli ifadeyle maskeleme neden adları bulamaz?"
     secenekler:
+      - "Kod Türkçe harfleri okuyamaz"
       - "Adın sabit bir biçimi yoktur"
       - "Adlar mesajın başında ya da sonunda geçmez"
-      - "Kod Türkçe harfleri okuyamaz"
-    dogru: 0
+    dogru: 1
     aciklama: "E-postada @ işareti, telefonda rakam dizisi vardır; düzenli ifade bu biçimleri arar. Bir adı sıradan bir kelimeden ayıran böyle bir biçim yoktur."
   - soru: "İngilizce mesajlarda yedi rakamlık telefon eşiği neye yol açar?"
     secenekler:
+      - "E-posta adresleri telefon sanılır"
       - "Sipariş numarası da telefon sanılıp maskelenir"
       - "Yedi rakamdan kısa olan telefonlar hiç bulunamaz"
-      - "E-posta adresleri telefon sanılır"
-    dogru: 0
+    dogru: 1
     aciklama: "Eşik düşük tutulunca kısa telefonlar yakalanır, ama yeterince rakamı olan her dizi de yakalanır. Sipariş numarası kaybolunca destek ekibi siparişi bulamaz; ölçü bu yüzden sipariş numarasını ayrıca denetler."
   - soru: "Mesajı bir modele maskeletmenin gizlilik açısından bedeli nedir?"
     secenekler:
       - "Model adları ve adresleri hiç tanıyamaz"
-      - "Metin önce modele gönderilmelidir"
       - "Sonuç her seferinde aynıdır"
-    dogru: 1
+      - "Metin önce modele gönderilmelidir"
+    dogru: 2
     aciklama: "Model başka bir sunucuda çalışıyorsa gizlenmek istenen bilgi maskelenmeden önce oraya ulaşır. Yerelde çalışan bir model ya da önce kodla maskeleme bu riski azaltır. Model ayrıca her seferinde aynı sonucu garanti etmez."
   - soru: "Bir sohbet asistanına yazdığın mesaj için hangisi doğrudur?"
     secenekler:
-      - "Yalnızca senin cihazında işlenir, hiçbir sunucuya gitmez"
       - "Modelin ağırlıklarına hemen yazılır"
       - "Sunucuya gider; saklanması ve eğitimi ayarlara bağlı"
-    dogru: 2
+      - "Yalnızca senin cihazında işlenir, hiçbir sunucuya gitmez"
+    dogru: 1
     aciklama: "Model sağlayıcının sunucusunda çalışır; mesaj, yüklenen dosyalar ve geçmiş oraya gider. Model konuşma sırasında öğrenmez, mesaj ağırlıklara yazılmaz; eğitimde kullanılırsa bu daha sonraki bir eğitimde olur."
 kaynaklar:
   - eser: "Jurafsky ve Martin, Speech and Language Processing, 3. baskı taslağı, 2024"

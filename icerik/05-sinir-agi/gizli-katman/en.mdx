@@ -92,23 +92,23 @@ cozumluSoru:
 sorular:
   - soru: "Why is a hidden layer called hidden?"
     secenekler:
+      - It is skipped in training and only runs at prediction time
+      - Its values are computed only during training
       - "Its values appear neither in the input nor in the output"
-      - "Its weights are random"
-      - "It is not used in training"
-    dogru: 0
+    dogru: 2
     aciklama: "The data has no right values for the hidden neurons; the network builds these in-between features itself."
   - soru: "Which gate does h₂ compute in this network?"
     secenekler:
-      - "AND"
       - "OR"
       - "Exclusive or"
-    dogru: 0
+      - "AND"
+    dogru: 2
     aciklama: "With a bias of −1.5, the sum passes zero only when both inputs are 1."
   - soru: "Why does a hidden layer help?"
     secenekler:
       - "It moves the input to a new space where it is separable"
-      - "It raises the learning rate"
-      - "It deletes inputs"
+      - It deletes useless inputs and keeps only the important ones
+      - It raises the learning rate so training goes faster
     dogru: 0
     aciklama: "The four dots of exclusive or become separable by a single line in the (h₁, h₂) space."
 kaynaklar:

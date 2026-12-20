@@ -79,31 +79,31 @@ cozumluSoru:
 sorular:
   - soru: "What does freezing a layer mean?"
     secenekler:
-      - "Its weights do not change in training"
-      - "It is removed from the network"
       - "Its output is set to zero"
-    dogru: 0
+      - "Its weights do not change in training"
+      - It is removed from the network for a while
+    dogru: 1
     aciklama: "A frozen layer still runs in the forward pass; gradient descent just does not change its weights."
   - soru: "Why are convolutional layers learned on digits useful for letters too?"
     secenekler:
+      - "Convolutional layers are random weights independent of the task"
       - "Both are made of strokes, edges and corners"
       - "Letters are rotated digits"
-      - "Convolutional layers are random weights independent of the task"
-    dogru: 0
+    dogru: 1
     aciklama: "The first layers find general patterns. The more similar the tasks, the more useful the transferred layers are."
   - soru: "You have 10 labeled photos of each class. Which is the most sensible start?"
     secenekler:
-      - "Replace the last layer of a network trained on ImageNet and train only that"
-      - "Train a large network from scratch"
-      - "Compare the photos pixel by pixel"
-    dogru: 0
+      - Train a large network from scratch on these photos, all layers
+      - Train only a new last layer on a network trained on ImageNet
+      - Compare each new photo pixel by pixel with the labeled ones
+    dogru: 1
     aciklama: "A large network trained from scratch on so little data memorizes the examples. A small classifier on top of ready-made features needs far less data."
   - soru: "What is fine-tuning?"
     secenekler:
+      - Trying the network on smaller images and picking the best size
+      - Setting the biases of the last layer by hand using the test set
       - "Retraining some of the frozen layers with a small learning rate"
-      - "Setting the biases of the last layer by hand"
-      - "Testing the network on smaller images"
-    dogru: 0
+    dogru: 2
     aciklama: "First the new last layer is trained, then the last convolutional layers are unfrozen. A small learning rate keeps the learned features from being destroyed."
 kaynaklar:
   - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"

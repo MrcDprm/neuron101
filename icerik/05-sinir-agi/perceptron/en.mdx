@@ -65,24 +65,24 @@ cozumluSoru:
 sorular:
   - soru: "What happens to the weights when the perceptron classifies a dot right?"
     secenekler:
-      - "They do not change"
       - "They all reset to zero"
+      - "They do not change"
       - "They change at random"
-    dogru: 0
+    dogru: 1
     aciklama: "The difference y − ŷ = 0, so the update is zero too."
   - soru: "When does the perceptron always learn?"
     secenekler:
       - "When the classes can be separated by a single line"
-      - "When the learning rate is 1"
-      - "When the number of dots is even"
+      - When the learning rate is chosen to be exactly 1
+      - When each class has the same number of dots in the data
     dogru: 0
     aciklama: "The perceptron convergence theorem: on linearly separable data a separating line is found after a finite number of updates."
   - soru: "What does the learning rate η set?"
     secenekler:
+      - Which activation function the neuron uses
+      - How many dots are used together at each update
       - "How much the weights change at each update"
-      - "The number of dots"
-      - "The activation function"
-    dogru: 0
+    dogru: 2
     aciklama: "The update is multiplied by η; a large η means a large step."
 kaynaklar:
   - eser: "Russell and Norvig, Artificial Intelligence: A Modern Approach, 4th edition, Pearson, 2020"

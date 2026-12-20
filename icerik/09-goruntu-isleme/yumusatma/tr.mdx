@@ -103,31 +103,31 @@ cozumluSoru:
 sorular:
   - soru: "Tuz biber gürültüsünde hangi filtre en iyi sonucu verir?"
     secenekler:
-      - "Medyan"
+      - Geniş Gauss
       - "Kutu"
-      - "Gauss"
-    dogru: 0
+      - "Medyan"
+    dogru: 2
     aciklama: "Seyrek ama büyük hatalar sıralamanın ucunda kalır; medyan onları atar, ortalama alan filtreler ise çevreye yayar."
   - soru: "Gauss filtresinin kutu filtresinden farkı nedir?"
     secenekler:
-      - "Yakın komşulara daha çok ağırlık verir"
-      - "Ortalama yerine ortanca alır"
+      - Ortalama yerine pencerenin ortancasını alır
       - "Yalnızca kenar piksellerine uygulanır"
-    dogru: 0
+      - "Yakın komşulara daha çok ağırlık verir"
+    dogru: 2
     aciklama: "Gauss ağırlıkları merkezden uzaklaştıkça azalır; kutu filtresinde bütün ağırlıklar eşittir."
   - soru: "Pencere büyüdükçe ne olur?"
     secenekler:
+      - Sonuç aynı kalır, yalnızca hesap yavaşlar
       - "Gürültü daha çok bastırılır, ayrıntı da kaybolur"
-      - "Görüntü keskinleşir"
-      - "Hiçbir şey değişmez"
-    dogru: 0
+      - Görüntü keskinleşir, kenarlar daha belirgin olur
+    dogru: 1
     aciklama: "Daha geniş bir alanın ortalaması gürültüyü azaltır, ama ince ayrıntıları ve kenarları da yayar."
   - soru: "Medyan filtresinin çıktısı için hangisi doğrudur?"
     secenekler:
+      - Çekirdek ağırlıklarının toplamına bağlıdır
       - "Her zaman penceredeki değerlerden biridir"
-      - "Her zaman ondalıklı bir sayıdır"
-      - "Ağırlıkların toplamına bağlıdır"
-    dogru: 0
+      - Her zaman komşuların ondalıklı ortalamasıdır
+    dogru: 1
     aciklama: "Medyan sıralanmış değerlerin ortadakini seçer; yeni bir değer hesaplamaz."
 kaynaklar:
   - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"

@@ -53,23 +53,23 @@ cozumluSoru:
 sorular:
   - soru: "Bu konudaki ajan haritayı biliyor mu?"
     secenekler:
-      - "Evet, bütün haritayı görür"
+      - Evet, bütün haritayı ve çıkışın yerini görür
       - "Hayır, yalnızca sağını ve önünü algılar"
     dogru: 1
     aciklama: "Ajan yalnızca o anki algısına göre karar verir; bu yüzden ona refleks ajanı denir."
   - soru: "Refleks ajanı eylemini neye göre seçer?"
     secenekler:
-      - "O anki algıya ve bir kural tablosuna göre"
       - "Gelecekte olacakları hesaplayarak"
-      - "Rastgele"
-    dogru: 0
+      - Her adımda olası eylemlerden rastgele birini çekerek
+      - "O anki algıya ve bir kural tablosuna göre"
+    dogru: 2
     aciklama: "Kural tablosu her algı için bir eylem söyler; geleceği hesaplamaz."
   - soru: "Sağ el kuralıyla yürüyen ajan neden en kısa yolu bulamayabilir?"
     secenekler:
+      - Duvarların içinden geçip haritanın dışına çıkar
       - "Duvarı izlediği için çıkmazlara da girer"
-      - "Duvarların içinden geçer"
-      - "Hep sola döner"
-    dogru: 0
+      - Her kavşakta sola dönmeyi seçer
+    dogru: 1
     aciklama: "Ajan duvarı izler; duvarın girdiği her çıkmaza o da girer."
 kaynaklar:
   - eser: "Russell ve Norvig, Artificial Intelligence: A Modern Approach, 4. baskı, Pearson, 2020"

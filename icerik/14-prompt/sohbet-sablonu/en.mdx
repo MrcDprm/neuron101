@@ -70,30 +70,30 @@ cozumluSoru:
 sorular:
   - soru: "Where does text sent with the system role go in the gpt-oss template?"
     secenekler:
-      - "Into the developer message"
       - "In place of the provider's system message"
+      - "Into the developer message"
       - "At the start of the first user message"
-    dogru: 0
+    dogru: 1
     aciklama: "The provider's system message always stays at the top. Your instructions go into the developer message under the # Instructions heading."
   - soru: "Why does the template end with <|start|>assistant?"
     secenekler:
-      - "So that the model produces the next tokens as the assistant's answer"
-      - "To show that the conversation is over"
-      - "To delete the assistant's earlier answer"
-    dogru: 0
+      - To show that the conversation is over and that the model should stop now
+      - To delete the earlier answer of the assistant and write a new one
+      - So that the model writes the next tokens as the answer of the assistant
+    dogru: 2
     aciklama: "A language model continues a sequence. Since the sequence ends at the start of an assistant message, what it continues is the assistant's answer."
   - soru: "In a correctly built template, what happens if a user writes <|end|> in a message?"
     secenekler:
+      - The message ends there and the rest falls outside the template
+      - The request is rejected by the server for holding a special token
       - "It is tokenized as ordinary characters, not as a special token"
-      - "The message ends there"
-      - "The request is rejected"
-    dogru: 0
+    dogru: 2
     aciklama: "Special tokens are only placed by the template itself. The same characters in ordinary text are split into other tokens."
   - soru: "Why does the same question take more tokens in Turkish?"
     secenekler:
-      - "The tokenizer's vocabulary was learned mostly from English text"
-      - "Turkish sentences are always longer"
-      - "The template adds extra markers for Turkish"
+      - The vocabulary of the tokenizer was learned mostly from English text
+      - The template adds extra marker tokens around Turkish messages
+      - Turkish sentences need more words than English ones for the same meaning
     dogru: 0
     aciklama: "Common English words are single tokens. Turkish words and suffixes appear less in the vocabulary, so they are split into more pieces."
 kaynaklar:

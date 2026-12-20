@@ -76,24 +76,24 @@ cozumluSoru:
 sorular:
   - soru: What is the job of mutation in a genetic algorithm?
     secenekler:
-      - Keeping the best individual
       - Producing bits that are not in the population
-      - Choosing parents
-    dogru: 1
+      - Carrying the best individual unchanged to the next generation
+      - Choosing the parents for crossover by fitness
+    dogru: 0
     aciklama: Crossover only mixes existing bits. If every individual has the same bit at some position, only mutation can change it.
   - soru: What is it called when the best individual stays unchanged every generation, and why is it done?
     secenekler:
       - Elitism; so that the best solution found is not lost
-      - Mutation; to increase diversity
-      - Tournament; to choose parents
+      - Mutation; so that diversity in the population does not fade
+      - Tournament; so that the strongest parents can be chosen
     dogru: 0
     aciklama: Selection and mutation are random, so the best individual might not reach the next generation. Elitism prevents that.
   - soru: What is the main difference between a genetic algorithm and hill climbing?
     secenekler:
-      - It searches with a population instead of a single point and combines pieces of good solutions
-      - It never uses random numbers
-      - It only works on functions that can be differentiated
-    dogru: 0
+      - It tries the neighbours one by one in a fixed order, not at random
+      - It searches with a population and combines pieces of good solutions
+      - It only works on functions that can be differentiated and follows the slope
+    dogru: 1
     aciklama: The population looks at many parts of the landscape at once; crossover builds new candidates from pieces of distant points.
 kaynaklar:
   - eser: "Russell and Norvig, Artificial Intelligence: A Modern Approach, 4th edition, Pearson, 2020"

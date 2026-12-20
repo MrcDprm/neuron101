@@ -71,23 +71,23 @@ cozumluSoru:
 sorular:
   - soru: "Ters dropout'ta kalan nöronların çıktısı neden 1/(1 − p) ile çarpılır?"
     secenekler:
-      - "Katmanın çıktısı ortalamada dropout'suz ağdakiyle aynı kalsın diye"
-      - "Kapanan nöronların gradyanı sıfır olmasın diye"
-      - "Öğrenme oranını küçültmek için"
-    dogru: 0
+      - Kapanan nöronların gradyanı da sıfıra inmeden geri aksın diye
+      - Öğrenme oranını kapanan nöronların oranı kadar küçültebilmek için
+      - Katmanın çıktısı ortalamada dropout'suz haliyle aynı kalsın diye
+    dogru: 2
     aciklama: "Her nöron 1 − p olasılıkla kalır; kalanı 1/(1 − p) ile büyütmek beklenen değeri değiştirmez. Böylece çıkarımda bütün nöronlar açıkken hiçbir düzeltme gerekmez."
   - soru: "Tahmin yaparken dropout ne olur?"
     secenekler:
-      - "Eğitimdeki gibi rastgele nöronlar kapanır"
       - "Kapatılır; bütün nöronlar çalışır"
+      - "Eğitimdeki gibi rastgele nöronlar kapanır"
       - "Yalnızca son katmanda kalır"
-    dogru: 1
+    dogru: 0
     aciklama: "Dropout yalnızca eğitimde çalışır. PyTorch'ta model.eval() bunu kapatır; ters dropout sayesinde ağırlıklar olduğu gibi kullanılır."
   - soru: "Dropout aşırı öğrenmeyi nasıl azaltır?"
     secenekler:
-      - "Ağırlıkları sıfıra yaklaştırarak"
-      - "Eğitim verisini çoğaltarak"
-      - "Nöronların birbirine yaslanarak ezber yapmasını zorlaştırarak"
+      - Eğitim verisine yeni etiketli örnekler ekleyerek
+      - Her adımda ağırlıkları cezayla biraz daha sıfıra yaklaştırarak
+      - Nöronların birbirine yaslanıp ezber yapmasını zorlaştırarak
     dogru: 2
     aciklama: "Bir nöron, belirli komşularının her adımda orada olacağına güvenemez. Bu yüzden birlikte ezberleyen nöron grupları oluşmaz; her nöron kendi başına işe yarar özellikler öğrenir. Sonuç, ağırlıkları paylaşan pek çok alt ağın ortalamasına benzer."
 kaynaklar:

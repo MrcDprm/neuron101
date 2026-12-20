@@ -82,29 +82,29 @@ sorular:
   - soru: "How does the wave of a point change as it moves away from the spectrum center?"
     secenekler:
       - "It gets denser, with thinner stripes"
-      - "It gets sparser"
-      - "Its direction flips"
+      - Its direction flips, its density stays
+      - It gets sparser, with thicker stripes
     dogru: 0
     aciklama: "Distance from the center is frequency; distant points are thin stripes that repeat every few pixels."
   - soru: "What does a low-pass filter do to an image?"
     secenekler:
+      - "It rotates the image"
       - "It blurs it"
       - "It sharpens the edges"
-      - "It rotates the image"
-    dogru: 0
+    dogru: 1
     aciklama: "Sharp edges and noise live in the high frequencies. When they are removed only slow changes remain."
   - soru: "What does the value at the center of the spectrum give?"
     secenekler:
+      - The number of edge pixels in the image
       - "The sum of the pixels, 4096 times the mean brightness"
-      - "The brightest pixel"
-      - "The number of edges in the image"
-    dogru: 0
+      - The brightness of the middle pixel, the center of the image
+    dogru: 1
     aciklama: "At zero frequency the wave never changes; the transform multiplies every pixel by 1 and adds them up."
   - soru: "What does convolution in space become in frequency?"
     secenekler:
       - "Multiplication"
       - "Addition"
-      - "A derivative"
+      - Differentiation
     dogru: 0
     aciklama: "This is the convolution theorem. The spectra of the image and the kernel are multiplied and transformed back."
 kaynaklar:

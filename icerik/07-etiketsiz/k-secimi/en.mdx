@@ -56,23 +56,23 @@ cozumluSoru:
 sorular:
   - soru: "Why not pick the k with the smallest sum of squares?"
     secenekler:
-      - "The sum always falls as k grows; the smallest sum is when every point is its own cluster"
-      - "The sum grows as k grows"
-      - "k-means does not compute the sum of squares"
-    dogru: 0
+      - k-means does not compute the sum of squares, it only looks at the silhouette
+      - The sum rises as k grows, so the smallest is at k = 1
+      - The sum keeps falling as k grows, lowest when each point is its own cluster
+    dogru: 2
     aciklama: "Every new centre pulls some points closer. So we only look at when the sum starts to fall slowly."
   - soru: "What does a negative silhouette for a point mean?"
     secenekler:
-      - "The point fits its cluster very well"
       - "The point is closer to another cluster than to its own"
+      - The point fits its own cluster very well, near its centre
       - "The point is an outlier and should be deleted"
-    dogru: 1
+    dogru: 0
     aciklama: "A negative s means b is smaller than a: the points of the nearest other cluster are closer on average."
   - soru: "Why is the silhouette not computed for k = 1?"
     secenekler:
       - "b needs another cluster"
-      - "The sum of squares is zero with one cluster"
       - "k-means does not run with k = 1"
+      - "The sum of squares is zero with one cluster"
     dogru: 0
     aciklama: "b is the average distance to the nearest other cluster. With a single cluster there is no other cluster."
 kaynaklar:

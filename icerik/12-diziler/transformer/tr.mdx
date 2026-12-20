@@ -96,31 +96,31 @@ cozumluSoru:
 sorular:
   - soru: "Konum kodu neden gerekir?"
     secenekler:
+      - Gömme vektörlerini küçültüp dikkat hesabını hızlandırmak için
       - "Dikkatin ağırlıklı ortalaması tokenların sırasını görmez"
-      - "Gömme vektörlerini küçültmek için"
-      - "Softmax'ın toplamı bir olsun diye"
-    dogru: 0
+      - Softmax'ın her satırdaki toplamı bir olsun diye
+    dogru: 1
     aciklama: "Toplamanın sırası sonucu değiştirmez. Konum kodu her konuma ayrı bir desen ekler ve aynı kelime farklı yerlerde farklı vektör olur."
   - soru: "Artık bağlantı ne yapar?"
     secenekler:
-      - "Bir parçanın girdisini çıktısına ekler; parça bir düzeltme öğrenir ve gradyan doğrudan akar"
-      - "Dikkat ağırlıklarını sıfırlar"
-      - "Vektörün boyunu iki katına çıkarır"
-    dogru: 0
+      - Girdiyi çıktının yanına koyarak vektörün boyunu iki katına çıkarır
+      - Bir parçanın girdisini çıktısına ekler, gradyan doğrudan geri akar
+      - Dikkat ağırlıklarını her katmanın sonunda sıfırlayıp yeniden başlatır
+    dogru: 1
     aciklama: "ResNet'teki gibi: x + f(x). Derin yığınlarda gradyan toplamanın üstünden kaybolmadan geri gider."
   - soru: "Katman normalleştirmesi neyi ortalar?"
     secenekler:
+      - Batch'teki bütün örneklerin aynı boyutunu
+      - Cümledeki bütün tokenların aynı boyutunu
       - "Tek bir tokenın vektörünün boyutlarını"
-      - "Batch'teki bütün örnekleri"
-      - "Cümlenin bütün tokenlarını"
-    dogru: 0
+    dogru: 2
     aciklama: "Her token kendi 16 sayısıyla normalleştirilir; sonuç batch'e ve cümle uzunluğuna bağlı değildir."
   - soru: "Bloğun hangi parçası tokenlar arasında bilgi taşır?"
     secenekler:
-      - "Dikkat"
-      - "İleri beslemeli katman"
       - "Katman normalleştirmesi"
-    dogru: 0
+      - "İleri beslemeli katman"
+      - "Dikkat"
+    dogru: 2
     aciklama: "İleri beslemeli katman ve normalleştirme her tokena ayrı uygulanır. Tokenlar yalnızca dikkatte birbirine bakar."
 kaynaklar:
   - eser: "Vaswani ve diğerleri, Attention Is All You Need, NeurIPS, 2017"

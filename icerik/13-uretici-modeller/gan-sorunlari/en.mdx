@@ -91,10 +91,10 @@ cozumluSoru:
 sorular:
   - soru: "What is mode collapse?"
     secenekler:
+      - The generator weights growing so large that the outputs overflow
+      - The discriminator loss dropping to zero and training stopping
       - "The generator producing only one or a few kinds of the data"
-      - "The discriminator's loss dropping to zero"
-      - "The generator's weights growing very large"
-    dogru: 0
+    dogru: 2
     aciklama: "A collapsed generator loses variety: every noise vector goes to the same or a few similar samples."
   - soru: "If the discriminator always gives generated samples D ≈ 0, which generator loss gives the larger gradient?"
     secenekler:

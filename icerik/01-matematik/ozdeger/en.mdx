@@ -59,22 +59,22 @@ cozumluSoru:
 sorular:
   - soru: What does it mean for a vector to be an eigenvector?
     secenekler:
-      - The matrix only stretches or shrinks it, without changing its direction
-      - The matrix sends it to zero
-      - The matrix rotates it by 90 degrees
+      - The matrix only scales it along its own line
+      - The matrix moves it onto a different line
+      - The matrix turns it by 90 degrees, keeping its length
     dogru: 0
     aciklama: M · v = λ · v. The result stays on the same line and is only scaled by λ.
   - soru: What happens to an eigenvector if its eigenvalue is negative?
     secenekler:
       - It stays on the same line but points the other way
-      - It disappears
-      - Its direction turns by 45 degrees
+      - Its length drops to zero and the vector disappears
+      - It keeps its length but its direction turns by 45 degrees
     dogru: 0
     aciklama: A vector scaled by a negative number points the opposite way on the same line.
   - soru: Does a matrix that rotates the plane by 90 degrees have a real eigenvector?
     secenekler:
       - No, every vector changes direction
-      - Yes, every vector is an eigenvector
+      - Yes, every vector in the plane is an eigenvector
     dogru: 0
     aciklama: A rotation changes the direction of every nonzero vector, so it has no eigenvector among real numbers.
 kaynaklar:

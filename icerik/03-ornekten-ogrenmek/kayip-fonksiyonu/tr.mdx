@@ -69,24 +69,24 @@ cozumluSoru:
 sorular:
   - soru: "Hataların karesi neden alınır?"
     secenekler:
-      - "Hesap kısalsın diye"
-      - "Artı ve eksi hatalar birbirini götürmesin ve büyük hatalar ağır bassın diye"
-      - "Tahminler büyüsün diye"
-    dogru: 1
+      - Artı ve eksi hatalar birbirini götürmesin diye
+      - Tahminler büyüsün ve doğruya daha çok yaklaşsın diye
+      - Hesap kısalsın ve kayıp daha hızlı bulunsun diye
+    dogru: 0
     aciklama: "Kare her hatayı artı yapar ve büyük hataları büyütür. Böylece kayıp ancak bütün hatalar küçükken küçük olur."
   - soru: "Bir doğrunun kaybı 0 ise ne demektir?"
     secenekler:
       - "Doğru bütün noktalardan geçiyor"
-      - "Doğru yatay"
       - "Veri yok"
+      - Doğrunun eğimi sıfır, yani doğru yatay
     dogru: 0
     aciklama: "Kayıp 0 ancak bütün hatalar 0 iken olur, yani her nokta doğrunun üstündedir."
   - soru: "Öğrenme sırasında kayıp fonksiyonuyla ne yapılır?"
     secenekler:
-      - "Büyütülür"
       - "Küçültülür"
       - "Sabit tutulur"
-    dogru: 1
+      - "Büyütülür"
+    dogru: 0
     aciklama: "Öğrenme, kaybı en küçük yapan w ve b'yi aramaktır."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

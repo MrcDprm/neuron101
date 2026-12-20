@@ -92,23 +92,23 @@ cozumluSoru:
 sorular:
   - soru: "Gizli katmana neden gizli denir?"
     secenekler:
+      - Eğitimde kullanılmaz, yalnızca tahminde çalışır
+      - Değerleri yalnızca eğitim sırasında hesaplanır
       - "Değerleri ne girdide ne çıktıda görünür"
-      - "Ağırlıkları rastgeledir"
-      - "Eğitimde kullanılmaz"
-    dogru: 0
+    dogru: 2
     aciklama: "Veride gizli nöronların doğru değeri yoktur; ağ bu ara özellikleri kendisi kurar."
   - soru: "Bu ağda h₂ hangi kapıyı hesaplar?"
     secenekler:
-      - "VE"
       - "VEYA"
       - "Özel veya"
-    dogru: 0
+      - "VE"
+    dogru: 2
     aciklama: "Sabiti −1,5 olduğu için ancak iki girdi de 1 olunca toplam sıfırı geçer."
   - soru: "Gizli katman neden işe yarar?"
     secenekler:
       - "Girdiyi ayrılabilir olduğu yeni bir uzaya taşır"
-      - "Öğrenme oranını büyütür"
-      - "Girdileri siler"
+      - Gereksiz girdileri silip yalnızca önemlileri bırakır
+      - Öğrenme oranını büyüterek eğitimi hızlandırır
     dogru: 0
     aciklama: "Özel veyanın dört noktası (h₁, h₂) uzayında tek bir doğruyla ayrılabilir hale gelir."
 kaynaklar:

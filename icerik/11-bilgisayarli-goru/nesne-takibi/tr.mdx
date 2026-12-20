@@ -111,10 +111,10 @@ cozumluSoru:
 sorular:
   - soru: "Bir rakam iki kare boyunca başka bir rakamın arkasında kalırsa Kalman'lı takipçi ne yapar?"
     secenekler:
+      - İzi son konumunda dondurur, elips aynı kalır
+      - İzi hemen siler, rakam yeniden görününce yeni iz açar
       - "İzi tahminle ilerletir, elips her karede büyür"
-      - "İzi hemen siler"
-      - "İzi son konumunda dondurur"
-    dogru: 0
+    dogru: 2
     aciklama: "Ölçüm gelmeyen karede yalnızca tahmin adımı çalışır: konum hız kadar ilerler, P büyür. Birkaç kareden uzun süre ölçüm gelmezse iz silinir."
   - soru: "Tahmin kutuları ile yeni tespitler hangi maliyetle eşlenir?"
     secenekler:
@@ -126,16 +126,16 @@ sorular:
   - soru: "Ölçüm gürültüsü r büyürse Kalman kazancı ne olur?"
     secenekler:
       - "Küçülür, tahmine daha çok güvenilir"
-      - "Büyür, ölçüme daha çok güvenilir"
-      - "Değişmez"
+      - Büyür, ölçüme çok daha fazla güvenilir
+      - Değişmez, r kazancı etkilemez
     dogru: 0
     aciklama: "Tek boyutta K = P⁻ / (P⁻ + r): r büyüdükçe K küçülür ve düzeltilmiş konum tahmine yakın kalır."
   - soru: "Sabit hız modeli en çok hangi durumda yanılır?"
     secenekler:
+      - Nesne aynı hızla ve düz bir çizgide yürürken
+      - Nesne hiç kıpırdamadan yerinde dururken
       - "Nesne aniden durunca ya da yön değiştirince"
-      - "Nesne aynı hızla yürürken"
-      - "Nesne hiç kıpırdamazken"
-    dogru: 0
+    dogru: 2
     aciklama: "Model bir sonraki konumu son hıza göre tahmin eder. 4 aniden durduğunda filtre onu birkaç kare ileri taşır; gürültü de büyükse tahmin kutusu ölçümden kopabilir."
 kaynaklar:
   - eser: "Bewley, Ge, Ott, Ramos ve Upcroft, Simple Online and Realtime Tracking, ICIP, 2016"

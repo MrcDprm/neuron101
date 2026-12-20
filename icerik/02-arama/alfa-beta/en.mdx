@@ -78,22 +78,22 @@ cozumluSoru:
 sorular:
   - soru: "Can alpha-beta pruning choose a different move from minimax?"
     secenekler:
-      - "Yes"
+      - Yes, pruned branches can make it choose another move
       - "No, it always chooses the same move"
     dogru: 1
     aciklama: "Only branches that cannot change the result are pruned; the value of the root stays the same."
   - soru: "When is a MIN node pruned?"
     secenekler:
+      - As long as beta stays larger than alpha at each step
       - "When beta becomes equal to or smaller than alpha"
-      - "When alpha is infinite"
-      - "Always after the first leaf"
-    dogru: 0
+      - Right after the first leaf has been evaluated
+    dogru: 1
     aciklama: "From that point the branch cannot be better for MAX than the option it already has."
   - soru: "What does the amount of pruning depend on?"
     secenekler:
       - "The order in which moves are tried"
-      - "The colours of the leaves"
-      - "The speed of the computer"
+      - The processor speed and memory of the computer
+      - The colour the leaves are drawn in on screen
     dogru: 0
     aciklama: "If good moves are tried first, alpha rises early and more branches are pruned."
 kaynaklar:

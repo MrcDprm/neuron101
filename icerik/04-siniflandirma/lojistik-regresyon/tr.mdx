@@ -76,17 +76,17 @@ cozumluSoru:
 sorular:
   - soru: "Sigmoid fonksiyonu hangi aralıkta değer verir?"
     secenekler:
+      - "Bütün sayılar"
       - "0 ile 1 arasında"
       - "−1 ile 1 arasında"
-      - "Bütün sayılar"
-    dogru: 0
+    dogru: 1
     aciklama: "σ(z) = 1 / (1 + e⁻ᶻ) her z için 0 ile 1 arasındadır; bu yüzden olasılık olarak okunur."
   - soru: "z = 0 iken olasılık kaçtır?"
     secenekler:
-      - "0"
       - "0,5"
-      - "1"
-    dogru: 1
+      - 0,25
+      - 0,75
+    dogru: 0
     aciklama: "σ(0) = 1 / (1 + 1) = 0,5. Eşik 0,5 ise karar sınırı z = 0 olan yerdir."
   - soru: "Eşik 0,5'ten 0,8'e çıkarılırsa ne olur?"
     secenekler:

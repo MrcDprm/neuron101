@@ -63,8 +63,8 @@ sorular:
   - soru: "8 bitlik bir gri pikselde kaç farklı değer olabilir?"
     secenekler:
       - "256"
-      - "8"
       - "255"
+      - "8"
     dogru: 0
     aciklama: "8 bitle 2⁸ = 256 değer yazılır: 0'dan 255'e."
   - soru: "Görüntüde satır numarası arttıkça ne olur?"
@@ -76,10 +76,10 @@ sorular:
     aciklama: "0. satır en üsttedir. Bu, grafiklerdeki y ekseninin tersidir."
   - soru: "Çilekli top kırmızı kanalda neden açık görünür?"
     secenekler:
-      - "Pikselleri çok kırmızı ışık taşır, kırmızı kanaldaki sayıları büyüktür"
-      - "Kırmızı kanal her şeyi açık gösterir"
-      - "Top görüntünün üst tarafındadır"
-    dogru: 0
+      - Top görüntünün üst tarafındadır, üst satırlar daha açık çizilir
+      - Kırmızı kanal bütün pikselleri renklerinden bağımsız açık gösterir
+      - Pikselleri bol kırmızı ışık taşır, kırmızı kanal sayıları büyüktür
+    dogru: 2
     aciklama: "Her kanal bir rengin miktarıdır; büyük sayı açık ton olarak çizilir."
 kaynaklar:
   - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"

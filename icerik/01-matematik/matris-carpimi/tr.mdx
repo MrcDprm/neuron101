@@ -77,22 +77,22 @@ sorular:
   - soru: 3 × 4 bir matris ile 4 × 2 bir matrisin çarpımı hangi boyuttadır?
     secenekler:
       - 3 × 2
-      - 4 × 4
       - Çarpım tanımsız
+      - 4 × 4
     dogru: 0
     aciklama: İç boyutlar, 4 ve 4, eşit olduğu için çarpım tanımlıdır. Sonuç dış boyutları alır, 3 × 2.
   - soru: A · B ile B · A her zaman aynı mıdır?
     secenekler:
-      - Evet
+      - Evet, matris çarpımında sıra sonucu değiştirmez
       - Hayır, matris çarpımında sıra önemlidir
     dogru: 1
     aciklama: Çoğu zaman farklıdır; boyutlar uymadığı için biri tanımsız bile olabilir.
   - soru: Sonucun bir hücresi neyle hesaplanır?
     secenekler:
-      - İki hücrenin çarpımıyla
+      - Aynı konumdaki iki hücrenin birbiriyle çarpımıyla
+      - İki matristeki bütün sayıların toplamıyla
       - Bir satır ile bir sütunun nokta çarpımıyla
-      - Bütün sayıların toplamıyla
-    dogru: 1
+    dogru: 2
     aciklama: C[i][j], A'nın i. satırı ile B'nin j. sütununun karşılıklı çarpımlarının toplamıdır.
 kaynaklar:
   - eser: Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016

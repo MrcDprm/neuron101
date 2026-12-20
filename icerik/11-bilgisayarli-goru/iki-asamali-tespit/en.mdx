@@ -135,38 +135,38 @@ cozumluSoru:
 sorular:
   - soru: "What is the input of the second stage in R-CNN?"
     secenekler:
-      - "The image of the proposal, cut out and resized to a fixed size"
-      - "The whole image"
-      - "The true boxes"
-    dogru: 0
+      - The map of the whole image after one pass through the network
+      - The proposal cut out and resized to a fixed size
+      - The coordinates of the true boxes in the training set
+    dogru: 1
     aciklama: "Each proposal is cut from the image, stretched to the size the network expects and passed through the network separately."
   - soru: "What does Fast R-CNN change compared to R-CNN?"
     secenekler:
-      - "The convolutions run on the image once and proposals are cut from the map"
-      - "The proposals come from a network"
-      - "NMS is removed"
-    dogru: 0
+      - Proposals come from a separate proposal network, not selective search
+      - NMS is removed and every proposal is returned as a result
+      - The convolutions run once, and proposals are cut from the map
+    dogru: 2
     aciklama: "The proposals still come from selective search, but the convolutions are not recomputed for each of them; RoI pooling takes a fixed-size piece from the map."
   - soru: "What gives the region proposals in Faster R-CNN?"
     secenekler:
+      - Selective search that runs directly on the raw image pixels
+      - Connected components of the thresholded image
       - "A proposal network running on the convolutional map"
-      - "Selective search"
-      - "Connected components"
-    dogru: 0
+    dogru: 2
     aciklama: "The region proposal network predicts, for the anchor boxes at each position, whether there is an object and how to correct the box; it shares the map with the detection network."
   - soru: "Why are width and height learned as the logarithm of a ratio in box correction?"
     secenekler:
       - "So boxes of any size scale alike and the width stays positive"
-      - "So training needs fewer examples"
-      - "So the center shift can be computed"
+      - So the loss comes out smaller and training needs fewer examples
+      - So the center shift can be computed apart from width and height
     dogru: 0
     aciklama: "New width = width × e^d: d = 0 leaves the box unchanged, d = ln 2 doubles a box of any size, and the result is always positive."
   - soru: "If a proposal covers two digits at once, what should the classifier answer?"
     secenekler:
+      - "The average of the two digits"
       - "Background"
       - "The digit with the higher confidence"
-      - "The average of the two digits"
-    dogru: 0
+    dogru: 1
     aciklama: "Such a proposal has a low IoU with both true boxes; in training, proposals below 0.3 were counted as background."
 kaynaklar:
   - eser: "Girshick, Donahue, Darrell and Malik, Rich Feature Hierarchies for Accurate Object Detection and Semantic Segmentation, CVPR, 2014"

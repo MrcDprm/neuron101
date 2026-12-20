@@ -68,22 +68,22 @@ sorular:
   - soru: Eğim pozitifse gradyan inişi w'yi nasıl değiştirir?
     secenekler:
       - Artırır
-      - Azaltır
       - Değiştirmez
-    dogru: 1
+      - Azaltır
+    dogru: 2
     aciklama: Adım eğimin tersine atılır, w yeni = w − lr · eğim. Eğim pozitifse w azalır.
   - soru: Öğrenme oranı çok büyük seçilirse ne olabilir?
     secenekler:
-      - Top dibe daha yavaş iner
-      - Top dibi aşıp yamaçlar arasında zıplar ya da uzaklaşır
-      - Kayıp fonksiyonu değişir
-    dogru: 1
+      - Kayıp fonksiyonunun şekli değişir
+      - Top dibe daha yavaş ve küçük adımlarla iner
+      - Top dibi aşıp yamaçlar arasında zıplar
+    dogru: 2
     aciklama: Büyük adımlar dibi aşar. Bu fonksiyonda lr 1'i geçince her adım dipten daha uzağa düşer ve kayıp artar.
   - soru: Öğrenme oranı sabit olduğu halde adımlar neden dibe yaklaştıkça kısalır?
     secenekler:
-      - Öğrenme oranı her adımda küçültülür
-      - Adımın boyu eğimle orantılıdır ve dipte eğim sıfıra yaklaşır
-      - Kayıp negatif olur
+      - Dibe yaklaştıkça kayıp negatif değerlere iner
+      - Adım eğimle orantılıdır, dipte eğim sıfıra yaklaşır
+      - Öğrenme oranı her adımda kendiliğinden yarıya indirilir
     dogru: 1
     aciklama: Adımın boyu lr çarpı eğimdir. Dibe yaklaştıkça eğim küçülür, adım da onunla birlikte küçülür.
 kaynaklar:

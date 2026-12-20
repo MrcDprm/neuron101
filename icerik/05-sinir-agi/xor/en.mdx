@@ -81,24 +81,24 @@ cozumluSoru:
 sorular:
   - soru: "When is the output of exclusive or 1?"
     secenekler:
+      - When both inputs take the same value
       - "When only one of the two inputs is 1"
-      - "When both inputs are 1"
-      - "When both inputs are 0"
-    dogru: 0
+      - When at least one of the two inputs is 1
+    dogru: 1
     aciklama: "Exclusive or gives 1 when the inputs differ and 0 when they are the same."
   - soru: "Why can a single neuron not learn exclusive or?"
     secenekler:
-      - "Its boundary is a single line and exclusive or is not linearly separable"
-      - "The learning rate is small"
-      - "Four dots are too few"
+      - Its boundary is one line, and exclusive or is not linearly separable
+      - Its learning rate is too small for the weights to change enough
+      - Four dots give too little data to set the weights of a single neuron
     dogru: 0
     aciklama: "No line can put the two reds on one side and the two blues on the other."
   - soru: "What is needed at least to compute exclusive or?"
     secenekler:
-      - "A hidden layer"
       - "A larger learning rate"
+      - "A hidden layer"
       - "More epochs"
-    dogru: 0
+    dogru: 1
     aciklama: "Two hidden neurons compute two lines and the output neuron combines them."
 kaynaklar:
   - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"

@@ -65,24 +65,24 @@ cozumluSoru:
 sorular:
   - soru: Kısmi türev alınırken diğer değişkenlere ne olur?
     secenekler:
-      - Sabit tutulur
       - Sıfır yapılır
+      - Sabit tutulur
       - Onların da türevi alınır
-    dogru: 0
+    dogru: 1
     aciklama: ∂f/∂w₁ bulunurken w₂ bir sabit gibi davranır; yalnızca w₁ değişir.
   - soru: Gradyan hangi yönü gösterir?
     secenekler:
-      - Fonksiyonun en hızlı arttığı yönü
       - Fonksiyonun en hızlı azaldığı yönü
       - Eş yükselti çizgisinin yönünü
-    dogru: 0
+      - Fonksiyonun en hızlı arttığı yönü
+    dogru: 2
     aciklama: Gradyan en dik yokuş yukarıdır. Gradyan inişi bu yüzden tersine yürür.
   - soru: Bir sinir ağında gradyan kaç bileşenlidir?
     secenekler:
-      - Her zaman iki
       - Ağdaki ağırlık sayısı kadar
-      - Katman sayısı kadar
-    dogru: 1
+      - Çıktı nöronlarının sayısı kadar
+      - Ağdaki katman sayısı kadar
+    dogru: 0
     aciklama: Kaybın her ağırlığa göre bir kısmi türevi vardır; gradyan milyonlarca bileşenli olabilir.
 kaynaklar:
   - eser: Deisenroth, Faisal ve Ong, Mathematics for Machine Learning, Cambridge University Press, 2020

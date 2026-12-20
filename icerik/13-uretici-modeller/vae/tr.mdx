@@ -81,31 +81,31 @@ cozumluSoru:
 sorular:
   - soru: "VAE'nin kodlayıcısı ne verir?"
     secenekler:
+      - Her girdi için belirli ve sabit tek bir kod vektörünü
       - "Bir normal dağılımın ortalamasını ve log varyansını"
-      - "Tek bir kod"
-      - "Rakamın etiketini"
-    dogru: 0
+      - Rakamın etiketini ve ona ait güven olasılığını
+    dogru: 1
     aciklama: "Kod bu dağılımdan örneklenir; aynı rakam her seferinde biraz farklı bir koda gider."
   - soru: "Yeniden parametreleme neden gerekir?"
     secenekler:
       - "Örnekleme adımından geri yayılım yapılabilsin diye"
-      - "Kod daha küçük olsun diye"
-      - "Eğitim verisi artsın diye"
+      - Eğitim verisi rastgele yeni örneklerle çoğaltılsın diye
+      - Kod daha az boyutlu ve daha küçük olsun diye
     dogru: 0
     aciklama: "z = μ + σ · ε yazınca rastgelelik ε'da kalır; z, μ ve σ'ya göre türevlenebilir olur."
   - soru: "KL terimi olmasaydı ne olurdu?"
     secenekler:
-      - "Model düz bir autoencoder gibi davranır, gizli uzayda boşluklar kalırdı"
-      - "Model hiç öğrenemezdi"
-      - "Çıktılar daha bulanık olurdu"
-    dogru: 0
+      - Yeniden kurma kaybı tek başına yetmediği için model hiçbir şey öğrenemezdi
+      - Model düz bir autoencoder gibi davranır, gizli uzayda boşluk kalırdı
+      - Çıktılar daha bulanık olur, rakamların kenarları seçilemezdi
+    dogru: 1
     aciklama: "Yalnızca yeniden kurma olsaydı σ küçülür, kodlar birbirinden uzaklaşırdı; KL onları standart normale toplar."
   - soru: "VAE'den yeni bir rakam nasıl üretilir?"
     secenekler:
+      - Kodlayıcıya rastgele gürültü verilip çıktısı alınır
+      - İki eğitim rakamının pikselleri ortalanır
       - "Standart normalden bir z çekilip çözücüye verilir"
-      - "Kodlayıcıya rastgele gürültü verilir"
-      - "İki rakamın pikselleri ortalanır"
-    dogru: 0
+    dogru: 2
     aciklama: "Eğitim kodları standart normale yaklaştırdığı için oradan çekilen nokta anlamlı bir yere düşer."
 kaynaklar:
   - eser: "Kingma ve Welling, ICLR, 2014"

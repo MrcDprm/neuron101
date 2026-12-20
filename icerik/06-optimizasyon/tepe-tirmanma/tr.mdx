@@ -73,24 +73,24 @@ cozumluSoru:
 sorular:
   - soru: Tepe tırmanma neden yerel tepede takılır?
     secenekler:
-      - Çünkü adım boyu her adımda küçülür
-      - Çünkü yalnızca daha yüksek komşuya geçer ve aşağı inmeyi hiç kabul etmez
-      - Çünkü rastgele sayı kullanır
-    dogru: 1
+      - Çünkü adım boyu her adımda biraz küçülür ve sonunda sıfıra iner
+      - Çünkü komşularını rastgele seçtiği için en yüksek olanı kaçırabilir
+      - Çünkü yalnızca daha yüksek komşuya geçer, aşağı inmeyi kabul etmez
+    dogru: 2
     aciklama: Genel tepeye gitmek için önce vadiye inmek gerekir. Tepe tırmanma bunu hiçbir zaman yapmaz.
   - soru: Rastgele yeniden başlatmanın işe yaraması için ne gerekir?
     secenekler:
-      - Başlangıç noktalarından en az birinin genel tepenin yamacına düşmesi
-      - Adım boyunun sıfır olması
-      - Arazinin tek tepeli olması
+      - Başlangıçlardan en az birinin genel tepenin yamacına düşmesi
+      - Her denemede adım boyunun bir öncekinin yarısına indirilmesi
+      - Arazinin tek tepeli ve yamaçlarının düzgün olması
     dogru: 0
     aciklama: Her deneme kendi yamacındaki tepeye çıkar. Denemelerden biri genel tepenin yamacından başlarsa en iyi sonuç genel tepe olur.
   - soru: Tepe tırmanma ile gradyan inişi arasındaki benzerlik nedir?
     secenekler:
+      - İkisi de bir nüfus kullanır ve iyi noktaları birleştirir
       - İkisi de yalnızca bulunduğu noktanın yakınına bakarak ilerler
-      - İkisi de rastgele noktalar dener
-      - İkisi de bir nüfus kullanır
-    dogru: 0
+      - İkisi de her adımda arazide rastgele noktalar deneyerek ilerler
+    dogru: 1
     aciklama: Gradyan inişi eğime, tepe tırmanma komşulara bakar. İkisi de yerel bilgiyle ilerler ve yerel bir noktada takılabilir.
 kaynaklar:
   - eser: "Russell ve Norvig, Artificial Intelligence: A Modern Approach, 4. baskı, Pearson, 2020"

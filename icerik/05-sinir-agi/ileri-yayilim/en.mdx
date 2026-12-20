@@ -103,24 +103,24 @@ cozumluSoru:
 sorular:
   - soru: "What would happen without an activation in the hidden layer?"
     secenekler:
+      - The output would be 0 for every input
       - "The network would be equivalent to a single linear layer"
-      - "The network would be more powerful"
-      - "The output would always be 0"
-    dogru: 0
+      - The network would be stronger and draw more complex boundaries
+    dogru: 1
     aciklama: "Two linear maps in a row are again a linear map; without an activation, adding layers adds nothing."
   - soru: "In h = σ(W x + b), what does the shape of W show?"
     secenekler:
+      - Its rows are the layers, its columns the classes
+      - Its rows are the epochs, its columns the examples
       - "Its rows are the neurons, its columns the inputs"
-      - "The number of training epochs"
-      - "The number of output classes"
-    dogru: 0
+    dogru: 2
     aciklama: "Each row holds one neuron's weights; the length of a row is the number of inputs."
   - soru: "Why are intermediate values kept during the forward pass?"
     secenekler:
+      - To reinitialize the weights at the start of the next epoch
+      - So the same output can be reused for the next training example
       - "Backpropagation uses them to compute the gradients"
-      - "To make the loss smaller"
-      - "To initialize the weights randomly"
-    dogru: 0
+    dogru: 2
     aciklama: "For example the derivative of σ, σ(z)(1 − σ(z)), is computed from the h found in the forward pass."
 kaynaklar:
   - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"

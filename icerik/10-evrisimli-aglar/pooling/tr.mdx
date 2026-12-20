@@ -102,31 +102,31 @@ cozumluSoru:
 sorular:
   - soru: "14 × 14 haritaya 2 × 2 pooling stride 2 ile uygulanırsa çıktı kaç × kaç olur?"
     secenekler:
-      - "7 × 7"
       - "13 × 13"
+      - "7 × 7"
       - "14 × 14"
-    dogru: 0
+    dogru: 1
     aciklama: "⌊(14 − 2) / 2⌋ + 1 = 7. Her kenar yarıya iner."
   - soru: "Bir max pooling katmanının kaç öğrenilen parametresi vardır?"
     secenekler:
       - "Hiç yok"
-      - "Pencere başına bir"
       - "Kanal başına dört"
+      - "Pencere başına bir"
     dogru: 0
     aciklama: "Max ve ortalama sabit kurallardır; eğitimde değişen bir sayıları yoktur."
   - soru: "Pooling kanal sayısını nasıl değiştirir?"
     secenekler:
-      - "Değiştirmez"
       - "Yarıya indirir"
+      - "Değiştirmez"
       - "Dörtte birine indirir"
-    dogru: 0
+    dogru: 1
     aciklama: "Her kanal ayrı ayrı küçültülür; yalnızca yükseklik ve genişlik değişir."
   - soru: "Max pooling neden küçük kaymalara dayanıklıdır?"
     secenekler:
+      - Kaymanın miktarını hesaplayıp haritayı o kadar geri kaydırır
+      - Haritayı bulanıklaştırıp komşu değerleri ortalar
       - "En güçlü tepki aynı pencerede kaldıkça sonuç değişmez"
-      - "Kaymayı hesaplayıp geri alır"
-      - "Haritayı bulanıklaştırır"
-    dogru: 0
+    dogru: 2
     aciklama: "Tepki pencerenin bir hücresinden ötekine geçince en büyük değer yine aynıdır. Kayma pencereden büyükse tepki komşu pencereye geçer ve sonuç değişir."
 kaynaklar:
   - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"

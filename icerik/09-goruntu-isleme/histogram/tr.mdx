@@ -69,30 +69,30 @@ sorular:
   - soru: "Eşitleme farklı düzey sayısını nasıl etkiler?"
     secenekler:
       - "Artırmaz; aynı kalır ya da azalır"
-      - "İki katına çıkarır"
-      - "Her zaman 256 yapar"
+      - Her zaman 256 farklı düzeye çıkarır
+      - İki katına çıkarır, araları doldurur
     dogru: 0
     aciklama: "Tablo her düzeyi tek bir düzeye götürür. Çubuklar bölünmez, yalnızca yer değiştirir ya da birleşir."
   - soru: "Dar ve uzun tek bir tepesi olan histogram neyi gösterir?"
     secenekler:
       - "Düşük kontrast: pikseller birkaç yakın tonda toplanmış"
-      - "Görüntüde çok kenar var"
-      - "Görüntü renkli"
+      - Görüntü renkli, kanallar üst üste binmiş
+      - "Yüksek kontrast: pikseller koyu ve açık uçlarda toplanmış"
     dogru: 0
     aciklama: "Bütün pikseller birbirine yakın tonlardaysa görüntü soluk görünür."
   - soru: "Eşitlemeden sonra hangisi düz bir çizgiye yaklaşır?"
     secenekler:
       - "Birikimli dağılım"
-      - "Histogramın çubukları"
-      - "Görüntünün satırları"
+      - Histogram çubuklarının boyları
+      - Görüntünün piksel satırları
     dogru: 0
     aciklama: "Çubuklar bölünemediği için histogram tam düz olamaz; birikimli eğri ise köşegene yaklaşır."
   - soru: "Eşitleme gökyüzündeki küçük gürültüye ne yapar?"
     secenekler:
-      - "Belirginleştirir"
-      - "Siler"
+      - Büyük ölçüde siler
       - "Hiç etkilemez"
-    dogru: 0
+      - "Belirginleştirir"
+    dogru: 2
     aciklama: "Tablo kalabalık düzeyleri birbirinden uzaklaştırır; birbirine yakın gürültülü tonlar da böylece ayrışır."
 kaynaklar:
   - eser: "Gonzalez ve Woods, Digital Image Processing, 4. baskı, Pearson, 2018"

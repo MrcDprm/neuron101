@@ -75,31 +75,31 @@ cozumluSoru:
 sorular:
   - soru: "In an application, who writes the system prompt?"
     secenekler:
+      - The user in the conversation, in the first message
+      - The model itself, before its first answer
       - "The developer who builds the application"
-      - "The user in the conversation"
-      - "The model itself"
-    dogru: 0
+    dogru: 2
     aciklama: "The system prompt is part of the application and is placed at the start of every conversation. The user only writes their own messages."
   - soru: "How does the model tell the system message from the user message?"
     secenekler:
-      - "The chat template marks the roles with special tokens the model was trained on"
-      - "The system message goes to a separate model"
-      - "It is written into the model's weights"
-    dogru: 0
+      - The system message is written into the weights at every request
+      - The chat template marks roles with special tokens the model was trained on
+      - The system message goes first to a separate model whose output is added later
+    dogru: 1
     aciklama: "As in topic 1, all messages become one sequence of tokens. The template's special tokens separate the roles; giving the system instruction priority is learned in training."
   - soru: "How did the code find the language of an answer in this topic?"
     secenekler:
       - "By counting frequent words of the two languages and Turkish letters"
-      - "By asking another language model"
-      - "By looking at the first word of the answer"
+      - By looking at the first word and the punctuation of the answer
+      - By sending the answer to another language model and taking its decision
     dogru: 0
     aciklama: "It is a simple rule that is good enough for short answers. It is not a general language detector and can be wrong on an answer that mixes the two languages."
   - soru: "Why put the rule in the system prompt of an application?"
     secenekler:
+      - The rule enters the weights of the model for good and stays there
       - "It is written once, applies to every chat and stays apart from user messages"
-      - "The model answers faster"
-      - "It enters the model's weights"
-    dogru: 0
+      - The model reads the system prompt in advance and answers every message faster
+    dogru: 1
     aciklama: "The system prompt is sent again with every request and does not change the weights. Its benefit is that the rule has a clear place and a clear owner."
 kaynaklar:
   - eser: "Wallace et al., The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions, arXiv, 2024"

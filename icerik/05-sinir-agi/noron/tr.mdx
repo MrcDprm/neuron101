@@ -78,23 +78,23 @@ cozumluSoru:
 sorular:
   - soru: "Bir nöronun sabit terimi b ne işe yarar?"
     secenekler:
+      - Gerektiğinde aktivasyon fonksiyonunu kapatmaya
       - "Girdiler sıfırken bile çıktıyı kaydırabilmeye"
-      - "Girdileri saymaya"
-      - "Aktivasyonu kapatmaya"
-    dogru: 0
+      - Girdilerin kaç tane olduğunu sayıp toplama eklemeye
+    dogru: 1
     aciklama: "b olmadan bütün girdiler 0 iken z hep 0 olur; b eşiği kaydırır."
   - soru: "Negatif bir ağırlık ne demektir?"
     secenekler:
       - "O girdi büyüdükçe çıktı küçülür"
-      - "O girdi yok sayılır"
-      - "Nöron bozuk"
+      - Nöron bozuktur, ağırlık sıfırlanmalı
+      - O girdi hesaplamada yok sayılır
     dogru: 0
     aciklama: "Negatif ağırlıklı girdi toplamı azaltır; o girdi arttıkça nöronun ateşleme olasılığı düşer."
   - soru: "Aktivasyon fonksiyonu olmasaydı ne olurdu?"
     secenekler:
       - "Nöron yalnızca doğrusal bir toplam hesaplardı"
-      - "Nöron çalışmazdı"
-      - "Çıktı hep 1 olurdu"
+      - Nöron hiçbir girdiye çıktı üretemez, çalışmazdı
+      - Çıktı girdilerden bağımsız olarak hep 1 olurdu
     dogru: 0
     aciklama: "Doğrusal birimler üst üste konunca yine doğrusal kalır; aktivasyon ağa eğri sınırlar çizebilme gücü verir."
 kaynaklar:

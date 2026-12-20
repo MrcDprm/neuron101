@@ -69,24 +69,24 @@ cozumluSoru:
 sorular:
   - soru: "Why are the errors squared?"
     secenekler:
-      - "To make the computation shorter"
-      - "So positive and negative errors do not cancel and large errors weigh more"
-      - "To make the predictions larger"
-    dogru: 1
+      - So positive and negative errors do not cancel out
+      - To make the predictions larger and closer to the line
+      - To make the computation shorter and the loss faster to find
+    dogru: 0
     aciklama: "Squaring makes every error positive and enlarges large errors. So the loss is small only when all errors are small."
   - soru: "What does a loss of 0 mean for a line?"
     secenekler:
       - "The line passes through every dot"
-      - "The line is horizontal"
       - "There is no data"
+      - The slope is zero, so the line is horizontal
     dogru: 0
     aciklama: "The loss is 0 only when every error is 0, that is every dot is on the line."
   - soru: "What is done with the loss function during learning?"
     secenekler:
-      - "It is made larger"
       - "It is made smaller"
-      - "It is kept fixed"
-    dogru: 1
+      - It is kept the same
+      - "It is made larger"
+    dogru: 0
     aciklama: "Learning is the search for the w and b that make the loss smallest."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

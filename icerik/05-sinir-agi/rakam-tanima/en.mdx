@@ -67,24 +67,24 @@ cozumluSoru:
 sorular:
   - soru: "How many weights and biases does this network have?"
     secenekler:
+      - 144 · 32 + 144 + 32 · 10 + 32 = 5104
+      - 144 · 32 + 32 · 10 = 4928
       - "144 · 32 + 32 + 32 · 10 + 10 = 4970"
-      - "144 + 32 + 10 = 186"
-      - "144 · 10 = 1440"
-    dogru: 0
+    dogru: 2
     aciklama: "Each hidden neuron has 144 weights and a bias, each output 32 weights and a bias."
   - soru: "What do the red cells in a neuron's weight map mean?"
     secenekler:
+      - Those cells are inked in every training drawing
+      - The neuron ignores the ink in those cells
       - "Ink there makes the neuron fire more"
-      - "Those cells are filled in every drawing"
-      - "The neuron does not see those cells"
-    dogru: 0
+    dogru: 2
     aciklama: "A positive weight turns a filled cell into a contribution that raises the sum."
   - soru: "What happens if the network is given a drawing that looks nothing like a digit?"
     secenekler:
+      - It returns a separate output saying the drawing is not a digit
+      - It throws an error and stops without a guess
       - "It still names one of the ten digits, with some probability"
-      - "It says it does not know"
-      - "It throws an error"
-    dogru: 0
+    dogru: 2
     aciklama: "Softmax always spreads the probability over the ten digits; this network has no output for I do not know."
 kaynaklar:
   - eser: "Nielsen, Neural Networks and Deep Learning, Determination Press, 2015"

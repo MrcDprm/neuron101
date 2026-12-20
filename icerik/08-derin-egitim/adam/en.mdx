@@ -89,31 +89,31 @@ cozumluSoru:
 sorular:
   - soru: "In RMSProp, what happens to the step of a weight with a large gradient?"
     secenekler:
+      - The step grows with the gradient, so the weight changes faster
+      - The weight is skipped and not updated at this step
       - "The large gradient also makes √s large, so the step shrinks"
-      - "The step grows in proportion to the gradient"
-      - "The weight is not updated"
-    dogru: 0
+    dogru: 2
     aciklama: "The step is g / √s. Since s is the average of the squared gradients, the denominator is large for a weight with large gradients; all weights take steps of similar size."
   - soru: "Why does Adam need bias correction?"
     secenekler:
-      - "m and v start at zero, so in the first steps they are smaller than the true averages"
-      - "To fix the sign of the gradient"
-      - "To halve the learning rate at every step"
-    dogru: 0
+      - To fix the sign of the gradient, which comes out wrong at first
+      - To scale up m and v, which start at zero and run low at first
+      - To halve the learning rate at every step and keep the steps small
+    dogru: 1
     aciklama: "With β₁ = 0.9, after the first step m is only a tenth of the gradient. Dividing by 1 − βᵗ undoes this shrinking; as t grows, the divisor approaches 1 and the correction fades away."
   - soru: "Which two ideas does Adam combine?"
     secenekler:
-      - "Momentum and RMSProp"
-      - "Dropout and batch normalization"
       - "Gradient descent and the genetic algorithm"
-    dogru: 0
+      - "Dropout and batch normalization"
+      - "Momentum and RMSProp"
+    dogru: 2
     aciklama: "m plays the role of the velocity in momentum, v the role of s in RMSProp. Adam takes its step with m̂ / √v̂."
   - soru: "Under which name does PyTorch take the ρ of RMSProp?"
     secenekler:
+      - "betas"
       - "alpha"
       - "momentum"
-      - "betas"
-    dogru: 0
+    dogru: 1
     aciklama: "In torch.optim.RMSprop the coefficient of the squared-gradient average is alpha, with a default of 0.99. Adam takes its two coefficients together as betas."
 kaynaklar:
   - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"

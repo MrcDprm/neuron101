@@ -94,16 +94,16 @@ sorular:
   - soru: "What condition must a transform meet to be used for data augmentation?"
     secenekler:
       - "The label must stay the same after the transform"
-      - "The transform must not change the image size"
       - "The transform must be invertible"
+      - The transform must not change the image width or height
     dogru: 0
     aciklama: "The transformed image is given to the network with the same label. A transform that changes the label teaches the network something false."
   - soru: "Why is horizontal flipping not used in a network that reads digits?"
     secenekler:
-      - "A flipped digit turns into another shape and its label breaks"
-      - "Flipping is too expensive to compute"
+      - Flipping makes every training step far too expensive to compute
       - "Convolutional layers cannot process flipped images"
-    dogru: 0
+      - "A flipped digit turns into another shape and its label breaks"
+    dogru: 2
     aciklama: "A mirrored 2 is not a 2. In a cat photo a mirrored cat is still a cat, so flipping is safe there."
   - soru: "When is data augmentation applied?"
     secenekler:
@@ -114,10 +114,10 @@ sorular:
     aciklama: "New random copies are made every epoch. Test images stay as they are so the measurement reflects real data."
   - soru: "Why is the augmented network much better on digits rotated by 40 degrees?"
     secenekler:
+      - "The test digits were corrected for it"
       - "It saw rotated digits in training"
       - "It has more parameters"
-      - "The test digits were corrected for it"
-    dogru: 0
+    dogru: 1
     aciklama: "The two networks have the same architecture and the same training digits; the only difference is that the augmented one saw randomly rotated copies in every batch."
 kaynaklar:
   - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"

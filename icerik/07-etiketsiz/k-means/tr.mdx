@@ -70,31 +70,31 @@ cozumluSoru:
 sorular:
   - soru: "k-means her turda hangi iki adımı tekrarlar?"
     secenekler:
+      - "Her noktayı ayrı bir küme yapar, sonra en yakın ikisini birleştirir"
       - "Noktaları en yakın merkeze atar, merkezleri ortalamaya kaydırır"
       - "Noktaları siler, yerlerine yenilerini ekler"
-      - "Her noktayı ayrı bir küme yapar, sonra en yakın ikisini birleştirir"
-    dogru: 0
-    aciklama: "Atama ve güncelleme sırayla tekrarlanır. Son seçenek hiyerarşik kümelemenin yaptığıdır."
+    dogru: 1
+    aciklama: "Atama ve güncelleme sırayla tekrarlanır. Her noktayı ayrı küme yapıp en yakın ikisini birleştirmek hiyerarşik kümelemenin yaptığıdır."
   - soru: "k-means farklı başlangıçlarla neden farklı sonuç verebilir?"
     secenekler:
-      - "Her adım toplamı küçültür ama algoritma bir yerel çözümde durabilir"
-      - "Rastgele sayılar uzaklık hesabını değiştirir"
-      - "Her çalıştırmada veri değişir"
-    dogru: 0
+      - Rastgele sayılar her çalıştırmada uzaklık hesabını biraz değiştirir
+      - Her adım toplamı küçültür ama bir yerel çözümde durabilir
+      - Her çalıştırmada veri yeniden karıştırılır ve değişir
+    dogru: 1
     aciklama: "Algoritma toplamın artık küçülmediği ilk yerde durur; bu en iyi çözüm olmayabilir."
   - soru: "k-means++ ilk merkezleri nasıl seçer?"
     secenekler:
-      - "Hepsini eşit olasılıkla rastgele"
-      - "İlkini rastgele, sonrakileri seçilmiş merkezlerden uzak noktalara daha çok şans vererek"
-      - "Verinin ortalamasından başlayarak"
-    dogru: 1
+      - Verinin ortalamasından başlayıp eşit aralıklarla yayarak
+      - Hepsini eşit olasılıkla, veri noktalarının içinden rastgele seçerek
+      - İlkini rastgele, sonrakileri merkezlerden uzak noktaları kayırarak
+    dogru: 2
     aciklama: "Olasılık en yakın merkeze uzaklığın karesiyle orantılıdır; merkezler birbirinden uzak başlar."
   - soru: "k-means hangi tür kümeleri iyi bulur?"
     secenekler:
+      - Kıvrılan, uzun ve birbirine sarılan kümeleri
       - "Yuvarlak ve benzer büyüklükte kümeleri"
-      - "Kıvrılan, uzun kümeleri"
-      - "İç içe geçmiş halkaları"
-    dogru: 0
+      - İç içe geçmiş halkalar biçimindeki kümeleri
+    dogru: 1
     aciklama: "Her nokta en yakın merkeze gider, bu yüzden kümelerin sınırları düz çizgilerdir. Kıvrılan kümelerde yanılır; DBSCAN konusunda bunu göreceğiz."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

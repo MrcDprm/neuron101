@@ -80,31 +80,31 @@ cozumluSoru:
 sorular:
   - soru: "Hangisi bağlam penceresinde yer kaplamaz?"
     secenekler:
-      - "Sistem promptu"
-      - "Modelin yazacağı cevap"
       - "Modelin ağırlıkları"
-    dogru: 2
+      - "Modelin yazacağı cevap"
+      - "Sistem promptu"
+    dogru: 0
     aciklama: "Pencere tek bir isteğin token sınırıdır: sistem promptu, geçmiş, belgeler ve üretilecek cevap. Ağırlıklar modelin kendisidir, token değildir."
   - soru: "Liu ve diğerlerinin bulduğu etki nedir?"
     secenekler:
+      - "Uzun belgede bütün bilgiler aynı oranda bulunur"
       - "Ortadaki bilgi baştaki ve sondakinden az kullanılır"
       - "Model belgenin yalnızca ilk paragrafını dikkatle okur"
-      - "Uzun belgede bütün bilgiler aynı oranda bulunur"
-    dogru: 0
+    dogru: 1
     aciklama: "Makale, cevabı içeren belgenin yerini değiştirerek doğruluğun baş ve sonda yüksek, ortada düşük olduğunu gösterdi. Model ortadaki metni de okur, ama daha az kullanır."
   - soru: "Sohbet pencereden uzun olunca uygulama ne yapar?"
     secenekler:
-      - "Modelin penceresini sohbetin boyuna göre büyütür"
       - "Eski mesajları düşürür ya da özetler"
+      - "Modelin penceresini sohbetin boyuna göre büyütür"
       - "Sohbeti modelin ağırlıklarına yazar"
-    dogru: 1
+    dogru: 0
     aciklama: "Pencere modelin bir özelliğidir ve uygulama onu değiştiremez. Sığmayan mesajlar ya çıkarılır ya da kısa bir özetle değiştirilir; bazı ürünler bunun yerine yeni bir sohbet açmanı ister."
   - soru: "Bu deneyde el kitabı neden yaklaşık dört bin tokenda tutuldu?"
     secenekler:
+      - "Daha uzun belgede bilgi hiç bulunamaz"
       - "gpt-oss'un penceresi dört bin tokendan uzun metni almadığı için"
       - "Groq'un ücretsiz katmanındaki dakikalık sınır yüzünden"
-      - "Daha uzun belgede bilgi hiç bulunamaz"
-    dogru: 1
+    dogru: 2
     aciklama: "gpt-oss'un penceresi yüz bin tokenın üzerindedir. Ücretsiz katmanda dakikada 8 bin token gönderilebildiği için belge bu boyda kaldı; deney bu yüzden pencerenin küçük bir kısmını ölçer."
 kaynaklar:
   - eser: "Liu ve diğerleri, Lost in the Middle: How Language Models Use Long Contexts, TACL, 2024"

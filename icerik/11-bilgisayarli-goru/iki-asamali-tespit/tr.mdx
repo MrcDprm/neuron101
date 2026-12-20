@@ -135,38 +135,38 @@ cozumluSoru:
 sorular:
   - soru: "R-CNN'de ikinci aşamanın girdisi nedir?"
     secenekler:
+      - Bütün görüntünün tek seferde ağdan geçmiş haritası
       - "Önerinin kesilip sabit boya ölçeklenmiş görüntüsü"
-      - "Bütün görüntü"
-      - "Gerçek kutular"
-    dogru: 0
+      - Eğitim kümesindeki gerçek kutuların koordinatları
+    dogru: 1
     aciklama: "Her öneri görüntüden kesilir, ağın beklediği boya gerilir ve ağdan ayrı ayrı geçer."
   - soru: "Fast R-CNN, R-CNN'e göre neyi değiştirir?"
     secenekler:
-      - "Evrişimler görüntüye bir kez uygulanır, öneriler haritadan kesilir"
-      - "Öneriler bir ağla çıkarılır"
-      - "NMS kaldırılır"
-    dogru: 0
+      - Öneriler seçici arama yerine ayrı bir öneri ağıyla çıkarılır
+      - NMS kaldırılır, her öneri doğrudan sonuç olarak verilir
+      - Evrişim bir kez uygulanır, öneriler haritadan kesilir
+    dogru: 2
     aciklama: "Öneriler hala seçici aramadan gelir ama her biri için evrişimler baştan hesaplanmaz; RoI pooling haritadan sabit boyda bir parça alır."
   - soru: "Faster R-CNN'de bölge önerilerini ne verir?"
     secenekler:
+      - Doğrudan görüntü pikselleri üstünde çalışan seçici arama
+      - Eşiklenmiş görüntüdeki bağlantılı bileşenler
       - "Evrişim haritası üstünde çalışan bir öneri ağı"
-      - "Seçici arama"
-      - "Bağlantılı bileşenler"
-    dogru: 0
+    dogru: 2
     aciklama: "Bölge öneri ağı her konumdaki çapa kutuları için nesne olup olmadığını ve kutu düzeltmesini tahmin eder; haritayı tespit ağıyla paylaşır."
   - soru: "Kutu düzeltmesinde en ve boy neden oranın logaritmasıyla öğrenilir?"
     secenekler:
-      - "Aynı sayı küçük ve büyük kutuda aynı oranda düzeltsin ve en eksi çıkmasın diye"
-      - "Eğitim daha az örnekle bitsin diye"
-      - "Merkez kayması hesaplanabilsin diye"
+      - Her boydaki kutu aynı oranda düzelsin ve en eksi çıkmasın diye
+      - Kayıp daha küçük çıksın ve eğitim çok daha az örnekle bitsin diye
+      - Merkez kayması en ve boydan ayrı hesaplanabilsin diye
     dogru: 0
     aciklama: "Yeni en = en × e^d: d = 0 kutuyu değiştirmez, d = ln 2 her boyda kutuyu iki katına çıkarır ve sonuç hep artıdır."
   - soru: "Bir öneri iki rakamı birden kapsıyorsa sınıflayıcının cevabı ne olmalı?"
     secenekler:
+      - "İki rakamın ortalaması"
       - "Arka plan"
       - "Güveni yüksek olan rakam"
-      - "İki rakamın ortalaması"
-    dogru: 0
+    dogru: 1
     aciklama: "Böyle bir önerinin iki gerçek kutuyla da IoU'su düşüktür; eğitimde 0,3'ün altındaki öneriler arka plan sayıldı."
 kaynaklar:
   - eser: "Girshick, Donahue, Darrell ve Malik, Rich Feature Hierarchies for Accurate Object Detection and Semantic Segmentation, CVPR, 2014"

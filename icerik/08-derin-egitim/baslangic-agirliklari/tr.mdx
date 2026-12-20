@@ -85,29 +85,29 @@ sorular:
   - soru: "Ağırlıkların sapması çok küçük seçilirse derin bir ağda ne olur?"
     secenekler:
       - "Katmanların çıktısı sıfıra yaklaşır ve gradyan kaybolur"
-      - "Ağ daha hızlı öğrenir"
-      - "Nöronlar doyar"
+      - Nöronlar doyar ve çıktılar ±1'e yapışır
+      - Ağ daha hızlı öğrenir, çünkü adımlar küçük ve kararlıdır
     dogru: 0
     aciklama: "Her katman toplamın sapmasını yaklaşık σ · √n ile çarpar. Bu çarpan 1'den küçükse sinyal katman katman küçülür; geri yönde de aynı ağırlıklar kullanıldığı için gradyan da kaybolur."
   - soru: "He başlangıcında neden √(1/n) değil √(2/n) kullanılır?"
     secenekler:
-      - "ReLU'nun eğimi 2 olduğu için"
+      - ReLU'nun artı bölgedeki eğimi 1 değil 2 olduğu için
+      - ReLU kullanan katmanlar iki kat geniş kurulduğu için
       - "ReLU toplamların yaklaşık yarısını sıfırladığı için"
-      - "Katmanlar iki kat geniş olduğu için"
-    dogru: 1
+    dogru: 2
     aciklama: "Negatif toplamlar ReLU'dan 0 olarak çıkar; bu yüzden bir sonraki katmanın toplamının varyansı yarıya iner. Ağırlıkların varyansını 2 ile çarpmak bu kaybı karşılar."
   - soru: "tanh kullanan bir ağda ağırlıklar σ = 1 ile başlatılmış ve her katmana 32 nöron giriyor. İleri yönde ne görülür?"
     secenekler:
-      - "Sapma korunur ve eğitim sorunsuz başlar"
+      - Toplamlar küçülür ve bütün çıktılar sıfıra yaklaşır
       - "Toplamlar çok büyür, tanh doyar ve çıktılar ±1'e yapışır"
-      - "Bütün çıktılar sıfır olur"
+      - Sapma katmandan katmana korunur ve eğitim sorunsuz başlar
     dogru: 1
     aciklama: "Toplamın sapması yaklaşık √32 ≈ 5,7 olur. Bu kadar büyük toplamlarda tanh ±1'e yapışır ve eğimi neredeyse sıfırdır. Çıktıların sapması 1 civarında kaldığı için sorun ilk bakışta görünmez."
   - soru: "Bütün ağırlıkları aynı sayıyla, örneğin 0,1 ile başlatmanın sakıncası nedir?"
     secenekler:
-      - "Kayıp hesaplanamaz"
-      - "Ağ yalnızca doğrusal fonksiyon öğrenebilir"
-      - "Bir katmandaki bütün nöronlar aynı şeyi hesaplar ve hep aynı gradyanı alır"
+      - Kayıp ilk adımda hesaplanamaz, çünkü bütün çıktılar sıfır olur
+      - Ağ yalnızca doğrusal fonksiyonlar öğrenebilir, eğri sınır çizemez
+      - Bir katmandaki nöronlar aynı şeyi hesaplar ve aynı gradyanı alır
     dogru: 2
     aciklama: "Aynı ağırlıklarla başlayan nöronlar aynı çıktıyı verir, aynı gradyanı alır ve aynı şekilde güncellenir; simetri hiç bozulmaz. Rastgele başlatmanın ilk görevi bu simetriyi kırmaktır."
 kaynaklar:

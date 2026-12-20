@@ -87,31 +87,31 @@ cozumluSoru:
 sorular:
   - soru: "What was missing from the second prompt that asks for JSON?"
     secenekler:
+      - It did not put the message of the customer in the prompt
       - "It did not give the names and types of the fields"
-      - "It did not ask for JSON"
-      - "It did not include the customer's message"
-    dogru: 0
+      - It did not say at all that the answer should be JSON
+    dogru: 1
     aciklama: "The prompt asks for JSON but does not name product, quantity, city and return. The model picks the names itself; if the program cannot find the name it expects, the field counts as wrong even though the JSON parses."
   - soru: "What does it mean that an answer is only JSON?"
     secenekler:
+      - All fields in the JSON have the right names and the right values
+      - The JSON sits inside a code block with a short note around it
       - "The whole answer is JSON, with nothing before or after it"
-      - "The JSON is inside a code block"
-      - "All fields in the JSON are right"
-    dogru: 0
+    dogru: 2
     aciklama: "Such an answer is read with json.loads without any stripping. JSON in a code block or between explanations can be found too, but finding it takes an extra step."
   - soru: "What is the example answer in the schema prompt for?"
     secenekler:
-      - "It shows the field names, the spelling and the value types concretely"
-      - "It tells the model the right answer to this message"
-      - "It limits the length of the answer"
-    dogru: 0
+      - It tells the model the right answer to this customer message in advance
+      - It limits the answer to the number of lines in the example
+      - It shows the field names, spelling and value types concretely
+    dogru: 2
     aciklama: "The example is the answer to a different message. It shows what the schema describes in a single line: field names, double quotes, a number and true or false."
   - soru: "What happens if no JSON is found in a free-text answer?"
     secenekler:
-      - "All four fields count as wrong"
-      - "The fields are searched one by one in the text"
       - "The answer is left out of the measure"
-    dogru: 0
+      - "The fields are searched one by one in the text"
+      - "All four fields count as wrong"
+    dogru: 2
     aciklama: "Scoring looks for the fields only in the JSON. The free-text answer may describe the order correctly, but a program cannot reliably read fields from plain text."
 kaynaklar:
   - eser: "ECMA International, ECMA-404, 2nd edition, 2017"

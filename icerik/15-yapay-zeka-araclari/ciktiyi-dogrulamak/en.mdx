@@ -86,24 +86,24 @@ sorular:
     aciklama: "The check is a text search: case, Turkish letters and spaces are simplified, then the quote is searched for in the articles. Meaning is not compared; a sentence with a single changed word is not found."
   - soru: "The quote appears word for word in the articles. Does that prove the answer correct?"
     secenekler:
-      - "Yes, if the quote is real the answer is always correct"
       - "No, the sentence may not support the answer"
       - "Only if the answer is a single sentence"
-    dogru: 1
+      - "Yes, if the quote is real the answer is always correct"
+    dogru: 0
     aciklama: "The code only checks that the sentence exists in the articles. The model can copy a correct sentence and draw a wrong conclusion from it; that is why correctness is measured separately."
   - soru: "If the embedding search did not find the right article, what is the right behaviour?"
     secenekler:
       - "Saying the answer is not in these articles"
-      - "Giving the closest number from a similar article"
       - "Writing a quote that is not in the article"
+      - "Giving the closest number from a similar article"
     dogru: 0
     aciklama: "The model was to rely only on these three articles. If the answer is not in them, saying so is right; the correctness check of this topic still counts it as wrong, because the answer was lost through the search's mistake."
   - soru: "How does asking for a quote help against hallucination?"
     secenekler:
+      - "It ties the answer to a part that can be checked"
       - "It guarantees that the model never makes anything up"
       - "It changes the model's weights"
-      - "It ties the answer to a part that can be checked"
-    dogru: 2
+    dogru: 0
     aciklama: "The model can make up the quote too; but a quote that is not in the article is caught with a cheap text search. Assistants that show sources follow the same path."
 kaynaklar:
   - eser: "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS, 2020"

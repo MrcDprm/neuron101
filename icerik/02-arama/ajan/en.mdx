@@ -53,23 +53,23 @@ cozumluSoru:
 sorular:
   - soru: "Does the agent in this topic know the map?"
     secenekler:
-      - "Yes, it sees the whole map"
+      - Yes, it sees the whole map and where the exit is
       - "No, it only perceives its right and its front"
     dogru: 1
     aciklama: "The agent decides only from its current percept; that is why it is called a reflex agent."
   - soru: "How does a reflex agent choose its action?"
     secenekler:
-      - "From the current percept and a rule table"
       - "By calculating what will happen in the future"
-      - "At random"
-    dogru: 0
+      - By drawing one of the possible actions at random each step
+      - "From the current percept and a rule table"
+    dogru: 2
     aciklama: "The rule table gives an action for every percept; it does not look ahead."
   - soru: "Why may an agent following the right hand rule miss the shortest path?"
     secenekler:
+      - It walks through walls and leaves the edge of the map
       - "It follows the wall, so it also walks into dead ends"
-      - "It walks through walls"
-      - "It always turns left"
-    dogru: 0
+      - It chooses to turn left at every junction
+    dogru: 1
     aciklama: "The agent follows the wall; it enters every dead end the wall goes into."
 kaynaklar:
   - eser: "Russell and Norvig, Artificial Intelligence: A Modern Approach, 4th edition, Pearson, 2020"

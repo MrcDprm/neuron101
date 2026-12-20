@@ -63,23 +63,23 @@ sorular:
   - soru: "Why is the step function unfit for gradient learning?"
     secenekler:
       - "Its derivative is zero everywhere"
-      - "It is very slow to compute"
-      - "It gives negative values"
+      - It takes too much time to compute
+      - Its output also drops to negative values
     dogru: 0
     aciklama: "With a zero derivative there is no information about which way to change the weights."
   - soru: "Why is ReLU liked in hidden layers?"
     secenekler:
       - "Its derivative is 1 for positive z, so gradients do not vanish"
-      - "Its output is always between 0 and 1"
-      - "It never gives zero"
+      - Its output is always between 0 and 1, so it reads as a probability
+      - It never outputs zero, so every neuron fires for every input
     dogru: 0
     aciklama: "The sigmoid's derivative is small, so multiplied across layers the gradient fades; with ReLU it does not."
   - soru: "How does tanh differ from the sigmoid?"
     secenekler:
+      - Its derivative is 1 at every point, so gradients keep their size
+      - It is shaped like a step and gives only −1 or 1
       - "Its output is between −1 and 1 and centred on zero"
-      - "Its derivative is always 1"
-      - "It is shaped like a step"
-    dogru: 0
+    dogru: 2
     aciklama: "tanh(z) = 2σ(2z) − 1; the same shape, shifted and stretched around zero."
 kaynaklar:
   - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"

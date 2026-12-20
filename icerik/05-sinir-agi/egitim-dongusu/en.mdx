@@ -69,24 +69,24 @@ cozumluSoru:
 sorular:
   - soru: "What is an epoch?"
     secenekler:
+      - Passing the data through a single layer of the network
       - "One pass of all the training data through the network"
-      - "The update of a single weight"
-      - "One layer of the network"
-    dogru: 0
+      - One update of the weights made with a single training example
+    dogru: 1
     aciklama: "Even when the data is split into batches, an epoch ends once every batch has been seen."
   - soru: "Why does training with the same network and data sometimes get stuck?"
     secenekler:
+      - The loss function is picked again at random for every run
       - "The random start can lead the network into a different local valley"
-      - "Backpropagation sometimes finds the wrong derivative"
-      - "The loss function changes every time"
-    dogru: 0
+      - Backpropagation sometimes computes the derivatives with the wrong sign
+    dogru: 1
     aciklama: "The loss surface has many valleys; where you start affects where you end up."
   - soru: "In what order do the four steps of the training loop run?"
     secenekler:
-      - "Forward, loss, backward, update"
       - "Backward, forward, update, loss"
       - "Update, loss, forward, backward"
-    dogru: 0
+      - "Forward, loss, backward, update"
+    dogru: 2
     aciklama: "The gradient needs the loss, the loss needs the prediction, and the update uses the gradient."
 kaynaklar:
   - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"

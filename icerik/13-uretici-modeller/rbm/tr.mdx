@@ -73,24 +73,24 @@ cozumluSoru:
 sorular:
   - soru: "RBM'deki kısıt nedir?"
     secenekler:
+      - Ağırlıklar yalnızca sıfırdan büyük değerler alabilir
+      - Aynı anda yalnızca bir gizli birim açık olabilir
       - "Aynı katmandaki birimler birbirine bağlı değildir"
-      - "Ağırlıklar yalnızca pozitif olabilir"
-      - "Yalnızca bir gizli birim açık olabilir"
-    dogru: 0
+    dogru: 2
     aciklama: "Bu kısıt sayesinde görünür birimler bilinince gizli birimler birbirinden bağımsızdır ve hepsi aynı anda örneklenir."
   - soru: "Contrastive divergence neyin yerine geçer?"
     secenekler:
       - "Modelin kendi dağılımından uzun bir zincirle örnek almanın"
-      - "Geri yayılımın zincir kuralının"
-      - "Etiketli verinin"
+      - Geri yayılımda gradyanı katman katman taşıyan zincir kuralının
+      - Eğitim için gereken elle etiketlenmiş verinin
     dogru: 0
     aciklama: "Gradyanın ikinci terimi model dağılımından örnek ister; CD-1 bunu veriden başlayan tek adımlık bir zincirle yaklaştırır."
   - soru: "Serbest enerjisi düşük bir görüntü için ne söylenebilir?"
     secenekler:
+      - Görüntüde neredeyse hiç mürekkep yoktur
       - "Model ona yüksek olasılık verir"
-      - "Model onu hiç görmemiştir"
-      - "Görüntüde mürekkep yoktur"
-    dogru: 0
+      - Model onu eğitimde hiç görmemiştir
+    dogru: 1
     aciklama: "Olasılık exp(−F) ile orantılıdır; enerji düştükçe olasılık artar."
 kaynaklar:
   - eser: "Hinton, Neural Computation, 2002"

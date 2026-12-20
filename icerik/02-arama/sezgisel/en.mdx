@@ -47,22 +47,22 @@ sorular:
     secenekler:
       - "Only the estimate left to the goal, h"
       - "Only the cost so far, g"
-      - "The sum of both"
+      - The sum of the cost so far and the estimate, g + h
     dogru: 0
     aciklama: "It forgets the past; that is why it is fast but can pick expensive paths."
   - soru: "Which property should a good heuristic have?"
     secenekler:
-      - "It should never exceed the real cost"
-      - "It should always be zero"
       - "It should be random"
-    dogru: 0
+      - "It should never exceed the real cost"
+      - It should always be larger than the real cost
+    dogru: 1
     aciklama: "An estimate that never exceeds the real cost, an optimistic one, guarantees that A* finds the cheapest path."
   - soru: "If the heuristic is 0 everywhere, what does greedy search look like?"
     secenekler:
-      - "Every choice is equal and it follows the order of insertion"
-      - "It turns into A*"
-      - "It never moves"
-    dogru: 0
+      - It gets stuck at the start node and never moves on
+      - It turns into A* and guarantees the cheapest path
+      - All choices tie and it follows the insertion order
+    dogru: 2
     aciklama: "If the estimate says nothing, the choice is left to the order alone."
 kaynaklar:
   - eser: "Russell and Norvig, Artificial Intelligence: A Modern Approach, 4th edition, Pearson, 2020"

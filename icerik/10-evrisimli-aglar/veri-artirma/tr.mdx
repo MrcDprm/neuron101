@@ -94,16 +94,16 @@ sorular:
   - soru: "Bir dönüşümün veri artırmada kullanılabilmesi için hangi şart gerekir?"
     secenekler:
       - "Dönüşümden sonra etiket aynı kalmalı"
-      - "Dönüşüm görüntünün boyunu değiştirmemeli"
       - "Dönüşüm geri alınabilir olmalı"
+      - Dönüşüm görüntünün enini ve boyunu değiştirmemeli
     dogru: 0
     aciklama: "Ağa dönüşmüş görüntü aynı etiketle verilir. Etiketi değiştiren dönüşüm ağa yanlış bilgi öğretir."
   - soru: "Rakam tanıyan bir ağda yatay çevirme neden kullanılmaz?"
     secenekler:
-      - "Çevrilmiş rakam başka bir şekle döner ve etiketi bozulur"
-      - "Çevirme hesap olarak çok pahalıdır"
+      - Çevirme her eğitim adımında hesabı çok pahalı hale getirir
       - "Evrişim katmanları çevrilmiş görüntüyü işleyemez"
-    dogru: 0
+      - "Çevrilmiş rakam başka bir şekle döner ve etiketi bozulur"
+    dogru: 2
     aciklama: "Ters 2 bir 2 değildir. Kedi fotoğrafında ise aynalanmış kedi yine kedidir, orada çevirme güvenlidir."
   - soru: "Veri artırma ne zaman uygulanır?"
     secenekler:
@@ -114,10 +114,10 @@ sorular:
     aciklama: "Her epokta yeni rastgele kopyalar üretilir. Deneme görüntüleri olduğu gibi kalır ki ölçüm gerçek veriyi yansıtsın."
   - soru: "Artırmalı ağ 40 derece döndürülmüş rakamlarda neden çok daha iyi?"
     secenekler:
+      - "Deneme rakamları onun için düzeltildi"
       - "Eğitimde döndürülmüş rakamlar gördü"
       - "Daha fazla parametresi var"
-      - "Deneme rakamları onun için düzeltildi"
-    dogru: 0
+    dogru: 1
     aciklama: "İki ağın mimarisi ve eğitim rakamları aynı; tek fark artırmalı ağın her yığında rastgele döndürülmüş kopyalar görmesi."
 kaynaklar:
   - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"

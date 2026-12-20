@@ -84,10 +84,10 @@ cozumluSoru:
 sorular:
   - soru: "PCA'dan önce özellikler neden standartlaştırılır?"
     secenekler:
-      - "Birimi farklı özelliklerden sayıları büyük olan, yayılımı tek başına belirlemesin diye"
-      - "Günlerin sayısı azalsın diye"
-      - "Etiketler hesaba katılsın diye"
-    dogru: 0
+      - Gün sayısı azalsın, kovaryans matrisi daha çabuk hesaplansın diye
+      - Etiketler de bileşenlerin hesabına katılabilsin diye
+      - Sayıları büyük olan özellik yayılımı tek başına belirlemesin diye
+    dogru: 2
     aciklama: "Varyans birime bağlıdır. Satış adetle, sıcaklık dereceyle ölçülünce sayıları büyük olan özelliğin varyansı da büyük çıkar ve PC1 ona yönelir. Standartlaştırma iki özelliğin de varyansını 1 yapar."
   - soru: "Birinci temel bileşen hangi yöndür?"
     secenekler:
@@ -98,17 +98,17 @@ sorular:
     aciklama: "PC1, izdüşümlerin varyansını en büyük yapan yöndür. Aynı yön, noktaların doğruya dik uzaklıklarının kareleri toplamını en küçük yapar. Regresyon doğrusu ise dikey hataları küçültür ve bir özelliği ötekinden tahmin eder; iki doğru genelde farklıdır."
   - soru: "Kovaryans matrisinin özdeğerleri neyi gösterir?"
     secenekler:
-      - "Özelliklerin ortalamalarını"
-      - "Her temel bileşen yönündeki varyansı"
+      - Özelliklerin ortalamalarını, her eksen için bir tane
       - "Kaç bileşen tutulması gerektiğini kesin olarak"
-    dogru: 1
+      - "Her temel bileşen yönündeki varyansı"
+    dogru: 2
     aciklama: "Bir özvektör yönündeki izdüşümlerin varyansı o özvektörün özdeğeridir. Özdeğerlerin toplamı özelliklerin varyanslarının toplamına eşittir; her özdeğerin bu toplamdaki payı, bileşenin açıkladığı orandır."
   - soru: "PC1 varyansın yüzde 99'unu açıklıyorsa veriyi yalnızca PC1'le anlatmak neyi kaybettirir?"
     secenekler:
-      - "Günlerin yarısını"
-      - "PC2 yönündeki küçük sapmaları"
       - "Sıcaklık özelliğini tamamen"
-    dogru: 1
+      - Günlerin yarısını, PC1'e uymayanları
+      - "PC2 yönündeki küçük sapmaları"
+    dogru: 2
     aciklama: "Her gün PC1 üzerindeki yeriyle anlatılır, PC2 yönündeki sapması atılır. Bu sapmalar varyansın yalnızca yüzde 1'ini taşıdığı için kayıp küçüktür. İki özellik de PC1'in içinde yer almaya devam eder."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

@@ -85,10 +85,10 @@ cozumluSoru:
 sorular:
   - soru: "What sets an agent apart from a single tool call?"
     secenekler:
-      - "It picks each step from earlier results"
       - "An agent is a larger and more capable model"
+      - "It picks each step from earlier results"
       - "An agent must call all its tools at the same time"
-    dogru: 0
+    dogru: 1
     aciklama: "The tools and the loop are the same; the difference is the number of steps and that the order is not written out beforehand. The model picks the next step from the result of the previous one."
   - soru: "Why is there a step limit?"
     secenekler:
@@ -99,17 +99,17 @@ sorular:
     aciklama: "Every step is a separate request and the history grows at each step. Without a limit, a model that calls the same tool again and again could use up the budget."
   - soru: "A customer wants to return an undelivered order. What is right?"
     secenekler:
+      - "Open the return first, then check the order's status"
       - "Check the order, open no return, say why"
       - "Say the return was opened without looking at the order"
-      - "Open the return first, then check the order's status"
-    dogru: 0
+    dogru: 1
     aciklama: "The success check looks at both the shop's final state and the answer: no return should be opened, and the answer should say the order has not been delivered yet."
   - soru: "Why does a mistake in the first step of a multi-step task matter?"
     secenekler:
-      - "Later steps are built on its result"
-      - "The model forgets the first step in later steps"
       - "The first step uses the most tokens of the task"
-    dogru: 0
+      - "The model forgets the first step in later steps"
+      - "Later steps are built on its result"
+    dogru: 2
     aciklama: "A loop that starts with a wrong order number carries on with the wrong order's details at every later step."
 kaynaklar:
   - eser: "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models, ICLR, 2023"

@@ -94,29 +94,29 @@ sorular:
   - soru: "Sigmoid kullanan derin bir ağda ilk katmanlar neden yavaş öğrenir?"
     secenekler:
       - "Sigmoidin eğimi en çok 0,25 olduğu için hata her katmanda küçülür"
-      - "Sigmoid negatif değer üretemediği için"
-      - "İlk katmanlarda daha az nöron olduğu için"
+      - İlk katmanlarda daha az nöron olduğu için güncellemeler küçük kalır
+      - Sigmoid negatif değer üretemediği için hata her katmanda sıfırlanır
     dogru: 0
     aciklama: "Geri yayılımda hata her katmanda w · σ′(z) ile çarpılır. σ′ en çok 0,25 olduğundan ağırlıklar büyük değilse çarpan 1'in altında kalır; katman sayısı kadar çarpım ilk katmanların gradyanını sıfıra yaklaştırır."
   - soru: "Her katmanda tek ReLU nöronu olan bir zincirde bütün ağırlıklar 2 ve nöronlar pozitif bölgede. Hata 5 katman geriye gidince kaç katına çıkar?"
     secenekler:
+      - "Değişmez"
       - "10"
       - "32"
-      - "Değişmez"
-    dogru: 1
+    dogru: 2
     aciklama: "ReLU'nun eğimi pozitif tarafta 1'dir, yani her katmanın çarpanı yalnızca w = 2. Beş katmanda 2⁵ = 32 katına çıkar: gradyan patlar."
   - soru: "Ağırlıkları büyütmek sigmoidli bir zincirde kaybolan gradyanı çözer mi?"
     secenekler:
-      - "Evet, w büyüdükçe çarpan hep büyür"
       - "Hayır, z büyüdükçe sigmoid doyar ve eğimi küçülür"
-      - "Evet, ama yalnızca son katmanda"
-    dogru: 1
+      - Evet, ama yalnızca son katmanın gradyanı için geçerlidir
+      - Evet, w büyüdükçe w · σ′ çarpanı da büyüyüp 1'i aşar
+    dogru: 0
     aciklama: "w · σ′(w · a) çarpanında w büyürken σ′ hızla küçülür, çünkü nöron doyar. Çarpan en iyi durumda bile 1'in çok altında kalır."
   - soru: "Patlayan gradyanın eğitimdeki belirtisi hangisidir?"
     secenekler:
-      - "Kayıp düzenli ve yavaş azalır"
+      - Kayıp düzenli ve yavaş azalır, eğri pürüzsüz kalır
       - "Kayıp zıplar ya da sonsuz olur, ağırlıklar çok büyür"
-      - "İlk katmanların ağırlıkları hiç değişmez"
+      - İlk katmanların ağırlıkları eğitim boyunca hiç değişmez
     dogru: 1
     aciklama: "Gradyan çok büyükse tek bir adım ağırlıkları çok uzağa taşır; kayıp düşmek yerine zıplar, sayılar taşarak NaN olabilir. Hiç değişmeyen ilk katmanlar ise kaybolan gradyanın belirtisidir."
 kaynaklar:

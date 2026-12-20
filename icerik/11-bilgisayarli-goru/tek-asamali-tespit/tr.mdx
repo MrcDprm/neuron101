@@ -122,38 +122,38 @@ cozumluSoru:
 sorular:
   - soru: "Bu ağın çıktısında her hücre için kaç sayı var?"
     secenekler:
-      - "15"
       - "10"
+      - "15"
       - "4"
-    dogru: 0
+    dogru: 1
     aciklama: "Nesne olasılığı, kutunun dört sayısı ve 10 sınıf olasılığı: 1 + 4 + 10 = 15."
   - soru: "Bir rakamdan hangi hücre sorumludur?"
     secenekler:
+      - Rakamın piksellerinin en çok bulunduğu hücre
       - "Rakamın kutusunun merkezinin düştüğü hücre"
-      - "Rakamın en çok pikselinin bulunduğu hücre"
       - "Kutunun sol üst köşesinin düştüğü hücre"
-    dogru: 0
+    dogru: 1
     aciklama: "Eğitimde kutu ve sınıf yalnızca merkezin düştüğü hücreye öğretildi."
   - soru: "Bir hücrenin güveni nasıl hesaplanır?"
     secenekler:
-      - "Nesne olasılığı × en büyük sınıf olasılığı"
       - "Nesne olasılığı + en büyük sınıf olasılığı"
       - "Yalnızca nesne olasılığı"
-    dogru: 0
+      - "Nesne olasılığı × en büyük sınıf olasılığı"
+    dogru: 2
     aciklama: "Hücrede bir nesne olması ve onun bu sınıftan olması birlikte gerekir; iki olasılık çarpılır."
   - soru: "Tek aşamalı yolu iki aşamalıdan ayıran temel fark nedir?"
     secenekler:
-      - "Öneri aşaması yoktur, ağ görüntüye bir kez bakar"
-      - "NMS kullanmaz"
-      - "Sınıflandırma yapmaz"
+      - "Öneri aşaması yoktur, tek bakışta biter"
+      - Sınıflandırma yapmaz, yalnızca kutu bulur
+      - NMS kullanmaz, kutuları ayıklamadan verir
     dogru: 0
     aciklama: "Tek aşamalı dedektörler de NMS kullanır ve sınıf verir. Fark, önerilerin ayrı ayrı sınıflanmamasıdır."
   - soru: "İki rakamın merkezi aynı hücreye düşerse bu ağ ne yapabilir?"
     secenekler:
-      - "Yalnızca birini verebilir"
-      - "İkisini de verir"
+      - İkisini de ayrı kutularla verir
       - "İkisini de kesin kaçırır"
-    dogru: 0
+      - "Yalnızca birini verebilir"
+    dogru: 2
     aciklama: "Her hücre tek kutu verir. YOLO'nun sonraki sürümleri hücre başına birden çok kutu ve anchor ile bu sorunu azalttı."
 kaynaklar:
   - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"

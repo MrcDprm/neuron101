@@ -46,22 +46,22 @@ sorular:
   - soru: "Which structure does DFS keep the waiting cells in?"
     secenekler:
       - "A queue"
-      - "A stack"
       - "A sorted list"
-    dogru: 1
+      - "A stack"
+    dogru: 2
     aciklama: "Last in, first out; the search goes to the bottom of one branch."
   - soru: "Does DFS guarantee the shortest path?"
     secenekler:
-      - "Yes"
       - "No"
-    dogru: 1
+      - Yes, always
+    dogru: 0
     aciklama: "It stops at the first path it finds. On an open map it can find a winding path."
   - soru: "What is the advantage of DFS over BFS?"
     secenekler:
-      - "It is always faster"
-      - "It usually uses far less memory"
+      - It finds the cheapest path on maps with mud
       - "It always finds the shortest path"
-    dogru: 1
+      - "It usually uses far less memory"
+    dogru: 2
     aciklama: "It only keeps the current branch and its siblings; BFS keeps a whole layer."
 kaynaklar:
   - eser: "Russell and Norvig, Artificial Intelligence: A Modern Approach, 4th edition, Pearson, 2020"

@@ -95,23 +95,23 @@ sorular:
   - soru: "NMS'in bir turunda hangi kutu kesin tutulur?"
     secenekler:
       - "Listede güveni en yüksek olan"
-      - "En büyük kutu"
-      - "Gerçek kutuya en yakın olan"
+      - Alanı en büyük olan kutu
+      - Gerçek kutuyla IoU'su en yüksek olan
     dogru: 0
     aciklama: "Çalışma anında gerçek kutu bilinmez. NMS yalnızca güvene ve kutuların birbiriyle IoU'suna bakar."
   - soru: "IoU eşiği çok büyük seçilirse ne olur?"
     secenekler:
+      - "Hiç kutu kalmaz"
       - "Aynı nesneye birden çok kutu kalır"
       - "Yan yana iki nesneden biri silinir"
-      - "Hiç kutu kalmaz"
-    dogru: 0
+    dogru: 1
     aciklama: "Komşu hücrelerin kutuları birbirine tam binmez; IoU'ları eşiği geçmediği için elenmezler."
   - soru: "IoU eşiği çok küçük seçilirse hangi hata artar?"
     secenekler:
+      - Güveni düşük kutular da elenmeden sonuçta kalır
       - "Birbirine yakın iki ayrı nesneden biri silinir"
-      - "Aynı nesneye iki kutu kalır"
-      - "Güveni düşük kutular tutulur"
-    dogru: 0
+      - Aynı nesnenin üstünde birden çok kutu kalır
+    dogru: 1
     aciklama: "Az örtüşen kutular bile aynı nesne sayılır; kalabalıkta komşu nesnenin kutusu da elenir."
   - soru: "NMS bir dedektörün kaçırdığı nesneyi bulabilir mi?"
     secenekler:

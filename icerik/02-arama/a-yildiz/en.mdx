@@ -45,23 +45,23 @@ cozumluSoru:
 sorular:
   - soru: "Which value does A* choose by?"
     secenekler:
-      - "g"
-      - "h"
       - "g + h"
-    dogru: 2
+      - Only h
+      - Only g
+    dogru: 0
     aciklama: "It weighs the cost of getting here together with the estimate left to the goal."
   - soru: "If h is 0 everywhere, what does A* become?"
     secenekler:
       - "Uniform cost search"
-      - "DFS"
-      - "Greedy search"
+      - Greedy best-first search
+      - Depth-first search
     dogru: 0
     aciklama: "f = g; A* behaves like uniform cost."
   - soru: "When does A* guarantee the cheapest path?"
     secenekler:
       - "When the heuristic never exceeds the real cost"
-      - "Always"
-      - "Never"
+      - When the heuristic orders the nodes at random
+      - When the heuristic is larger than the real cost
     dogru: 0
     aciklama: "An optimistic estimate makes sure the cheapest path is never left behind for no reason."
 kaynaklar:

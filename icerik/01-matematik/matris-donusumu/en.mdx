@@ -64,23 +64,23 @@ sorular:
   - soru: What does the first column of a matrix show?
     secenekler:
       - Where the unit arrow i goes
-      - The determinant of the matrix
-      - The angle the plane rotates by
+      - The clockwise angle the plane rotates by
+      - How much the matrix scales the area
     dogru: 0
     aciklama: Multiplying the matrix by i = (1, 0) gives the first column. So the first column is the new place of i.
   - soru: What does a matrix with determinant zero do?
     secenekler:
       - It squashes the plane onto a line or a point
-      - It changes nothing
-      - It doubles the plane
+      - It doubles the area of the plane
+      - It leaves every point of the plane where it was
     dogru: 0
     aciklama: The area drops to zero; the plane is squashed onto a line. The squashed information cannot be brought back.
   - soru: "What does the matrix [[1, 0], [0, 1]] do?"
     secenekler:
+      - It sends everything to zero
       - It leaves everything in place
       - It rotates everything by 90 degrees
-      - It sends everything to zero
-    dogru: 0
+    dogru: 1
     aciklama: This is the identity matrix. i and j stay where they are, so every point on the plane stays too.
 kaynaklar:
   - eser: Deisenroth, Faisal and Ong, Mathematics for Machine Learning, Cambridge University Press, 2020

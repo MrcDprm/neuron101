@@ -63,8 +63,8 @@ sorular:
   - soru: "How many different values can an 8-bit grayscale pixel have?"
     secenekler:
       - "256"
-      - "8"
       - "255"
+      - "8"
     dogru: 0
     aciklama: "8 bits hold 2⁸ = 256 values: from 0 to 255."
   - soru: "What happens as the row number grows in an image?"
@@ -76,10 +76,10 @@ sorular:
     aciklama: "Row 0 is at the top. This is the opposite of the y axis in plots."
   - soru: "Why does the strawberry scoop look light in the red channel?"
     secenekler:
-      - "Its pixels carry a lot of red light, so their numbers in the red channel are large"
-      - "The red channel shows everything light"
-      - "The scoop is at the top of the image"
-    dogru: 0
+      - The scoop is near the top, and the top rows are drawn lighter
+      - The red channel draws every pixel light, no matter what its color may be
+      - Its pixels carry a lot of red, so their red channel numbers are large
+    dogru: 2
     aciklama: "Each channel is the amount of one color; a large number is drawn as a light tone."
 kaynaklar:
   - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"

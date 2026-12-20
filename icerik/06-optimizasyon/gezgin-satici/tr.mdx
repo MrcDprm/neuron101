@@ -75,24 +75,24 @@ cozumluSoru:
 sorular:
   - soru: 5 ilde ilk il sabit kalınca kaç farklı tur vardır?
     secenekler:
-      - "12"
       - "24"
       - "120"
-    dogru: 0
+      - "12"
+    dogru: 2
     aciklama: Kalan 4 il 4! = 24 sırayla gezilir, her tur iki yönde sayıldığı için 12 farklı tur kalır.
   - soru: En yakın komşu neden en kısa turu garanti etmez?
     secenekler:
-      - Rastgele sayı kullandığı için
-      - Her adımda yalnızca o anki en yakın ile bakar, sonraki adımların bedelini hesaba katmaz
-      - Uzaklıkları yaklaşık ölçtüğü için
-    dogru: 1
+      - O an en yakını seçip sonrasının bedelini düşünmediği için
+      - İller arası uzaklıkları yuvarlayarak yaklaşık hesapladığı için
+      - Her çalıştırmada başlangıç ilini rastgele seçtiği için
+    dogru: 0
     aciklama: Açgözlü bir seçim o an kazandırır ama sona kalan illeri uzağa bırakabilir.
   - soru: 2-opt durduğunda tur için ne söylenebilir?
     secenekler:
-      - Kesinlikle en kısa turdur
-      - Hiçbir iki kenar değişikliği onu kısaltmaz, ama daha kısa bir tur olabilir
-      - Turda birbirini kesen kenarlar kalır
-    dogru: 1
+      - Turda hala birbirini kesen kenarlar kalabilir, onlar ayrıca düzeltilir
+      - Bütün olası turlar arasında kesinlikle en kısa olanıdır
+      - Hiçbir iki kenar değişimi onu kısaltmaz, ama daha kısası olabilir
+    dogru: 2
     aciklama: 2-opt bir yerel aramadır. Durduğu tur yerel bir en iyidir; Erzurum'dan başlayınca bunu sahnede görebilirsin.
 kaynaklar:
   - eser: "Croes, A method for solving traveling-salesman problems, Operations Research 6(6), 1958"

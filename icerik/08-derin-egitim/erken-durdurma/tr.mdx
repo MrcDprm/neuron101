@@ -68,24 +68,24 @@ cozumluSoru:
 sorular:
   - soru: "Erken durdurma hangi kayba bakar?"
     secenekler:
-      - "Eğitim kaybına"
+      - Test verisindeki kayba
+      - Eğitim verisindeki kayba
       - "Doğrulama kaybına"
-      - "Test kaybına"
-    dogru: 1
+    dogru: 2
     aciklama: "Eğitim kaybı neredeyse hep iner; ezberi gösteren doğrulama kaybıdır. Test verisine ancak en sonda bakılır."
   - soru: "Sabır çok kısa seçilirse ne olabilir?"
     secenekler:
+      - En iyi epoğun ağırlıkları kaydedilmeden kaybolur
       - "Eğitim, doğrulama kaybının geçici bir yükselişinde durur"
-      - "Ağ daha çok ezberler"
-      - "En iyi ağırlıklar kaybolur"
-    dogru: 0
+      - Ağ daha uzun eğitilir ve eğitim verisini daha çok ezberler
+    dogru: 1
     aciklama: "Doğrulama kaybı özellikle ilk epoklarda inişli çıkışlıdır. Kısa sabır küçük bir tümseği dibin bittiği yer sanabilir."
   - soru: "Eğitim durunca neden en iyi epoğun ağırlıkları kullanılır?"
     secenekler:
-      - "Son ağırlıklar kaydedilemez"
       - "Son epoklarda doğrulama kaybı iyileşmedi"
       - "Adam son epoklarda ağırlıkları sıfırlar"
-    dogru: 1
+      - Son epoğun ağırlıkları diske kaydedilemez
+    dogru: 0
     aciklama: "Durma anındaki ağırlıklar en iyisinden sabır kadar epok sonraki ağırlıklardır ve bu sürede ağ ezberlemeye devam etmiştir."
 kaynaklar:
   - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"

@@ -68,21 +68,21 @@ sorular:
     secenekler:
       - The belief before the evidence
       - The belief after the evidence
-      - The evidence itself
+      - The chance of seeing the evidence
     dogru: 0
     aciklama: P(A) is the prior. When evidence B arrives it is updated to P(A | B).
   - soru: If the disease becomes rarer, what does a positive test mean?
     secenekler:
-      - The chance of being sick rises
+      - The chance of being sick stays the same
       - The chance of being sick falls
-      - Nothing changes
+      - The chance of being sick rises
     dogru: 1
     aciklama: The red area shrinks while the blue area stays almost the same; the ratio gets smaller.
   - soru: Are P(positive | sick) and P(sick | positive) the same?
     secenekler:
-      - "Yes"
       - No, reversing the condition changes the result
-    dogru: 1
+      - Yes, both are the probability of the same two events
+    dogru: 0
     aciklama: The first is the sensitivity of the test, the second is the chance that someone who tests positive is sick. Bayes' theorem turns one into the other.
 kaynaklar:
   - eser: Deisenroth, Faisal and Ong, Mathematics for Machine Learning, Cambridge University Press, 2020

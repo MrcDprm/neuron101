@@ -78,23 +78,23 @@ cozumluSoru:
 sorular:
   - soru: "What is a neuron's bias b for?"
     secenekler:
+      - To switch the activation function off when needed
       - "To shift the output even when the inputs are zero"
-      - "To count the inputs"
-      - "To switch off the activation"
-    dogru: 0
+      - To count the inputs and add that number to the sum
+    dogru: 1
     aciklama: "Without b, z is always 0 when all inputs are 0; b shifts the threshold."
   - soru: "What does a negative weight mean?"
     secenekler:
       - "As that input grows, the output shrinks"
-      - "That input is ignored"
-      - "The neuron is broken"
+      - The neuron is broken and the weight must be reset
+      - That input is left out of the calculation
     dogru: 0
     aciklama: "An input with a negative weight lowers the sum; as it rises, the neuron is less likely to fire."
   - soru: "What would happen without an activation function?"
     secenekler:
       - "The neuron would only compute a linear sum"
-      - "The neuron would not work"
-      - "The output would always be 1"
+      - The neuron could not produce an output at all
+      - The output would be 1 regardless of the inputs
     dogru: 0
     aciklama: "Stacked linear units stay linear; the activation gives the network the power to draw curved boundaries."
 kaynaklar:

@@ -100,22 +100,22 @@ sorular:
   - soru: "What does an addition node do with the incoming derivative in the backward pass?"
     secenekler:
       - "Passes it unchanged to both inputs"
-      - "Splits it in half"
-      - "Sets it to zero"
+      - Multiplies it by the inputs before passing it
+      - Splits it in half, sending each input one half
     dogru: 0
     aciklama: "For z = u + b, ∂z/∂u = ∂z/∂b = 1."
   - soru: "In the node u = w · x, what is ∂u/∂w?"
     secenekler:
+      - "1"
       - "x"
       - "w"
-      - "1"
-    dogru: 0
+    dogru: 1
     aciklama: "In a multiplication the derivative with respect to each input is the other input's value."
   - soru: "How is the chain rule applied on the graph?"
     secenekler:
-      - "From the end to the start, multiplying the incoming derivative by each node's local derivative"
-      - "From the start to the end, adding the values"
+      - From the end, multiplying the incoming derivative by each local one
       - "By trying the derivative numerically again at each node"
+      - From the start to the end, adding each node value to the one before it
     dogru: 0
     aciklama: "Each node knows only its local derivative; the products build up into the derivative of the loss with respect to every input."
 kaynaklar:

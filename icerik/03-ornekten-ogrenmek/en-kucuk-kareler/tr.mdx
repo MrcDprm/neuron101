@@ -72,24 +72,24 @@ cozumluSoru:
 sorular:
   - soru: "En küçük kareler doğrusu her zaman hangi noktadan geçer?"
     secenekler:
+      - "En büyük değerli noktadan"
       - "Başlangıç noktasından, (0, 0)"
       - "Ortalama noktasından, (x̄, ȳ)"
-      - "En büyük değerli noktadan"
-    dogru: 1
+    dogru: 2
     aciklama: "b = ȳ − w · x̄ olduğu için x = x̄ iken tahmin tam ȳ olur."
   - soru: "Sxy negatifse doğru nasıl olur?"
     secenekler:
-      - "Sağa doğru iner"
-      - "Sağa doğru yükselir"
       - "Yatay olur"
-    dogru: 0
+      - "Sağa doğru yükselir"
+      - "Sağa doğru iner"
+    dogru: 2
     aciklama: "w = Sxy / Sxx ve Sxx her zaman artıdır. Sxy negatifse eğim de negatiftir."
   - soru: "Gradyan inişi varken en küçük kareler neden öğrenilir?"
     secenekler:
-      - "Daha yavaş olduğu için"
-      - "Doğrusal regresyonda sonucu tek adımda ve kesin verdiği için"
-      - "Her modelde çalıştığı için"
-    dogru: 1
+      - Doğrusal regresyonu tek adımda çözdüğü için
+      - Her modelde, büyük sinir ağlarında da çalıştığı için
+      - Gradyan inişinden daha fazla adım gerektirdiği için
+    dogru: 0
     aciklama: "Kapalı biçimli çözüm deneme gerektirmez. Ama yalnızca bazı modellerde vardır; büyük modellerde gradyan inişi kullanılır."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

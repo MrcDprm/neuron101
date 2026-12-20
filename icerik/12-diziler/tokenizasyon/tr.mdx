@@ -141,29 +141,29 @@ sorular:
   - soru: "Türkçe ç harfi UTF-8'de kaç bayttır?"
     secenekler:
       - "2"
-      - "1"
       - "4"
+      - "1"
     dogru: 0
     aciklama: "İngilizce alfabenin dışındaki Latin harfleri UTF-8'de iki bayttır: ç, C3 ve A7 baytlarıyla yazılır."
   - soru: "BPE eğitimi her adımda hangi çifti birleştirir?"
     secenekler:
       - "Eğitim metninde en sık yan yana duran çifti"
-      - "Alfabede ilk gelen çifti"
-      - "Cümlenin ilk iki baytını"
+      - Her cümlenin ilk iki baytından oluşan çifti
+      - Alfabede en önce gelen iki harften oluşan çifti
     dogru: 0
     aciklama: "Her turda bütün yan yana çiftler sayılır ve en sık olanı yeni bir token olur. Sayım bir sonraki turda yeniden yapılır."
   - soru: "Kelime düzeyinde tokenizasyonun Türkçedeki sorunu nedir?"
     secenekler:
-      - "Her ekli biçim ayrı kelime olur, sözlük büyür ve görülmemiş biçimler tanınmaz"
-      - "Türkçe harfler ikiye bölünür"
-      - "Cümleler çok uzun diziler olur"
+      - Her ekli biçim ayrı kelime olur, sözlük büyür, yeni biçimler tanınmaz
+      - Türkçe harfler iki bayt olduğu için her harf iki tokena bölünür
+      - Ekler kelimeden ayrılmadığı için cümleler çok uzun token dizilerine dönüşür
     dogru: 0
     aciklama: "kedi, kediler ve kediyi üç ayrı numara alır ve aralarında bağ yoktur. BPE aynı kökü ve aynı eki ortak token yaparak bunu çözer."
   - soru: "Gerçek tokenizer'lar Türkçe metni neden İngilizceden daha çok tokena böler?"
     secenekler:
-      - "Eğitim metinlerinin çoğu İngilizce olduğu için birleştirmeler İngilizce parçalara gider"
-      - "Türkçede daha az harf olduğu için"
-      - "Türkçe cümleler her zaman daha çok kelime olduğu için"
+      - Eğitim metni çoğunlukla İngilizce, birleştirmeler o parçalara gider
+      - Türkçe cümleler aynı anlam için İngilizceden daha çok kelimeyle yazıldığı için
+      - Türkçe alfabede daha az harf olduğu için kelimeler bölünür
     dogru: 0
     aciklama: "Birleştirmeler eğitim metnindeki sıklığa göre seçilir. Türkçe ekler ve harfler o metinde seyrek olduğu için Türkçe kelimeler küçük parçalarda kalır."
 kaynaklar:

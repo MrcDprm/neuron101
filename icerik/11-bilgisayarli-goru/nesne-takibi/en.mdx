@@ -111,10 +111,10 @@ cozumluSoru:
 sorular:
   - soru: "If a digit stays behind another digit for two frames, what does the Kalman tracker do?"
     secenekler:
-      - "It moves the track on with the prediction, and the ellipse grows every frame"
-      - "It deletes the track right away"
-      - "It freezes the track at its last position"
-    dogru: 0
+      - It freezes the track at its last position, and the ellipse stays
+      - It deletes the track at once and opens a new one when the digit returns
+      - It moves the track on by prediction, and the ellipse grows each frame
+    dogru: 2
     aciklama: "In a frame without a measurement only the prediction step runs: the position moves by the velocity and P grows. If no measurement arrives for more than a few frames, the track is deleted."
   - soru: "With which cost are predicted boxes matched to new detections?"
     secenekler:
@@ -126,16 +126,16 @@ sorular:
   - soru: "What happens to the Kalman gain when the measurement noise r grows?"
     secenekler:
       - "It shrinks, and the prediction is trusted more"
-      - "It grows, and the measurement is trusted more"
-      - "It does not change"
+      - It grows, and the measurement is trusted much more
+      - It stays the same, r does not affect it
     dogru: 0
     aciklama: "In one dimension K = P⁻ / (P⁻ + r): as r grows K shrinks and the corrected position stays close to the prediction."
   - soru: "When is the constant velocity model most wrong?"
     secenekler:
+      - When the object walks at the same speed in a straight line
+      - When the object stands still and does not move at all
       - "When the object stops suddenly or changes direction"
-      - "When the object walks at the same speed"
-      - "When the object does not move at all"
-    dogru: 0
+    dogru: 2
     aciklama: "The model predicts the next position from the last velocity. When the 4 stops suddenly the filter carries it forward for a few frames; if the noise is large too, the predicted box can lose the measurement."
 kaynaklar:
   - eser: "Bewley, Ge, Ott, Ramos and Upcroft, Simple Online and Realtime Tracking, ICIP, 2016"

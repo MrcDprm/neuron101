@@ -68,24 +68,24 @@ cozumluSoru:
 sorular:
   - soru: "What happens if the learning rate is too small?"
     secenekler:
-      - "The loss blows up"
+      - The loss grows at every step and blows up
       - "Training moves very slowly"
       - "The model never changes"
     dogru: 1
     aciklama: "Each step is short; reaching the bottom takes many steps."
   - soru: "If the loss grows during training, what is the first suspect?"
     secenekler:
+      - "The learning rate is too small"
       - "The learning rate is too large"
       - "There is too much data"
-      - "The learning rate is too small"
-    dogru: 0
+    dogru: 1
     aciklama: "Large steps jump over the bottom and climb higher on the other slope, so the loss rises every step."
   - soru: "What happens with lr = 0.5 for the loss in this topic?"
     secenekler:
-      - "The weight reaches the bottom in one step"
-      - "The weight moves away"
+      - The weight moves further from the bottom at each step
       - "The weight never moves"
-    dogru: 0
+      - "The weight reaches the bottom in one step"
+    dogru: 2
     aciklama: "The factor is 1 − 2 · 0.5 = 0. After the first step the distance to the bottom is zero."
 kaynaklar:
   - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"

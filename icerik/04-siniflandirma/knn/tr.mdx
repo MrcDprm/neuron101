@@ -71,24 +71,24 @@ cozumluSoru:
 sorular:
   - soru: "kNN eğitim sırasında ne yapar?"
     secenekler:
-      - "Ağırlıkları gradyan inişiyle öğrenir"
       - "Eğitim örneklerini saklar"
       - "Bir karar ağacı kurar"
-    dogru: 1
+      - "Ağırlıkları gradyan inişiyle öğrenir"
+    dogru: 0
     aciklama: "kNN tembel bir yöntemdir: bütün hesap tahmin anında, saklanan örneklerle yapılır."
   - soru: "k = 1 iken karar sınırı genelde nasıldır?"
     secenekler:
-      - "Düz bir çizgi"
-      - "Girintili çıkıntılı, aykırı noktalara duyarlı"
+      - Düz bir çizgi, aykırı noktalardan hiç etkilenmez
       - "Hiç sınır yoktur"
-    dogru: 1
+      - "Girintili çıkıntılı, aykırı noktalara duyarlı"
+    dogru: 2
     aciklama: "Her nokta tek bir komşuya bakar; tek bir aykırı gün bile çevresini kendi sınıfına boyar."
   - soru: "Özelliklerden biri metre, öteki kilometre cinsindense ne olur?"
     secenekler:
-      - "Uzaklığı neredeyse yalnızca metre cinsinden olan özellik belirler"
-      - "Hiçbir şey değişmez"
       - "kNN çalışmaz"
-    dogru: 0
+      - Uzaklığı neredeyse yalnızca kilometre cinsinden olan özellik belirler
+      - "Uzaklığı neredeyse yalnızca metre cinsinden olan özellik belirler"
+    dogru: 2
     aciklama: "Sayıları büyük olan özellik uzaklığa hakim olur; bu yüzden özellikler aynı ölçeğe getirilir."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

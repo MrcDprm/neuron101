@@ -85,16 +85,16 @@ cozumluSoru:
 sorular:
   - soru: "Birleştiren hiyerarşik kümeleme nasıl başlar?"
     secenekler:
-      - "Her nokta ayrı bir küme olarak"
-      - "k merkez rastgele seçilerek"
       - "Bütün noktalar tek bir kümede"
-    dogru: 0
+      - "Her nokta ayrı bir küme olarak"
+      - k merkez rastgele seçilip noktalar atanarak
+    dogru: 1
     aciklama: "Her nokta kendi kümesiyle başlar ve en yakın iki küme, tek küme kalana kadar birleşir. Bütün noktaları tek kümede başlatıp ikiye bölerek ilerleyen yönteme bölen hiyerarşik kümeleme denir."
   - soru: "Dendrogramda bir dalın yüksekliği neyi gösterir?"
     secenekler:
       - "Birleşen iki kümenin uzaklığını"
-      - "Kümedeki nokta sayısını"
       - "Birleşmenin kaçıncı adımda olduğunu"
+      - Birleşen kümedeki nokta sayısını
     dogru: 0
     aciklama: "Dal, iki küme hangi uzaklıkta birleştiyse o yükseklikte çizilir. Yüksek dallar birbirinden uzak grupları birleştirir."
   - soru: "Tam bağlantıda iki kümenin uzaklığı nasıl ölçülür?"
@@ -106,10 +106,10 @@ sorular:
     aciklama: "Tam bağlantı en uzak iki üyeye bakar. Tek bağlantı en yakın ikiye, ortalama bağlantı bütün çiftlerin ortalamasına bakar."
   - soru: "Hiyerarşik kümelemede küme sayısını değiştirmek için ne gerekir?"
     secenekler:
-      - "Algoritmayı baştan çalıştırmak"
-      - "Başka bir tohum seçmek"
       - "Ağacı başka bir yükseklikten kesmek"
-    dogru: 2
+      - Başka bir rastgele tohumla yeniden kurmak
+      - Noktaları k yeni merkeze yeniden atamak
+    dogru: 0
     aciklama: "Ağaç bir kez kurulur ve rastgelelik içermez. Her k, aynı ağacın başka bir yükseklikten kesilmesidir."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani ve Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

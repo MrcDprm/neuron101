@@ -78,30 +78,30 @@ cozumluSoru:
 sorular:
   - soru: "Belirsiz promptun cevapları neden biçime uymadı?"
     secenekler:
+      - Cevaplar token sınırına takılıp yarıda kesildi
       - "Model istenen biçimi bilmiyordu ve kendisi bir biçim seçti"
-      - "Model e-postayı anlamadı"
-      - "Cevaplar yarıda kesildi"
-    dogru: 0
+      - Model e-postanın konusunu anlamadı ve başka bir şeyi özetledi
+    dogru: 1
     aciklama: "Belirsiz prompt yalnızca özetle der. Model özeti doğru yapsa da başlığı, madde sayısını ve uzunluğu kendisi seçer."
   - soru: "Açık talimatta hangisi yer almıyordu?"
     secenekler:
       - "Özetin hangi dilde yazılacağı"
-      - "Okuyucunun kim olduğu"
-      - "Madde sayısı ve uzunluğu"
+      - Özeti okuyacak kişinin kim olduğu
+      - Madde sayısı ve her maddenin uzunluğu
     dogru: 0
     aciklama: "Prompt okuyucuyu, madde sayısını, maddenin başını ve uzunluğunu söyler. Dil söylenmez; model promptun dilinde cevap verir."
   - soru: "Bu konudaki ölçüyü kim yaptı?"
     secenekler:
-      - "Kod: satırları, maddeleri ve kelimeleri sayan bir işlev"
-      - "Başka bir dil modeli"
-      - "Metni okuyan bir insan"
-    dogru: 0
+      - Cevapları bir ölçütle puanlayan başka bir dil modeli
+      - Metni okuyup her cevaba elle puan veren bir insan
+      - "Kod: satırları, maddeleri ve kelimeleri sayan işlev"
+    dogru: 2
     aciklama: "Biçim kodla denetlenebilir. Bu yüzden oranlar tekrarlanabilir: aynı cevaplar her seferinde aynı puanı alır."
   - soru: "Açık promptun cevapları neden daha az token tuttu?"
     secenekler:
       - "Başlık, kalın yazı ve fazladan açıklama yazılmadı"
-      - "Model daha küçüktü"
-      - "E-postalar daha kısaydı"
+      - Açık prompt daha küçük ve hızlı bir modele gönderildi
+      - Açık prompta verilen e-postalar daha kısaydı
     dogru: 0
     aciklama: "Model, e-postalar ve ayarlar aynıdır. Fark, istenmeyen parçaların yazılmamasından gelir."
 kaynaklar:

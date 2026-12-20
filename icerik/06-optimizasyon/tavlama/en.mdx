@@ -77,10 +77,10 @@ cozumluSoru:
 sorular:
   - soru: What does simulated annealing look like when the temperature gets very close to zero?
     secenekler:
-      - Random search
-      - Hill climbing, because worse steps are almost never accepted any more
-      - A brute-force grid search
-    dogru: 1
+      - Hill climbing, as worse steps are almost never accepted
+      - A brute-force grid search, as every point is tried in turn
+      - Random search, as every proposal gets accepted as it comes
+    dogru: 0
     aciklama: For a negative difference, e^(difference / T) goes to zero as T shrinks. Only better proposals are accepted.
   - soru: At the same temperature, which worse proposal is accepted more easily?
     secenekler:
@@ -91,9 +91,9 @@ sorular:
     aciklama: When the difference is small, e^(difference / T) is close to 1. Slightly worse steps are accepted often, much worse steps rarely.
   - soru: Why does annealing return the best point found rather than the last point?
     secenekler:
-      - Because the last point is always the worst
-      - Because accepted worse steps may have taken the ball away from the best point
-      - Because the last point is not computed
+      - Because as the temperature drops the ball moves lower with every step
+      - Because accepted worse steps may have moved the ball away from the best
+      - Because the height of the last point is never computed once cooling ends
     dogru: 1
     aciklama: The search also accepts worse steps, so it keeps the highest point it has visited separately.
 kaynaklar:

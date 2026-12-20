@@ -117,30 +117,30 @@ cozumluSoru:
 sorular:
   - soru: "HOG gradyan açısını neden 0 ile 180 derece arasına katlar?"
     secenekler:
-      - "Kağıttan kaleme ve kalemden kağıda geçen aynı kenar aynı yönü versin diye"
-      - "Hesabı hızlandırmak için"
-      - "Histogramın 18 kutusu olsun diye"
-    dogru: 0
+      - Açı aralığı yarıya insin, hesap da iki kat hızlı bitsin diye
+      - Histogramın kutuları 18 olsun ve her biri 20 derece tutsun diye
+      - Kağıttan kaleme ve tersine geçen kenar aynı yönü versin diye
+    dogru: 2
     aciklama: "İşaret atılınca kenarın hangi tarafının koyu olduğu önemsizleşir; yalnızca kenarın yönü kalır."
   - soru: "Blok normalleştirmesi HOG'u ışık değişimine karşı nasıl dayanıklı yapar?"
     secenekler:
       - "Bloğu kendi uzunluğuna bölerek gradyanların genel ölçeğini siler"
-      - "Kağıdın değerini her pikselden çıkarır"
-      - "Parlak pikselleri kırpar"
+      - Kağıdın parlaklığını her pikselden çıkarıp sabit ışığı tamamen siler
+      - Parlak pikselleri kırpıp bütün blokları aynı aralığa sıkıştırır
     dogru: 0
     aciklama: "Kağıdın eklediği sabit sayı gradyanda zaten silinir. Karşıtlığın azalması bütün gradyanları aynı oranla küçültür; uzunluğa bölmek bu oranı ortadan kaldırır."
   - soru: "16 × 16 bir görüntüde 4 piksellik hücre ve 2 × 2 hücrelik blokla özellik vektörü kaç sayıdır?"
     secenekler:
+      - "256"
       - "324"
       - "144"
-      - "256"
-    dogru: 0
+    dogru: 1
     aciklama: "4 × 4 hücrede kayan 2 × 2 bloktan 3 × 3 = 9 tane var, her blokta 4 × 9 = 36 sayı: 9 × 36 = 324."
   - soru: "Evrişimli ağ ışığı değiştirilmiş rakamlarda neden şans düzeyine indi?"
     secenekler:
-      - "Yalnızca beyaz kağıtla eğitildi, bu girdilere benzer bir şey görmedi"
-      - "Evrişim ışık değişimini algılayamaz"
-      - "Ağın parametresi HOG sınıflayıcısınınkinden az"
+      - Yalnızca beyaz kağıtla eğitildi, böyle girdiler hiç görmedi
+      - Evrişim katmanları parlaklık değişimini yapıları gereği göremez
+      - Ağın parametre sayısı HOG sınıflayıcısınınkinden daha azdır
     dogru: 0
     aciklama: "Eğitim verisine ışık değişimi eklenseydi, yani veri artırmayla, ağ bu değişime de dayanıklı olurdu. Ağın 5258 parametresi var, HOG sınıflayıcısının 3250."
 kaynaklar:

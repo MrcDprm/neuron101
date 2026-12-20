@@ -73,23 +73,23 @@ cozumluSoru:
 sorular:
   - soru: Why is a made smaller from round to round?
     secenekler:
+      - To make the leaders swap with other wolves in each round
+      - To make the wolves move faster and faster as the rounds go on
       - To search widely first and then gather around the leaders
-      - To make the wolves faster
-      - To change the leaders
-    dogru: 0
+    dogru: 2
     aciklama: With a large a, |A| can exceed 1 and the wolves spread out. As a shrinks, |A| drops below 1 and the pack closes in on the leaders.
   - soru: How is a wolf's new position found?
     secenekler:
-      - It goes to alpha's position
+      - It picks one of the three leaders at random and moves somewhere near it
+      - It goes straight to the point where alpha is and ignores the rest
       - The average of three estimates from alpha, beta and delta is taken
-      - It goes to a random place
-    dogru: 1
+    dogru: 2
     aciklama: Each leader gives one estimate. The average reduces the effect of a single leader's error.
   - soru: What do the leaders represent in grey wolf?
     secenekler:
       - The three highest points found so far
-      - The corners of the map
-      - Three randomly chosen wolves
+      - Three wolves picked at random each round
+      - Three fixed points waiting at the corners of the map
     dogru: 0
     aciklama: The prey, the highest point, is unknown. The leaders are the best three points found, assumed to be closest to it.
 kaynaklar:

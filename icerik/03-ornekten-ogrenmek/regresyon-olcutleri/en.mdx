@@ -59,24 +59,24 @@ cozumluSoru:
 sorular:
   - soru: "Which metric has the square of the predicted quantity's unit?"
     secenekler:
-      - "MAE"
-      - "MSE"
       - "RMSE"
+      - "MSE"
+      - "MAE"
     dogru: 1
     aciklama: "MSE is the mean of squared errors; taking its square root, RMSE returns to the same unit."
   - soru: "What does R² = 0 mean?"
     secenekler:
+      - The model predicts every point perfectly, with no error
       - "The model is no better than predicting the mean"
-      - "The model is perfect"
       - "There is no data"
-    dogru: 0
+    dogru: 1
     aciklama: "The model's sum of squared errors equals that of the mean."
   - soru: "Which metric is least affected by a few outliers in the data?"
     secenekler:
+      - "MAE"
       - "MSE"
       - "RMSE"
-      - "MAE"
-    dogru: 2
+    dogru: 0
     aciklama: "MAE averages the errors without squaring them; a large error affects it only by its own size."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

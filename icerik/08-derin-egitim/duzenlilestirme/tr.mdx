@@ -78,24 +78,24 @@ cozumluSoru:
 sorular:
   - soru: "Hangi ceza bazı katsayıları tam sıfıra indirir?"
     secenekler:
-      - "L1"
       - "L2"
+      - "L1"
       - "İkisi de"
-    dogru: 0
+    dogru: 1
     aciklama: "L1 cezasının eğimi sıfırın yakınında da λ'dır; küçük katsayılar sıfıra iner ve orada kalır. L2'nin eğimi katsayıyla birlikte küçülür, katsayı sıfıra yalnızca yaklaşır."
   - soru: "λ çok büyük seçilirse ne olur?"
     secenekler:
       - "Model eksik öğrenir, eğri neredeyse yatay olur"
-      - "Aşırı öğrenme artar"
-      - "Eğitim hatası sıfıra iner"
+      - Eğitim hatası sıfıra iner, test hatası yükselir
+      - Aşırı öğrenme artar, eğri noktaların hepsinden geçer
     dogru: 0
     aciklama: "Ceza hatadan ağır basar; en ucuz model bütün katsayıları sıfıra yakın olan, yani her güne ortalama satışı tahmin eden modeldir."
   - soru: "Kesişim c₀ neden cezalandırılmaz?"
     secenekler:
-      - "Kesişimin gradyanı yoktur"
       - "Eğriyi kaydırmak modeli karmaşıklaştırmaz"
-      - "Kesişim her zaman sıfırdır"
-    dogru: 1
+      - Kesişimin gradyanı yoktur, güncellemeye girmez
+      - Kesişim her modelde sıfır olarak sabitlenir
+    dogru: 0
     aciklama: "Ceza modelin esnekliğini sınırlamak içindir; kesişim cezalandırılsaydı tahminler sıfıra çekilirdi. Kesişim esneklik katmaz, yalnızca tahminlerin ortalamasını ayarlar; scikit-learn ve bu konudaki hesap onu cezanın dışında tutar."
 kaynaklar:
   - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"

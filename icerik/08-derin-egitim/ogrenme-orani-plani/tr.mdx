@@ -92,30 +92,30 @@ cozumluSoru:
 sorular:
   - soru: "Sabit oranlı gürültülü inişte top neden dibe oturmaz?"
     secenekler:
-      - "Dibe yaklaştıkça gerçek gradyan küçülür, ama gürültünün itişi oranla birlikte aynı kalır"
-      - "Oran her adımda büyüdüğü için"
-      - "Gürültü dibe yaklaştıkça büyüdüğü için"
-    dogru: 0
+      - Oran her adımda biraz büyüdüğü ve top dibi aştığı için
+      - Dipte gradyan küçülse de gürültünün itişi küçülmediği için
+      - Gürültü dibe yaklaştıkça büyüdüğü ve gradyanı bastırdığı için
+    dogru: 1
     aciklama: "Adım η · (∇L + ε)'dur. Dipte ∇L sıfıra yaklaşır ama η · ε küçülmez; top dibin çevresinde rastgele dolaşır."
   - soru: "Oranı en baştan küçük seçmenin sakıncası nedir?"
     secenekler:
       - "Top dibe çok yavaş ilerler"
-      - "Kayıp patlar"
-      - "Gürültü büyür"
+      - Gürültü büyür ve topu savurur
+      - Kayıp patlar ve sayılar taşıp NaN olur
     dogru: 0
     aciklama: "Küçük oranla gürültünün etkisi küçüktür, ama gerçek gradyanın çekişi de küçüktür. Plan başta büyük oranla mesafeyi kat eder, sonra oranı küçülterek ikisinden de yararlanır."
   - soru: "Kosinüs planında oran nasıl değişir?"
     secenekler:
-      - "Yarım bir kosinüs eğrisiyle başlangıç değerinden sıfıra iner"
-      - "Her adımda yarıya iner"
-      - "Sıfırdan başlayıp başlangıç değerine çıkar"
+      - Yarım kosinüs eğrisiyle başlangıç değerinden sıfıra iner
+      - Her adımda bir öncekinin yarısına iner ve hızla sıfırlanır
+      - Sıfırdan başlar ve yarım kosinüsle başlangıç değerine çıkar
     dogru: 0
     aciklama: "ηₜ = ½ η₀ (1 + cos(π t / T)). Oran başta ve sonda yavaş, ortada hızlı değişir."
   - soru: "PyTorch'ta zamanlayıcının step metodu ne zaman çağrılır?"
     secenekler:
       - "Optimizasyon adımından sonra"
-      - "Eğitime başlamadan önce bir kez"
       - "Kayıp hesaplanmadan önce"
+      - "Eğitime başlamadan önce bir kez"
     dogru: 0
     aciklama: "opt.step() ağırlıkları günceller, ardından plan.step() oranı bir sonraki adım için değiştirir. Sıra ters olursa ilk oran atlanır ve PyTorch bir uyarı verir."
 kaynaklar:

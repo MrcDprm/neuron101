@@ -66,24 +66,24 @@ cozumluSoru:
 sorular:
   - soru: "Which is the label in the ice cream seller's table?"
     secenekler:
+      - "The day's number"
       - "Temperature"
       - "Ice creams sold"
-      - "The day's number"
-    dogru: 1
+    dogru: 2
     aciklama: "The label is the value we want to predict. It is the sales count, unknown for tomorrow."
   - soru: "Which task is predicting whether an email is spam?"
     secenekler:
-      - "Regression"
       - "Classification"
       - "Unsupervised learning"
-    dogru: 1
+      - "Regression"
+    dogru: 0
     aciklama: "The label is one of two classes, spam or not. When the label is a class, the task is classification."
   - soru: "What does each training example contain in supervised learning?"
     secenekler:
-      - "Only the features"
-      - "The features and the right label"
+      - Only the features, without any label
       - "Only the label"
-    dogru: 1
+      - "The features and the right label"
+    dogru: 2
     aciklama: "The model learns the way from features to label; it has to see both sides for that."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

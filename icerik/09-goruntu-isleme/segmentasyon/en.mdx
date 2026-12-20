@@ -70,24 +70,24 @@ cozumluSoru:
 sorular:
   - soru: "Which search method is region growing based on?"
     secenekler:
+      - Minimax, game tree search
       - "Breadth-first search, BFS"
-      - "Gradient descent"
-      - "Minimax"
-    dogru: 0
+      - Gradient descent, stepping down the steepest slope
+    dogru: 1
     aciklama: "Pixels leave a queue in order and their neighbors are added to the end of the queue."
   - soru: "Why might a pixel whose value is in the range not join the region?"
     secenekler:
+      - The queue is full, so no new pixels can be added
       - "It cannot be reached through a connected path"
-      - "The queue is full"
       - "Its value is not exactly the seed's value"
-    dogru: 0
+    dogru: 1
     aciklama: "The region grows only through neighbors; if the path is cut by pixels outside the range, it is not reached."
   - soru: "What happens if the tolerance is too large?"
     secenekler:
-      - "The region spills into neighboring objects"
-      - "The region stays only the seed"
       - "BFS runs forever"
-    dogru: 0
+      - The region stays as just the single seed pixel
+      - "The region spills into neighboring objects"
+    dogru: 2
     aciklama: "As the range widens, the values of other objects fall into it too."
   - soru: "How many times can a pixel enter the queue?"
     secenekler:

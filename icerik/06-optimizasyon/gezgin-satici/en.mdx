@@ -75,24 +75,24 @@ cozumluSoru:
 sorular:
   - soru: With 5 cities and the first city fixed, how many different tours are there?
     secenekler:
-      - "12"
       - "24"
       - "120"
-    dogru: 0
+      - "12"
+    dogru: 2
     aciklama: The other 4 cities can be visited in 4! = 24 orders; every tour is counted in both directions, which leaves 12 different tours.
   - soru: Why does nearest neighbour not guarantee the shortest tour?
     secenekler:
-      - Because it uses random numbers
-      - At each step it only looks at the nearest city right now and ignores the cost of later steps
-      - Because it measures distances only roughly
-    dogru: 1
+      - Because it takes the nearest city now and ignores later costs
+      - Because it rounds the distances between cities and only estimates them
+      - Because it picks a random start city on every run
+    dogru: 0
     aciklama: A greedy choice pays off now but can leave the last cities far away.
   - soru: What can be said about the tour when 2-opt stops?
     secenekler:
-      - It is surely the shortest tour
-      - No swap of two edges makes it shorter, but a shorter tour may exist
-      - It still has crossing edges
-    dogru: 1
+      - Crossing edges may still remain in it and have to be fixed separately
+      - It is surely the shortest of all possible tours
+      - No two-edge swap makes it shorter, but a shorter tour may exist
+    dogru: 2
     aciklama: 2-opt is a local search. The tour it stops at is a local optimum; start from Erzurum to see this on the scene.
 kaynaklar:
   - eser: "Croes, A method for solving traveling-salesman problems, Operations Research 6(6), 1958"

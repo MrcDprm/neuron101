@@ -67,24 +67,24 @@ cozumluSoru:
 sorular:
   - soru: "What does the kernel trick gain?"
     secenekler:
+      - Making predictions directly without training the model
       - "Working in the space of new features without computing them"
-      - "Shrinking the data"
-      - "Skipping training"
-    dogru: 0
+      - Cutting the number of features to move data to a smaller space
+    dogru: 1
     aciklama: "The kernel gives the inner product in the new space directly; no coordinates are needed."
   - soru: "How does a linear boundary in the new space look in the old space?"
     secenekler:
-      - "Always straight"
       - "It can be curved"
+      - Still a straight line
       - "It is invisible"
-    dogru: 1
+    dogru: 0
     aciklama: "Here the horizontal line became two thresholds, that is an interval, on the temperature axis."
   - soru: "How many dimensions does the space of the RBF kernel have?"
     secenekler:
+      - "Infinitely many"
       - "2"
       - "As many as the features"
-      - "Infinitely many"
-    dogru: 2
+    dogru: 0
     aciklama: "Expanding e^(−γ(a − b)²) gives infinitely many terms; still, its computation is a single exponential."
 kaynaklar:
   - eser: "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning with Applications in Python, Springer, 2023"

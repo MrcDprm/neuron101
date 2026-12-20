@@ -92,24 +92,24 @@ sorular:
     aciklama: "Model yalnızca aracın adını ve argümanlarını JSON olarak yazar. Kod fonksiyonu çalıştırır ve sonucu yeni bir mesaj olarak modele geri gönderir."
   - soru: "Model bir aracı nasıl tanır?"
     secenekler:
+      - "Aracı eğitim verisinde daha önce gördüğü için"
       - "İstekteki ad, açıklama ve şemadan"
       - "Fonksiyonun kaynak kodunu okuyarak"
-      - "Aracı eğitim verisinde daha önce gördüğü için"
-    dogru: 0
+    dogru: 1
     aciklama: "Model fonksiyonun kodunu görmez. Açıklama belirsizse yanlış aracı seçebilir; araç açıklaması da promptun bir parçasıdır."
   - soru: "Araç döngüsü ne zaman biter?"
     secenekler:
-      - "Model araç çağırmayınca ya da sınır dolunca"
       - "Dükkanın dört aracının her biri bir kez çağrılınca"
+      - "Model araç çağırmayınca ya da sınır dolunca"
       - "İlk araç sonucu modele geri gelince"
-    dogru: 0
+    dogru: 1
     aciklama: "Model sonucu okuduktan sonra yeni bir araç çağırabilir. Adım sınırı, modelin döngüde takılıp sınırsız istek harcamasını önler."
   - soru: "İade kaydı açan bir araçta argümanlar neden kodla denetlenir?"
     secenekler:
-      - "Model yanlış argüman yazabilir, araç gerçek iş yapar"
       - "JSON biçimi modelden modele değiştiği için"
       - "Kodla denetim modele giden token sayısını azalttığı için"
-    dogru: 0
+      - "Model yanlış argüman yazabilir, araç gerçek iş yapar"
+    dogru: 2
     aciklama: "Bu dükkanın iade aracı her argümanı denetler: sipariş var mı, teslim edildi mi, 14 gün geçti mi. Hata modele okunur bir mesaj olarak döner ve model müşteriye bunu açıklayabilir."
 kaynaklar:
   - eser: "Schick ve diğerleri, Toolformer: Language Models Can Teach Themselves to Use Tools, NeurIPS, 2023"

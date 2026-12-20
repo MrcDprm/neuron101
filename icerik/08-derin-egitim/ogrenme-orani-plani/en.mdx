@@ -92,30 +92,30 @@ cozumluSoru:
 sorular:
   - soru: "Why does the ball not settle at the bottom in a noisy descent with a constant rate?"
     secenekler:
-      - "Near the bottom the true gradient shrinks, but the noise push does not"
-      - "Because the rate grows at every step"
-      - "Because the noise grows near the bottom"
-    dogru: 0
+      - Because the rate grows a little at every step and the ball overshoots
+      - Because the gradient shrinks at the bottom but the noise does not
+      - Because the noise grows near the bottom and drowns out the gradient
+    dogru: 1
     aciklama: "The step is η · (∇L + ε). At the bottom ∇L goes to zero, but η · ε does not shrink; the ball wanders randomly around the bottom."
   - soru: "What is the drawback of choosing a small rate from the start?"
     secenekler:
       - "The ball moves toward the bottom very slowly"
-      - "The loss explodes"
-      - "The noise grows"
+      - The noise grows and throws the ball around
+      - The loss explodes and the numbers overflow to NaN
     dogru: 0
     aciklama: "With a small rate the effect of the noise is small, but so is the pull of the true gradient. A schedule covers the distance with a large rate first and then lowers it, getting the best of both."
   - soru: "How does the rate change in the cosine schedule?"
     secenekler:
-      - "It falls from its starting value to zero along half a cosine curve"
-      - "It is halved at every step"
-      - "It starts at zero and rises to its starting value"
+      - It falls from its start value to zero along half a cosine
+      - It is halved at every step and quickly drops to zero
+      - It starts at zero and climbs to its start value along a cosine
     dogru: 0
     aciklama: "ηₜ = ½ η₀ (1 + cos(π t / T)). The rate changes slowly at the start and the end, quickly in the middle."
   - soru: "When is the step method of a PyTorch scheduler called?"
     secenekler:
       - "After the optimizer step"
-      - "Once, before training starts"
       - "Before the loss is computed"
+      - "Once, before training starts"
     dogru: 0
     aciklama: "opt.step() updates the weights, then plan.step() changes the rate for the next step. In the reverse order the first rate is skipped and PyTorch prints a warning."
 kaynaklar:

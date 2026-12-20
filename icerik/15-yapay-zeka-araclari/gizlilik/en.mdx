@@ -75,31 +75,31 @@ cozumluSoru:
 sorular:
   - soru: "Why can masking with a regular expression not find names?"
     secenekler:
+      - "The code cannot read Turkish letters"
       - "A name has no fixed format"
       - "Names never appear at the start of a message"
-      - "The code cannot read Turkish letters"
-    dogru: 0
+    dogru: 1
     aciklama: "An email has an @ sign and a phone number has a run of digits; the regular expression looks for these formats. There is no such format that sets a name apart from an ordinary word."
   - soru: "What does the seven digit phone threshold lead to in the English messages?"
     secenekler:
+      - "Email addresses are taken for phone numbers"
       - "Order numbers are masked as phones too"
       - "Phone numbers shorter than seven digits are never found"
-      - "Email addresses are taken for phone numbers"
-    dogru: 0
+    dogru: 1
     aciklama: "A low threshold catches short phone numbers, but it also catches every run with enough digits. Once the order number is gone, the support team cannot find the order; that is why the check tests the order number separately."
   - soru: "What does having a model do the masking cost in terms of privacy?"
     secenekler:
       - "The model cannot recognise names and addresses"
-      - "The text has to be sent to the model first"
       - "The result is the same every time"
-    dogru: 1
+      - "The text has to be sent to the model first"
+    dogru: 2
     aciklama: "If the model runs on another server, the data to be hidden reaches it before it is masked. A model that runs locally, or masking with code first, reduces this risk. The model also does not guarantee the same result every time."
   - soru: "Which is true for a message you type to a chat assistant?"
     secenekler:
-      - "It is processed only on your device and never reaches a server"
       - "It is written into the model's weights at once"
       - "It goes to a server; settings decide storage and training"
-    dogru: 2
+      - "It is processed only on your device and never reaches a server"
+    dogru: 1
     aciklama: "The model runs on the provider's servers; the message, uploaded files and history go there. The model does not learn during the conversation and the message is not written into its weights; if it is used for training, that happens in a later training run."
 kaynaklar:
   - eser: "Jurafsky and Martin, Speech and Language Processing, 3rd edition draft, 2024"

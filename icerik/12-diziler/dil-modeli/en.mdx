@@ -135,30 +135,30 @@ cozumluSoru:
 sorular:
   - soru: "What happens when the temperature is above 1?"
     secenekler:
-      - "The distribution flattens; tokens the model hardly expects can be picked too"
-      - "The distribution sharpens; the most likely token is always picked"
-      - "The model generates more tokens"
-    dogru: 0
+      - The distribution sharpens; the probability gathers on a few top tokens
+      - The model writes longer sentences for the same prompt
+      - The distribution flattens; less expected tokens can be picked too
+    dogru: 2
     aciklama: "The logits are divided by the temperature. A large temperature shrinks the gaps between the logits and spreads the probability more evenly."
   - soru: "What does top-k 3 do?"
     secenekler:
-      - "It keeps the 3 most likely candidates, sets the others to zero and scales the rest back to add up to 1"
-      - "It generates 3 tokens at every step"
-      - "It sets the temperature to 3"
-    dogru: 0
+      - It divides the logits by 3 to make the distribution more even
+      - It keeps the 3 most likely candidates and rescales them to add up to 1
+      - It generates the 3 most likely tokens at once and appends them to the sentence
+    dogru: 1
     aciklama: "Top-k cuts the tail: unlikely words can no longer be picked and the cut share goes to the remaining candidates."
   - soru: "What do the same model, the same start, temperature, top-k and seed give?"
     secenekler:
+      - "Texts that only share the first token"
       - "The same text every time"
       - "A different text every time"
-      - "Texts that only share the first token"
-    dogru: 0
+    dogru: 1
     aciklama: "The pick is made by the numbers the seeded generator draws. The same seed gives the same numbers, so the same token is picked at every step."
   - soru: "Why can three seeds give different sentences even at temperature 0.1?"
     secenekler:
-      - "Some candidates have almost equal probabilities"
-      - "At temperature 0.1 top-k switches itself off"
-      - "The seed changes the temperature"
+      - Some candidates are almost equally likely and temperature cannot split them
+      - At temperature 0.1 top-k switches itself off and every candidate can be picked
+      - The seed pulls the temperature to a slightly different value on each run
     dogru: 0
     aciklama: "Continuations that appear about equally often in the training text get almost equal logits. Temperature grows the gaps but cannot grow a gap of zero; the same sentence every time needs top-k 1."
 kaynaklar:

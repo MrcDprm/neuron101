@@ -84,23 +84,23 @@ cozumluSoru:
 sorular:
   - soru: "Gömme araması, kelime aramasının kaçırdığı hangi soruyu bulabilir?"
     secenekler:
-      - "Şifre yerine gizli sözcük diyen soruyu"
       - "P-417 gibi bir hata kodunu soran soruyu"
+      - "Şifre yerine gizli sözcük diyen soruyu"
       - "Makalenin başlığını kelimesi kelimesine yazan soruyu"
-    dogru: 0
+    dogru: 1
     aciklama: "BM25 yalnızca ortak kelimelere bakar. Gömme vektörleri anlamca yakın metinleri birbirine yakın yerlere koyduğu için başka kelimelerle sorulan soruyu da doğru makaleye yaklaştırabilir."
   - soru: "Doğru makale ilk üçte değilse ne olur?"
     secenekler:
-      - "Model doğru makaleyi kendi belleğinden bulup cevaplar"
       - "Model onu hiç görmez, cevabı bilmediğini söylemeli"
       - "Arama kendiliğinden yeniden yapılır"
-    dogru: 1
+      - "Model doğru makaleyi kendi belleğinden bulup cevaplar"
+    dogru: 0
     aciklama: "Model yalnızca promptta olanı görür. Pafta bu ünite için uydurulduğu için model makaleyi eğitiminden de bilemez."
   - soru: "BM25 nadir bir kelimeye neden daha çok ağırlık verir?"
     secenekler:
       - "Nadir kelime makaleleri daha iyi ayırır"
-      - "Nadir kelimeler genellikle daha uzun olduğu için"
       - "Model nadir kelimeleri daha iyi anlar"
+      - "Nadir kelimeler genellikle daha uzun olduğu için"
     dogru: 0
     aciklama: "Her makalede geçen bir kelime hangi makalenin doğru olduğunu söylemez. P-417 gibi yalnızca bir makalede geçen bir ifade ise doğrudan onu gösterir; BM25'in idf çarpanı bunu sayıya çevirir."
   - soru: "Ziyaretçi burada neden kendi sorusunu gömme aramasıyla deneyemez?"

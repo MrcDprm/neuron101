@@ -80,24 +80,24 @@ cozumluSoru:
 sorular:
   - soru: When does a scout bee appear?
     secenekler:
-      - Once every round
       - When the trial counter of a source passes the limit
-      - When the best source is found
-    dogru: 1
+      - When the counters of all sources are reset to zero
+      - Once at the end of every round, from the weakest source
+    dogru: 0
     aciklama: If a source does not improve in more trials than the limit, its employed bee leaves it and looks for a new random source.
   - soru: How do onlookers choose sources?
     secenekler:
-      - By the source's distance to the hive
+      - Each source in turn, with equal chance
+      - Starting from the source nearest the hive
       - With probability proportional to height
-      - All of them in turn
-    dogru: 1
+    dogru: 2
     aciklama: The choice is made with a roulette wheel. High sources are chosen more often, but low sources still have a chance.
   - soru: What happens if the trial limit is very small?
     secenekler:
-      - The colony quickly leaves good sources too and the search gets close to random trials
-      - No scout ever appears
-      - The sources never change
-    dogru: 0
+      - The sources stay fixed while the employed bees keep retrying the same points
+      - The colony drops good sources too soon and the search becomes nearly random
+      - Scouts never appear and the colony stays on its first sources
+    dogru: 1
     aciklama: A small limit increases exploration but leaves a good source before probing its surroundings enough.
 kaynaklar:
   - eser: "Karaboğa, An idea based on honey bee swarm for numerical optimization, Erciyes University technical report TR06, 2005"

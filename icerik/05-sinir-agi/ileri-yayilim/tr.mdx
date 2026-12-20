@@ -103,24 +103,24 @@ cozumluSoru:
 sorular:
   - soru: "Gizli katmanda aktivasyon olmasaydı ne olurdu?"
     secenekler:
+      - Çıktı her girdide sıfır olurdu
       - "Ağ tek bir doğrusal katmana denk olurdu"
-      - "Ağ daha güçlü olurdu"
-      - "Çıktı her zaman 0 olurdu"
-    dogru: 0
+      - Ağ daha güçlü olur, daha karmaşık sınırlar çizerdi
+    dogru: 1
     aciklama: "İki doğrusal işlem art arda yine doğrusal bir işlemdir; aktivasyon olmadan katman eklemek bir şey katmaz."
   - soru: "h = σ(W x + b) yazımında W'nin boyutu neyi gösterir?"
     secenekler:
+      - Satır sayısı katman sayısı, sütun sayısı sınıf sayısı
+      - Satır sayısı epok sayısı, sütun sayısı örnek sayısı
       - "Satır sayısı nöron sayısı, sütun sayısı girdi sayısı"
-      - "Eğitimdeki epok sayısı"
-      - "Çıktıdaki sınıf sayısı"
-    dogru: 0
+    dogru: 2
     aciklama: "Her satır bir nöronun ağırlıklarıdır; satırın uzunluğu girdi sayısıdır."
   - soru: "İleri yayılım sırasında ara değerler neden saklanır?"
     secenekler:
+      - Bir sonraki epokta ağırlıkları yeniden başlatmak için
+      - Bir sonraki örnekte aynı çıktıyı yeniden kullanmak için
       - "Geri yayılım gradyanları hesaplarken onları kullanır"
-      - "Kaybı küçültmek için"
-      - "Ağırlıkları rastgele başlatmak için"
-    dogru: 0
+    dogru: 2
     aciklama: "Örneğin σ'nın türevi σ(z)(1 − σ(z)) ileri geçişte bulunan h ile hesaplanır."
 kaynaklar:
   - eser: "Prince, Understanding Deep Learning, MIT Press, 2023"

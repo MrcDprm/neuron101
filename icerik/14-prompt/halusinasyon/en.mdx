@@ -84,30 +84,30 @@ sorular:
   - soru: "Why can a language model make up an answer to a question it cannot answer?"
     secenekler:
       - "It predicts the next token, and a plausible continuation always exists"
-      - "It was trained to lie"
-      - "Because the temperature is 0"
+      - It was trained to lie on purpose so that the users stay pleased with it
+      - The temperature is 0, so it locks onto the most likely wrong answer
     dogru: 0
     aciklama: "The model writes something not because it knows it but because it is a likely continuation of the text. Training also often rewards a guess more than saying I don't know."
   - soru: "How was making things up measured in this topic?"
     secenekler:
-      - "On a question not answered in the document, the answer contains a number that is not in the document"
-      - "Another model read the answer and decided"
-      - "The answer is longer than two sentences"
+      - On an unanswerable question, the answer holds a number not in the document
+      - Another language model compared each answer with the document and decided
+      - The answer is longer than two sentences or takes no words from the document
     dogru: 0
     aciklama: "The check is done in code and is repeatable. It has a limit too: it misses an answer that uses a number from the document in the wrong place."
   - soru: "What can permission to say I don't know cost?"
     secenekler:
-      - "The model may say this is not in the document for questions that are answered there"
-      - "The model stops reading the document"
-      - "The answers are written in another language"
-    dogru: 0
+      - The answers are written in the language of the document, not the prompt
+      - The model may say not in the document for questions the document answers
+      - The model stops reading the document and gives every question the same short answer
+    dogru: 1
     aciklama: "That is why two measures are watched together: made-up answers on unanswerable questions and correct answers on answerable ones."
   - soru: "What is one benefit of the quote-first instruction?"
     secenekler:
-      - "The copied sentence can be searched for in the document, so the basis of the answer can be checked"
-      - "The answers get shorter"
-      - "The model memorises the document"
-    dogru: 0
+      - The model memorises the document and recalls it in later questions
+      - The answers get shorter, and unneeded explanations and decoration disappear
+      - The quoted sentence can be looked up in the document to check the answer
+    dogru: 2
     aciklama: "The model can make up the quote too. But a quote has to appear in the document word for word, so code can check it easily."
 kaynaklar:
   - eser: "Ji et al., Survey of Hallucination in Natural Language Generation, ACM Computing Surveys, 2023"

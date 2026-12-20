@@ -89,31 +89,31 @@ cozumluSoru:
 sorular:
   - soru: "RMSProp'ta gradyanı büyük olan bir ağırlığın adımına ne olur?"
     secenekler:
+      - Adım gradyanla orantılı büyür, ağırlık daha hızlı değişir
+      - Ağırlık bu adımda güncellenmez, gradyan atlanır
       - "Büyük gradyan √s'yi de büyütür, adım küçülür"
-      - "Adım gradyanla orantılı olarak büyür"
-      - "Ağırlık güncellenmez"
-    dogru: 0
+    dogru: 2
     aciklama: "Adım g / √s'dir. s gradyan karelerinin ortalaması olduğu için büyük gradyanlı ağırlıkta payda da büyür; bütün ağırlıklar benzer boyda adımlar atar."
   - soru: "Adam'daki başlangıç düzeltmesi neden gerekir?"
     secenekler:
-      - "m ve v sıfırdan başladığı için ilk adımlarda gerçek ortalamalardan küçüktür"
-      - "Gradyanın işaretini düzeltmek için"
-      - "Öğrenme oranını her adımda yarıya indirmek için"
-    dogru: 0
+      - İlk adımlarda yanlış çıkan gradyan işaretini düzeltmek için
+      - Sıfırdan başlayan m ve v ilk adımlarda küçük kaldığı için
+      - Öğrenme oranını her adımda yarıya indirip adımları küçültmek için
+    dogru: 1
     aciklama: "β₁ = 0,9 ile ilk adımda m gradyanın yalnızca onda biridir. 1 − βᵗ ile bölmek bu küçülmeyi geri alır; t büyüdükçe bölen 1'e yaklaşır ve düzeltmenin etkisi kalmaz."
   - soru: "Adam hangi iki fikri birleştirir?"
     secenekler:
-      - "Momentum ve RMSProp"
-      - "Dropout ve batch normalization"
       - "Gradyan inişi ve genetik algoritma"
-    dogru: 0
+      - "Dropout ve batch normalization"
+      - "Momentum ve RMSProp"
+    dogru: 2
     aciklama: "m momentumdaki hızın karşılığıdır, v RMSProp'taki s'nin. Adam adımı m̂ / √v̂ ile atar."
   - soru: "PyTorch'ta RMSProp'un ρ değeri hangi adla verilir?"
     secenekler:
+      - "betas"
       - "alpha"
       - "momentum"
-      - "betas"
-    dogru: 0
+    dogru: 1
     aciklama: "torch.optim.RMSprop'ta gradyan karelerinin ortalamasının katsayısı alpha'dır ve varsayılanı 0,99. Adam'ın iki katsayısı betas adıyla birlikte verilir."
 kaynaklar:
   - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"

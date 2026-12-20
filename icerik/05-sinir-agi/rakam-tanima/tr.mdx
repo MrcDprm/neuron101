@@ -67,24 +67,24 @@ cozumluSoru:
 sorular:
   - soru: "Bu ağın kaç ağırlığı ve sabiti vardır?"
     secenekler:
+      - 144 · 32 + 144 + 32 · 10 + 32 = 5104
+      - 144 · 32 + 32 · 10 = 4928
       - "144 · 32 + 32 + 32 · 10 + 10 = 4970"
-      - "144 + 32 + 10 = 186"
-      - "144 · 10 = 1440"
-    dogru: 0
+    dogru: 2
     aciklama: "Her gizli nöronun 144 ağırlığı ve bir sabiti, her çıktının 32 ağırlığı ve bir sabiti vardır."
   - soru: "Bir nöronun ağırlık haritasındaki kırmızı hücreler ne anlama gelir?"
     secenekler:
+      - O hücreler eğitimdeki her çizimde mürekkeplidir
+      - Nöron o hücrelerdeki mürekkebi görmezden gelir
       - "Orada mürekkep olunca nöron daha çok ateşlenir"
-      - "O hücreler her çizimde doludur"
-      - "Nöron o hücreleri görmez"
-    dogru: 0
+    dogru: 2
     aciklama: "Artı ağırlık, dolu hücreyi toplamı büyüten bir katkıya çevirir."
   - soru: "Ağa rakama hiç benzemeyen bir çizim verilirse ne olur?"
     secenekler:
+      - Rakamlardan hiçbiri olmadığını söyleyen bir çıktı verir
+      - Hata verip tahmin yapmadan durur
       - "Yine de on rakamdan birini, bir olasılıkla söyler"
-      - "Bilmiyorum der"
-      - "Hata verir"
-    dogru: 0
+    dogru: 2
     aciklama: "Softmax olasılıkları her zaman on rakama dağıtır; bu ağda bilmiyorum diye bir çıktı yoktur."
 kaynaklar:
   - eser: "Nielsen, Neural Networks and Deep Learning, Determination Press, 2015"

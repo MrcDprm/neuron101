@@ -88,31 +88,31 @@ cozumluSoru:
 sorular:
   - soru: "What did the zero-shot prompt not say about the city field?"
     secenekler:
+      - What name the field should get in the JSON output
       - "Whether to write the province or the district"
-      - "The name of the field"
-      - "That the field is text"
-    dogru: 0
+      - That the field is text and not a number
+    dogru: 1
     aciklama: "The instruction only names the field. When the message names a district, the model decides which one to write; the examples show that decision."
   - soru: "How do the examples reach the model in a few-shot prompt?"
     secenekler:
-      - "Each as a user message and its model answer, before the question"
-      - "As a short training run that changes the model's weights"
-      - "As a list the model remembers until the next request"
-    dogru: 0
+      - As a short training run that changes the weights of the model
+      - As user message and model answer pairs, before the question
+      - As a list the model remembers until the next request arrives
+    dogru: 1
     aciklama: "The examples are part of the conversation; the model's weights do not change. The model reads them like its own earlier answers and keeps the same format."
   - soru: "Why is the main measure all four fields right rather than the field average?"
     secenekler:
+      - The field average can only be computed by hand, not in code
       - "A single wrong field breaks the order and the average hides it"
-      - "The field average cannot be computed in code"
-      - "The city field is not part of the measure"
-    dogru: 0
+      - The city field is left out, so the average would be incomplete
+    dogru: 1
     aciklama: "An answer with three right fields scores 75% on average, but the parcel may go to the wrong province. The answer a program can use is the one with all four fields right."
   - soru: "What do the examples cost?"
     secenekler:
+      - The examples are written again in the answer and add output tokens
+      - They are sent once and the model remembers them in later requests
       - "They are sent again with every request and use input tokens"
-      - "They are sent once and the model remembers them"
-      - "They break the format of the answer"
-    dogru: 0
+    dogru: 2
     aciklama: "The model remembers nothing between requests. The examples are inside the prompt every time; the more examples, the longer the prompt."
 kaynaklar:
   - eser: "Brown et al., Language Models are Few-Shot Learners, NeurIPS, 2020"

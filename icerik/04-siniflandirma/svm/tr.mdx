@@ -71,23 +71,23 @@ cozumluSoru:
 sorular:
   - soru: "SVM'in karar sınırını hangi örnekler belirler?"
     secenekler:
-      - "Bütün örnekler eşit ölçüde"
       - "Yalnızca destek vektörleri"
+      - "Bütün örnekler eşit ölçüde"
       - "Sınırdan en uzak örnekler"
-    dogru: 1
+    dogru: 0
     aciklama: "Marjın kenarındaki ya da onu ihlal eden örnekler dışındakiler kaldırılsa sınır değişmez."
   - soru: "C büyütülünce marja ne olur?"
     secenekler:
-      - "Genişler"
-      - "Daralır"
       - "Değişmez"
+      - "Daralır"
+      - "Genişler"
     dogru: 1
     aciklama: "İhlal cezası artınca model daha çok örneği doğru tarafa almak için marjı daraltır."
   - soru: "SVM'in lojistik regresyondan farkı nedir?"
     secenekler:
       - "Olasılık değil, en geniş marjlı sınırı arar"
-      - "Hiç doğru çizmez"
       - "Yalnızca tek özellikle çalışır"
+      - Sınır çizmez, yalnızca en yakın örneği kopyalar
     dogru: 0
     aciklama: "Lojistik regresyon bütün örneklerin olasılığını hesaba katar; SVM sınıra yakın örneklere odaklanır."
 kaynaklar:

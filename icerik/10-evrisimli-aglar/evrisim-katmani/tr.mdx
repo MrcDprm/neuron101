@@ -97,10 +97,10 @@ cozumluSoru:
 sorular:
   - soru: "16 × 16 bir girdiye dolgusuz 3 × 3 evrişim uygulanırsa harita kaç × kaç olur?"
     secenekler:
-      - "14 × 14"
       - "16 × 16"
+      - "14 × 14"
       - "13 × 13"
-    dogru: 0
+    dogru: 1
     aciklama: "3 × 3 filtre bir satırda ancak 16 − 3 + 1 = 14 konuma sığar."
   - soru: "Evrişim katmanındaki filtrelerin ağırlıkları nereden gelir?"
     secenekler:
@@ -111,16 +111,16 @@ sorular:
     aciklama: "Filtreler de ağın diğer ağırlıkları gibi kaybı azaltacak yönde güncellenir. Öğrenilen filtreler çoğu zaman elle yazılan kenar filtrelerine benzer."
   - soru: "Ağırlık paylaşımı ne demektir?"
     secenekler:
+      - Katmandaki bütün filtreler aynı ağırlıklara sahiptir
+      - Komşu katmanlar ağırlıklarını birbirine kopyalar
       - "Aynı filtre görüntünün her konumunda kullanılır"
-      - "Bütün filtreler aynı ağırlıklara sahiptir"
-      - "Katmanlar ağırlıklarını birbirine kopyalar"
-    dogru: 0
+    dogru: 2
     aciklama: "Bu yüzden parametre sayısı girdinin boyuna bağlı değildir ve bir desen nerede olursa olsun aynı filtreyle bulunur."
   - soru: "ReLU bir haritada ne yapar?"
     secenekler:
       - "Eksi değerleri sıfırlar, artıları değiştirmez"
-      - "Haritayı yarı boyuna indirir"
-      - "Değerleri 0 ile 1 arasına sıkıştırır"
+      - Haritanın enini ve boyunu yarıya indirir
+      - Bütün değerleri 0 ile 1 arasına yumuşakça sıkıştırır
     dogru: 0
     aciklama: "Boyu küçülten pooling'dir; 0 ile 1 arasına sıkıştıran sigmoid'dir."
 kaynaklar:

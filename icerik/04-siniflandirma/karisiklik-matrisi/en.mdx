@@ -78,24 +78,24 @@ cozumluSoru:
 sorular:
   - soru: "Which cell does calling a really positive example negative go into?"
     secenekler:
+      - "True negative"
       - "False positive"
       - "False negative"
-      - "True negative"
-    dogru: 1
+    dogru: 2
     aciklama: "The prediction is negative and wrong: a false negative."
   - soru: "What usually happens when the threshold is lowered?"
     secenekler:
-      - "Recall rises, precision falls"
-      - "Both rise"
       - "Precision rises, recall falls"
-    dogru: 0
+      - "Both rise"
+      - "Recall rises, precision falls"
+    dogru: 2
     aciklama: "More examples are called positive: more real positives are caught, but false alarms grow too."
   - soru: "Why does accuracy mislead when classes are very unbalanced?"
     secenekler:
+      - It always comes out 0.5, whatever the class ratio is
       - "Even a model always naming the majority class scores high"
-      - "It cannot be computed"
-      - "It always comes out 0.5"
-    dogru: 0
+      - With so few minority examples it can no longer be computed
+    dogru: 1
     aciklama: "Accuracy looks high even if the minority class is never caught; recall and F1 reveal it."
 kaynaklar:
   - eser: "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016"

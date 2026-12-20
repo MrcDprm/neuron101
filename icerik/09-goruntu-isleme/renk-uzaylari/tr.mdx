@@ -77,24 +77,24 @@ cozumluSoru:
 sorular:
   - soru: "OpenCV'nin 8 bitlik HSV'sinde ton hangi aralıktadır?"
     secenekler:
-      - "0 ile 180 arası"
       - "0 ile 360 arası"
       - "0 ile 255 arası"
-    dogru: 0
+      - "0 ile 180 arası"
+    dogru: 2
     aciklama: "360 bir bayta sığmaz; OpenCV derecenin yarısını yazar."
   - soru: "Gri dönüşümde en büyük ağırlık hangi kanaldadır?"
     secenekler:
       - "Yeşil"
+      - Üçü de eşit
       - "Kırmızı"
-      - "Mavi"
     dogru: 0
     aciklama: "0,587 ile yeşil; göz yeşile en duyarlıdır."
   - soru: "Ton kaydırılınca HSV'nin hangi kanalı değişmez?"
     secenekler:
+      - Hiçbiri, kaydırma üçünü de değiştirir
       - "Değer, yani en büyük kanal"
-      - "Ton"
-      - "Hiçbiri, üçü de değişir"
-    dogru: 0
+      - Ton, yani rengin çember üstündeki açısı
+    dogru: 1
     aciklama: "Kaydırma yalnızca tona dokunur; doygunluk ve değer olduğu gibi kalır."
   - soru: "Belli renkteki bir topu farklı ışıklarda bulmak için hangi uzay daha uygundur?"
     secenekler:

@@ -81,24 +81,24 @@ cozumluSoru:
 sorular:
   - soru: "Özel veyanın çıktısı ne zaman 1'dir?"
     secenekler:
+      - İki girdi de aynı değeri aldığında
       - "İki girdiden yalnızca biri 1 iken"
-      - "İki girdi de 1 iken"
-      - "İki girdi de 0 iken"
-    dogru: 0
+      - İki girdiden en az biri 1 olduğunda
+    dogru: 1
     aciklama: "Özel veya girdiler farklıyken 1, aynıyken 0 verir."
   - soru: "Tek bir nöron neden özel veyayı öğrenemez?"
     secenekler:
-      - "Sınırı tek bir doğrudur ve özel veya doğrusal ayrılabilir değildir"
-      - "Öğrenme oranı küçüktür"
-      - "Dört nokta azdır"
+      - Sınırı tek doğrudur, özel veya ise doğrusal ayrılamaz
+      - Öğrenme oranı küçük olduğu için ağırlıklar yeterince değişemez
+      - Dört nokta, tek bir nöronun ağırlıklarını ayarlamaya yetmez
     dogru: 0
     aciklama: "Hiçbir doğru iki kırmızıyı bir yana, iki maviyi öbür yana ayıramaz."
   - soru: "Özel veyayı hesaplamak için en az ne gerekir?"
     secenekler:
-      - "Bir gizli katman"
       - "Daha büyük bir öğrenme oranı"
+      - "Bir gizli katman"
       - "Daha çok epok"
-    dogru: 0
+    dogru: 1
     aciklama: "İki gizli nöron iki doğruyu, çıktı nöronu da ikisinin birleşimini hesaplar."
 kaynaklar:
   - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"

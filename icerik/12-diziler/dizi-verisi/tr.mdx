@@ -114,30 +114,30 @@ sorular:
   - soru: "Dizi verisinde eğitim ve test neden zamana göre ayrılır?"
     secenekler:
       - "Model gerçekte de bilmediği bir geleceği tahmin edeceği için"
-      - "Böylece eğitim daha hızlı biter"
-      - "Karıştırmak serinin ortalamasını değiştirdiği için"
+      - Zamana göre ayrılan veri daha az bellek tuttuğu ve eğitim hızlandığı için
+      - Karıştırmak serinin ortalamasını ve varyansını değiştirdiği için
     dogru: 0
     aciklama: "Test, modelin kullanılacağı durumu taklit etmeli. Karışık ayrımda test hedefleri komşu eğitim pencerelerinin içinde kalır ve test hatası gerçekte olduğundan iyi çıkar."
   - soru: "Pencere boyu 7, ufuk 1, adım 1 iken komşu iki pencere kaç günü paylaşır?"
     secenekler:
+      - "8"
       - "7"
       - "1"
-      - "8"
-    dogru: 0
+    dogru: 1
     aciklama: "Bir pencere 8 gün kaplar; bir gün kayınca 7 gün ortak kalır."
   - soru: "Dil modelinin eğitim örneklerinde hedef nedir?"
     secenekler:
+      - Penceredeki cümlenin konusunu gösteren etiket
       - "Penceredeki kelimelerden sonra gelen kelime"
-      - "Cümlenin konusu"
-      - "Elle yazılmış bir etiket"
-    dogru: 0
+      - Her pencere için elle yazılmış bir duygu etiketi
+    dogru: 1
     aciklama: "Ufuk 1 iken hedef sonraki tokendir; etiket metnin kendisinden gelir."
   - soru: "Adım büyüyünce ne olur?"
     secenekler:
+      - Hedef, pencerenin bitişinden daha uzak bir günü gösterir
+      - Pencere uzar ve her örnek daha çok günü kapsar
       - "Örnek sayısı azalır, pencereler daha az gün paylaşır"
-      - "Pencere uzar"
-      - "Hedef daha uzak bir günü gösterir"
-    dogru: 0
+    dogru: 2
     aciklama: "Adım yalnızca pencerelerin başlangıçları arasındaki farktır; pencerenin boyunu ve ufku değiştirmez."
 kaynaklar:
   - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"

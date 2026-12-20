@@ -70,24 +70,24 @@ cozumluSoru:
 sorular:
   - soru: "DBN'in katmanları nasıl eğitilir?"
     secenekler:
-      - "Alttan üste, her RBM ayrı ayrı ve alttakinin gizli birimleri veri olarak"
-      - "Bütün ağ birlikte, geri yayılımla"
-      - "Üstten alta, etiketlerle"
-    dogru: 0
+      - Bütün katmanlar birlikte, etiketlerden gelen geri yayılımla tek seferde
+      - Alttan üste, her RBM ayrı, alttakinin gizli birimleri veri olarak
+      - Üstten alta, her RBM bir üsttekinin ürettiği etiketlerle
+    dogru: 1
     aciklama: "Açgözlü katman katman eğitimde her RBM eğitilince dondurulur ve bir üsttekinin verisini üretir."
   - soru: "Üretimde etiket birimleri ne olur?"
     secenekler:
       - "Her adımda istenen rakama sabitlenir"
-      - "Zincirle birlikte serbestçe değişir"
-      - "Yalnızca ilk adımda verilir"
+      - Gibbs zinciriyle birlikte serbestçe değişir
+      - Yalnızca ilk adımda verilir, sonra serbest kalır
     dogru: 0
     aciklama: "Etiket sabit tutulunca zincir o rakamla uyumlu kodlara doğru çekilir."
   - soru: "Üretilen görüntü nasıl elde edilir?"
     secenekler:
-      - "Üst RBM'in son kodları alt RBM'in ağırlıklarıyla bir kez aşağı indirilir"
-      - "Alt RBM'de de uzun bir Gibbs zinciri döndürülür"
-      - "Etiket birimleri doğrudan piksele çevrilir"
-    dogru: 0
+      - Etiket birimleri alt RBM'in ağırlıklarıyla doğrudan piksele çevrilir
+      - Üst RBM'in son kodları alt RBM'in ağırlıklarıyla bir kez indirilir
+      - Alt RBM'de de uzun bir Gibbs zinciri döndürülüp son hali alınır
+    dogru: 1
     aciklama: "Alt RBM yalnızca kodu görüntüye çevirir: p(v | h) = sigmoid(b + Wᵀ h)."
 kaynaklar:
   - eser: "Hinton, Osindero ve Teh, Neural Computation, 2006"

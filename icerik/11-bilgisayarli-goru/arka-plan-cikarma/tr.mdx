@@ -144,38 +144,38 @@ cozumluSoru:
 sorular:
   - soru: "Kare farkında yerinde duran bir nesne neden kaybolur?"
     secenekler:
-      - "İki karede pikselleri aynı olduğu için fark sıfıra yakın çıkar"
-      - "Eşik çok büyük seçildiği için"
-      - "Medyan filtre onu sildiği için"
+      - Pikselleri iki karede aynı olduğu için fark sıfıra yakındır
+      - Eşik, duran nesnenin parlaklığından büyük seçildiği için
+      - Medyan filtre hareketsiz pikselleri gürültü sayıp sildiği için
     dogru: 0
     aciklama: "Kare farkı yalnızca iki kare arasında değişen pikselleri bulur; duran nesnenin pikselleri değişmez."
   - soru: "Koşan ortalamada öğrenme hızı α büyürse ne olur?"
     secenekler:
-      - "Arka plan değişime çabuk uyar, duran nesne de çabuk karışır"
-      - "Arka plan hiç değişmez"
-      - "Eşik kendiliğinden büyür"
-    dogru: 0
+      - Eşik kendiliğinden büyür ve daha az piksel ön plan sayılır
+      - Arka plan değişime yavaş uyar, eski izler uzun süre kalır
+      - Arka plan çabuk uyar, duran nesne de çabuk ona karışır
+    dogru: 2
     aciklama: "Her yeni kare arka plana α ağırlıkla girer; α büyükse arka plan yeni duruma birkaç karede gelir."
   - soru: "Yavaş bir ışık değişimi koşan ortalamada neden ön plan sayılmaz?"
     secenekler:
-      - "Arka plan da her karede güncellendiği için ışığı az bir gecikmeyle izler"
-      - "Işık değişimi eşikten her zaman büyüktür"
-      - "Medyan filtre ışık değişimini siler"
-    dogru: 0
+      - Medyan filtre geniş alana yayılan ışık değişimini siler
+      - Arka plan her karede güncellenir ve ışığı az gecikmeyle izler
+      - Eşik her karede o anki ışığa göre kendiliğinden yeniden hesaplanır
+    dogru: 1
     aciklama: "Kare ile arka plan arasındaki ışık farkı yalnızca gecikme kadardır ve eşiğin altında kalır."
   - soru: "Uzun süre duran bir nesne yürümeye başlayınca eski yerinde ne görülür?"
     secenekler:
+      - Nesnenin yalnızca kenar çizgileri
+      - Hiçbir şey, arka plan hemen güncellenir
       - "Bir süre ön plan sayılan bir hayalet"
-      - "Hiçbir şey"
-      - "Nesnenin kenarları"
-    dogru: 0
+    dogru: 2
     aciklama: "Arka plan nesneyi eski yerinde öğrenmiştir; boş zemin bu arka plandan farklı olduğu için ön plan sayılır, arka plan unuttukça söner."
   - soru: "Bu videoda maskeyi temizlemek için neden 3 × 3 açma yerine 3 × 3 medyan kullanıldı?"
     secenekler:
+      - Medyan gürültü piksellerini silmez, yalnızca çizgileri kalınlaştırır
+      - Açma yalnızca renkli görüntüde çalışır, maske ise ikilidir
       - "Açma 2 piksel kalın çizgileri de siler, medyan çoğunlukla tutar"
-      - "Medyan gürültüyü hiç silmez"
-      - "Açma yalnızca renkli görüntüde çalışır"
-    dogru: 0
+    dogru: 2
     aciklama: "Açma, 3 × 3 kareye sığmayan her şeyi siler. Medyan çoğunluk oyudur: 2 piksel kalın çizgide pencerenin altı pikseli dolu olduğu için çizgi kalır, tek tük gürültü pikseli gider."
 kaynaklar:
   - eser: "Stauffer ve Grimson, Adaptive Background Mixture Models for Real-Time Tracking, CVPR, 1999"

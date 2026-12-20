@@ -105,31 +105,31 @@ cozumluSoru:
 sorular:
   - soru: "Why can the output of the box kernel not leave 0 to 255?"
     secenekler:
-      - "The weights are positive and add up to 1; the result is an average of the neighbors"
-      - "Because the kernel is 3 × 3"
-      - "Because the box kernel only works on grayscale images"
-    dogru: 0
+      - Because the kernel is 3 × 3, the result is bounded by nine pixels
+      - Its weights are positive and add up to 1, so it averages the neighbors
+      - Because the box kernel only runs on grayscale images stored as 0 to 255
+    dogru: 1
     aciklama: "An average with positive weights that add up to 1 stays between the smallest and the largest of the averaged numbers."
   - soru: "With the BORDER_REFLECT_101 rule, which row comes above row 0?"
     secenekler:
-      - "Row 1"
       - "A copy of row 0"
       - "A row full of zeros"
-    dogru: 0
+      - "Row 1"
+    dogru: 2
     aciklama: "The border pixel is not repeated: ... c b | a b c. The rule that repeats the border is BORDER_REPLICATE, the one that fills with zeros is BORDER_CONSTANT."
   - soru: "What does a kernel whose weights add up to 1 do to a flat region of a single tone?"
     secenekler:
+      - Darkens it slightly
+      - Lightens it slightly
       - "Leaves it unchanged"
-      - "Darkens it"
-      - "Lightens it"
-    dogru: 0
+    dogru: 2
     aciklama: "If all neighbors have the same value, the sum is that value times the sum of the weights, which is the value itself."
   - soru: "What is the difference between OpenCV's filter2D and convolution in mathematics?"
     secenekler:
+      - filter2D only accepts kernels that are symmetric and of size 3 × 3
       - "Convolution flips the kernel by 180 degrees, filter2D does not"
-      - "filter2D only accepts 3 × 3 kernels"
-      - "There is no difference"
-    dogru: 0
+      - No difference, both flip the kernel by 180 degrees first
+    dogru: 1
     aciklama: "filter2D actually computes a cross-correlation. For symmetric kernels the two results are the same."
 kaynaklar:
   - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"

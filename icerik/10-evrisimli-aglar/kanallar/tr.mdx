@@ -96,31 +96,31 @@ cozumluSoru:
 sorular:
   - soru: "3 kanallı girdiye uygulanan bir 3 × 3 filtrenin kaç ağırlığı vardır?"
     secenekler:
+      - "81"
       - "27"
-      - "9"
-      - "3"
-    dogru: 0
+      - "12"
+    dogru: 1
     aciklama: "Her girdi kanalı için ayrı bir 3 × 3 tablo: 3 × 3 × 3 = 27. Bias bunlara ek olarak bir tanedir."
   - soru: "Bir filtre 3 kanallı girdiden kaç harita üretir?"
     secenekler:
-      - "Bir"
-      - "Üç"
       - "Dokuz"
-    dogru: 0
+      - "Üç"
+      - "Bir"
+    dogru: 2
     aciklama: "Üç kanalın sonuçları toplanır; her filtre tek harita verir. Çıkış kanalı sayısı filtre sayısıdır."
   - soru: "1 × 1 evrişim ne yapar?"
     secenekler:
+      - Görüntüyü komşu piksellerle bulanıklaştırır
       - "Her pikselde kanalları karıştırır"
-      - "Görüntüyü bulanıklaştırır"
-      - "Haritayı yarıya indirir"
-    dogru: 0
+      - Haritanın enini ve boyunu yarıya indirir
+    dogru: 1
     aciklama: "Çekirdeği tek piksel olduğu için komşuluğa bakmaz; aynı pikselin kanallarının ağırlıklı toplamını alır. RGB'den griye dönüşüm böyle bir işlemdir."
   - soru: "Bu konudaki dört filtrenin ağırlıkları nereden geldi?"
     secenekler:
+      - "ImageNet'te eğitilmiş bir ağdan alındı"
       - "Elle seçildi, eğitilmedi"
       - "Eğitimde öğrenildi"
-      - "ImageNet'te eğitilmiş bir ağdan alındı"
-    dogru: 0
+    dogru: 1
     aciklama: "Ne aradıkları kolay okunsun diye elle yazıldı. Gerçek bir ağda bu ağırlıklar da eğitimde öğrenilir."
 kaynaklar:
   - eser: "Goodfellow, Bengio ve Courville, Deep Learning, MIT Press, 2016"

@@ -77,22 +77,22 @@ sorular:
   - soru: What is the size of the product of a 3 × 4 matrix and a 4 × 2 matrix?
     secenekler:
       - 3 × 2
-      - 4 × 4
       - The product is not defined
+      - 4 × 4
     dogru: 0
     aciklama: The inner sizes, 4 and 4, match, so the product is defined. The result takes the outer sizes, 3 × 2.
   - soru: Are A · B and B · A always the same?
     secenekler:
-      - "Yes"
+      - Yes, order does not matter in matrix multiplication
       - No, order matters in matrix multiplication
     dogru: 1
     aciklama: They usually differ; one of them may not even be defined when the sizes do not fit.
   - soru: How is one cell of the result computed?
     secenekler:
-      - By multiplying two cells
+      - By multiplying the two cells in the same position
+      - By adding up all the numbers in both matrices
       - By the dot product of a row and a column
-      - By adding all the numbers
-    dogru: 1
+    dogru: 2
     aciklama: C[i][j] is the sum of the pairwise products of row i of A and column j of B.
 kaynaklar:
   - eser: Goodfellow, Bengio and Courville, Deep Learning, MIT Press, 2016

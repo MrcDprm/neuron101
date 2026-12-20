@@ -58,23 +58,23 @@ sorular:
   - soru: "Labirentte bir durum neyi tutar?"
     secenekler:
       - "Ajanın bulunduğu hücreyi"
-      - "Bütün yolu"
-      - "Duvarların sayısını"
+      - Haritadaki duvarların sayısını
+      - Başlangıçtan beri yürünen bütün yolu
     dogru: 0
     aciklama: "Durum, problemin o anki halini anlatmaya yetecek bilgidir; burada satır ve sütun."
   - soru: "Geçiş modeli ne yapar?"
     secenekler:
       - "Bir durum ve bir eylemden yeni durumu verir"
-      - "Hedefin nerede olduğunu söyler"
-      - "Yolun maliyetini toplar"
+      - Hedefin hangi durumda olduğunu ve uzaklığını söyler
+      - Başlangıçtan bu yana yolun maliyetini toplar
     dogru: 0
     aciklama: "Arama algoritması komşuları geçiş modeliyle üretir."
   - soru: "Durum uzayı neye benzer?"
     secenekler:
-      - "Düğümleri durumlar, kenarları eylemler olan bir grafa"
-      - "Tek bir sayıya"
-      - "Sıralı bir listeye"
-    dogru: 0
+      - Bütün durumların puanlarını toplayan tek bir sayıya
+      - Düğümleri durum, kenarları eylem olan bir grafa
+      - Durumların başlangıçtan hedefe sıralandığı bir listeye
+    dogru: 1
     aciklama: "Arama, bu grafta başlangıçtan hedefe bir yol aramaktır."
 kaynaklar:
   - eser: "Russell ve Norvig, Artificial Intelligence: A Modern Approach, 4. baskı, Pearson, 2020"

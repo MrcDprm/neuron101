@@ -64,23 +64,23 @@ sorular:
   - soru: Bir matrisin birinci sütunu neyi gösterir?
     secenekler:
       - i birim okunun gittiği yeri
-      - Matrisin determinantını
-      - Düzlemin döndüğü açıyı
+      - Düzlemin saat yönünde döndüğü açıyı
+      - Matrisin düzlemi büyütme oranını
     dogru: 0
     aciklama: Matris i = (1, 0) ile çarpılınca birinci sütun çıkar. Bu yüzden birinci sütun i'nin yeni yeridir.
   - soru: Determinantı sıfır olan bir matris ne yapar?
     secenekler:
       - Düzlemi bir doğruya ya da noktaya ezer
-      - Hiçbir şeyi değiştirmez
-      - Düzlemi iki katına çıkarır
+      - Düzlemin alanını iki katına çıkarır
+      - Düzlemdeki her noktayı aynı yerinde bırakır
     dogru: 0
     aciklama: Alan sıfıra iner; düzlem bir doğruya ezilir. Ezilen bilgi geri getirilemez.
   - soru: "[[1, 0], [0, 1]] matrisi ne yapar?"
     secenekler:
+      - Her şeyi sıfıra götürür
       - Her şeyi yerinde bırakır
       - Her şeyi 90 derece döndürür
-      - Her şeyi sıfıra götürür
-    dogru: 0
+    dogru: 1
     aciklama: Bu birim matristir. i ve j yerinde kalır, bu yüzden düzlemdeki her nokta da yerinde kalır.
 kaynaklar:
   - eser: Deisenroth, Faisal ve Ong, Mathematics for Machine Learning, Cambridge University Press, 2020

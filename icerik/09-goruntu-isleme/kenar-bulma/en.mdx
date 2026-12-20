@@ -89,16 +89,16 @@ cozumluSoru:
 sorular:
   - soru: "On which edges is the x derivative large?"
     secenekler:
-      - "On vertical edges"
       - "On horizontal edges"
+      - "On vertical edges"
       - "In flat regions"
-    dogru: 0
+    dogru: 1
     aciklama: "The x derivative measures change from left to right. Crossing a vertical edge from left to right, brightness changes suddenly."
   - soru: "Why does the Sobel kernel take the difference over three rows and give the middle one twice the weight?"
     secenekler:
-      - "To smooth in the perpendicular direction while differentiating, reducing noise"
-      - "To brighten the image"
-      - "To make the edges thinner"
+      - To smooth in the perpendicular direction and reduce noise
+      - To thin the edges down to one pixel and make them sharper
+      - To enlarge the difference so that weak edges look brighter
     dogru: 0
     aciklama: "The difference along a single row is very sensitive to noise in individual pixels. The weights 1, 2, 1 are a small Gaussian smoothing."
   - soru: "What happens if the threshold is too low?"
@@ -110,10 +110,10 @@ sorular:
     aciklama: "Even in a noisy flat region the derivative is not exactly zero. If the threshold drops below these small values, they become edges too."
   - soru: "How is the gradient direction related to the edge?"
     secenekler:
+      - It is parallel to the edge and runs along the whole edge line
       - "It is perpendicular to the edge and points to the bright side"
-      - "It is parallel to the edge"
-      - "It always points right"
-    dogru: 0
+      - It is perpendicular to the edge and points to the dark side
+    dogru: 1
     aciklama: "The gradient points where brightness rises fastest. Along the edge brightness does not change; the change is across the edge."
 kaynaklar:
   - eser: "Gonzalez and Woods, Digital Image Processing, 4th edition, Pearson, 2018"

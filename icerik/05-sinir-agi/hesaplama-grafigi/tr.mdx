@@ -100,22 +100,22 @@ sorular:
   - soru: "Toplama düğümü geri geçişte gelen türevi ne yapar?"
     secenekler:
       - "Değiştirmeden iki girdisine de geçirir"
-      - "İkiye böler"
-      - "Sıfırlar"
+      - Girdilerin değeriyle çarpıp öyle geçirir
+      - İkiye böler, her girdiye yarısını gönderir
     dogru: 0
     aciklama: "z = u + b için ∂z/∂u = ∂z/∂b = 1."
   - soru: "u = w · x düğümünde ∂u/∂w nedir?"
     secenekler:
+      - "1"
       - "x"
       - "w"
-      - "1"
-    dogru: 0
+    dogru: 1
     aciklama: "Çarpmada her girdinin türevi öbür girdinin değeridir."
   - soru: "Zincir kuralı grafikte nasıl uygulanır?"
     secenekler:
-      - "Sondan başa, gelen türev her düğümün yerel türeviyle çarpılarak"
-      - "Baştan sona, değerler toplanarak"
+      - Sondan başa, gelen türevi yerel türevle çarparak
       - "Her düğümde türev yeniden sayısal olarak denenerek"
+      - Baştan sona, her düğümün değeri bir öncekine eklenerek
     dogru: 0
     aciklama: "Her düğüm yalnızca kendi yerel türevini bilir; çarpımlar birikerek kaybın her girdiye göre türevini verir."
 kaynaklar:

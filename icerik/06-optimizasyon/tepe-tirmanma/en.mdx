@@ -73,24 +73,24 @@ cozumluSoru:
 sorular:
   - soru: Why does hill climbing get stuck on a local peak?
     secenekler:
-      - Because the step size shrinks at every step
-      - Because it only moves to a higher neighbour and never accepts going down
-      - Because it uses random numbers
-    dogru: 1
+      - Because the step size shrinks at every step until it reaches zero
+      - Because it picks neighbours at random and can miss the highest one
+      - Because it only moves to a higher neighbour and never goes down
+    dogru: 2
     aciklama: Reaching the global peak first requires going down into the valley. Hill climbing never does that.
   - soru: What is needed for random restarts to work?
     secenekler:
-      - At least one starting point must land on the slope of the global peak
-      - The step size must be zero
-      - The landscape must have a single peak
+      - At least one start must land on the slope of the global peak
+      - The step size must be halved at the start of each new run
+      - The landscape must have only a single peak and smooth slopes
     dogru: 0
     aciklama: Each run climbs the peak of its own slope. If one run starts on the slope of the global peak, the best result is the global peak.
   - soru: What do hill climbing and gradient descent have in common?
     secenekler:
+      - Both use a population and combine the good points
       - Both move by looking only near their current point
-      - Both try random points
-      - Both use a population
-    dogru: 0
+      - Both move by trying random points across the landscape
+    dogru: 1
     aciklama: Gradient descent looks at the slope, hill climbing at the neighbours. Both move on local information and can get stuck at a local point.
 kaynaklar:
   - eser: "Russell and Norvig, Artificial Intelligence: A Modern Approach, 4th edition, Pearson, 2020"

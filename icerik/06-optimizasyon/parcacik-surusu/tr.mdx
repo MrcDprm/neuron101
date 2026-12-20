@@ -74,24 +74,24 @@ cozumluSoru:
 sorular:
   - soru: Atalet katsayısı w büyüdükçe ne olur?
     secenekler:
-      - Parçacıklar daha hızlı toplanır
-      - Parçacıklar eski yönlerinde daha uzun gider ve daha geniş bir alanı yoklar
-      - Sürünün en iyisi değişmez
+      - Parçacıklar kendi en iyilerine daha sıkı bağlanır ve az yer değiştirir
+      - Parçacıklar eski yönlerinde daha uzun gider, daha geniş alanı yoklar
+      - Parçacıklar sürünün en iyisi çevresinde daha hızlı toplanır
     dogru: 1
     aciklama: w eski hızın korunan payıdır. Büyük w aramayı genişletir, küçük w parçacıkları çabuk toplar.
   - soru: Sosyal katsayı c₂ sıfır olursa sürü nasıl davranır?
     secenekler:
-      - Her parçacık tek başına arar, sürünün bulduğu noktadan haberi olmaz
-      - Bütün parçacıklar aynı noktaya koşar
-      - Parçacıklar durur
-    dogru: 0
+      - Parçacıklar hızlarını kaybeder ve bulundukları yerde durur
+      - Bütün parçacıklar aynı anda sürünün en iyi noktasına doğru koşar
+      - Her parçacık tek başına arar, sürünün en iyisinden habersizdir
+    dogru: 2
     aciklama: c₂ sürünün en iyisine çekimdir. Sıfır olunca parçacıklar yalnızca kendi en iyilerine döner.
   - soru: Parçacık sürüsü gradyan inişinden hangi açıdan farklıdır?
     secenekler:
+      - Her çalıştırmada en yüksek noktayı bulmayı garanti eder
       - Türev kullanmaz, yalnızca noktaların değerine bakar
-      - Her zaman en yüksek noktayı bulur
-      - Tek bir noktayla çalışır
-    dogru: 0
+      - Tek bir noktayla çalışır ve o noktanın eğimini ölçer
+    dogru: 1
     aciklama: Parçacıklar yalnızca yükseklik ölçer. Bu yüzden türevi alınamayan fonksiyonlarda da çalışır, ama en iyiyi bulma garantisi yoktur.
 kaynaklar:
   - eser: "Kennedy ve Eberhart, Particle swarm optimization, IEEE International Conference on Neural Networks, 1995"

@@ -56,23 +56,23 @@ cozumluSoru:
 sorular:
   - soru: "Neden kareler toplamı en küçük olan k seçilmez?"
     secenekler:
-      - "Toplam k arttıkça hep düşer; en küçük toplam her noktanın ayrı bir küme olduğu durumdur"
-      - "Toplam k arttıkça artar"
-      - "Kareler toplamı k-means'te hesaplanmaz"
-    dogru: 0
+      - Kareler toplamı k-means'te hesaplanmaz, yalnızca siluet değerine bakılır
+      - Toplam k arttıkça yükselir, en küçüğü k = 1 durumunda olur
+      - Toplam k arttıkça düşer ve her nokta ayrı küme olunca en küçük olur
+    dogru: 2
     aciklama: "Her yeni merkez bazı noktaları kendisine yaklaştırır. Bu yüzden toplamın yalnızca ne zaman yavaş düşmeye başladığına bakılır."
   - soru: "Bir noktanın siluet değeri eksi ise ne anlama gelir?"
     secenekler:
-      - "Nokta kendi kümesine çok iyi oturmuş"
       - "Nokta öteki bir kümeye kendi kümesinden daha yakın"
-      - "Nokta bir aykırı değer olarak silinmeli"
-    dogru: 1
+      - Nokta kendi kümesine çok iyi oturmuş, merkeze yakın
+      - Nokta bir aykırı değerdir ve veriden silinmelidir
+    dogru: 0
     aciklama: "s eksiyse b, a'dan küçüktür: en yakın öteki kümenin noktaları ortalamada daha yakındır."
   - soru: "Siluet neden k = 1 için hesaplanmaz?"
     secenekler:
       - "b için öteki bir küme gerekir"
-      - "Tek kümede kareler toplamı sıfırdır"
       - "k-means k = 1'de çalışmaz"
+      - "Tek kümede kareler toplamı sıfırdır"
     dogru: 0
     aciklama: "b, en yakın öteki kümeye ortalama uzaklıktır. Tek küme varsa öteki küme yoktur."
 kaynaklar:

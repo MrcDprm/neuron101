@@ -135,30 +135,30 @@ cozumluSoru:
 sorular:
   - soru: "Sıcaklık 1'den büyük olunca ne olur?"
     secenekler:
-      - "Dağılım düzleşir; modelin pek beklemediği tokenlar da seçilebilir"
-      - "Dağılım sivrilir; hep en olası token seçilir"
-      - "Model daha çok token üretir"
-    dogru: 0
+      - Dağılım sivrilir; olasılık en olası birkaç tokenda toplanır
+      - Model aynı istemde daha uzun cümleler üretir
+      - Dağılım düzleşir; az beklenen tokenlar da seçilebilir
+    dogru: 2
     aciklama: "Logitler sıcaklığa bölünür. Sıcaklık büyükse logitler arasındaki farklar küçülür ve olasılık adaylara daha eşit dağılır."
   - soru: "Top-k 3 ne yapar?"
     secenekler:
-      - "En olası 3 adayı bırakır, ötekilerin olasılığını sıfırlar ve kalanları yeniden 1'e tamamlar"
-      - "Her adımda 3 token üretir"
-      - "Sıcaklığı 3 yapar"
-    dogru: 0
+      - Logitleri 3'e bölerek dağılımı daha düzgün hale getirir
+      - En olası 3 adayı bırakır, olasılıklarını yeniden 1'e tamamlar
+      - Her adımda en olası 3 tokenı birlikte üretip cümlenin sonuna ekler
+    dogru: 1
     aciklama: "Top-k uçtaki adayları keser: küçük olasılıklı kelimeler hiç seçilemez ve kesilen pay kalan adaylara dağılır."
   - soru: "Aynı model, aynı başlangıç, aynı sıcaklık, aynı top-k ve aynı tohum ne verir?"
     secenekler:
+      - "Yalnızca ilk tokenı aynı olan metinler"
       - "Her seferinde aynı metni"
       - "Her seferinde başka bir metni"
-      - "Yalnızca ilk tokenı aynı olan metinler"
-    dogru: 0
+    dogru: 1
     aciklama: "Seçimi tohumlu üretecin çektiği sayılar yapar. Aynı tohum aynı sayıları verir, bu yüzden her adımda aynı token seçilir."
   - soru: "Bu modelde sıcaklık 0,1 iken bile üç tohum neden farklı cümle yazabilir?"
     secenekler:
-      - "Bazı adayların olasılıkları neredeyse eşittir ve sıcaklık eşit olasılıkları ayıramaz"
-      - "Sıcaklık 0,1'de top-k kendiliğinden kapanır"
-      - "Tohum sıcaklığı değiştirir"
+      - Bazı adayların olasılıkları neredeyse eşittir, sıcaklık bunları ayıramaz
+      - Sıcaklık 0,1'e inince top-k kendiliğinden kapanır ve bütün adaylar seçilebilir
+      - Tohum, sıcaklığı her çalıştırmada biraz farklı bir değere çeker
     dogru: 0
     aciklama: "Eğitim metninde eşit sıklıkta geçen devamlar, örneğin aynı fiilin zamanları, neredeyse eşit logit alır. Sıcaklık farkları büyütür ama sıfır farkı büyütemez; her seferinde aynı cümle için top-k 1 gerekir."
 kaynaklar:

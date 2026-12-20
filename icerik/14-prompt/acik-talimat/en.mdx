@@ -78,30 +78,30 @@ cozumluSoru:
 sorular:
   - soru: "Why did answers to the vague prompt miss the format?"
     secenekler:
+      - The answers hit the token limit and were cut off
       - "The model did not know the requested format and chose one itself"
-      - "The model did not understand the email"
-      - "The answers were cut off"
-    dogru: 0
+      - The model misread the topic of the email and summarised something else
+    dogru: 1
     aciklama: "The vague prompt only says summarise. Even when the summary is right, the model picks the heading, the number of bullets and the length."
   - soru: "What was missing from the clear instructions?"
     secenekler:
       - "The language of the summary"
-      - "Who the reader is"
-      - "The number and length of bullets"
+      - Who the person reading the summary is
+      - The number of bullets and the length of each
     dogru: 0
     aciklama: "The prompt names the reader, the number of bullets, how a bullet starts and its length. The language is not stated; the model answers in the language of the prompt."
   - soru: "Who did the scoring in this topic?"
     secenekler:
-      - "Code: a function that counts lines, bullets and words"
-      - "Another language model"
-      - "A person reading the text"
-    dogru: 0
+      - Another language model that scores answers against a rubric
+      - A person who reads the text and scores each answer by hand
+      - "Code: a function counting lines, bullets and words"
+    dogru: 2
     aciklama: "Format can be checked in code. That makes the rates repeatable: the same answers always get the same score."
   - soru: "Why did answers to the clear prompt use fewer tokens?"
     secenekler:
       - "No heading, bold text or extra explanation was written"
-      - "The model was smaller"
-      - "The emails were shorter"
+      - The clear prompt was sent to a smaller and faster model
+      - The emails given with the clear prompt were shorter
     dogru: 0
     aciklama: "The model, the emails and the settings are the same. The difference comes from not writing parts nobody asked for."
 kaynaklar:

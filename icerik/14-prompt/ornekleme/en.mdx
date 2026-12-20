@@ -95,24 +95,24 @@ sorular:
     aciklama: "Temperature 0 sharpens the probabilities to the extreme; the choice falls on the most likely token."
   - soru: "What does temperature not change?"
     secenekler:
+      - "The chance of unlikely tokens being picked"
       - "The model's weights and what it knows"
       - "How random the choice is"
-      - "The chance of unlikely tokens being picked"
-    dogru: 0
+    dogru: 1
     aciklama: "Temperature is applied only at the moment of choice. The model is the same; what changes is how it picks among the probabilities."
   - soru: "When does a majority vote not help?"
     secenekler:
+      - When the errors of the answers are random and independent
       - "When the model always goes to the same wrong answer"
-      - "When the answers differ from each other"
-      - "When the correct answer is a number"
-    dogru: 0
+      - When the correct answer to the question is a number
+    dogru: 1
     aciklama: "The vote cancels random errors. If the error always goes the same way, the most common answer is wrong too."
   - soru: "What is the cost of a majority vote?"
     secenekler:
+      - The need to set a lower temperature for every single request
       - "Several requests per question and that many times the tokens"
-      - "A lower temperature"
-      - "A longer prompt"
-    dogru: 0
+      - A longer and more detailed prompt for every question
+    dogru: 1
     aciklama: "For a vote of five answers the same request is sent five times; time and cost grow five times."
 kaynaklar:
   - eser: "Wang et al., Self-Consistency Improves Chain of Thought Reasoning in Language Models, ICLR, 2023"

@@ -83,31 +83,31 @@ cozumluSoru:
 sorular:
   - soru: "What does non-maximum suppression do?"
     secenekler:
+      - It joins broken edge pieces into one line
+      - It smooths the noise with a Gaussian before edges
       - "It thins a thick edge line down to one pixel"
-      - "It smooths noise"
-      - "It joins broken edges"
-    dogru: 0
+    dogru: 2
     aciklama: "A pixel is removed if it is not larger than its two neighbors along the gradient direction. Across the edge only the crest remains."
   - soru: "After hysteresis, when does a weak pixel stay as an edge?"
     secenekler:
-      - "If it is connected to a strong pixel directly or through other weak pixels"
-      - "If its magnitude is more than twice the low threshold"
-      - "If it is near the center of the image"
-    dogru: 0
+      - If at least two of its eight neighbors are weak pixels as well
+      - If its magnitude is more than twice the low threshold
+      - If a strong pixel reaches it directly or through weak pixels
+    dogru: 2
     aciklama: "Hysteresis starts from the strong pixels and spreads to weak candidates through the eight neighbors. Weak candidates it cannot reach are removed."
   - soru: "What happens when σ is increased?"
     secenekler:
+      - The edges get thicker, each line several pixels wide
+      - The thresholds shrink by themselves, more edges come out
       - "Noise and fine details shrink, fewer edges come out"
-      - "The edges get thicker"
-      - "The thresholds get smaller by themselves"
-    dogru: 0
+    dogru: 2
     aciklama: "A wider Gaussian smooths more. The gradient gets smaller and small details fall below the threshold; thanks to suppression the edges are still thin."
   - soru: "How does OpenCV's Canny compute the gradient magnitude by default?"
     secenekler:
-      - "|gx| + |gy|"
-      - "√(gx² + gy²)"
       - "max(|gx|, |gy|)"
-    dogru: 0
+      - "√(gx² + gy²)"
+      - "|gx| + |gy|"
+    dogru: 2
     aciklama: "The default is the L1 magnitude, which needs no square root. With L2gradient=True it uses √(gx² + gy²); the same thresholds then give a slightly different result."
 kaynaklar:
   - eser: "Canny, A Computational Approach to Edge Detection, IEEE Transactions on Pattern Analysis and Machine Intelligence, 1986"
