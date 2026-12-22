@@ -46,7 +46,7 @@ Live: [neuron101.miracdeprem.com](https://neuron101.miracdeprem.com)
 - d3-contour for the contour lines of loss surfaces
 - Zod schemas for content validation, so every topic has the same fields in both languages
 - Python notebooks with NumPy, scikit-learn, OpenCV, PyTorch and NetworkX
-- Open-weight models such as gpt-oss and Whisper on Groq for the model answers of the last two units; Python scripts recorded the answers once, and the site calls no model while it runs
+- Open-weight models such as gpt-oss and Whisper on Groq for the model answers of the last two units; Python scripts record each answer once, and the site calls no model while it runs
 - Vitest, Playwright and ESLint for tests, GitHub Actions for CI
 - Vercel for hosting
 
@@ -86,7 +86,7 @@ Folders:
 - **Static site with interactive islands:** With Astro every page is plain HTML, and only the player and the scene load React. This keeps a site with 153 topics light, and the text is readable even before the JavaScript loads.
 - **Content as data:** A topic is a TypeScript file that computes its own steps and two text files that describe them. A schema checks that both languages have the same fields, and a separate test catches an English title left as the Turkish one. A missing step text or an untranslated title fails the tests instead of reaching the live site.
 - **Checking numbers against a reference:** Each topic's notebook runs in CI and its numbers are compared with the site's numbers. For image processing and neural networks the tests also compare my own implementations with OpenCV and PyTorch.
-- **Measuring prompts:** In the last two units every type of prompt was sent to a model with the same set of tasks, and the answers were recorded once. Code scores them, and the rates on the site are computed from these records. The site therefore has no API key and no server, and the number of visitors does not change the cost. Because of the daily limit of the free tier, I wrote the recording script so that it continues where it stopped.
+- **Measuring prompts:** In the measured topics of the last two units, different types of prompt are sent to a model with the same set of tasks, and each answer is recorded once. Recording is spread over days, and a page says so when an answer is still missing. Code scores almost all of the answers, and the rates on the site are computed from these records. The site therefore has no API key and no server, and the number of visitors does not change the cost. Because of the daily limit of the free tier, I wrote the recording script so that it continues where it stopped.
 - **Layout tests:** Playwright opens every page at desktop and phone sizes and measures whether labels overlap, titles fit on one line or any part is cut off on a low screen. Many of the layout bugs were found by these tests, not by eye.
 - **Accessibility:** I made the scenes usable with a keyboard: a grid gets a cursor that moves with the arrow keys and announces its cell to a screen reader, and map regions and data points work like buttons. I also learned how focus behaves when a panel opens and closes.
 - **Page weight:** The fallback for visitors without JavaScript drew every step and made some pages over 4 MB. Drawing only the last step brought the largest page to about 1.2 MB without losing any text.

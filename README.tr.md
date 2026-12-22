@@ -46,7 +46,7 @@ Canlı: [neuron101.miracdeprem.com](https://neuron101.miracdeprem.com)
 - Kayıp yüzeylerinin eş yükselti çizgileri için d3-contour
 - İçerik doğrulama için Zod şemaları; her konu iki dilde aynı alanlara sahip olur
 - NumPy, scikit-learn, OpenCV, PyTorch ve NetworkX ile Python defterleri
-- Son iki ünitenin model cevapları için Groq üzerinden gpt-oss ve Whisper gibi açık ağırlıklı modeller; cevaplar Python betikleriyle bir kez kaydedildi, site çalışırken hiçbir modeli çağırmaz
+- Son iki ünitenin model cevapları için Groq üzerinden gpt-oss ve Whisper gibi açık ağırlıklı modeller; her cevap Python betikleriyle bir kez kaydedilir, site çalışırken hiçbir modeli çağırmaz
 - Testler için Vitest, Playwright ve ESLint, CI için GitHub Actions
 - Yayın için Vercel
 
@@ -86,7 +86,7 @@ Klasörler:
 - **Etkileşimli adacıklı statik site:** Astro ile her sayfa düz HTML, React yalnızca oynatıcı ve sahne için yükleniyor. 153 konuluk site bu sayede hafif kalıyor ve metin JavaScript yüklenmeden de okunuyor.
 - **Veri olarak içerik:** Bir konu, adımlarını kendisi hesaplayan bir TypeScript dosyası ve onları anlatan iki metin dosyasından oluşuyor. Bir şema iki dilin de aynı alanlara sahip olduğunu denetliyor, ayrı bir test de Türkçe haliyle bırakılmış bir İngilizce başlığı yakalıyor. Eksik bir adım metni ya da çevrilmemiş bir başlık canlı siteye değil, testlere takılıyor.
 - **Sayıları bir referansla karşılaştırmak:** Her konunun defteri CI'da çalışıyor ve sayıları sitedeki sayılarla karşılaştırılıyor. Görüntü işleme ve sinir ağlarında testler kendi yazdığım hesapları OpenCV ve PyTorch ile de karşılaştırıyor.
-- **Prompt ölçmek:** Son iki ünitede her prompt türü aynı görev setiyle modele soruldu ve cevaplar bir kez kaydedildi. Puanları kod veriyor, sitedeki oranlar bu kayıtlardan hesaplanıyor. Böylece sitede API anahtarı ve sunucu yok, ziyaretçi sayısı maliyeti değiştirmiyor. Ücretsiz katmanın günlük sınırı yüzünden kayıt betiği kaldığı yerden devam edecek biçimde yazıldı.
+- **Prompt ölçmek:** Son iki ünitenin ölçüm yapılan konularında farklı prompt türleri aynı görev setiyle modele soruluyor ve her cevap bir kez kaydediliyor. Kayıt günlere yayılıyor; eksik cevap varsa sayfa bunu yazıyor. Cevapların neredeyse hepsini kod puanlıyor, sitedeki oranlar bu kayıtlardan hesaplanıyor. Böylece sitede API anahtarı ve sunucu yok, ziyaretçi sayısı maliyeti değiştirmiyor. Ücretsiz katmanın günlük sınırı yüzünden kayıt betiğini kaldığı yerden devam edecek biçimde yazdım.
 - **Düzen testleri:** Playwright her sayfayı masaüstü ve telefon boyutunda açıyor; etiketler çakışıyor mu, başlıklar tek satıra sığıyor mu, alçak ekranda bir parça kırpılıyor mu ölçüyor. Düzen hatalarının birçoğunu göz değil bu testler buldu.
 - **Erişilebilirlik:** Sahneleri klavyeyle kullanılır yaptım: ızgarada ok tuşlarıyla gezen ve hücresini ekran okuyucuya söyleyen bir imleç var, harita bölgeleri ve veri noktaları düğme gibi çalışıyor. Bir panel açılıp kapanınca odağın nereye gitmesi gerektiğini de öğrendim.
 - **Sayfa ağırlığı:** JavaScript'i kapalı ziyaretçiler için yedek içerik her adımı çiziyordu ve bazı sayfalar 4 MB'ı geçiyordu. Yalnızca son adımı çizmek, hiçbir metni kaybetmeden en büyük sayfayı 1,2 MB civarına indirdi.
