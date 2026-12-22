@@ -10,7 +10,7 @@ const proje = fileURLToPath(new URL('..', import.meta.url));
 // Yazı tipleri veri adresiyle gömülür; boş sayfadan dosya adresine erişilemez.
 const f = (p) => `data:font/woff2;base64,${readFileSync(`${proje}/node_modules/${p}`).toString('base64')}`;
 const METIN = {
-  tr: { ust: `Levha 1 – ${TOPLAM_KONU}`, baslik: 'Yapay zekayı en temelden, adım adım öğren.', alt: `Matematikten transformer mimarisine, prompt mühendisliğine ve yapay zeka araçlarına ${UNITELER.length} ünite, ${TOPLAM_KONU} konu. Kodu yanında çalışır.`, etiket: 'kayıp', adim: 'adım' },
+  tr: { ust: `Levha 1 – ${TOPLAM_KONU}`, baslik: 'Yapay zekayı en temelden, adım adım öğren.', alt: `Matematikten transformer mimarisine, prompt mühendisliğine ve yapay zeka araçlarına ${UNITELER.length} ünite, ${TOPLAM_KONU} konu. Her konunun kodu yanında çalışır.`, etiket: 'kayıp', adim: 'adım' },
   en: { ust: `Plates 1 – ${TOPLAM_KONU}`, baslik: 'Learn artificial intelligence from the ground up, step by step.', alt: `From mathematics to transformers, prompt engineering and AI tools: ${UNITELER.length} units, ${TOPLAM_KONU} topics. The code runs beside every drawing.`, etiket: 'loss', adim: 'step' },
 };
 // Sağdaki levha: kayıp vadisinin kesiti ve gradyan inişinin adımları, sitenin işaretiyle aynı çizim

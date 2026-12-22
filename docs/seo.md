@@ -40,7 +40,7 @@ Uzun ve belirli, konu sayfaları için. Her biri bir konunun başlığında geç
 - chain of thought nedir
 - yapay zeka halüsinasyonu nedir
 - prompt injection nedir
-- ChatGPT nasıl çalışır
+- ChatGPT gibi sohbet asistanları nasıl çalışır
 - bağlam penceresi nedir
 - RAG nedir
 - yapay zeka ajanı nedir
@@ -79,7 +79,7 @@ Long and specific, for topic pages. Each one appears in a topic title:
 - chain of thought prompting
 - what AI hallucination is
 - what prompt injection is
-- how ChatGPT works
+- how chat assistants like ChatGPT work
 - what a context window is
 - what RAG is
 - what an AI agent is
@@ -87,7 +87,7 @@ Long and specific, for topic pages. Each one appears in a topic title:
 
 ## Sayfalarda nasıl kullanıldı
 
-- **Başlık:** Ana sayfada yapay zekayı en temelden adım adım öğrenmek. Konu sayfalarında başlıkların çoğu konunun sorusudur, örneğin A* algoritması nedir, en kısa yol nasıl hızlı bulunur. Soru biçiminde olmayanlar konunun adıyla başlar, örneğin GAN: birbirine karşı eğitilen üretici ve ayırıcı. Kelime her başlıkta başta durur; uzun başlıkları Google kısaltsa da ad görünür kalır.
+- **Başlık:** Ana sayfada yapay zekayı en temelden adım adım öğrenmek. Konu sayfalarında başlıkların çoğu konunun sorusudur, örneğin A* algoritması nedir, en kısa yol nasıl hızlı bulunur. Soru biçiminde olmayanlar konunun adıyla başlar, örneğin GAN: birbirine karşı eğitilen üretici ve ayırıcı. Konunun adı ya da aranan kelime başta durur; uzun başlıkları Google kısaltsa da o kısım görünür kalır. Bazı başlıklarda aranan soru iki noktadan sonra gelir, örneğin Açık talimat: iyi bir prompt nasıl yazılır.
 - **Açıklama:** Meta açıklama, Open Graph açıklaması ve yapılandırılmış verideki açıklama aynı metindir. Konunun tanımının ilk cümlesi konunun adını taşıyorsa tanım kullanılır. Taşımıyorsa konunun metin dosyasına adla başlayan, 160 karakteri geçmeyen bir `aciklama` yazılır ve o kullanılır. Bir test her konuda açıklamanın ilk cümlesinde adın geçtiğini denetler.
 - **Tek h1:** Her sayfada bir tane; konu sayfasında konunun adı.
 - **Canonical ve hreflang:** Her sayfa kendi adresini, iki dildeki karşılığını ve varsayılan olarak Türkçeyi gösterir.
