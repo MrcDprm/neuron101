@@ -2,7 +2,7 @@
 
 Yapay zekayı en temelden adım adım animasyonla anlatan açık kaynak site. Konular ders ders değil, yapay zekanın en iyi öğrenildiği sırayla tek bir yol olarak dizilir. Adım motoru Root 101 ile ortaktır ve `@root101/cekirdek` paketinden gelir; çizim, renkler ve içerik bu repoya aittir.
 
-## Yol: 13 ünite, 130 konu
+## Yol: 15 ünite, 153 konu
 
 | # | Ünite | Konular |
 |---|---|---|
@@ -19,6 +19,8 @@ Yapay zekayı en temelden adım adım animasyonla anlatan açık kaynak site. Ko
 | 11 | Bilgisayarlı görü | Arka plan çıkarma, HOG ile klasik tanıma, sınırlayıcı kutu ve IoU, non-maximum suppression, iki aşamalı tespit, tek aşamalı tespit, anlamsal segmentasyon, nesne takibi |
 | 12 | Diziler | Dizi verisi, tokenizasyon, kelime gömmeleri, RNN, zamanda geri yayılım, LSTM ve GRU, kodlayıcı ve çözücü, dikkat mekanizması, self-attention, transformer bloğu, dil modeli metni nasıl üretir |
 | 13 | Üretici modeller | Autoencoder, gürültü giderici autoencoder, varyasyonel autoencoder, kısıtlı Boltzmann makinesi, derin inanç ağları, GAN, GAN eğitim sorunları |
+| 14 | Prompt mühendisliği | Sohbet şablonu, açık talimat, bağlam vermek, rol ve sistem promptu, örneklerle anlatmak, çıktı biçimi, adım adım düşünme, görevi bölmek, örnekleme, halüsinasyonu azaltmak, prompt injection, promptu ölçmek |
+| 15 | Yapay zeka araçlarıyla çalışmak | Sohbet asistanı, bağlam penceresi, belgeyle çalışmak ve RAG, projeler, talimatlar ve bellek, araç kullanımı, ajanlar, kod asistanları, görsel ve ses girdisi, çıktıyı doğrulamak, gizlilik ve güvenlik, API ile kendi uygulaman |
 
 Karşılaştırma sayfaları: BFS ve DFS, A* ve uniform cost, regresyon ve sınıflandırma, gradyan inişi ve genetik algoritma, sigmoid ve ReLU, k-means ve hiyerarşik kümeleme, elle yazılan filtre ve öğrenilen filtre, iki aşamalı ve tek aşamalı tespit, RNN ve transformer, autoencoder ve GAN.
 
@@ -74,3 +76,5 @@ Astro, React, TypeScript, `@root101/cekirdek`, Zod, Pagefind, KaTeX, Shiki, d3-c
 6. SEO
 7. README tamamlama
 8. v1.0.0
+9. Ünite 14 ve 15; model cevapları kayıtlıdır, kararlar 010 ve 011'de
+10. README ve SEO güncellemesi, sonra v1.1.0

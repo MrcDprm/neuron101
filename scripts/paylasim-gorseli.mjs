@@ -1,16 +1,17 @@
 // Paylaşım görsellerini, public/paylasim-tr.png ve public/paylasim-en.png, Playwright ile çizer: node scripts/paylasim-gorseli.mjs
-// Görsel 1200 × 630, Open Graph ve X kartının beklediği boyut. Ünite ya da konu sayısı ya da sitenin yazı tipleri
-// değişirse bu betik yeniden çalıştırılır.
+// Görsel 1200 × 630, Open Graph ve X kartının beklediği boyut. Ünite ve konu sayısı yol.ts'ten gelir; sayılar ya da
+// sitenin yazı tipleri değişirse bu betik yeniden çalıştırılır.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { TOPLAM_KONU, UNITELER } from '../src/lib/yol.ts';
 
 const proje = fileURLToPath(new URL('..', import.meta.url));
 // Yazı tipleri veri adresiyle gömülür; boş sayfadan dosya adresine erişilemez.
 const f = (p) => `data:font/woff2;base64,${readFileSync(`${proje}/node_modules/${p}`).toString('base64')}`;
 const METIN = {
-  tr: { ust: 'Levha 1 – 130', baslik: 'Yapay zekayı en temelden, adım adım öğren.', alt: 'Matematikten transformer ve üretici modellere 13 ünite, 130 konu. Her konu adım adım çizilir, kodu yanında çalışır.', etiket: 'kayıp', adim: 'adım' },
-  en: { ust: 'Plates 1 – 130', baslik: 'Learn artificial intelligence from the ground up, step by step.', alt: 'From mathematics to transformers and generative models: 13 units, 130 topics. Every topic is drawn step by step, with its code running beside it.', etiket: 'loss', adim: 'step' },
+  tr: { ust: `Levha 1 – ${TOPLAM_KONU}`, baslik: 'Yapay zekayı en temelden, adım adım öğren.', alt: `Matematikten transformer mimarisine, prompt mühendisliğine ve yapay zeka araçlarına ${UNITELER.length} ünite, ${TOPLAM_KONU} konu. Her konunun kodu yanında çalışır.`, etiket: 'kayıp', adim: 'adım' },
+  en: { ust: `Plates 1 – ${TOPLAM_KONU}`, baslik: 'Learn artificial intelligence from the ground up, step by step.', alt: `From mathematics to transformers, prompt engineering and AI tools: ${UNITELER.length} units, ${TOPLAM_KONU} topics. The code runs beside every drawing.`, etiket: 'loss', adim: 'step' },
 };
 // Sağdaki levha: kayıp vadisinin kesiti ve gradyan inişinin adımları, sitenin işaretiyle aynı çizim
 const W = 440, H = 400, ox = 220, oy = 300;

@@ -15,6 +15,8 @@ Genel, ana sayfa için:
 - interaktif yapay zeka eğitimi
 - ücretsiz yapay zeka kursu
 - yapay zeka animasyonla öğren
+- prompt mühendisliği dersleri
+- yapay zeka araçları nasıl çalışır
 
 Uzun ve belirli, konu sayfaları için. Her biri bir konunun başlığında geçer:
 - gradyan inişi nedir
@@ -32,6 +34,17 @@ Uzun ve belirli, konu sayfaları için. Her biri bir konunun başlığında geç
 - autoencoder
 - genetik algoritma nedir
 - Canny kenar bulma nedir
+- iyi bir prompt nasıl yazılır
+- sistem promptu nedir
+- few-shot prompting nedir
+- chain of thought nedir
+- yapay zeka halüsinasyonu nedir
+- prompt injection nedir
+- ChatGPT gibi sohbet asistanları nasıl çalışır
+- bağlam penceresi nedir
+- RAG nedir
+- yapay zeka ajanı nedir
+- yapay zeka API maliyeti
 
 ### English
 
@@ -41,6 +54,8 @@ General, for the home page:
 - deep learning course free
 - neural network visualization
 - machine learning explained visually
+- prompt engineering course
+- how AI tools work
 
 Long and specific, for topic pages. Each one appears in a topic title:
 - what gradient descent is
@@ -58,10 +73,21 @@ Long and specific, for topic pages. Each one appears in a topic title:
 - autoencoder
 - what a genetic algorithm is
 - Canny edge detector
+- how to write a good prompt
+- what a system prompt is
+- few-shot prompting
+- chain of thought prompting
+- what AI hallucination is
+- what prompt injection is
+- how chat assistants like ChatGPT work
+- what a context window is
+- what RAG is
+- what an AI agent is
+- AI API cost
 
 ## Sayfalarda nasıl kullanıldı
 
-- **Başlık:** Ana sayfada yapay zekayı en temelden adım adım öğrenmek. Konu sayfalarında başlıkların çoğu konunun sorusudur, örneğin A* algoritması nedir, en kısa yol nasıl hızlı bulunur. Soru biçiminde olmayanlar konunun adıyla başlar, örneğin GAN: birbirine karşı eğitilen üretici ve ayırıcı. Kelime her başlıkta başta durur; uzun başlıkları Google kısaltsa da ad görünür kalır.
+- **Başlık:** Ana sayfada yapay zekayı en temelden adım adım öğrenmek. Konu sayfalarında başlıkların çoğu konunun sorusudur, örneğin A* algoritması nedir, en kısa yol nasıl hızlı bulunur. Soru biçiminde olmayanlar konunun adıyla başlar, örneğin GAN: birbirine karşı eğitilen üretici ve ayırıcı. Konunun adı ya da aranan kelime başta durur; uzun başlıkları Google kısaltsa da o kısım görünür kalır. Bazı başlıklarda aranan soru iki noktadan sonra gelir, örneğin Açık talimat: iyi bir prompt nasıl yazılır.
 - **Açıklama:** Meta açıklama, Open Graph açıklaması ve yapılandırılmış verideki açıklama aynı metindir. Konunun tanımının ilk cümlesi konunun adını taşıyorsa tanım kullanılır. Taşımıyorsa konunun metin dosyasına adla başlayan, 160 karakteri geçmeyen bir `aciklama` yazılır ve o kullanılır. Bir test her konuda açıklamanın ilk cümlesinde adın geçtiğini denetler.
 - **Tek h1:** Her sayfada bir tane; konu sayfasında konunun adı.
 - **Canonical ve hreflang:** Her sayfa kendi adresini, iki dildeki karşılığını ve varsayılan olarak Türkçeyi gösterir.
@@ -70,7 +96,7 @@ Long and specific, for topic pages. Each one appears in a topic title:
   - Ana sayfada WebSite ve Course. WebSite iki dilde de alan adının kökünü gösterir.
   - Konu sayfalarında LearningResource ve BreadcrumbList: Neuron 101, ünite, konu. Ders, ana sayfadaki kursa aynı kimlikle bağlıdır.
   - Google kurs zengin sonucunu kaldırdı; Course verisi yine de sitenin bir kurs olduğunu anlatır.
-- **Paylaşım kartı:** Open Graph ve X kartı, her dilde ayrı paylaşım görseli. Görseller `scripts/paylasim-gorseli.mjs` ile üretilir.
+- **Paylaşım kartı:** Open Graph ve X kartı, her dilde ayrı paylaşım görseli. Görseller `scripts/paylasim-gorseli.mjs` ile üretilir; ünite ve konu sayısını yol listesinden alır.
 - **sitemap.xml ve robots.txt:** Site haritası bütün sayfaları iki dildeki karşılıklarıyla listeler. 404 sayfası haritada yoktur ve noindex taşır.
 - **Kelime doldurma yok:** Metinler okuyan için yazıldı; anahtar kelime yalnızca doğal geçtiği yerde var.
 
